@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D walkthrough: Kamiyama farmhouse | HomeBridge demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{background:#10161d;color:#f3efe6}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:14px max(3vw,14px);background:linear-gradient(#10161dcc,#10161d00);pointer-events:none}
+.top>*{pointer-events:auto}
+.top .btn.ghost{color:#f3efe6;border-color:#f3efe655;background:#10161d88}
+.top h1{font-size:clamp(17px,2.2vw,22px);margin:0 auto 0 4px;text-shadow:0 1px 6px #0008}
+.top .stamp{background:#10161dcc;border-color:#e5583f;color:#ffb3a5}
+.panel{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,calc(100% - 28px));background:#fffdf8;color:#1b2633;border-radius:16px;padding:18px 20px 14px;box-shadow:0 12px 40px #0006}
+.panel h2{font-size:22px;margin:0 0 4px}
+.panel p{margin:0 0 12px;color:#4a5562;min-height:3.1em}
+.ctrl{display:flex;align-items:center;gap:12px}
+.ctrl input[type=range]{padding:0;border:0;background:none;min-height:44px;accent-color:#c8402a;flex:1}
+#play{width:44px;padding:0;flex:none}
+.stops{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stops button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #e2d8c6;background:#fff;color:#1b2633;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.stops button[aria-current=true]{background:#1f3a5f;border-color:#1f3a5f;color:#f3efe6}
+#fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px}
+@media (max-width:600px){.top h1{display:none}.top .stamp{margin-left:auto}.panel p{min-height:4.6em}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="3D walkthrough of a renovated Japanese farmhouse interior"></canvas>
+
+<header class="top">
+  <a class="btn ghost" href="index.html#browse">← Back to homes</a>
+  <h1>Hillside kominka, Kamiyama</h1>
+  <span class="stamp">Sample tour</span>
+</header>
+
+<section class="panel" aria-live="polite">
+  <h2 id="capT">Arriving from the garden</h2>
+  <p id="capS">A 1958 farmhouse in Kamiyama, Tokushima. This walkthrough shows the home as it would look after the fixed-price renovation.</p>
+  <div class="ctrl">
+    <button class="btn" id="play" type="button" aria-label="Pause">❚❚</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Tour position">
+  </div>
+  <div class="stops" id="stops"></div>
+</section>
+
+<div id="fail"><div><h2>The 3D tour could not load</h2><p>Your browser blocked WebGL or the 3D library. <a href="index.html#browse">Back to homes</a></p></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+if (!window.THREE) { document.getElementById("fail").style.display = "grid"; throw new Error("three.js missing"); }
+const T = THREE;
+const canvas = document.getElementById("scene");
+let renderer;
+try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new T.Scene();
+scene.background = new T.Color("#a9c6dd");
+scene.fog = new T.Fog("#a9c6dd", 18, 60);
+const camera = new T.PerspectiveCamera(62, 1, 0.05, 200);
+
+/* ---------- canvas textures ---------- */
+function tex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  draw(c.getContext("2d"), w, h);
+  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding;
+  t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4;
+  return t;
+}
+function noise(g, w, h, base, amt, n = 4000) {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const a = Math.random() * amt; g.fillStyle = `rgba(${Math.random() < .5 ? "0,0,0" : "255,255,255"},${a})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+}
+const tatamiTex = tex(512, 256, (g, w, h) => {
+  g.fillStyle = "#cdbf86"; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 3) { g.fillStyle = `rgba(90,80,30,${0.10 + Math.random() * 0.12})`; g.fillRect(0, y, w, 1); }
+  g.fillStyle = "#1c2a3a"; g.fillRect(0, 0, w, 14); g.fillRect(0, h - 14, w, 14);
+});
+const woodTex = tex(256, 256, (g, w, h) => {
+  g.fillStyle = "#4a2f1d"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(${Math.random() < .5 ? "20,10,5" : "120,80,50"},${0.15 + Math.random() * 0.2})`; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 6 - Math.random() * 12, w * .7, y + 6 - Math.random() * 12, w, y); g.stroke(); }
+});
+const plankTex = tex(256, 256, (g, w, h) => {
+  g.fillStyle = "#8a5e3a"; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 32) { g.fillStyle = `hsl(25,${35 + Math.random() * 10}%,${30 + Math.random() * 8}%)`; g.fillRect(x, 0, 31, h); g.fillStyle = "#3a2414"; g.fillRect(x + 31, 0, 1, h); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = "rgba(40,20,10,.15)"; g.fillRect(Math.random() * w, Math.random() * h, 1, 20 + Math.random() * 40); }
+}, 3, 1);
+const plasterTex = tex(256, 256, (g, w, h) => noise(g, w, h, "#d9c9a8", 0.06, 6000), 2, 2);
+const domaTex = tex(256, 256, (g, w, h) => noise(g, w, h, "#7b6a58", 0.12, 9000), 4, 4);
+const shojiTex = tex(256, 512, (g, w, h) => {
+  g.fillStyle = "#f6efdc"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#6b4a2e";
+  for (let x = 0; x <= w; x += w / 4) g.fillRect(Math.min(x, w - 6) - 3, 0, 6, h);
+  for (let y = 0; y <= h; y += h / 8) g.fillRect(0, Math.min(y, h - 6) - 3, w, 6);
+  g.fillRect(0, 0, w, 14); g.fillRect(0, h - 40, w, 40); g.fillRect(0, 0, 14, h); g.fillRect(w - 14, 0, 14, h);
+});
+const fusumaTex = tex(256, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#efe6d2"); gr.addColorStop(1, "#ddd0b4"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgba(60,90,80,.35)"; g.beginPath(); g.moveTo(0, h * .72); g.lineTo(w * .3, h * .55); g.lineTo(w * .55, h * .66); g.lineTo(w * .85, h * .5); g.lineTo(w, h * .6); g.lineTo(w, h * .8); g.lineTo(0, h * .8); g.fill();
+  g.fillStyle = "#3a2414"; g.fillRect(0, 0, w, 8); g.fillRect(0, h - 8, w, 8); g.fillRect(0, 0, 8, h); g.fillRect(w - 8, 0, 8, h);
+  g.fillStyle = "#222"; g.beginPath(); g.arc(w * .82, h * .5, 10, 0, 7); g.fill();
+});
+const scrollTex = tex(128, 384, (g, w, h) => {
+  g.fillStyle = "#4b5d55"; g.fillRect(0, 0, w, h); g.fillStyle = "#f3ead6"; g.fillRect(12, 40, w - 24, h - 90);
+  g.strokeStyle = "#1a1a1a"; g.lineCap = "round";
+  g.lineWidth = 9; g.beginPath(); g.arc(w / 2, 150, 38, 0.4, 5.9); g.stroke();
+  g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2, 220); g.lineTo(w / 2 + 2, 290); g.stroke();
+  g.fillStyle = "#b8321e"; g.fillRect(w / 2 + 14, 300, 10, 10);
+  g.fillStyle = "#2b2b2b"; g.fillRect(4, h - 30, w - 8, 14);
+});
+const grassTex = tex(256, 256, (g, w, h) => noise(g, w, h, "#5f7d45", 0.12, 9000), 30, 30);
+const mossTex = tex(256, 256, (g, w, h) => noise(g, w, h, "#7a8f5a", 0.1, 5000), 6, 6);
+
+const M = {
+  tatami: new T.MeshStandardMaterial({ map: tatamiTex, roughness: .9 }),
+  wood: new T.MeshStandardMaterial({ map: woodTex, roughness: .75 }),
+  plank: new T.MeshStandardMaterial({ map: plankTex, roughness: .55 }),
+  plaster: new T.MeshStandardMaterial({ map: plasterTex, roughness: 1 }),
+  doma: new T.MeshStandardMaterial({ map: domaTex, roughness: 1 }),
+  shoji: new T.MeshStandardMaterial({ map: shojiTex, roughness: .9, emissive: new T.Color("#fff2d6"), emissiveIntensity: .25, side: T.DoubleSide }),
+  fusuma: new T.MeshStandardMaterial({ map: fusumaTex, roughness: .9, side: T.DoubleSide }),
+  scroll: new T.MeshStandardMaterial({ map: scrollTex, roughness: .9 }),
+  grass: new T.MeshStandardMaterial({ map: grassTex, roughness: 1 }),
+  moss: new T.MeshStandardMaterial({ map: mossTex, roughness: 1 }),
+  ash: new T.MeshStandardMaterial({ color: "#8d8a84", roughness: 1 }),
+  iron: new T.MeshStandardMaterial({ color: "#1c1c1c", roughness: .5, metalness: .6 }),
+  stone: new T.MeshStandardMaterial({ color: "#9a968c", roughness: 1 }),
+  cushion: new T.MeshStandardMaterial({ color: "#2c4a73", roughness: .95 }),
+  ember: new T.MeshStandardMaterial({ color: "#2a1a10", emissive: new T.Color("#ff5a1a"), emissiveIntensity: 1.6 }),
+  paper: new T.MeshStandardMaterial({ color: "#fff3d8", emissive: new T.Color("#ffd98a"), emissiveIntensity: 1.2 }),
+  counter: new T.MeshStandardMaterial({ color: "#d8cbb3", roughness: .6 }),
+  steel: new T.MeshStandardMaterial({ color: "#b9bec4", roughness: .3, metalness: .8 }),
+  glass: new T.MeshStandardMaterial({ color: "#cfe3ef", transparent: true, opacity: .18, roughness: .05 }),
+  leafG: new T.MeshStandardMaterial({ color: "#3f6b3a", roughness: 1 }),
+  leafR: new T.MeshStandardMaterial({ color: "#b8452a", roughness: 1 }),
+  hill: new T.MeshStandardMaterial({ color: "#41613f", roughness: 1 }),
+};
+
+function box(w, h, d, mat, x, y, z, opts = {}) {
+  const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = opts.cast !== false; m.receiveShadow = true;
+  if (opts.ry) m.rotation.y = opts.ry;
+  scene.add(m); return m;
+}
+function plane(w, h, mat, x, y, z, rx = 0, ry = 0) {
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), mat);
+  m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.receiveShadow = true;
+  scene.add(m); return m;
+}
+const repeatMat = (base, rx, ry) => { const m = base.clone(); m.map = base.map.clone(); m.map.needsUpdate = true; m.map.repeat.set(rx, ry); return m; };
+
+/* ---------- layout (metres) ----------
+   doma (earthen entry + kitchen): x -8..-4, floor y 0
+   ima (irori room): x -4..2, raised floor y .45
+   zashiki (guest room): x 2..8, raised floor y .45
+   engawa (veranda): z 3..4.4 along x -4..8
+   garden: z > 4.4                                   */
+const FL = 0.45, CEIL = 3.3, Z0 = -4, Z1 = 3;
+
+/* ground and garden */
+plane(160, 160, M.grass, 0, -0.01, 30, -Math.PI / 2);
+plane(4, 7, M.doma, -6, 0.005, -0.5, -Math.PI / 2);
+[[-2, 6.2], [-1.2, 7.4], [-1.8, 8.8], [-0.6, 10]].forEach(([x, z]) => { const s = new T.Mesh(new T.CylinderGeometry(.45, .5, .1, 9), M.stone); s.position.set(x, .05, z); s.receiveShadow = true; scene.add(s); });
+plane(6, 4, M.moss, 5, 0.01, 7.5, -Math.PI / 2);
+
+/* raised tatami floors */
+box(12, FL, Z1 - Z0, M.wood, 2, FL / 2 - 0.02, (Z0 + Z1) / 2, { cast: false });
+function tatamiRoom(x0, x1, z0, z1) {
+  const mw = 1.8, md = 0.9;
+  let row = 0;
+  for (let z = z0; z < z1 - 0.01; z += md, row++) {
+    const d = Math.min(md, z1 - z);
+    let x = x0;
+    if (row % 2) { const w = Math.min(md, x1 - x); addMat(x, z, w, d); x += w; }
+    for (; x < x1 - 0.01; x += mw) { const w = Math.min(mw, x1 - x); addMat(x, z, w, d); }
+  }
+  function addMat(x, z, w, d) {
+    const m = new T.Mesh(new T.BoxGeometry(w - 0.01, 0.04, d - 0.01), M.tatami);
+    m.position.set(x + w / 2, FL + 0.02, z + d / 2); m.receiveShadow = true; scene.add(m);
+  }
+}
+tatamiRoom(-4, 2, Z0, Z1);
+tatamiRoom(2, 8, Z0, Z1);
+
+/* engawa veranda */
+box(12, 0.08, 1.4, M.plank, 2, FL - 0.02, 3.7);
+for (let x = -3.8; x <= 8; x += 1.95) box(.14, FL, .14, M.wood, x, FL / 2 - .05, 4.3);
+const stepStone = box(1.4, .28, .7, M.stone, -2, .14, 4.9);
+
+/* walls */
+box(16, CEIL, .2, M.plaster, 0, CEIL / 2, Z0 - .1);
+box(.2, CEIL, 8.4, M.plaster, -8.1, CEIL / 2, -.2);
+box(.2, CEIL, 8.4, M.plaster, 8.1, CEIL / 2, -.2);
+// front wall of the doma with an entry gap
+box(1.6, CEIL, .2, M.plaster, -7.3, CEIL / 2, Z1 + .1);
+box(2.1, CEIL - 2.1, .2, M.plaster, -5.45, CEIL - (CEIL - 2.1) / 2, Z1 + .1);
+box(.4, CEIL, .2, M.plaster, -4.2, CEIL / 2, Z1 + .1);
+// doma to ima: open, only a step (agarikamachi)
+box(.25, .12, Z1 - Z0, M.wood, -4, FL + .02, (Z0 + Z1) / 2);
+// ima to zashiki: fusuma, two slid open
+[-3.4, -2.5].forEach(z => plane(.9, 1.8, M.fusuma, 2, FL + .9, z, 0, Math.PI / 2));
+[1.6, 2.5].forEach(z => plane(.9, 1.8, M.fusuma, 2.02, FL + .9, z, 0, Math.PI / 2));
+box(.12, CEIL - FL - 1.8, Z1 - Z0, M.plaster, 2, FL + 1.8 + (CEIL - FL - 1.8) / 2, (Z0 + Z1) / 2);
+box(.14, .1, Z1 - Z0, M.wood, 2, FL + 1.85, (Z0 + Z1) / 2);
+// front shoji, mostly slid aside to open the rooms onto the engawa
+const shojiW = .95, shojiH = 1.8;
+[-3.5, -2.55, 6.6, 7.55].forEach(x => plane(shojiW, shojiH, M.shoji, x, FL + shojiH / 2, Z1 + .02));
+// transom and lintel above the open front
+box(12, CEIL - FL - shojiH, .16, M.plaster, 2, FL + shojiH + (CEIL - FL - shojiH) / 2, Z1 + .02);
+box(12, .14, .2, M.wood, 2, FL + shojiH + .05, Z1 + .02);
+// new double-glazed sliding doors beyond the shoji (renovation)
+[-1, 1, 3, 5].forEach(x => { const g = plane(1.9, shojiH, M.glass, x, FL + shojiH / 2, 4.38); g.receiveShadow = false; });
+// side shoji in zashiki
+[-2.6, -1.6, -.6].forEach(z => plane(1, 1.8, M.shoji, 7.98, FL + 1.1, z, 0, -Math.PI / 2));
+
+/* posts and beams */
+[-8, -4, 2, 8].forEach(x => [Z0, Z1].forEach(z => box(.24, CEIL, .24, M.wood, x, CEIL / 2, z)));
+[-1, 5].forEach(x => box(.2, CEIL, .2, M.wood, x, CEIL / 2, Z0 + .05));
+for (let x = -8; x <= 8; x += 2) box(.22, .26, Z1 - Z0 + 1.6, M.wood, x, CEIL - .13, (Z0 + Z1) / 2 + .7);
+box(16.4, .42, .34, M.wood, 0, CEIL - .3, Z1);
+box(16.4, .42, .34, M.wood, 0, CEIL - .3, Z0);
+box(16.4, .5, .4, M.wood, 0, CEIL - .1, -.5);
+// ceiling boards (new insulation hidden above)
+const ceil = plane(16.4, Z1 - Z0 + 1.6, repeatMat(M.plank, 8, 1), 0, CEIL + .02, (Z0 + Z1) / 2 + .7, Math.PI / 2);
+// eave beyond the engawa
+box(16.4, .12, 1.6, M.wood, 0, CEIL + .1, Z1 + 1.6);
+
+/* irori hearth in the ima */
+const IX = -1, IZ = -0.6;
+box(1.5, .1, .16, M.wood, IX, FL + .05, IZ - .67); box(1.5, .1, .16, M.wood, IX, FL + .05, IZ + .67);
+box(.16, .1, 1.5, M.wood, IX - .67, FL + .05, IZ); box(.16, .1, 1.5, M.wood, IX + .67, FL + .05, IZ);
+plane(1.2, 1.2, M.ash, IX, FL + .03, IZ, -Math.PI / 2);
+const embers = [];
+for (let i = 0; i < 7; i++) { const e = box(.14 + Math.random() * .08, .06, .1, M.ember, IX + (Math.random() - .5) * .35, FL + .06, IZ + (Math.random() - .5) * .35, { cast: false, ry: Math.random() * 3 }); embers.push(e); }
+const hook = new T.Mesh(new T.CylinderGeometry(.03, .03, CEIL - FL - .9, 8), M.wood); hook.position.set(IX, (CEIL + FL + .9) / 2, IZ); scene.add(hook);
+const kettle = new T.Mesh(new T.SphereGeometry(.22, 20, 14), M.iron); kettle.scale.set(1, .75, 1); kettle.position.set(IX, FL + .75, IZ); kettle.castShadow = true; scene.add(kettle);
+const lid = new T.Mesh(new T.CylinderGeometry(.09, .1, .05, 16), M.iron); lid.position.set(IX, FL + .92, IZ); scene.add(lid);
+[[0, -1.15], [0, 1.15], [-1.15, 0], [1.15, 0]].forEach(([dx, dz]) => box(.6, .08, .6, M.cushion, IX + dx, FL + .08, IZ + dz));
+const fire = new T.PointLight("#ff8a3d", 1.4, 6, 2); fire.position.set(IX, FL + .4, IZ); scene.add(fire);
+
+/* zashiki: tokonoma, low table, lantern */
+box(2.3, .16, .9, M.wood, 6.75, FL + .08, Z0 + .45);
+box(.16, CEIL - FL, .16, M.wood, 5.6, FL + (CEIL - FL) / 2, Z0 + .9);
+box(2.3, .3, .9, M.plaster, 6.75, 2.6, Z0 + .45);
+plane(.55, 1.65, M.scroll, 6.75, 1.55, Z0 + .02);
+const vase = new T.Mesh(new T.CylinderGeometry(.08, .12, .32, 16), new T.MeshStandardMaterial({ color: "#3d5a74", roughness: .3 })); vase.position.set(7.4, FL + .32, Z0 + .45); vase.castShadow = true; scene.add(vase);
+for (let i = 0; i < 3; i++) { const br = new T.Mesh(new T.CylinderGeometry(.008, .012, .7, 5), M.wood); br.position.set(7.4 + (i - 1) * .06, FL + .75, Z0 + .45); br.rotation.z = (i - 1) * .35; scene.add(br); const fl = new T.Mesh(new T.SphereGeometry(.05, 8, 6), M.leafR); fl.position.set(7.4 + (i - 1) * .18, FL + 1.08, Z0 + .45); scene.add(fl); }
+const table = new T.Mesh(new T.CylinderGeometry(.6, .6, .05, 32), M.plank); table.position.set(4.6, FL + .33, -.2); table.castShadow = true; scene.add(table);
+[[-.35, -.35], [.35, -.35], [-.35, .35], [.35, .35]].forEach(([dx, dz]) => box(.05, .3, .05, M.wood, 4.6 + dx, FL + .16, -.2 + dz));
+[[0, -1], [0, .9]].forEach(([dx, dz]) => box(.6, .08, .6, M.cushion, 4.6 + dx, FL + .08, -.2 + dz));
+const cup = new T.Mesh(new T.CylinderGeometry(.04, .035, .07, 12), new T.MeshStandardMaterial({ color: "#e8e2d4" })); cup.position.set(4.5, FL + .39, -.1); scene.add(cup);
+const lantern = new T.Mesh(new T.CylinderGeometry(.22, .22, .5, 20), M.paper); lantern.position.set(4.6, 2.3, -.2); scene.add(lantern);
+const cord = new T.Mesh(new T.CylinderGeometry(.01, .01, CEIL - 2.55, 4), M.iron); cord.position.set(4.6, (CEIL + 2.55) / 2, -.2); scene.add(cord);
+const lamp = new T.PointLight("#ffd28a", .9, 9, 2); lamp.position.set(4.6, 2.1, -.2); scene.add(lamp);
+
+/* doma: rebuilt kitchen (renovation) */
+box(3.4, .9, .65, M.counter, -6.1, .45, Z0 + .35);
+box(3.4, .05, .7, M.steel, -6.1, .92, Z0 + .37);
+box(.7, .06, .45, M.iron, -6.8, .94, Z0 + .35);
+const tap = new T.Mesh(new T.TorusGeometry(.12, .015, 6, 12, Math.PI), M.steel); tap.position.set(-6.8, 1.05, Z0 + .12); scene.add(tap);
+box(3.4, .7, .35, M.counter, -6.1, 2.1, Z0 + .2);
+box(.6, 1.9, .6, M.counter, -7.65, .95, -1.6);
+const pot = new T.Mesh(new T.CylinderGeometry(.16, .14, .18, 16), M.iron); pot.position.set(-5.4, 1.04, Z0 + .35); scene.add(pot);
+const kitLight = new T.PointLight("#fff1d6", .6, 6, 2); kitLight.position.set(-6, 2.6, -2.5); scene.add(kitLight);
+
+/* garden trees, stone lantern, hills */
+function tree(x, z, s, red) {
+  const tr = new T.Mesh(new T.CylinderGeometry(.08 * s, .14 * s, 1.6 * s, 7), M.wood); tr.position.set(x, .8 * s, z); tr.castShadow = true; scene.add(tr);
+  for (let i = 0; i < 4; i++) { const f = new T.Mesh(new T.IcosahedronGeometry((.7 + Math.random() * .4) * s, 0), red && i % 2 ? M.leafR : M.leafG); f.position.set(x + (Math.random() - .5) * s, (1.7 + Math.random() * .8) * s, z + (Math.random() - .5) * s); f.castShadow = true; scene.add(f); }
+}
+tree(2.5, 8.5, 1.4, true); tree(7.5, 9.5, 1.8, false); tree(-5, 9, 1.6, false); tree(10, 6, 1.5, true); tree(-9, 6.5, 1.3, true);
+box(.5, .5, .5, M.stone, 4.4, .25, 6.6); box(.24, .5, .24, M.stone, 4.4, .75, 6.6); box(.7, .3, .7, M.stone, 4.4, 1.15, 6.6); box(.5, .1, .5, M.stone, 4.4, 1.35, 6.6);
+[[-14, 38, 12], [6, 46, 16], [26, 34, 11], [-34, 30, 13]].forEach(([x, z, h]) => { const c = new T.Mesh(new T.ConeGeometry(h * 1.7, h, 7), M.hill); c.position.set(x, h / 2 - .5, z); scene.add(c); });
+
+/* lights */
+scene.add(new T.HemisphereLight("#dfeaf5", "#6b5a40", .55));
+const sun = new T.DirectionalLight("#fff0d4", 1.6);
+sun.position.set(-6, 9, 14); sun.target.position.set(1, 0, 0); scene.add(sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -10, near: 1, far: 40 });
+sun.shadow.bias = -0.0005; scene.add(sun);
+const fill = new T.PointLight("#ffe6c2", .35, 12, 2); fill.position.set(-1, 2.8, 1); scene.add(fill);
+
+/* ---------- tour path ---------- */
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const stops = [
+  { k: "Garden", t: "Arriving from the garden", s: "A 1958 farmhouse in Kamiyama, Tokushima. This walkthrough shows the home as it would look after the fixed-price renovation.", p: V(-1.5, 1.8, 10.5), l: V(-1, 1.6, 0) },
+  { k: "Entry", t: "Doma entry and rebuilt kitchen", s: "The earthen-floor entry keeps its character. The kitchen is new: counters, sink and storage are covered by the ¥3,200,000 renovation quote.", p: V(-5.6, 1.6, 2.3), l: V(-6.4, 1.1, -3.6) },
+  { k: "Irori", t: "The irori room", s: "The sunken hearth and the original cedar beams stay. All three rooms get new tatami as part of the quote.", p: V(-2.6, 2.0, 1.6), l: V(-1, .6, -.6) },
+  { k: "Irori", t: "The irori room", s: "Around the hearth, new insulation sits above the ceiling boards, so the room stays warm in winter.", p: V(.6, 2.0, -2.2), l: V(-1, .7, -.4) },
+  { k: "Zashiki", t: "Zashiki guest room", s: "Through the sliding fusuma doors is the guest room, with a tokonoma alcove for a scroll and flowers.", p: V(3.4, 1.9, 1.6), l: V(6.8, 1.4, -3.6) },
+  { k: "Engawa", t: "Engawa veranda", s: "The veranda opens onto the garden. New double-glazed doors sit outside the shoji. Total for this home in the demo: ¥6,000,000 all-in.", p: V(5.2, 1.7, 3.8), l: V(2.5, 1.3, 10) },
+];
+const posCurve = new T.CatmullRomCurve3(stops.map(s => s.p), false, "centripetal");
+const lookCurve = new T.CatmullRomCurve3(stops.map(s => s.l), false, "centripetal");
+const DURATION = 36; // seconds
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let u = 0, playing = !reduce, last = performance.now();
+let yaw = 0, pitch = 0;
+
+const capT = document.getElementById("capT"), capS = document.getElementById("capS");
+const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), stopsEl = document.getElementById("stops");
+const chapters = [0, 1, 2, 4, 5].map(i => ({ i, u: i / (stops.length - 1) }));
+stopsEl.innerHTML = chapters.map((c, n) => `<button type="button" data-u="${c.u}">${stops[c.i].k}</button>`).join("");
+stopsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { u = +b.dataset.u; yaw = pitch = 0; } });
+function setPlaying(v) { playing = v; playBtn.textContent = v ? "❚❚" : "▶"; playBtn.setAttribute("aria-label", v ? "Pause" : "Play"); }
+setPlaying(playing);
+playBtn.addEventListener("click", () => { if (!playing && u >= 1) u = 0; setPlaying(!playing); });
+scrub.addEventListener("input", () => { u = scrub.value / 1000; setPlaying(false); });
+document.addEventListener("keydown", e => { if (e.key === " " && e.target === document.body) { e.preventDefault(); playBtn.click(); } });
+
+let shownIdx = -1;
+function caption() {
+  const idx = Math.min(stops.length - 1, Math.round(u * (stops.length - 1)));
+  if (idx === shownIdx) return; shownIdx = idx;
+  capT.textContent = stops[idx].t; capS.textContent = stops[idx].s;
+  const ch = chapters.reduce((a, c) => (c.i <= idx ? c : a), chapters[0]);
+  [...stopsEl.children].forEach(b => b.setAttribute("aria-current", +b.dataset.u === ch.u));
+}
+
+/* drag to look around */
+let drag = null;
+canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * .004; pitch = Math.max(-.6, Math.min(.6, drag.pitch - (e.clientY - drag.y) * .004)); });
+canvas.addEventListener("pointerup", () => drag = null);
+canvas.addEventListener("pointercancel", () => drag = null);
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < 640 ? 72 : 62; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const tmpL = new T.Vector3(), dir = new T.Vector3();
+function frame(now) {
+  const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+  if (playing) { u += dt / DURATION; if (u >= 1) { u = 1; setPlaying(false); } if (!drag) { yaw *= .97; pitch *= .97; } }
+  // ease between stops so the camera pauses briefly at each one
+  u = Math.max(0, Math.min(1, u));
+  const seg = stops.length - 1, f = u * seg, i = Math.min(seg - 1, Math.floor(f)), uu = (i + ease(Math.min(1, f - i))) / seg;
+  camera.position.copy(posCurve.getPoint(uu));
+  tmpL.copy(lookCurve.getPoint(uu));
+  dir.subVectors(tmpL, camera.position).applyAxisAngle(new T.Vector3(0, 1, 0), yaw);
+  dir.y += pitch * dir.length();
+  camera.lookAt(dir.add(camera.position));
+  if (document.activeElement !== scrub) scrub.value = Math.round(u * 1000);
+  caption();
+  const fl = 1.3 + Math.sin(now * .011) * .12 + Math.sin(now * .027) * .08;
+  fire.intensity = fl; embers.forEach((e, n) => e.material.emissiveIntensity = 1.3 + Math.sin(now * .008 + n) * .3);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
