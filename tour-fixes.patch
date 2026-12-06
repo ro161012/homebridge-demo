@@ -1,0 +1,56 @@
+--- a/tour.html
++++ b/tour.html
+@@ -68,3 +68,3 @@
+ catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
+-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
++renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+ renderer.shadowMap.enabled = true;
+@@ -77,3 +77,3 @@
+ const scene = new T.Scene();
+-const camera = new T.PerspectiveCamera(60, 1, 0.05, 220);
++const camera = new T.PerspectiveCamera(60, 1, 0.08, 120);
+ camera.rotation.order = "YXZ";
+@@ -119,6 +119,2 @@
+ }
+-function noise(g, w, h, base, amt, n = 4000) {
+-  g.fillStyle = base; g.fillRect(0, 0, w, h);
+-  for (let i = 0; i < n; i++) { const a = Math.random() * amt; g.fillStyle = `rgba(${Math.random() < .5 ? "0,0,0" : "255,255,255"},${a})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+-}
+ function withRepeat(mat, rx, ry, tint) {
+@@ -506,7 +502,2 @@
+ });
+-const dustTex = tex(32, 32, (g) => {
+-  const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+-  gr.addColorStop(0, "rgba(255,255,255,.9)"); gr.addColorStop(.5, "rgba(255,255,255,.25)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+-  g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+-});
+ const shadowTex = tex(128, 128, (g) => {
+@@ -536,3 +527,3 @@
+   grass: new T.MeshStandardMaterial({ map: grassTex, color: 0xb0ad95, roughness: 1, envMapIntensity: .18 }),
+-  moss: new T.MeshStandardMaterial({ map: mossTex, alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); })), transparent: true, depthWrite: false, roughness: 1, envMapIntensity: .18 }),
++  moss: new T.MeshStandardMaterial({ map: mossTex, alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); })), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .18 }),
+   gravel: new T.MeshStandardMaterial({ map: gravelTex, color: 0xb5ab99, roughness: 1, envMapIntensity: .2 }),
+@@ -598,3 +589,3 @@
+ function contact(w, d, x, z, op = .34, y = FL + .046) {
+-  const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false }));
++  const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+   m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; scene.add(m); return m;
+@@ -660,12 +651,12 @@
+ /* veranda bench, tray, plants and wind chime */
+-rbox(2.0, .09, .38, M.engawa, 3.0, .78, 4.0, { r: .012 });
+-[[2.15, 4.0], [3.85, 4.0]].forEach(([x, z]) => { rbox(.07, .22, .3, M.woodDark, x, .63, z, { r: .006 }); contact(.5, .5, x, z, .18, .526); });
+-[[2.6, 4.0], [3.4, 4.0]].forEach(([x, z]) => rbox(.5, .06, .34, M.cushion, x, .845, z, { r: .025, seg: 3 }));
+-rbox(.5, .012, .3, M.woodLight, 3.0, .83, 4.0, { r: .004, cast: false });
+-const vcup = new T.Mesh(new T.CylinderGeometry(.04, .033, .06, 12), M.ceramic); vcup.position.set(3.0, .866, 3.98); scene.add(vcup);
+-function potted(x, z, s) {
+-  const p = new T.Mesh(new T.CylinderGeometry(.14 * s, .1 * s, .24 * s, 12), M.ceramic); p.position.set(x, .52 + .12 * s, z); p.castShadow = true; scene.add(p);
+-  for (let i = 0; i < 6; i++) { const leaf = new T.Mesh(new T.IcosahedronGeometry(.1 * s, 0), i % 2 ? M.leafG : M.leafMid); leaf.position.set(x + (Math.random() - .5) * .22 * s, .52 + .3 * s + Math.random() * .16 * s, z + (Math.random() - .5) * .22 * s); leaf.scale.y = .7; leaf.castShadow = true; scene.add(leaf); }
+ }
+-potted(-;.8, 4.05, .9); potted(7.35, 4.05, 1.0); potted(-4.85, 4.0, .7); potted(1.15, 4.02, .8);
++potted(-3.8, 4.05, .9); potted(7.35, 4.05, 1.0); potted(-4.85, 4.0, .7, -.01); potted(1.15, 4.02, .8);
+ {
+@@ -849,3 +840,3 @@
+   new T.Vector2(.1, .25), new T.Vector2(.055, .3), new T.Vector2(.07, .34)
+-], 24), M.celadon); vase.position.set(7.4, FL + .18, Z0 + .45); vase.castShadow = true; scene.add(vase);
++], 24), M.celadon); vase.position.set(7.4, FL + .16, Z0 + .45); vase.castShadow = true; scene.add(vase);
+ for (let i = 0; i < 3; i++) {
