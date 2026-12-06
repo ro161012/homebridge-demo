@@ -66,7 +66,7 @@ const canvas = document.getElementById("scene");
 let renderer;
 try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
 catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.outputEncoding = T.sRGBEncoding;
@@ -75,7 +75,7 @@ renderer.toneMappingExposure = .95;
 const MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new T.Scene();
-const camera = new T.PerspectiveCamera(60, 1, 0.05, 220);
+const camera = new T.PerspectiveCamera(60, 1, 0.08, 120);
 camera.rotation.order = "YXZ";
 
 /* ---------- procedural PBR textures ---------- */
@@ -116,10 +116,6 @@ function roughMap(c, rx = 1, ry = 1) {
   t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
   t.anisotropy = MAX_ANISO; t.flipY = true; t.needsUpdate = true;
   return t;
-}
-function noise(g, w, h, base, amt, n = 4000) {
-  g.fillStyle = base; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < n; i++) { const a = Math.random() * amt; g.fillStyle = `rgba(${Math.random() < .5 ? "0,0,0" : "255,255,255"},${a})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
 }
 function withRepeat(mat, rx, ry, tint) {
   const m = mat.clone();
@@ -504,11 +500,6 @@ const glowTex = tex(128, 128, (g) => {
   gr.addColorStop(0, "rgba(255,196,116,.95)"); gr.addColorStop(.35, "rgba(255,126,44,.42)"); gr.addColorStop(1, "rgba(255,96,24,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 });
-const dustTex = tex(32, 32, (g) => {
-  const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-  gr.addColorStop(0, "rgba(255,255,255,.9)"); gr.addColorStop(.5, "rgba(255,255,255,.25)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
-});
 const shadowTex = tex(128, 128, (g) => {
   const gr = g.createRadialGradient(64, 64, 2, 64, 64, 62);
   gr.addColorStop(0, "rgba(0,0,0,.62)"); gr.addColorStop(.42, "rgba(0,0,0,.30)"); gr.addColorStop(1, "rgba(0,0,0,0)");
@@ -534,7 +525,7 @@ const M = {
   fusuma: new T.MeshStandardMaterial({ map: fusumaTex, roughness: .9, side: T.DoubleSide, envMapIntensity: .2 }),
   scroll: new T.MeshStandardMaterial({ map: scrollTex, roughness: .92, envMapIntensity: .15 }),
   grass: new T.MeshStandardMaterial({ map: grassTex, color: 0xb0ad95, roughness: 1, envMapIntensity: .18 }),
-  moss: new T.MeshStandardMaterial({ map: mossTex, alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); })), transparent: true, depthWrite: false, roughness: 1, envMapIntensity: .18 }),
+  moss: new T.MeshStandardMaterial({ map: mossTex, alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); })), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .18 }),
   gravel: new T.MeshStandardMaterial({ map: gravelTex, color: 0xb5ab99, roughness: 1, envMapIntensity: .2 }),
   raked: new T.MeshStandardMaterial({ map: gravelRaked, color: 0x9a958a, roughness: 1, envMapIntensity: .2 }),
   thatch: new T.MeshStandardMaterial({ map: thatchTex, color: 0xb8aa90, roughness: .98, envMapIntensity: .16 }),
@@ -596,7 +587,7 @@ function plane(w, h, mat, x, y, z, rx = 0, ry = 0) {
 }
 const repeatMat = (base, rx, ry) => withRepeat(base, rx, ry);
 function contact(w, d, x, z, op = .34, y = FL + .046) {
-  const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false }));
+  const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; scene.add(m); return m;
 }
 
@@ -658,16 +649,16 @@ for (let x = -3.8; x <= 8; x += 1.95) box(.14, FL, .14, M.wood, x, FL / 2 - .05,
 box(1.4, .26, .7, M.stone, -6.0, .13, 4.05);
 box(2.0, .12, .46, M.stoneDark, -5.45, .06, 3.55);
 /* veranda bench, tray, plants and wind chime */
-rbox(2.0, .09, .38, M.engawa, 3.0, .78, 4.0, { r: .012 });
-[[2.15, 4.0], [3.85, 4.0]].forEach(([x, z]) => { rbox(.07, .22, .3, M.woodDark, x, .63, z, { r: .006 }); contact(.5, .5, x, z, .18, .526); });
-[[2.6, 4.0], [3.4, 4.0]].forEach(([x, z]) => rbox(.5, .06, .34, M.cushion, x, .845, z, { r: .025, seg: 3 }));
-rbox(.5, .012, .3, M.woodLight, 3.0, .83, 4.0, { r: .004, cast: false });
-const vcup = new T.Mesh(new T.CylinderGeometry(.04, .033, .06, 12), M.ceramic); vcup.position.set(3.0, .866, 3.98); scene.add(vcup);
-function potted(x, z, s) {
-  const p = new T.Mesh(new T.CylinderGeometry(.14 * s, .1 * s, .24 * s, 12), M.ceramic); p.position.set(x, .52 + .12 * s, z); p.castShadow = true; scene.add(p);
-  for (let i = 0; i < 6; i++) { const leaf = new T.Mesh(new T.IcosahedronGeometry(.1 * s, 0), i % 2 ? M.leafG : M.leafMid); leaf.position.set(x + (Math.random() - .5) * .22 * s, .52 + .3 * s + Math.random() * .16 * s, z + (Math.random() - .5) * .22 * s); leaf.scale.y = .7; leaf.castShadow = true; scene.add(leaf); }
+rbox(2.0, .09, .38, M.engawa, 3.0, .73, 4.0, { r: .012 });
+[[2.15, 4.0], [3.85, 4.0]].forEach(([x, z]) => { rbox(.07, .22, .3, M.woodDark, x, .58, z, { r: .006 }); contact(.5, .5, x, z, .18, .476); });
+[[2.6, 4.0], [3.4, 4.0]].forEach(([x, z]) => rbox(.5, .06, .34, M.cushion, x, .805, z, { r: .025, seg: 3 }));
+rbox(.5, .012, .3, M.woodLight, 3.0, .781, 4.0, { r: .004, cast: false });
+const vcup = new T.Mesh(new T.CylinderGeometry(.04, .033, .06, 12), M.ceramic); vcup.position.set(3.0, .817, 3.98); scene.add(vcup);
+function potted(x, z, s, base = FL + .02) {
+  const p = new T.Mesh(new T.CylinderGeometry(.14 * s, .1 * s, .24 * s, 12), M.ceramic); p.position.set(x, base + .12 * s, z); p.castShadow = true; scene.add(p);
+  for (let i = 0; i < 6; i++) { const leaf = new T.Mesh(new T.IcosahedronGeometry(.1 * s, 0), i % 2 ? M.leafG : M.leafMid); leaf.position.set(x + (Math.random() - .5) * .22 * s, base + .3 * s + Math.random() * .16 * s, z + (Math.random() - .5) * .22 * s); leaf.scale.y = .7; leaf.castShadow = true; scene.add(leaf); }
 }
-potted(-3.8, 4.05, .9); potted(7.35, 4.05, 1.0); potted(-4.85, 4.0, .7); potted(1.15, 4.02, .8);
+potted(-3.8, 4.05, .9); potted(7.35, 4.05, 1.0); potted(-4.85, 4.0, .7, -.01); potted(1.15, 4.02, .8);
 {
   const chime = new T.Group();
   const cc = new T.Mesh(new T.CylinderGeometry(.003, .003, .5, 4), M.iron); cc.position.y = .25; chime.add(cc);
@@ -847,7 +838,7 @@ plane(.55, 1.65, M.scroll, 6.75, 1.55, Z0 + .02);
 const vase = new T.Mesh(new T.LatheGeometry([
   new T.Vector2(.06, 0), new T.Vector2(.11, .015), new T.Vector2(.13, .12),
   new T.Vector2(.1, .25), new T.Vector2(.055, .3), new T.Vector2(.07, .34)
-], 24), M.celadon); vase.position.set(7.4, FL + .18, Z0 + .45); vase.castShadow = true; scene.add(vase);
+], 24), M.celadon); vase.position.set(7.4, FL + .16, Z0 + .45); vase.castShadow = true; scene.add(vase);
 for (let i = 0; i < 3; i++) {
   const br = new T.Mesh(new T.CylinderGeometry(.007, .012, .72, 5), M.woodDark); br.position.set(7.4 + (i - 1) * .06, FL + .61, Z0 + .45); br.rotation.z = (i - 1) * .32; scene.add(br);
   const fl = new T.Mesh(new T.IcosahedronGeometry(.045, 0), i === 1 ? M.leafR : M.leafMid); fl.position.set(7.4 + (i - 1) * .18, FL + .96, Z0 + .45); fl.scale.set(1, .6, 1); scene.add(fl);
@@ -868,12 +859,12 @@ contact(.95, .95, 6.0, -1.3, .3);
 [[-.35, -.35], [.35, -.35], [-.35, .35], [.35, .35]].forEach(([dx, dz]) => box(.05, .3, .05, M.wood, 6.0 + dx, FL + .16, -1.3 + dz));
 [[0, -1], [0, .9]].forEach(([dx, dz]) => { rbox(.62, .1, .62, M.cushion, 6.0 + dx, FL + .08, -1.3 + dz, { r: .035, seg: 4 }); contact(.7, .7, 6.0 + dx, -1.3 + dz, .3); });
 /* tea set on a bamboo tray */
-rbox(.82, .012, .5, M.woodLight, 6.0, FL + .372, -1.3, { r: .004, cast: false });
-const teaPot = new T.Mesh(new T.SphereGeometry(.1, 18, 12), M.celadon); teaPot.scale.set(1, .8, 1); teaPot.position.set(5.82, FL + .43, -1.3); teaPot.castShadow = true; scene.add(teaPot);
-const teaLid = new T.Mesh(new T.CylinderGeometry(.035, .045, .022, 12), M.celadon); teaLid.position.set(5.82, FL + .515, -1.3); scene.add(teaLid);
+rbox(.82, .012, .5, M.woodLight, 6.0, FL + .361, -1.3, { r: .004, cast: false });
+const teaPot = new T.Mesh(new T.SphereGeometry(.1, 18, 12), M.celadon); teaPot.scale.set(1, .8, 1); teaPot.position.set(5.82, FL + .447, -1.3); teaPot.castShadow = true; scene.add(teaPot);
+const teaLid = new T.Mesh(new T.CylinderGeometry(.035, .045, .022, 12), M.celadon); teaLid.position.set(5.82, FL + .538, -1.3); scene.add(teaLid);
 const teaSpout = new T.Mesh(new T.CylinderGeometry(.012, .022, .13, 8), M.celadon); teaSpout.rotation.z = -1.1; teaSpout.position.set(5.92, FL + .45, -1.3); scene.add(teaSpout);
 const teaHandle = new T.Mesh(new T.TorusGeometry(.055, .009, 6, 12, Math.PI), M.bamboo); teaHandle.position.set(5.82, FL + .5, -1.3); scene.add(teaHandle);
-[[6.14, -.3], [6.2, -.45]].forEach(([tx, tz]) => { const cup = new T.Mesh(new T.CylinderGeometry(.04, .034, .065, 14), M.ceramic); cup.position.set(tx, FL + .4, -1.3 + tz); cup.castShadow = true; scene.add(cup); });
+[[6.14, -.3], [6.2, -.45]].forEach(([tx, tz]) => { const cup = new T.Mesh(new T.CylinderGeometry(.04, .034, .065, 14), M.ceramic); cup.position.set(tx, FL + .3875, -1.3 + tz); cup.castShadow = true; scene.add(cup); });
 /* two paper lanterns, smaller and warmer */
 const lantern = new T.Mesh(new T.SphereGeometry(.17, 20, 14), M.paper); lantern.scale.set(1, 1.15, 1); lantern.position.set(6.0, 2.52, -1.3); lantern.castShadow = true; scene.add(lantern);
 [[2.44, .135], [2.52, .17], [2.60, .135]].forEach(([y, r]) => { const rib = new T.Mesh(new T.TorusGeometry(r, .0035, 4, 24), M.woodDark); rib.rotation.x = Math.PI / 2; rib.position.set(6.0, y, -1.3); scene.add(rib); });
@@ -895,7 +886,7 @@ const lamp = new T.PointLight("#ffd28a", .15, 5, 2); lamp.position.set(6.0, 2.2,
     const rail = new T.Mesh(new T.BoxGeometry(w, .025, d), M.woodDark); rail.position.set(dx, y, dz); g.add(rail);
   }
   const l = new T.PointLight("#ffd7a2", .18, 3.2, 2); l.position.set(0, .58, 0); g.add(l);
-  g.position.set(7.25, FL, -2.25); scene.add(g);
+  g.position.set(7.25, FL + .04, -2.25); scene.add(g);
 }
 
 /* doma: rebuilt kitchen (renovation) */
@@ -916,19 +907,34 @@ box(.84, .03, .52, M.steel, -6.2, 2.15, Z0 + .3, { cast: false });
   box(.12, .018, .018, M.steel, cx - w * .22, 1.88, Z0 + .38, { cast: false });
   box(.12, .018, .018, M.steel, cx + w * .22, 1.88, Z0 + .38, { cast: false });
 });
-rbox(.62, 1.9, .62, M.fridge, -7.65, .95, -1.6, { r: .02 });
-box(.62, .012, .02, M.dark, -7.65, 1.32, -1.28, { cast: false });
-box(.04, .5, .04, M.steel, -7.37, 1.1, -1.27, { cast: false });
-box(.22, .02, .02, M.steel, -7.37, 1.22, -1.27, { cast: false });
-box(.6, .035, .02, M.dark, -7.65, .07, -1.28, { cast: false });
-box(.1, .025, .01, M.steel, -7.65, 1.6, -1.285, { cast: false });
-rbox(.42, .025, .28, M.woodLight, -5.2, .95, Z0 + .4, { r: .005, cast: false });
+/* fridge: grouped so the door faces east into the kitchen, not south along the wall */
+{
+  const fridge = new T.Group();
+  const body = new T.Mesh(
+    T.RoundedBoxGeometry ? new T.RoundedBoxGeometry(.62, 1.9, .62, 3, .02) : new T.BoxGeometry(.62, 1.9, .62),
+    M.fridge
+  );
+  body.position.y = .95; body.castShadow = true; body.receiveShadow = true; fridge.add(body);
+  const detail = (w, h, d, mat, x, y, z) => {
+    const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.receiveShadow = true; fridge.add(m); return m;
+  };
+  detail(.62, .012, .02, M.dark, 0, 1.32, .32);
+  detail(.04, .5, .04, M.steel, .28, 1.1, .33);
+  detail(.22, .02, .02, M.steel, .28, 1.22, .33);
+  detail(.6, .035, .02, M.dark, 0, .07, .32);
+  detail(.1, .025, .01, M.steel, 0, 1.6, .315);
+  fridge.position.set(-7.65, 0, -1.6);
+  fridge.rotation.y = Math.PI / 2;
+  scene.add(fridge);
+}
+rbox(.42, .025, .28, M.woodLight, -5.2, .945, Z0 + .4, { r: .005, cast: false });
 const cooktopMat = new T.MeshStandardMaterial({ color: 0x0e0e10, roughness: .16, metalness: .35, envMapIntensity: .5 });
 rbox(.72, .016, .48, cooktopMat, -6.2, .945, Z0 + .36, { r: .01, cast: false });
 const burnerMat = new T.MeshStandardMaterial({ color: 0x4a4a4a, roughness: .32, metalness: .6 });
 [[-6.36, Z0 + .3], [-6.04, Z0 + .3], [-6.2, Z0 + .48]].forEach(([x, z]) => { const r = new T.Mesh(new T.TorusGeometry(.095, .007, 6, 16), burnerMat); r.rotation.x = Math.PI / 2; r.position.set(x, .956, z); scene.add(r); });
 const pot = new T.Mesh(new T.CylinderGeometry(.16, .14, .18, 16), M.iron); pot.position.set(-6.2, 1.04, Z0 + .35); pot.castShadow = true; scene.add(pot);
-const bowl = new T.Mesh(new T.CylinderGeometry(.12, .08, .09, 16), M.ceramic); bowl.position.set(-4.9, .99, Z0 + .42); bowl.castShadow = true; scene.add(bowl);
+const bowl = new T.Mesh(new T.CylinderGeometry(.12, .08, .09, 16), M.ceramic); bowl.position.set(-4.9, .9775, Z0 + .42); bowl.castShadow = true; scene.add(bowl);
 const fruitMat = new T.MeshStandardMaterial({ color: 0xd9822b, roughness: .6, envMapIntensity: .2 });
 [[-.04, .02], [.04, .01], [0, -.05]].forEach(([dx, dz]) => { const f = new T.Mesh(new T.SphereGeometry(.04, 10, 8), fruitMat); f.position.set(-4.9 + dx, 1.04, Z0 + .42 + dz); scene.add(f); });
 /* recessed cabinet fronts, handles, sink and riser */
@@ -943,7 +949,7 @@ tap.position.set(-6.8, 1.25, Z0 + .14); tap.rotation.z = Math.PI / 2;
 box(.1, .02, .03, M.steel, -6.65, 1.06, Z0 + .14, { cast: false });
 /* open shelf with jars above the counter */
 box(1.0, .04, .22, M.woodLight, -4.55, 1.55, Z0 + .12, { cast: false });
-[-4.95, -4.55, -4.15].forEach((x, i) => { const jar = new T.Mesh(new T.CylinderGeometry(.075, .075, .17, 12), i === 0 ? M.iron : i === 1 ? M.celadon : M.ceramic); jar.position.set(x, 1.67, Z0 + .12); jar.castShadow = true; scene.add(jar); });
+[-4.95, -4.55, -4.15].forEach((x, i) => { const jar = new T.Mesh(new T.CylinderGeometry(.075, .075, .17, 12), i === 0 ? M.iron : i === 1 ? M.celadon : M.ceramic); jar.position.set(x, 1.655, Z0 + .12); jar.castShadow = true; scene.add(jar); });
 /* pendant over the counter */
 {
   const pc = new T.Mesh(new T.CylinderGeometry(.006, .006, .7, 4), M.iron); pc.position.set(-5.6, 2.95, -3.3); scene.add(pc);
@@ -963,14 +969,14 @@ contact(1.45, .7, -2.7, Z0 + .34, .3);
 const tansuVase = new T.Mesh(new T.CylinderGeometry(.055, .075, .2, 14), M.celadon); tansuVase.position.set(-3.05, FL + .66, Z0 + .32); tansuVase.castShadow = true; scene.add(tansuVase);
 const tansuPot = new T.Mesh(new T.SphereGeometry(.1, 16, 10), tetsubin); tansuPot.scale.y = .8; tansuPot.position.set(-2.55, FL + .64, Z0 + .32); tansuPot.castShadow = true; scene.add(tansuPot);
 const tansuLid = new T.Mesh(new T.CylinderGeometry(.04, .05, .025, 12), tetsubin); tansuLid.position.set(-2.55, FL + .72, Z0 + .32); scene.add(tansuLid);
-[[-2.85, .61], [-2.72, .63]].forEach(([x, y]) => { const b = new T.Mesh(new T.CylinderGeometry(.055, .045, .05, 12), M.ceramic); b.position.set(x, FL + y, Z0 + .32); scene.add(b); });
+[[-2.85, .5825], [-2.72, .5825]].forEach(([x, y]) => { const b = new T.Mesh(new T.CylinderGeometry(.055, .045, .05, 12), M.ceramic); b.position.set(x, FL + y, Z0 + .32); scene.add(b); });
 /* shelf with vase and candle above the tansu */
 box(1.25, .04, .24, M.woodLight, -2.7, 1.78, Z0 + .1, { cast: false });
-const shelfVase = new T.Mesh(new T.CylinderGeometry(.05, .07, .18, 14), M.celadon); shelfVase.position.set(-3.0, 1.9, Z0 + .1); scene.add(shelfVase);
-const candleHolder = new T.Mesh(new T.CylinderGeometry(.055, .065, .02, 12), M.steel); candleHolder.position.set(-2.4, 1.8, Z0 + .1); scene.add(candleHolder);
-const candle = new T.Mesh(new T.CylinderGeometry(.035, .04, .14, 12), M.paper); candle.position.set(-2.4, 1.88, Z0 + .1); scene.add(candle);
-const candleFlame = new T.Mesh(new T.ConeGeometry(.02, .06, 6), new T.MeshBasicMaterial({ color: 0xffc75a })); candleFlame.position.set(-2.4, 1.98, Z0 + .1); scene.add(candleFlame);
-const candleLight = new T.PointLight("#ffc98a", .12, 2, 2); candleLight.position.set(-2.4, 2.0, Z0 + .16); scene.add(candleLight);
+const shelfVase = new T.Mesh(new T.CylinderGeometry(.05, .07, .18, 14), M.celadon); shelfVase.position.set(-3.0, 1.89, Z0 + .1); scene.add(shelfVase);
+const candleHolder = new T.Mesh(new T.CylinderGeometry(.055, .065, .02, 12), M.steel); candleHolder.position.set(-2.4, 1.81, Z0 + .1); scene.add(candleHolder);
+const candle = new T.Mesh(new T.CylinderGeometry(.035, .04, .14, 12), M.paper); candle.position.set(-2.4, 1.89, Z0 + .1); scene.add(candle);
+const candleFlame = new T.Mesh(new T.ConeGeometry(.02, .06, 6), new T.MeshBasicMaterial({ color: 0xffc75a })); candleFlame.position.set(-2.4, 1.99, Z0 + .1); scene.add(candleFlame);
+const candleLight = new T.PointLight("#ffc98a", .12, 2, 2); candleLight.position.set(-2.4, 2.01, Z0 + .16); scene.add(candleLight);
 /* a second hanging scroll fills the wall between tansu and fusuma */
 plane(.45, 1.25, M.scroll, -1.55, 1.72, Z0 + .02);
 box(.5, .03, .03, M.woodDark, -1.55, 2.37, Z0 + .03, { cast: false });
@@ -1128,33 +1134,20 @@ sun.color.set("#ffe3b6"); sun.intensity = 1.45;
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 15, bottom: -12, near: 1, far: 55 });
 sun.shadow.camera.updateProjectionMatrix();
-sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.004; scene.add(sun);
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun);
 const fill = new T.PointLight("#ffe6c2", .14, 12, 2); fill.position.set(-1, 2.3, 1.2); scene.add(fill);
 const windowSun = new T.DirectionalLight("#ffddb0", .6);
 windowSun.position.set(1.5, 3.2, 8); windowSun.target.position.set(2, .5, -1); scene.add(windowSun.target);
-windowSun.castShadow = true; windowSun.shadow.mapSize.set(1024, 1024);
-Object.assign(windowSun.shadow.camera, { left: -9, right: 9, top: 7, bottom: -5, near: .5, far: 20 });
-windowSun.shadow.camera.updateProjectionMatrix();
-windowSun.shadow.bias = -0.0001; windowSun.shadow.normalBias = 0.01; scene.add(windowSun);
+windowSun.castShadow = false; scene.add(windowSun);
 const winSpot = new T.SpotLight("#ffe6c8", 2.0, 16, .42, .85, 2);
 winSpot.position.set(1.5, 2.7, 4.1); winSpot.target.position.set(1.5, .6, -1.5); scene.add(winSpot.target);
 winSpot.castShadow = true; winSpot.shadow.mapSize.set(1024, 1024);
-winSpot.shadow.bias = -0.0002; winSpot.shadow.normalBias = 0.02; scene.add(winSpot);
+winSpot.shadow.bias = -0.0005; winSpot.shadow.normalBias = 0.025; scene.add(winSpot);
 const bounce = new T.PointLight("#ffd7ae", .28, 9, 2); bounce.position.set(1, 1.1, .4); scene.add(bounce);
 
-/* dust motes drifting in the interior light */
-const DUST = 0;
-const dustBase = new Float32Array(DUST * 3);
-for (let i = 0; i < DUST; i++) {
-  dustBase[i * 3] = -6 + Math.random() * 13.5;
-  dustBase[i * 3 + 1] = .6 + Math.random() * 2.4;
-  dustBase[i * 3 + 2] = -3.8 + Math.random() * 7.2;
-}
-const dustGeo = new T.BufferGeometry();
-dustGeo.setAttribute("position", new T.BufferAttribute(dustBase.slice(), 3));
-const dust = new T.Points(dustGeo, new T.PointsMaterial({ map: dustTex, color: 0xffe9c8, size: .017, transparent: true, opacity: .08, depthWrite: false, sizeAttenuation: true, alphaTest: .01 }));
-dust.visible = false;
-scene.add(dust);
+/* all shadow casters and lights are static, so render the shadow maps once */
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 
 /* ---------- tour ---------- */
 const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -1295,13 +1288,17 @@ canvas.addEventListener("pointercancel", () => drag = null);
 
 function resize() {
   const w = innerWidth, h = innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w < 640 ? 70 : 60; camera.updateProjectionMatrix();
 }
 addEventListener("resize", resize); resize();
 
-let live = false;
+let live = false, lastDraw = 0;
 function frame(now) {
+  requestAnimationFrame(frame);
+  if (now - lastDraw < 1000 / 72) return;
+  lastDraw = now;
   const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
   if (playing) {
     time += dt;
@@ -1331,17 +1328,8 @@ function frame(now) {
   flames.forEach((f, n) => { f.scale.y = 1 + Math.sin(now * .009 + n * 2.1) * .18; f.scale.x = f.scale.z = 1 + Math.sin(now * .011 + n) * .07; f.material.opacity = .18 + Math.sin(now * .017 + n) * .05; f.rotation.y = now * .001 + n; });
   lamp.intensity = .2 + Math.sin(now * .0017) * .015;
 
-  const p = dust.geometry.attributes.position;
-  for (let i = 0; i < DUST; i++) {
-    p.array[i * 3] = dustBase[i * 3] + Math.sin(now * .00021 + i * 1.7) * .12;
-    p.array[i * 3 + 1] = dustBase[i * 3 + 1] + Math.sin(now * .00016 + i * 2.3) * .16;
-    p.array[i * 3 + 2] = dustBase[i * 3 + 2] + Math.cos(now * .00019 + i) * .12;
-  }
-  p.needsUpdate = true;
-
   renderer.render(scene, camera);
   if (!live) { live = true; document.body.classList.add("live"); }
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 }
