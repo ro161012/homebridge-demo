@@ -11,10 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply patch
+      - name: Reconstruct and verify patch
         run: |
+          for i in $(seq 1 11); do cat "tour-fixes.b64.$i"; done | base64 -d > tour-fixes.patch
+          sha256sum --check <<'EOF'
+          5325abd8d84365abc11c669109e70c2a40140d231af165b18db18011b77d7196  tour-fixes.patch
+          EOF
           git apply --check tour-fixes.patch
-          git apply tour-fixes.patch
+      - name: Apply patch
+        run: git apply tour-fixes.patch
       - name: Commit fixed tour
         run: |
           git config user.name "github-actions[bot]"
