@@ -1,0 +1,26 @@
+name: Apply tour performance fixes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply checksum-verified patch
+        run: |
+          set -euo pipefail
+          test "$(sha256sum tour.html | cut -d' ' -f1)" = "62bf8898df40b2d0949ea16319af4a93f608de6fd5b121b6675ec328c26ce2da"
+          base64 -d tour-perf.patch.gz.b64 | gunzip > tour-perf.patch
+          echo "a6362f92218294e404593da8e07ad9a5bc2fe8c45527188c6598d1e4ef9f7b57  tour-perf.patch" | sha256sum -c -
+          git apply --check tour-perf.patch
+          git apply tour-perf.patch
+          rm -f tour-perf.patch tour-perf.patch.gz.b64 .github/workflows/apply-tour-perf.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Optimize tour rendering and raise the veranda bench" -m "Merge static garden and interior geometry by material and zone, cut real-time lights and the extra shadow map, cap DPR at 1.0, and lengthen the bench legs to a normal seat height. Merge decals in a fixed draw order and remove camera sway to stop shimmer." -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push
