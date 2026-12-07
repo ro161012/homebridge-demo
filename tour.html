@@ -663,6 +663,11 @@ M.thatch.color.setHex(0xd2b486);
 /* ---------- end photographic PBR textures ---------- */
 
 
+renderer.toneMappingExposure = 1.15;
+const interiorFill = new T.HemisphereLight(0xfff4e2, 0x6a5544, 1.1);
+interiorFill.position.set(0, 12, 0);
+scene.add(interiorFill);
+
 const batchTransparent = new Set([M.moss, M.glass]);
 
 
