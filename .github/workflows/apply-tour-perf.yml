@@ -1,4 +1,4 @@
-name: Apply tour performance fixes
+name: Apply tour visual fixes
 on:
   workflow_dispatch:
 permissions:
@@ -14,21 +14,17 @@ jobs:
         run: |
           set -euo pipefail
           test "$(sha256sum tour.html | cut -d' ' -f1)" = "62bf8898df40b2d0949ea16319af4a93f608de6fd5b121b6675ec328c26ce2da"
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('tour-perf.patch.gz.b64')
-          s = ''.join(p.read_text().split())
-          if len(s) == 6413 and s[1500] == '+':
-              s = s[:1500] + s[1501:]
-          p.write_text(s)
-          PY
-          base64 -d tour-perf.patch.gz.b64 | gunzip > tour-perf.patch
-          echo "a6362f92218294e404593da8e07ad9a5bc2fe8c45527188c6598d1e4ef9f7b57  tour-perf.patch" | sha256sum -c -
-          git apply --check tour-perf.patch
-          git apply tour-perf.patch
-          rm -f tour-perf.patch tour-perf.patch.gz.b64 .github/workflows/apply-tour-perf.yml
+          base64 -d tour-perf.patch.gz.b64 | gunzip > /tmp/tour-final.patch
+          echo "f5f63a4ca5ec9e3700019ead3e34bbfad6fdd279eae4f87680ae7c4678784086  /tmp/tour-final.patch" | sha256sum -c -
+          git apply --check /tmp/tour-final.patch
+          git apply /tmp/tour-final.patch
+          echo "5a45061f362543fed4161eb910d2a7fb0f5e9cb5cf3f511cbd40b5c4c3848812  tour.html" | sha256sum -c -
+      - name: Commit and remove staging files
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f tour-perf.patch.gz.b64 .github/workflows/apply-tour-perf.yml
           git add -A
-          git commit -m "Optimize tour rendering and raise the veranda bench" -m "Merge static garden and interior geometry by material and zone, cut real-time lights and the extra shadow map, cap DPR at 1.0, and lengthen the bench legs to a normal seat height. Merge decals in a fixed draw order and remove camera sway to stop shimmer." -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
-          git push
+          git commit -m "Fix front flicker and improve tour materials" -m "Separate the overlapping gravel path and the duplicated front shoji/glass frame planes, lift the wood threshold clear of the stone cap, and restore mipmaps on the PBR normal/roughness maps. Tune the wood, paper, stone, glass, ceramic, and lacquer response against the existing PMREM environment. This also carries the staged static batching, bench height, and shadow optimizations." -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
