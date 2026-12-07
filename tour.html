@@ -1069,7 +1069,7 @@ box(12, .14, .2, M.wood, 2, FL + shojiH + .05, Z1 + .02);
 [-1, 1, 3, 5].forEach(x => {
   const g = plane(1.96, shojiH, M.glass, x, FL + shojiH / 2, 4.38); g.receiveShadow = false;
   box(1.96, .06, .06, M.woodDark, x, FL + shojiH, 4.41, { cast: false });
-  [-.98, .98].forEach(dx => box(.05, shojiH, .05, M.woodDark, x + dx, FL + shojiH / 2, 4.41, { cast: false }));
+  [-.98, .98].forEach(dx => box(.04, shojiH, .04, M.woodDark, x + dx, FL + shojiH / 2, 4.41, { cast: false }));
 });
 box(12.2, .05, .12, M.woodDark, 2, FL + .04, 4.43, { cast: false }); // wood cap 15 mm proud of the stone top
 // side shoji in zashiki
