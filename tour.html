@@ -58,6 +58,7 @@ body.live #scene{opacity:1}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
 <script>
 {
 if (!window.THREE) { document.getElementById("fail").style.display = "grid"; throw new Error("three.js missing"); }
@@ -66,13 +67,13 @@ const canvas = document.getElementById("scene");
 let renderer;
 try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
 catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .95;
-const MAX_ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const MAX_ANISO = Math.min(16, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(60, 1, 0.08, 120);
@@ -104,6 +105,7 @@ function normalMap(c, strength = 1, rx = 1, ry = 1) {
   const t = new T.DataTexture(out, w, h, T.RGBAFormat);
   t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry);
   t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
+  t.generateMipmaps = true;
   t.anisotropy = MAX_ANISO; t.flipY = true; t.needsUpdate = true;
   return t;
 }
@@ -114,6 +116,7 @@ function roughMap(c, rx = 1, ry = 1) {
   const t = new T.DataTexture(out, w, h, T.RGBAFormat);
   t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry);
   t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
+  t.generateMipmaps = true;
   t.anisotropy = MAX_ANISO; t.flipY = true; t.needsUpdate = true;
   return t;
 }
@@ -509,55 +512,56 @@ shadowTex.wrapS = shadowTex.wrapT = T.ClampToEdgeWrapping;
 
 /* ---------- materials ---------- */
 const M = {
-  tatami: new T.MeshStandardMaterial({ map: tatamiTex, normalMap: tatamiN, normalScale: new T.Vector2(.4, .4), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .26 }),
-  tatami2: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xf4ecd8, normalMap: tatamiN, normalScale: new T.Vector2(.4, .4), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .26 }),
-  tatami3: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xe9dfc8, normalMap: tatamiN, normalScale: new T.Vector2(.4, .4), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .26 }),
-  wood: new T.MeshStandardMaterial({ map: woodTex, color: 0xc9a37e, normalMap: woodN, normalScale: new T.Vector2(.55, .55), roughnessMap: woodR, roughness: 1, envMapIntensity: .45 }),
-  woodDark: new T.MeshStandardMaterial({ map: woodTex, color: 0x8d8174, normalMap: woodN, normalScale: new T.Vector2(.55, .55), roughnessMap: woodR, roughness: 1, envMapIntensity: .5 }),
-  woodLight: new T.MeshStandardMaterial({ map: woodTex, color: 0xe0d0ba, normalMap: woodN, normalScale: new T.Vector2(.55, .55), roughnessMap: woodR, roughness: 1, envMapIntensity: .4 }),
-  plank: new T.MeshStandardMaterial({ map: plankTex, color: 0xd0b795, normalMap: plankN, normalScale: new T.Vector2(.85, .85), roughnessMap: plankR, roughness: 1, envMapIntensity: .5 }),
-  floor: withRepeat(new T.MeshStandardMaterial({ map: plankTex, normalMap: plankN, normalScale: new T.Vector2(.9, .9), roughnessMap: plankR, roughness: 1, envMapIntensity: .55 }), 6, 3, 0xf6e9d6),
-  engawa: withRepeat(new T.MeshStandardMaterial({ map: plankTex, normalMap: plankN, normalScale: new T.Vector2(.9, .9), roughnessMap: plankR, roughness: 1, envMapIntensity: .55 }), 6, .6, 0xe2cfb4),
+  tatami: new T.MeshStandardMaterial({ map: tatamiTex, normalMap: tatamiN, normalScale: new T.Vector2(.32, .32), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
+  tatami2: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xf4ecd8, normalMap: tatamiN, normalScale: new T.Vector2(.32, .32), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
+  tatami3: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xe9dfc8, normalMap: tatamiN, normalScale: new T.Vector2(.32, .32), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
+  wood: new T.MeshStandardMaterial({ map: woodTex, color: 0xc9a37e, normalMap: woodN, normalScale: new T.Vector2(.45, .45), roughnessMap: woodR, roughness: 1, envMapIntensity: .5 }),
+  woodDark: new T.MeshStandardMaterial({ map: woodTex, color: 0x8d8174, normalMap: woodN, normalScale: new T.Vector2(.45, .45), roughnessMap: woodR, roughness: 1, envMapIntensity: .55 }),
+  woodLight: new T.MeshStandardMaterial({ map: woodTex, color: 0xe0d0ba, normalMap: woodN, normalScale: new T.Vector2(.45, .45), roughnessMap: woodR, roughness: 1, envMapIntensity: .45 }),
+  plank: new T.MeshStandardMaterial({ map: plankTex, color: 0xd0b795, normalMap: plankN, normalScale: new T.Vector2(.7, .7), roughnessMap: plankR, roughness: 1, envMapIntensity: .55 }),
+  floor: withRepeat(new T.MeshStandardMaterial({ map: plankTex, normalMap: plankN, normalScale: new T.Vector2(.72, .72), roughnessMap: plankR, roughness: 1, envMapIntensity: .6 }), 6, 3, 0xf6e9d6),
+  engawa: withRepeat(new T.MeshStandardMaterial({ map: plankTex, normalMap: plankN, normalScale: new T.Vector2(.65, .65), roughnessMap: plankR, roughness: 1, envMapIntensity: .65 }), 6, .6, 0xe2cfb4),
   cabinet: withRepeat(new T.MeshStandardMaterial({ map: plankTex, normalMap: plankN, normalScale: new T.Vector2(.5, .5), roughnessMap: plankR, roughness: 1, envMapIntensity: .5 }), 1.2, .7, 0xd8c4a8),
-  plaster: withRepeat(new T.MeshStandardMaterial({ map: plasterTex, normalMap: plasterN, normalScale: new T.Vector2(.28, .28), roughnessMap: plasterR, roughness: 1, envMapIntensity: .26 }), 10, 4),
-  doma: new T.MeshStandardMaterial({ map: domaTex, normalMap: domaN, normalScale: new T.Vector2(.6, .6), roughnessMap: domaR, roughness: 1, envMapIntensity: .25 }),
-  shoji: new T.MeshStandardMaterial({ map: shojiTex, emissiveMap: shojiGlow, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .3, normalMap: shojiN, normalScale: new T.Vector2(.8, .8), roughness: .92, side: T.DoubleSide, envMapIntensity: .2 }),
+  plaster: withRepeat(new T.MeshStandardMaterial({ map: plasterTex, normalMap: plasterN, normalScale: new T.Vector2(.2, .2), roughnessMap: plasterR, roughness: 1, envMapIntensity: .3 }), 10, 4),
+  doma: new T.MeshStandardMaterial({ map: domaTex, normalMap: domaN, normalScale: new T.Vector2(.45, .45), roughnessMap: domaR, roughness: 1, envMapIntensity: .3 }),
+  shoji: new T.MeshStandardMaterial({ map: shojiTex, emissiveMap: shojiGlow, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .32, normalMap: shojiN, normalScale: new T.Vector2(.5, .5), roughness: .94, side: T.DoubleSide, envMapIntensity: .25 }),
   fusuma: new T.MeshStandardMaterial({ map: fusumaTex, roughness: .9, side: T.DoubleSide, envMapIntensity: .2 }),
   scroll: new T.MeshStandardMaterial({ map: scrollTex, roughness: .92, envMapIntensity: .15 }),
-  grass: new T.MeshStandardMaterial({ map: grassTex, color: 0xb0ad95, roughness: 1, envMapIntensity: .18 }),
-  moss: new T.MeshStandardMaterial({ map: mossTex, alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); })), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .18 }),
-  gravel: new T.MeshStandardMaterial({ map: gravelTex, color: 0xb5ab99, roughness: 1, envMapIntensity: .2 }),
-  raked: new T.MeshStandardMaterial({ map: gravelRaked, color: 0x9a958a, roughness: 1, envMapIntensity: .2 }),
+  grass: new T.MeshStandardMaterial({ map: grassTex, color: 0xb0ad95, roughness: 1, envMapIntensity: .2 }),
+  moss: new T.MeshStandardMaterial({ map: mossTex, normalMap: mossN, normalScale: new T.Vector2(.25, .25), alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), { srgb: false }), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .22 }),
+  gravel: new T.MeshStandardMaterial({ map: gravelTex, color: 0xb5ab99, roughness: 1, envMapIntensity: .24 }),
+  raked: new T.MeshStandardMaterial({ map: gravelRaked, color: 0x9a958a, roughness: 1, envMapIntensity: .24 }),
   thatch: new T.MeshStandardMaterial({ map: thatchTex, color: 0xb8aa90, roughness: .98, envMapIntensity: .16 }),
-  tile: new T.MeshStandardMaterial({ map: tileTex, normalMap: tileN, normalScale: new T.Vector2(.5, .5), roughnessMap: tileR, roughness: 1, envMapIntensity: .8 }),
+  tile: new T.MeshStandardMaterial({ map: tileTex, normalMap: tileN, normalScale: new T.Vector2(.5, .5), roughnessMap: tileR, roughness: 1, envMapIntensity: .9 }),
   ash: new T.MeshStandardMaterial({ map: ashTex, color: 0x6f6a61, roughness: 1, envMapIntensity: .2 }),
-  iron: new T.MeshStandardMaterial({ color: 0x29251f, roughness: .56, metalness: .55, envMapIntensity: .9 }),
-  steel: new T.MeshStandardMaterial({ color: 0x9aa0a4, roughness: .34, metalness: 1, envMapIntensity: 1.0 }),
+  iron: new T.MeshStandardMaterial({ color: 0x29251f, roughness: .56, metalness: .55, envMapIntensity: 1.0 }),
+  steel: new T.MeshStandardMaterial({ color: 0x9aa0a4, roughness: .34, metalness: 1, envMapIntensity: 1.1 }),
   fridge: new T.MeshStandardMaterial({ color: 0xd6cfbf, roughness: .5, metalness: .05, envMapIntensity: .3 }),
   charcoal: new T.MeshStandardMaterial({ color: 0x0d0b09, roughness: .98, metalness: .02 }),
-  stone: new T.MeshStandardMaterial({ map: stoneTex, color: 0xc9c3b6, roughness: .95, envMapIntensity: .3 }),
-  stoneDark: new T.MeshStandardMaterial({ map: stoneTex, color: 0x8e8a80, roughness: .95, envMapIntensity: .3 }),
-  stoneLight: new T.MeshStandardMaterial({ map: stoneTex, color: 0xd6d0c4, roughness: .9, envMapIntensity: .3 }),
-  foundation: withRepeat(new T.MeshStandardMaterial({ map: stoneTex, color: 0x79736a, roughness: .96, envMapIntensity: .25 }), 6, .5),
-  cushion: new T.MeshStandardMaterial({ map: fabricIndigo, normalMap: fabricN, normalScale: new T.Vector2(.5, .5), roughness: .96, envMapIntensity: .18 }),
-  cushionNatural: new T.MeshStandardMaterial({ map: fabricNatural, normalMap: fabricN, normalScale: new T.Vector2(.5, .5), roughness: .96, envMapIntensity: .18 }),
+  stone: new T.MeshStandardMaterial({ map: stoneTex, color: 0xc9c3b6, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .95, envMapIntensity: .35 }),
+  stoneDark: new T.MeshStandardMaterial({ map: stoneTex, color: 0x8e8a80, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .95, envMapIntensity: .35 }),
+  stoneLight: new T.MeshStandardMaterial({ map: stoneTex, color: 0xd6d0c4, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .9, envMapIntensity: .35 }),
+  foundation: withRepeat(new T.MeshStandardMaterial({ map: stoneTex, color: 0x79736a, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .96, envMapIntensity: .3 }), 6, .5),
+  cushion: new T.MeshStandardMaterial({ map: fabricIndigo, normalMap: fabricN, normalScale: new T.Vector2(.5, .5), roughness: .96, envMapIntensity: .22 }),
+  cushionNatural: new T.MeshStandardMaterial({ map: fabricNatural, normalMap: fabricN, normalScale: new T.Vector2(.5, .5), roughness: .96, envMapIntensity: .22 }),
   ember: new T.MeshStandardMaterial({ color: 0x120600, emissive: new T.Color("#ff4a0a"), emissiveIntensity: 2.6, roughness: .9 }),
-  paper: new T.MeshStandardMaterial({ color: 0xfff3d8, emissive: new T.Color("#ffcf8a"), emissiveIntensity: .8, roughness: .9, envMapIntensity: .1 }),
-  paperShade: new T.MeshStandardMaterial({ color: 0xfff5de, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .6, roughness: .92, envMapIntensity: .1 }),
-  counter: new T.MeshStandardMaterial({ map: stoneTex, color: 0xe4dccd, normalMap: stoneN, normalScale: new T.Vector2(.25, .25), roughness: .34, envMapIntensity: .7 }),
+  paper: new T.MeshStandardMaterial({ color: 0xfff3d8, emissive: new T.Color("#ffcf8a"), emissiveIntensity: .95, roughness: .9, envMapIntensity: .1 }),
+  paperShade: new T.MeshStandardMaterial({ color: 0xfff5de, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .8, roughness: .92, envMapIntensity: .1 }),
+  counter: new T.MeshStandardMaterial({ map: stoneTex, color: 0xe4dccd, normalMap: stoneN, normalScale: new T.Vector2(.25, .25), roughness: .3, envMapIntensity: .8 }),
   dark: new T.MeshStandardMaterial({ color: 0x2c2a26, roughness: .62, envMapIntensity: .4 }),
-  glass: new T.MeshPhysicalMaterial({ color: 0xcfe2ea, transparent: true, opacity: .26, roughness: .04, metalness: 0, envMapIntensity: 1.4, side: T.DoubleSide, depthWrite: false }),
-  ceramic: new T.MeshPhysicalMaterial({ color: 0xe9e2d4, roughness: .22, clearcoat: .8, clearcoatRoughness: .12, envMapIntensity: 1.15 }),
-  celadon: new T.MeshPhysicalMaterial({ color: 0x5d7b6d, roughness: .18, clearcoat: .9, clearcoatRoughness: .08, envMapIntensity: 1.2 }),
-  lacquer: new T.MeshPhysicalMaterial({ color: 0x341d12, roughness: .3, clearcoat: .22, clearcoatRoughness: .26, envMapIntensity: .45 }),
-  table: new T.MeshStandardMaterial({ color: 0x6a4029, roughness: .34, metalness: .02, envMapIntensity: .55 }),
-  water: new T.MeshPhysicalMaterial({ color: 0x27373b, roughness: .04, metalness: 0, envMapIntensity: 1.9 }),
-  bamboo: new T.MeshStandardMaterial({ color: 0x6e7a42, roughness: .58, envMapIntensity: .4 }),
-  leafG: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xb9c4a4, roughness: 1, envMapIntensity: .15 }),
-  leafMid: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xd0d8bc, roughness: 1, envMapIntensity: .15 }),
-  leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0x8a4a3a, roughness: 1, envMapIntensity: .15 }),
+  glass: new T.MeshStandardMaterial({ color: 0xcfe2ea, transparent: true, opacity: .28, roughness: .06, metalness: 0, envMapIntensity: 1.5, side: T.DoubleSide, depthWrite: false }),
+  ceramic: new T.MeshStandardMaterial({ color: 0xe9e2d4, roughness: .18, metalness: 0, envMapIntensity: 1.25 }),
+  celadon: new T.MeshStandardMaterial({ color: 0x5d7b6d, roughness: .15, metalness: 0, envMapIntensity: 1.3 }),
+  lacquer: new T.MeshStandardMaterial({ color: 0x341d12, roughness: .26, metalness: 0, envMapIntensity: .55 }),
+  table: new T.MeshStandardMaterial({ color: 0x6a4029, roughness: .3, metalness: .02, envMapIntensity: .6 }),
+  water: new T.MeshStandardMaterial({ color: 0x27373b, roughness: .04, metalness: 0, envMapIntensity: 2.0 }),
+  bamboo: new T.MeshStandardMaterial({ color: 0x6e7a42, roughness: .58, envMapIntensity: .45 }),
+  leafG: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xb9c4a4, roughness: 1, envMapIntensity: .18 }),
+  leafMid: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xd0d8bc, roughness: 1, envMapIntensity: .18 }),
+  leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0x8a4a3a, roughness: 1, envMapIntensity: .18 }),
   hill: new T.MeshStandardMaterial({ color: 0x54735a, roughness: 1, envMapIntensity: .1 })
 };
+const batchTransparent = new Set([M.moss, M.glass]);
 
 
 function box(w, h, d, mat, x, y, z, opts = {}) {
@@ -586,8 +590,15 @@ function plane(w, h, mat, x, y, z, rx = 0, ry = 0) {
   scene.add(m); return m;
 }
 const repeatMat = (base, rx, ry) => withRepeat(base, rx, ry);
+const contactMats = new Map();
 function contact(w, d, x, z, op = .34, y = FL + .046) {
-  const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  let mat = contactMats.get(op);
+  if (!mat) {
+    mat = new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    mat.userData.batchTransparent = true;
+    contactMats.set(op, mat);
+  }
+  const m = new T.Mesh(new T.PlaneGeometry(w, d), mat);
   m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; scene.add(m); return m;
 }
 
@@ -607,10 +618,11 @@ mossPatch.rotation.x = -Math.PI / 2; mossPatch.position.set(2.7, .008, 6.9); mos
 const mossPatch2 = new T.Mesh(new T.CircleGeometry(1.25, 22), M.moss);
 mossPatch2.rotation.x = -Math.PI / 2; mossPatch2.position.set(9.1, .007, 5.2); mossPatch2.receiveShadow = true; scene.add(mossPatch2);
 
-/* gravel approach path under the stepping stones, made of overlapping patches so it has no hard edges */
-[[-5.9, 4.7, .42], [-5.6, 5.6, .48], [-5.2, 6.5, .5], [-4.6, 7.4, .52], [-3.8, 8.2, .5], [-2.9, 8.8, .46], [-2.0, 9.2, .4]].forEach(([x, z, r]) => {
+/* gravel approach path under the stepping stones, made of overlapping patches so it has no hard edges;
+   each disc is staggered .8 mm in Y so the opaque overlaps never share a depth plane, and the top .0078 stays under the .009 moss seams */
+[[-5.9, 4.7, .42], [-5.6, 5.6, .48], [-5.2, 6.5, .5], [-4.6, 7.4, .52], [-3.8, 8.2, .5], [-2.9, 8.8, .46], [-2.0, 9.2, .4]].forEach(([x, z, r], i) => {
   const c = new T.Mesh(new T.CircleGeometry(r, 18), M.gravel);
-  c.rotation.x = -Math.PI / 2; c.position.set(x, .003, z); c.receiveShadow = true; scene.add(c);
+  c.rotation.x = -Math.PI / 2; c.position.set(x, .003 + i * .0008, z); c.receiveShadow = true; scene.add(c);
 });
 
 /* stepping-stone path from the garden to the entry */
@@ -649,11 +661,11 @@ for (let x = -3.8; x <= 8; x += 1.95) box(.14, FL, .14, M.wood, x, FL / 2 - .05,
 box(1.4, .26, .7, M.stone, -6.0, .13, 4.05);
 box(2.0, .12, .46, M.stoneDark, -5.45, .06, 3.55);
 /* veranda bench, tray, plants and wind chime */
-rbox(2.0, .09, .38, M.engawa, 3.0, .73, 4.0, { r: .012 });
-[[2.15, 4.0], [3.85, 4.0]].forEach(([x, z]) => { rbox(.07, .22, .3, M.woodDark, x, .58, z, { r: .006 }); contact(.5, .5, x, z, .18, .476); });
-[[2.6, 4.0], [3.4, 4.0]].forEach(([x, z]) => rbox(.5, .06, .34, M.cushion, x, .805, z, { r: .025, seg: 3 }));
-rbox(.5, .012, .3, M.woodLight, 3.0, .781, 4.0, { r: .004, cast: false });
-const vcup = new T.Mesh(new T.CylinderGeometry(.04, .033, .06, 12), M.ceramic); vcup.position.set(3.0, .817, 3.98); scene.add(vcup);
+rbox(2.0, .09, .38, M.engawa, 3.0, .86, 4.0, { r: .012 });
+[[2.15, 4.0], [3.85, 4.0]].forEach(([x, z]) => { rbox(.07, .35, .3, M.woodDark, x, .645, z, { r: .006 }); contact(.5, .5, x, z, .18, .476); });
+[[2.6, 4.0], [3.4, 4.0]].forEach(([x, z]) => rbox(.5, .06, .34, M.cushion, x, .935, z, { r: .025, seg: 3 }));
+rbox(.5, .012, .3, M.woodLight, 3.0, .911, 4.0, { r: .004, cast: false });
+const vcup = new T.Mesh(new T.CylinderGeometry(.04, .033, .06, 12), M.ceramic); vcup.position.set(3.0, .947, 3.98); scene.add(vcup);
 function potted(x, z, s, base = FL + .02) {
   const p = new T.Mesh(new T.CylinderGeometry(.14 * s, .1 * s, .24 * s, 12), M.ceramic); p.position.set(x, base + .12 * s, z); p.castShadow = true; scene.add(p);
   for (let i = 0; i < 6; i++) { const leaf = new T.Mesh(new T.IcosahedronGeometry(.1 * s, 0), i % 2 ? M.leafG : M.leafMid); leaf.position.set(x + (Math.random() - .5) * .22 * s, base + .3 * s + Math.random() * .16 * s, z + (Math.random() - .5) * .22 * s); leaf.scale.y = .7; leaf.castShadow = true; scene.add(leaf); }
@@ -662,7 +674,7 @@ potted(-3.8, 4.05, .9); potted(7.35, 4.05, 1.0); potted(-4.85, 4.0, .7, -.01); p
 {
   const chime = new T.Group();
   const cc = new T.Mesh(new T.CylinderGeometry(.003, .003, .5, 4), M.iron); cc.position.y = .25; chime.add(cc);
-  const bell = new T.Mesh(new T.CylinderGeometry(.07, .05, .1, 12), M.glass); bell.position.y = -.02; chime.add(bell);
+  const bell = new T.Mesh(new T.CylinderGeometry(.07, .05, .1, 12), M.glass); bell.userData.noBatch = true; bell.position.y = -.02; chime.add(bell);
   const strip = new T.Mesh(new T.BoxGeometry(.055, .24, .004), M.paper); strip.position.y = -.2; chime.add(strip);
   chime.position.set(2.2, 2.68, 4.18); scene.add(chime);
 }
@@ -692,7 +704,6 @@ box(1.04, .03, .38, M.woodDark, -7.0, .855, Z1 + .22, { cast: false });
 {
   const frame = new T.Mesh(new T.BoxGeometry(.16, .3, .16), M.woodDark); frame.position.set(-4.2, 2.24, Z1 + .04); scene.add(frame);
   const shadeBox = new T.Mesh(new T.BoxGeometry(.12, .22, .12), M.paper); shadeBox.position.set(-4.2, 2.24, Z1 + .02); scene.add(shadeBox);
-  const wl = new T.PointLight("#ffcf95", .16, 2.6, 2); wl.position.set(-4.2, 2.24, Z1 + .18); scene.add(wl);
 }
 [[-5.85, 4.02], [-5.55, 4.08]].forEach(([x, z], i) => { box(.1, .05, .24, M.woodLight, x, .29, z); box(.11, .02, .03, M.dark, x, .32, z + .06 * (i ? 1 : -1), { cast: false }); });
 box(.3, .14, .03, M.woodDark, -4.3, 1.45, Z1 + .06, { cast: false });
@@ -709,12 +720,17 @@ box(.14, .1, Z1 - Z0, M.wood, 2, FL + 1.85, (Z0 + Z1) / 2);
 const shojiW = .95, shojiH = 1.8;
 function frontShoji(x) {
   plane(shojiW, shojiH, M.shoji, x, FL + shojiH / 2, Z1 + .02);
-  box(shojiW + .05, .05, .05, M.wood, x, FL + .03, Z1 + .05, { cast: false });
-  box(shojiW + .05, .05, .05, M.wood, x, FL + shojiH, Z1 + .05, { cast: false });
-  box(.04, shojiH, .04, M.wood, x - shojiW / 2, FL + shojiH / 2, Z1 + .05, { cast: false });
-  box(.04, shojiH, .04, M.wood, x + shojiW / 2, FL + shojiH / 2, Z1 + .05, { cast: false });
 }
-[-3.5, -2.55, 6.6, 7.55].forEach(frontShoji);
+const shojiXs = [-3.5, -2.55, 6.6, 7.55];
+shojiXs.forEach(frontShoji);
+// one shared rail and mullion per sliding pair, so the frames never occupy the same box
+[[0, 1], [2, 3]].forEach(([i, j]) => {
+  const a = shojiXs[i] - shojiW / 2, b = shojiXs[j] + shojiW / 2;
+  const mid = (a + b) / 2, len = b - a + .05;
+  box(len, .05, .05, M.wood, mid, FL + .03, Z1 + .05, { cast: false });
+  box(len, .05, .05, M.wood, mid, FL + shojiH, Z1 + .05, { cast: false });
+  [a, mid, b].forEach(x => box(.04, shojiH, .04, M.wood, x, FL + shojiH / 2, Z1 + .05, { cast: false }));
+});
 box(12, .05, .08, M.wood, 2, FL + shojiH + .03, Z1 + .05, { cast: false });
 // transom and lintel above the open front
 box(12, CEIL - FL - shojiH, .16, M.plaster, 2, FL + shojiH + (CEIL - FL - shojiH) / 2, Z1 + .02);
@@ -722,11 +738,10 @@ box(12, .14, .2, M.wood, 2, FL + shojiH + .05, Z1 + .02);
 // new double-glazed sliding doors beyond the shoji (renovation)
 [-1, 1, 3, 5].forEach(x => {
   const g = plane(1.96, shojiH, M.glass, x, FL + shojiH / 2, 4.38); g.receiveShadow = false;
-  box(1.96, .06, .06, M.woodDark, x, FL + .02, 4.41, { cast: false });
   box(1.96, .06, .06, M.woodDark, x, FL + shojiH, 4.41, { cast: false });
   [-.98, .98].forEach(dx => box(.05, shojiH, .05, M.woodDark, x + dx, FL + shojiH / 2, 4.41, { cast: false }));
 });
-box(12.2, .05, .12, M.woodDark, 2, FL + .025, 4.43, { cast: false });
+box(12.2, .05, .12, M.woodDark, 2, FL + .04, 4.43, { cast: false }); // wood cap 15 mm proud of the stone top
 // side shoji in zashiki
 [-2.6, -1.6, -.6].forEach(z => plane(1, 1.8, M.shoji, 7.98, FL + 1.1, z, 0, -Math.PI / 2));
 
@@ -852,7 +867,6 @@ for (let i = -1; i <= 1; i++) {
   box(.94, .014, .014, M.woodDark, 3.55, 2.16 + i * .23, Z0 + .03, { cast: false });
   box(.014, .94, .014, M.woodDark, 3.55 + i * .23, 2.16, Z0 + .03, { cast: false });
 }
-const winGlow = new T.PointLight("#ffd9a0", .12, 3, 2); winGlow.position.set(3.55, 2.16, Z0 + .25); scene.add(winGlow);
 const table = new T.Mesh(new T.CylinderGeometry(.6, .6, .05, 40), M.table); table.position.set(6.0, FL + .33, -1.3); table.castShadow = true; scene.add(table);
 const tableEdge = new T.Mesh(new T.TorusGeometry(.595, .026, 8, 48), M.table); tableEdge.rotation.x = Math.PI / 2; tableEdge.position.set(6.0, FL + .335, -1.3); tableEdge.castShadow = true; scene.add(tableEdge);
 contact(.95, .95, 6.0, -1.3, .3);
@@ -885,7 +899,6 @@ const lamp = new T.PointLight("#ffd28a", .15, 5, 2); lamp.position.set(6.0, 2.2,
   for (const y of [.35, .805]) for (const [dx, dz, w, d] of [[0, .19, .4, .025], [0, -.19, .4, .025], [.19, 0, .025, .4], [-.19, 0, .025, .4]]) {
     const rail = new T.Mesh(new T.BoxGeometry(w, .025, d), M.woodDark); rail.position.set(dx, y, dz); g.add(rail);
   }
-  const l = new T.PointLight("#ffd7a2", .18, 3.2, 2); l.position.set(0, .58, 0); g.add(l);
   g.position.set(7.25, FL + .04, -2.25); scene.add(g);
 }
 
@@ -955,9 +968,8 @@ box(1.0, .04, .22, M.woodLight, -4.55, 1.55, Z0 + .12, { cast: false });
   const pc = new T.Mesh(new T.CylinderGeometry(.006, .006, .7, 4), M.iron); pc.position.set(-5.6, 2.95, -3.3); scene.add(pc);
   const pShade = new T.Mesh(new T.ConeGeometry(.17, .2, 18, 1, true), M.ceramic); pShade.position.set(-5.6, 2.48, -3.3); pShade.castShadow = true; scene.add(pShade);
   const bulb = new T.Mesh(new T.SphereGeometry(.05, 12, 8), new T.MeshStandardMaterial({ color: 0xfff3d8, emissive: 0xffd9a0, emissiveIntensity: 2.2 })); bulb.position.set(-5.6, 2.4, -3.3); scene.add(bulb);
-  const pl = new T.SpotLight("#ffd9a8", 1.1, 4.5, .55, .8, 2); pl.position.set(-5.6, 2.34, -3.3); pl.target.position.set(-5.6, .9, -3.3); scene.add(pl.target); scene.add(pl);
 }
-const kitLight = new T.PointLight("#fff1d6", .22, 7, 2); kitLight.position.set(-6, 2.5, -1.9); scene.add(kitLight);
+const kitLight = new T.PointLight("#fff1d6", .3, 7, 2); kitLight.position.set(-6, 2.5, -1.9); scene.add(kitLight);
 
 /* low tansu chest on the back wall of the ima */
 rbox(1.2, .52, .42, M.cabinet, -2.7, FL + .26, Z0 + .32, { r: .01 });
@@ -976,7 +988,6 @@ const shelfVase = new T.Mesh(new T.CylinderGeometry(.05, .07, .18, 14), M.celado
 const candleHolder = new T.Mesh(new T.CylinderGeometry(.055, .065, .02, 12), M.steel); candleHolder.position.set(-2.4, 1.81, Z0 + .1); scene.add(candleHolder);
 const candle = new T.Mesh(new T.CylinderGeometry(.035, .04, .14, 12), M.paper); candle.position.set(-2.4, 1.89, Z0 + .1); scene.add(candle);
 const candleFlame = new T.Mesh(new T.ConeGeometry(.02, .06, 6), new T.MeshBasicMaterial({ color: 0xffc75a })); candleFlame.position.set(-2.4, 1.99, Z0 + .1); scene.add(candleFlame);
-const candleLight = new T.PointLight("#ffc98a", .12, 2, 2); candleLight.position.set(-2.4, 2.01, Z0 + .16); scene.add(candleLight);
 /* a second hanging scroll fills the wall between tansu and fusuma */
 plane(.45, 1.25, M.scroll, -1.55, 1.72, Z0 + .02);
 box(.5, .03, .03, M.woodDark, -1.55, 2.37, Z0 + .03, { cast: false });
@@ -1135,15 +1146,58 @@ sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 15, bottom: -12, near: 1, far: 55 });
 sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun);
-const fill = new T.PointLight("#ffe6c2", .14, 12, 2); fill.position.set(-1, 2.3, 1.2); scene.add(fill);
 const windowSun = new T.DirectionalLight("#ffddb0", .6);
 windowSun.position.set(1.5, 3.2, 8); windowSun.target.position.set(2, .5, -1); scene.add(windowSun.target);
 windowSun.castShadow = false; scene.add(windowSun);
 const winSpot = new T.SpotLight("#ffe6c8", 2.0, 16, .42, .85, 2);
 winSpot.position.set(1.5, 2.7, 4.1); winSpot.target.position.set(1.5, .6, -1.5); scene.add(winSpot.target);
-winSpot.castShadow = true; winSpot.shadow.mapSize.set(1024, 1024);
-winSpot.shadow.bias = -0.0005; winSpot.shadow.normalBias = 0.025; scene.add(winSpot);
+winSpot.castShadow = false; scene.add(winSpot);
 const bounce = new T.PointLight("#ffd7ae", .28, 9, 2); bounce.position.set(1, 1.1, .4); scene.add(bounce);
+
+/* merge static meshes by material, zone and shadow flags; this turns hundreds of garden and interior draws into a few batches */
+function batchStaticMeshes() {
+  const U = T.BufferGeometryUtils;
+  if (!U || !U.mergeBufferGeometries) return;
+  scene.updateMatrixWorld(true);
+  const groups = new Map();
+  let mergedGroups = 0, mergedSources = 0;
+  scene.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.userData.noBatch) return;
+    const m = o.material;
+    if (!m || Array.isArray(m) || m === M.ember || m.blending !== T.NormalBlending) return;
+    const transparent = !!m.transparent || m.opacity < .999;
+    if (transparent && !(batchTransparent.has(m) || m.userData.batchTransparent)) return;
+    const bs = o.geometry.boundingSphere || (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere);
+    if (bs && bs.radius > 30) return;
+    const p = new T.Vector3(); o.getWorldPosition(p);
+    const zone = p.z > 4.4 ? "front" : p.z < -4.3 ? "back" : p.x < -8.25 ? "west" : p.x > 8.25 ? "east" : "house";
+    const key = [m.uuid, zone, o.castShadow ? 1 : 0, o.receiveShadow ? 1 : 0, o.renderOrder, transparent ? 1 : 0].join("|");
+    let g = groups.get(key);
+    if (!g) { g = { mat: m, zone, cast: o.castShadow, receive: o.receiveShadow, order: o.renderOrder, meshes: [] }; groups.set(key, g); }
+    g.meshes.push(o);
+  });
+  groups.forEach(g => {
+    if (g.meshes.length < 2) return;
+    const geos = [];
+    for (const o of g.meshes) {
+      const src = o.geometry;
+      const geo = src.index ? src.toNonIndexed() : src.clone();
+      geo.applyMatrix4(o.matrixWorld);
+      geos.push(geo);
+    }
+    const merged = U.mergeBufferGeometries(geos, false);
+    if (!merged) { if (location.search.includes("debug")) console.warn("batch merge failed", g.zone, g.meshes.length); return; }
+    merged.computeBoundingSphere();
+    const mesh = new T.Mesh(merged, g.mat);
+    mesh.castShadow = g.cast; mesh.receiveShadow = g.receive;
+    mesh.renderOrder = g.order; mesh.name = "batch-" + g.zone;
+    scene.add(mesh);
+    for (const o of g.meshes) if (o.parent) o.parent.remove(o);
+    mergedGroups++; mergedSources += g.meshes.length;
+  });
+  if (location.search.includes("debug")) window.__batchStats = { groups: mergedGroups, sources: mergedSources };
+}
+batchStaticMeshes();
 
 /* all shadow casters and lights are static, so render the shadow maps once */
 renderer.shadowMap.autoUpdate = false;
@@ -1288,7 +1342,7 @@ canvas.addEventListener("pointercancel", () => drag = null);
 
 function resize() {
   const w = innerWidth, h = innerHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w < 640 ? 70 : 60; camera.updateProjectionMatrix();
 }
@@ -1310,10 +1364,6 @@ function frame(now) {
   else smoothLook.lerp(st.look, 1 - Math.exp(-dt * 7));
 
   camera.position.copy(st.pos);
-  if (!reduce) {
-    camera.position.x += Math.sin(now * .00037) * .006;
-    camera.position.y += Math.sin(now * .00083 + 1.3) * .004;
-  }
   camera.lookAt(smoothLook);
   camera.rotation.y += yaw;
   camera.rotation.x += pitch;
@@ -1331,6 +1381,7 @@ function frame(now) {
   renderer.render(scene, camera);
   if (!live) { live = true; document.body.classList.add("live"); }
 }
+if (location.search.includes("debug")) window.__tour = { renderer, scene, camera };
 requestAnimationFrame(frame);
 }
 </script>
