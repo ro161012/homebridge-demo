@@ -633,13 +633,13 @@ const processPhoto = (tex, key) => {
 
 photoSets.forEach((set) => {
   const base = `assets/textures/${set.key}/`;
-  const lifted = processPhoto(diffuse, set.key);
   Promise.all([
     loadPhoto(base + 'diffuse.jpg', true),
     loadPhoto(base + 'normal.jpg', false),
     loadPhoto(base + 'rough.jpg', false)
   ]).then(([diffuse, normal, rough]) => {
     if (!diffuse) return;
+    const lifted = processPhoto(diffuse, set.key);
     set.mats.forEach((mat) => {
       const rep = set.repeat || (mat.map && mat.map.repeat) || (mat.normalMap && mat.normalMap.repeat) || null;
       mat.map = clonePhoto(lifted, mat.map, rep);
