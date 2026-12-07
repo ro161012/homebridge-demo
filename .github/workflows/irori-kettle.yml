@@ -1,0 +1,32 @@
+name: Shift Irori camera past kettle
+on:
+  push:
+    paths:
+      - .github/workflows/irori-kettle.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch Irori camera
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tour.html')
+          s = p.read_text()
+          old = '    eye: V(-3.2, 2.02, 2.1), look: V(-1.0, 0.98, -1.1), hold: 3.3, travel: 4.2,'
+          new = '    eye: V(-3.6, 2.02, 2.5), look: V(-1.3, 0.88, -1.1), hold: 3.3, travel: 4.2,'
+          if s.count(old) != 1:
+              raise SystemExit(f'expected one Irori camera line, found {s.count(old)}')
+          p.write_text(s.replace(old, new))
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tour.html
+          git rm .github/workflows/irori-kettle.yml
+          git commit -m "Pull the Irori camera back from the hanging kettle" -m "The end of the Irori leg put the tetsubin almost on the view axis, so it loomed over the hearth at 17.2-17.5s. Moving the eye back and left and aiming slightly lower keeps the kettle readable and moves it off center without touching the scene." -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
