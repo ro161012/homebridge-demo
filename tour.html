@@ -1618,6 +1618,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let time = 0, playing = !reduce, last = performance.now();
 let yaw = 0, pitch = 0, instant = true;
 const smoothLook = new T.Vector3();
+const smoothPos = new T.Vector3();
 
 const capT = document.getElementById("capT"), capS = document.getElementById("capS");
 const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), stopsEl = document.getElementById("stops");
@@ -1694,10 +1695,16 @@ function frame(now) {
     yaw *= Math.exp(-dt * 1.8); pitch *= Math.exp(-dt * 1.8);
   }
   const st = sample(time);
-  if (instant) { smoothLook.copy(st.look); instant = false; }
-  else smoothLook.lerp(st.look, 1 - Math.exp(-dt * 7));
+  if (instant) {
+    smoothLook.copy(st.look);
+    smoothPos.copy(st.pos);
+    instant = false;
+  } else {
+    smoothLook.lerp(st.look, 1 - Math.exp(-dt * 5.5));
+    smoothPos.lerp(st.pos, 1 - Math.exp(-dt * 12));
+  }
 
-  camera.position.copy(st.pos);
+  camera.position.copy(smoothPos);
   camera.lookAt(smoothLook);
   camera.rotation.y += yaw;
   camera.rotation.x += pitch;
