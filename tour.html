@@ -136,7 +136,7 @@ function withRepeat(mat, rx, ry, tint) {
 }
 
 /* sky: high-cloud dawn plate, also drives the background */
-const skyTex = canvasTex(cvs(512, 256, (g, w, h) => {
+const skyTex = canvasTex(cvs(1024, 512, (g, w, h) => {
   const gr = g.createLinearGradient(0, 0, 0, h);
   gr.addColorStop(0, "#4f7ea8"); gr.addColorStop(.34, "#87aac6");
   gr.addColorStop(.62, "#c3d5db"); gr.addColorStop(.82, "#e7e5d6");
@@ -145,8 +145,8 @@ const skyTex = canvasTex(cvs(512, 256, (g, w, h) => {
   const sun = g.createRadialGradient(w * .19, h * .68, 0, w * .19, h * .68, h * .34);
   sun.addColorStop(0, "rgba(255,228,180,.34)"); sun.addColorStop(.4, "rgba(255,224,178,.10)"); sun.addColorStop(1, "rgba(255,224,178,0)");
   g.fillStyle = sun; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 34; i++) {
-    const y = h * (.18 + Math.random() * .4), x = Math.random() * w, rw = 50 + Math.random() * 300, rh = 5 + Math.random() * 20;
+  for (let i = 0; i < 58; i++) {
+    const y = h * (.14 + Math.random() * .48), x = Math.random() * w, rw = 90 + Math.random() * 590, rh = 9 + Math.random() * 38;
     const cg = g.createRadialGradient(x, y, 1, x, y, rw);
     cg.addColorStop(0, `rgba(255,252,242,${.05 + Math.random() * .07})`); cg.addColorStop(1, "rgba(255,252,242,0)");
     g.save(); g.translate(x, y); g.scale(1, rh / rw); g.translate(-x, -y);
@@ -293,64 +293,118 @@ const plasterR = roughMap(cvs(256, 256, (g, w, h) => {
 }), 3, 1.5);
 const plasterTex = canvasTex(plasterColor, { rx: 3, ry: 1.5 });
 
-/* shoji paper and lattice, plus a matching glow map */
-const shojiColor = cvs(512, 1024, (g, w, h) => {
-  g.fillStyle = "#f6efd9"; g.fillRect(0, 0, w, h);
-  for (let y = 0; y < h; y += 2) { g.fillStyle = `rgba(214,198,160,${.025 + Math.random() * .045})`; g.fillRect(0, y, w, 1); }
-  for (let i = 0; i < 700; i++) { g.strokeStyle = `rgba(190,174,138,${.03 + Math.random() * .05})`; g.lineWidth = .6; const x = Math.random() * w, y = Math.random() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (Math.random() - .5) * 24, y + (Math.random() - .5) * 12); g.stroke(); }
-  g.fillStyle = "#583b24";
-  for (let i = 0; i <= 4; i++) { const x = i * w / 4; g.fillRect(x - 3.5, 0, 7, h); }
-  for (let j = 0; j <= 8; j++) { const y = j * h / 8; g.fillRect(0, y - 3.5, w, 7); }
-  g.fillStyle = "#4a3020"; g.fillRect(0, 0, 17, h); g.fillRect(w - 17, 0, 17, h); g.fillRect(0, 0, w, 17); g.fillRect(0, h - 17, w, 17);
+/* washi: kozo fibres and cloudy formation, used on lanterns, shades and screen bump maps */
+const washiColor = cvs(1024, 1024, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, w, h);
+  gr.addColorStop(0, "#f7f0df"); gr.addColorStop(.52, "#f1e7d2"); gr.addColorStop(1, "#eadfc8");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 80; i++) {
+    g.fillStyle = `rgba(${Math.random() < .5 ? "139,119,86" : "255,251,235"},${.012 + Math.random() * .035})`;
+    g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 24 + Math.random() * 130, 12 + Math.random() * 70, Math.random() * 3, 0, 7); g.fill();
+  }
+  g.lineCap = "round";
+  for (let i = 0; i < 5200; i++) {
+    const x = Math.random() * w, y = Math.random() * h, len = 5 + Math.random() * 48, a = Math.random() * Math.PI;
+    g.strokeStyle = `rgba(${Math.random() < .6 ? "153,130,93" : "255,250,228"},${.015 + Math.random() * .055})`;
+    g.lineWidth = .45 + Math.random() * 1.1;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
+  }
+  for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "118,96,66" : "255,249,230"},${Math.random() * .055})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
 });
-const shojiEmissive = cvs(512, 1024, (g, w, h) => {
-  g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h);
-  g.fillStyle = "#101010";
-  for (let i = 0; i <= 4; i++) g.fillRect(i * w / 4 - 3.5, 0, 7, h);
-  for (let j = 0; j <= 8; j++) g.fillRect(0, j * h / 8 - 3.5, w, 7);
-  g.fillRect(0, 0, 17, h); g.fillRect(w - 17, 0, 17, h); g.fillRect(0, 0, w, 17); g.fillRect(0, h - 17, w, 17);
-});
-const shojiN = normalMap(cvs(256, 512, (g, w, h) => {
+const washiH = cvs(512, 512, (g, w, h) => {
   g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
-  g.fillStyle = "#d0d0d0";
-  for (let i = 0; i <= 4; i++) g.fillRect(i * w / 4 - 2, 0, 4, h);
-  for (let j = 0; j <= 8; j++) g.fillRect(0, j * h / 8 - 2, w, 4);
-  g.fillRect(0, 0, 9, h); g.fillRect(w - 9, 0, 9, h); g.fillRect(0, 0, w, 9); g.fillRect(0, h - 9, w, 9);
+  for (let i = 0; i < 2400; i++) {
+    const x = Math.random() * w, y = Math.random() * h, len = 4 + Math.random() * 28, a = Math.random() * Math.PI;
+    g.strokeStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${.04 + Math.random() * .11})`;
+    g.lineWidth = .6 + Math.random(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
+  }
+  for (let i = 0; i < 3200; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${Math.random() * .09})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
+});
+const washiBump = canvasTex(washiH, { srgb: false, rx: 2, ry: 2 });
+const washiR = roughMap(cvs(512, 512, (g, w, h) => {
+  g.fillStyle = "#e4e4e4"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 3000; i++) { const v = 190 + Math.random() * 55 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1); }
+}), 2, 2);
+const washiTex = canvasTex(washiColor, { rx: 2, ry: 2 });
+
+/* shoji paper and lattice, plus a matching glow map */
+const shojiColor = cvs(1024, 2048, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#f7efdb"); gr.addColorStop(.48, "#f1e5cc"); gr.addColorStop(1, "#e9dcc2");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 100; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "143,119,78" : "255,252,236"},${.012 + Math.random() * .032})`; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 30 + Math.random() * 170, 18 + Math.random() * 100, Math.random() * 3, 0, 7); g.fill(); }
+  g.lineCap = "round";
+  for (let i = 0; i < 4200; i++) {
+    const x = Math.random() * w, y = Math.random() * h, len = 8 + Math.random() * 55, a = Math.random() * Math.PI;
+    g.strokeStyle = `rgba(${Math.random() < .6 ? "151,126,86" : "255,251,234"},${.012 + Math.random() * .045})`;
+    g.lineWidth = .5 + Math.random() * 1.1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
+  }
+  const bw = 14, frame = 34;
+  g.fillStyle = "#583b24";
+  for (let i = 0; i <= 4; i++) g.fillRect(i * w / 4 - bw / 2, 0, bw, h);
+  for (let j = 0; j <= 8; j++) g.fillRect(0, j * h / 8 - bw / 2, w, bw);
+  g.fillStyle = "rgba(255,226,180,.12)";
+  for (let i = 0; i <= 4; i++) g.fillRect(i * w / 4 - bw / 2 + 2, 0, 2, h);
+  for (let j = 0; j <= 8; j++) g.fillRect(0, j * h / 8 - bw / 2 + 2, w, 2);
+  g.fillStyle = "#4a3020"; g.fillRect(0, 0, frame, h); g.fillRect(w - frame, 0, frame, h); g.fillRect(0, 0, w, frame); g.fillRect(0, h - frame, w, frame);
+  g.fillStyle = "rgba(255,227,183,.16)"; g.fillRect(frame - 2, 0, 2, h); g.fillRect(w - frame, 0, 2, h); g.fillRect(0, frame - 2, w, 2);
+});
+const shojiEmissive = cvs(1024, 2048, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fffaf0"); gr.addColorStop(.55, "#fff3dc"); gr.addColorStop(1, "#f7e8ce");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const bw = 14, frame = 34; g.fillStyle = "#151515";
+  for (let i = 0; i <= 4; i++) g.fillRect(i * w / 4 - bw / 2, 0, bw, h);
+  for (let j = 0; j <= 8; j++) g.fillRect(0, j * h / 8 - bw / 2, w, bw);
+  g.fillRect(0, 0, frame, h); g.fillRect(w - frame, 0, frame, h); g.fillRect(0, 0, w, frame); g.fillRect(0, h - frame, w, frame);
+});
+const shojiN = normalMap(cvs(512, 1024, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  const bw = 7, frame = 17; g.fillStyle = "#d0d0d0";
+  for (let i = 0; i <= 4; i++) g.fillRect(i * w / 4 - bw / 2, 0, bw, h);
+  for (let j = 0; j <= 8; j++) g.fillRect(0, j * h / 8 - bw / 2, w, bw);
+  g.fillRect(0, 0, frame, h); g.fillRect(w - frame, 0, frame, h); g.fillRect(0, 0, w, frame); g.fillRect(0, h - frame, w, frame);
+  for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${Math.random() * .10})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
 }), .9);
 const shojiTex = canvasTex(shojiColor);
 const shojiGlow = canvasTex(shojiEmissive);
 
 /* fusuma: ink landscape on warm paper, gold flecks, dark frame */
-const fusumaColor = cvs(512, 1024, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#f1e7d0"); gr.addColorStop(1, "#e4d6b8");
+const fusumaColor = cvs(1024, 2048, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#f4e9d1"); gr.addColorStop(.55, "#eee0c4"); gr.addColorStop(1, "#e3d2b3");
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(255,244,210,${.05 + Math.random() * .12})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
-  g.fillStyle = "rgba(64,82,70,.26)"; g.beginPath(); g.moveTo(0, h * .74); g.lineTo(w * .28, h * .56); g.lineTo(w * .5, h * .66); g.lineTo(w * .78, h * .49); g.lineTo(w, h * .6); g.lineTo(w, h * .84); g.lineTo(0, h * .84); g.fill();
-  g.fillStyle = "rgba(48,64,54,.20)"; g.beginPath(); g.moveTo(0, h * .64); g.lineTo(w * .22, h * .58); g.lineTo(w * .42, h * .69); g.lineTo(w * .68, h * .56); g.lineTo(w, h * .67); g.lineTo(w, h * .74); g.lineTo(0, h * .74); g.fill();
-  g.strokeStyle = "rgba(32,42,36,.30)"; g.lineWidth = 2;
-  for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(w * (.1 + i * .14), h * .8); g.bezierCurveTo(w * .2, h * .7, w * .3, h * .78, w * .4, h * .66); g.stroke(); }
-  for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(190,154,72,${.2 + Math.random() * .35})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2); }
-  g.fillStyle = "#3a2414"; g.fillRect(0, 0, w, 10); g.fillRect(0, h - 10, w, 10); g.fillRect(0, 0, 10, h); g.fillRect(w - 10, 0, 10, h);
-  g.fillStyle = "#1f1f1f"; g.beginPath(); g.arc(w * .82, h * .5, 9, 0, 7); g.fill();
-  g.fillStyle = "#b8321e"; g.beginPath(); g.arc(w * .82, h * .5, 4, 0, 7); g.fill();
+  for (let i = 0; i < 180; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "148,121,79" : "255,249,229"},${.012 + Math.random() * .035})`; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 30 + Math.random() * 200, 20 + Math.random() * 100, Math.random() * 3, 0, 7); g.fill(); }
+  g.lineCap = "round";
+  for (let i = 0; i < 2600; i++) { const x = Math.random() * w, y = Math.random() * h, len = 7 + Math.random() * 42, a = Math.random() * Math.PI; g.strokeStyle = `rgba(${Math.random() < .6 ? "142,113,71" : "255,250,232"},${.012 + Math.random() * .04})`; g.lineWidth = .6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke(); }
+  const mist = g.createLinearGradient(0, h * .47, 0, h * .82); mist.addColorStop(0, "rgba(245,236,216,0)"); mist.addColorStop(1, "rgba(245,236,216,.45)");
+  g.fillStyle = mist; g.fillRect(0, h * .47, w, h * .35);
+  g.fillStyle = "rgba(54,74,65,.28)"; g.beginPath(); g.moveTo(0, h * .78); g.bezierCurveTo(w * .18, h * .6, w * .29, h * .7, w * .43, h * .58); g.bezierCurveTo(w * .58, h * .46, w * .7, h * .64, w * .84, h * .5); g.lineTo(w, h * .6); g.lineTo(w, h * .86); g.lineTo(0, h * .86); g.fill();
+  g.fillStyle = "rgba(35,57,49,.22)"; g.beginPath(); g.moveTo(0, h * .68); g.bezierCurveTo(w * .17, h * .61, w * .3, h * .69, w * .44, h * .65); g.bezierCurveTo(w * .62, h * .6, w * .72, h * .68, w * .9, h * .61); g.lineTo(w, h * .66); g.lineTo(w, h * .78); g.lineTo(0, h * .78); g.fill();
+  g.strokeStyle = "rgba(28,43,37,.32)"; g.lineWidth = 4;
+  for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(w * (.08 + i * .12), h * .81); g.bezierCurveTo(w * .19, h * .72, w * .27, h * .79, w * .37, h * .67); g.stroke(); }
+  for (let i = 0; i < 170; i++) { g.fillStyle = `rgba(191,153,70,${.18 + Math.random() * .38})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 4, 1 + Math.random() * 2); }
+  g.fillStyle = "#3a2414"; g.fillRect(0, 0, w, 20); g.fillRect(0, h - 20, w, 20); g.fillRect(0, 0, 20, h); g.fillRect(w - 20, 0, 20, h);
+  g.fillStyle = "rgba(255,224,173,.16)"; g.fillRect(20, 20, w - 40, 2);
+  g.fillStyle = "#1f1f1f"; g.beginPath(); g.arc(w * .82, h * .5, 18, 0, 7); g.fill();
+  g.fillStyle = "#b8321e"; g.beginPath(); g.arc(w * .82, h * .5, 8, 0, 7); g.fill();
 });
 const fusumaTex = canvasTex(fusumaColor);
 
 /* scroll with calligraphy */
-const scrollColor = cvs(256, 768, (g, w, h) => {
+const scrollColor = cvs(512, 1536, (g, w, h) => {
   g.fillStyle = "#43564d"; g.fillRect(0, 0, w, h);
-  g.fillStyle = "#f3e8ce"; g.fillRect(22, 60, w - 44, h - 140);
-  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(120,104,76,${Math.random() * .06})`; g.fillRect(22 + Math.random() * (w - 44), 60 + Math.random() * (h - 140), 1, 1); }
+  g.fillStyle = "#f3e8ce"; g.fillRect(44, 120, w - 88, h - 280);
+  const edge = g.createLinearGradient(44, 0, w - 44, 0); edge.addColorStop(0, "rgba(99,80,53,.18)"); edge.addColorStop(.06, "rgba(99,80,53,0)"); edge.addColorStop(.94, "rgba(99,80,53,0)"); edge.addColorStop(1, "rgba(99,80,53,.18)");
+  g.fillStyle = edge; g.fillRect(44, 120, w - 88, h - 280);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "120,104,76" : "255,247,224"},${Math.random() * .07})`; g.fillRect(44 + Math.random() * (w - 88), 120 + Math.random() * (h - 280), 1, 1); }
   g.strokeStyle = "#1a1a1a"; g.lineCap = "round";
-  g.lineWidth = 7; g.beginPath(); g.moveTo(w * .34, h * .63); g.bezierCurveTo(w * .4, h * .51, w * .52, h * .44, w * .64, h * .34); g.stroke();
-  g.lineWidth = 4; g.beginPath(); g.moveTo(w * .46, h * .51); g.quadraticCurveTo(w * .56, h * .46, w * .69, h * .47); g.stroke();
-  g.lineWidth = 3; g.beginPath(); g.moveTo(w * .42, h * .55); g.quadraticCurveTo(w * .34, h * .5, w * .29, h * .43); g.stroke();
+  g.lineWidth = 14; g.beginPath(); g.moveTo(w * .34, h * .63); g.bezierCurveTo(w * .4, h * .51, w * .52, h * .44, w * .64, h * .34); g.stroke();
+  g.lineWidth = 8; g.beginPath(); g.moveTo(w * .46, h * .51); g.quadraticCurveTo(w * .56, h * .46, w * .69, h * .47); g.stroke();
+  g.lineWidth = 6; g.beginPath(); g.moveTo(w * .42, h * .55); g.quadraticCurveTo(w * .34, h * .5, w * .29, h * .43); g.stroke();
   [[.4, .53], [.48, .47], [.56, .41], [.63, .35], [.69, .46], [.33, .43]].forEach(([px, py], i) => {
-    g.fillStyle = i % 2 ? "#b8321e" : "#d9695a"; g.beginPath(); g.arc(w * px, h * py, 7, 0, 7); g.fill();
-    g.fillStyle = "#f3e8ce"; g.beginPath(); g.arc(w * px, h * py, 2.5, 0, 7); g.fill();
+    g.fillStyle = i % 2 ? "#b8321e" : "#d9695a"; g.beginPath(); g.arc(w * px, h * py, 14, 0, 7); g.fill();
+    g.fillStyle = "#f3e8ce"; g.beginPath(); g.arc(w * px, h * py, 5, 0, 7); g.fill();
   });
-  g.fillStyle = "#b8321e"; g.fillRect(w * .56, h * .62, 11, 11);
-  g.fillStyle = "#2b2b2b"; g.fillRect(6, h - 40, w - 12, 16);
+  g.fillStyle = "#b8321e"; g.fillRect(w * .56, h * .62, 22, 22);
+  g.fillStyle = "#2b2b2b"; g.fillRect(12, h - 80, w - 24, 32);
 });
 const scrollTex = canvasTex(scrollColor);
 
@@ -566,27 +620,43 @@ const fabricN = normalMap(cvs(128, 128, (g, w, h) => {
     g.fillStyle = over ? "#c8c8c8" : "#585858"; g.fillRect(x, y, 3, 3);
   }
 }), 1.1, 3, 3);
-/* mottled leaf canopies */
+/* mottled leaf canopies: more overlap, veins and a leaf-scale bump */
 function leafCanvas(base, tones) {
-  return cvs(256, 256, (g, w, h) => {
+  return cvs(512, 512, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1900; i++) {
-      const x = Math.random() * w, y = Math.random() * h, r = 1.5 + Math.random() * 4;
+    for (let i = 0; i < 110; i++) { g.fillStyle = tones[(Math.random() * tones.length) | 0]; g.globalAlpha = .08 + Math.random() * .1; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 24 + Math.random() * 90, 16 + Math.random() * 60, Math.random() * 3, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    for (let i = 0; i < 5200; i++) {
+      const x = Math.random() * w, y = Math.random() * h, r = 1.2 + Math.random() * 4.8;
       g.fillStyle = tones[(Math.random() * tones.length) | 0];
-      g.save(); g.translate(x, y); g.rotate(Math.random() * 6.28); g.beginPath(); g.ellipse(0, 0, r, r * .55, 0, 0, 7); g.fill(); g.restore();
+      g.save(); g.translate(x, y); g.rotate(Math.random() * 6.28);
+      g.beginPath(); g.ellipse(0, 0, r, r * .52, 0, 0, 7); g.fill();
+      if (r > 2.7) { g.strokeStyle = `rgba(226,235,196,${.035 + Math.random() * .07})`; g.lineWidth = .45; g.beginPath(); g.moveTo(-r * .7, 0); g.lineTo(r * .7, 0); g.stroke(); }
+      g.restore();
     }
+    for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "18,28,15" : "218,229,181"},${.025 + Math.random() * .07})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
   });
 }
-const leafGreenTex = canvasTex(leafCanvas("#35502c", ["#2c4726", "#3d5b31", "#4b6b3a", "#25401f", "#577a44"]), { rx: 2, ry: 2 });
-const leafRedTex = canvasTex(leafCanvas("#6f331d", ["#8a3418", "#a34622", "#5e2a16", "#b25a2c", "#7c3a20"]), { rx: 2, ry: 2 });
+const leafGreenTex = canvasTex(leafCanvas("#4a6d3b", ["#3b5a30", "#537844", "#628c4f", "#33502a", "#739b5c"]), { rx: 2, ry: 2 });
+const leafRedTex = canvasTex(leafCanvas("#94472a", ["#aa542c", "#bd6537", "#7c3a20", "#ce7a45", "#a84b2a"]), { rx: 2, ry: 2 });
 
-/* ash rake rings */
-const ashColor = cvs(256, 256, (g, w, h) => {
-  g.fillStyle = "#8d8a82"; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 2500; i++) { const v = 110 + Math.random() * 90 | 0; g.fillStyle = `rgb(${v},${v},${v - 4})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
-  g.strokeStyle = "rgba(58,55,50,.28)"; g.lineWidth = 2;
-  for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(w / 2, h / 2, 20 + i * 13, 14 + i * 9, 0, 0, 7); g.stroke(); }
+/* fine grey irori ash with soft rake rings, clinker and charcoal flecks */
+const ashColor = cvs(512, 512, (g, w, h) => {
+  const gr = g.createRadialGradient(w * .48, h * .46, 4, w * .48, h * .46, w * .7);
+  gr.addColorStop(0, "#aaa49a"); gr.addColorStop(.55, "#938e84"); gr.addColorStop(1, "#7e7a72");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 12000; i++) { const v = 102 + Math.random() * 104 | 0; g.fillStyle = `rgba(${v},${v - 2},${v - 7},${.18 + Math.random() * .35})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 1.4, 1); }
+  for (let i = 0; i < 180; i++) { const v = 38 + Math.random() * 40 | 0; g.fillStyle = `rgba(${v},${v},${v},${.2 + Math.random() * .4})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .5 + Math.random() * 1.5, 0, 7); g.fill(); }
+  for (let r = 26; r < 260; r += 13) {
+    g.strokeStyle = "rgba(48,46,42,.16)"; g.lineWidth = 2.2; g.beginPath(); g.ellipse(w * .5, h * .53, r, r * .68, 0, 0, 7); g.stroke();
+    g.strokeStyle = "rgba(238,234,224,.13)"; g.lineWidth = 1; g.beginPath(); g.ellipse(w * .5, h * .53, r + 1.5, r * .68 + 1.5, 0, 0, 7); g.stroke();
+  }
 });
+const ashN = normalMap(cvs(256, 256, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${.06 + Math.random() * .16})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
+}), .65);
+const ashR = roughMap(cvs(256, 256, (g, w, h) => { g.fillStyle = "#e6e6e6"; g.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { const v = 190 + Math.random() * 55 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 1); } }));
 const ashTex = canvasTex(ashColor);
 
 /* glow and dust sprites */
@@ -601,12 +671,18 @@ const shadowTex = tex(128, 128, (g) => {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 });
 shadowTex.wrapS = shadowTex.wrapT = T.ClampToEdgeWrapping;
+const waterN = normalMap(cvs(256, 256, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = "rgba(255,255,255,.18)";
+  for (let i = 0; i < 18; i++) { g.lineWidth = 1 + Math.random() * 2; g.beginPath(); const y = Math.random() * h; g.moveTo(0, y); g.bezierCurveTo(w * .28, y + 5, w * .62, y - 5, w, y + 2); g.stroke(); }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${Math.random() * .16})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
+}), .9, 2, 2);
 
 /* ---------- materials ---------- */
 const M = {
-  tatami: new T.MeshStandardMaterial({ map: tatamiTex, normalMap: tatamiN, normalScale: new T.Vector2(.32, .32), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
-  tatami2: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xf4ecd8, normalMap: tatamiN, normalScale: new T.Vector2(.32, .32), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
-  tatami3: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xe9dfc8, normalMap: tatamiN, normalScale: new T.Vector2(.32, .32), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
+  tatami: new T.MeshStandardMaterial({ map: tatamiTex, normalMap: tatamiN, normalScale: new T.Vector2(.38, .38), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
+  tatami2: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xf4ecd8, normalMap: tatamiN, normalScale: new T.Vector2(.38, .38), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
+  tatami3: new T.MeshStandardMaterial({ map: tatamiTex, color: 0xe9dfc8, normalMap: tatamiN, normalScale: new T.Vector2(.38, .38), roughnessMap: tatamiR, roughness: 1, envMapIntensity: .3 }),
   wood: new T.MeshStandardMaterial({ map: woodTex, color: 0xc9a37e, normalMap: woodN, normalScale: new T.Vector2(.45, .45), roughnessMap: woodR, roughness: 1, envMapIntensity: .5 }),
   woodDark: new T.MeshStandardMaterial({ map: woodTex, color: 0x8d8174, normalMap: woodN, normalScale: new T.Vector2(.45, .45), roughnessMap: woodR, roughness: 1, envMapIntensity: .55 }),
   woodLight: new T.MeshStandardMaterial({ map: woodTex, color: 0xe0d0ba, normalMap: woodN, normalScale: new T.Vector2(.45, .45), roughnessMap: woodR, roughness: 1, envMapIntensity: .45 }),
@@ -616,41 +692,41 @@ const M = {
   cabinet: withRepeat(new T.MeshStandardMaterial({ map: plankTex, normalMap: plankN, normalScale: new T.Vector2(.5, .5), roughnessMap: plankR, roughness: 1, envMapIntensity: .5 }), 1.2, .7, 0xd8c4a8),
   plaster: withRepeat(new T.MeshStandardMaterial({ map: plasterTex, normalMap: plasterN, normalScale: new T.Vector2(.2, .2), roughnessMap: plasterR, roughness: 1, envMapIntensity: .3 }), 10, 4),
   doma: new T.MeshStandardMaterial({ map: domaTex, normalMap: domaN, normalScale: new T.Vector2(.45, .45), roughnessMap: domaR, roughness: 1, envMapIntensity: .3 }),
-  shoji: new T.MeshStandardMaterial({ map: shojiTex, emissiveMap: shojiGlow, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .32, normalMap: shojiN, normalScale: new T.Vector2(.5, .5), roughness: .94, side: T.DoubleSide, envMapIntensity: .25 }),
-  fusuma: new T.MeshStandardMaterial({ map: fusumaTex, roughness: .9, side: T.DoubleSide, envMapIntensity: .2 }),
-  scroll: new T.MeshStandardMaterial({ map: scrollTex, roughness: .92, envMapIntensity: .15 }),
-  grass: new T.MeshStandardMaterial({ map: grassTex, color: 0xb0ad95, roughness: 1, envMapIntensity: .2 }),
-  moss: new T.MeshStandardMaterial({ map: mossTex, normalMap: mossN, normalScale: new T.Vector2(.25, .25), alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), { srgb: false }), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .22 }),
+  shoji: new T.MeshStandardMaterial({ map: shojiTex, emissiveMap: shojiGlow, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .28, normalMap: shojiN, normalScale: new T.Vector2(.45, .45), bumpMap: washiBump, bumpScale: .012, roughness: .94, side: T.DoubleSide, envMapIntensity: .25 }),
+  fusuma: new T.MeshStandardMaterial({ map: fusumaTex, bumpMap: washiBump, bumpScale: .009, roughness: .9, side: T.DoubleSide, envMapIntensity: .2 }),
+  scroll: new T.MeshStandardMaterial({ map: scrollTex, bumpMap: washiBump, bumpScale: .007, roughness: .92, envMapIntensity: .15 }),
+  grass: new T.MeshStandardMaterial({ map: grassTex, normalMap: grassN, normalScale: new T.Vector2(.3, .3), color: 0xb0ad95, roughness: 1, envMapIntensity: .2 }),
+  moss: new T.MeshStandardMaterial({ map: mossTex, normalMap: mossN, normalScale: new T.Vector2(.35, .35), alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), { srgb: false }), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .22 }),
   raked: new T.MeshStandardMaterial({ map: gravelRaked, color: 0x9a958a, roughness: 1, envMapIntensity: .24 }),
-  thatch: new T.MeshStandardMaterial({ map: thatchTex, color: 0xb8aa90, roughness: .98, envMapIntensity: .16 }),
-  tile: new T.MeshStandardMaterial({ map: tileTex, normalMap: tileN, normalScale: new T.Vector2(.5, .5), roughnessMap: tileR, roughness: 1, envMapIntensity: .9 }),
-  ash: new T.MeshStandardMaterial({ map: ashTex, color: 0x6f6a61, roughness: 1, envMapIntensity: .2 }),
+  thatch: new T.MeshStandardMaterial({ map: thatchTex, normalMap: thatchN, normalScale: new T.Vector2(.5, .5), color: 0xb8aa90, roughness: .98, envMapIntensity: .16 }),
+  tile: new T.MeshStandardMaterial({ map: tileTex, normalMap: tileN, normalScale: new T.Vector2(.4, .4), roughnessMap: tileR, roughness: 1, envMapIntensity: .55 }),
+  ash: new T.MeshStandardMaterial({ map: ashTex, normalMap: ashN, normalScale: new T.Vector2(.18, .18), roughnessMap: ashR, color: 0xa39d92, roughness: 1, envMapIntensity: .18 }),
   iron: new T.MeshStandardMaterial({ color: 0x29251f, roughness: .56, metalness: .55, envMapIntensity: 1.0 }),
   steel: new T.MeshStandardMaterial({ color: 0x9aa0a4, roughness: .34, metalness: 1, envMapIntensity: 1.1 }),
   fridge: new T.MeshStandardMaterial({ color: 0xded9cd, roughness: .34, metalness: .2, envMapIntensity: .65 }),
   charcoal: new T.MeshStandardMaterial({ color: 0x0d0b09, roughness: .98, metalness: .02 }),
-  stone: new T.MeshStandardMaterial({ map: stoneTex, color: 0xc9c3b6, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .95, envMapIntensity: .35 }),
-  stoneDark: new T.MeshStandardMaterial({ map: stoneTex, color: 0xb7b0a3, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .95, envMapIntensity: .35 }),
-  stoneLight: new T.MeshStandardMaterial({ map: stoneTex, color: 0xd6d0c4, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .9, envMapIntensity: .35 }),
-  foundation: withRepeat(new T.MeshStandardMaterial({ map: stoneTex, color: 0x79736a, normalMap: stoneN, normalScale: new T.Vector2(.3, .3), roughness: .96, envMapIntensity: .3 }), 6, .5),
+  stone: new T.MeshStandardMaterial({ map: stoneTex, color: 0xc9c3b6, normalMap: stoneN, normalScale: new T.Vector2(.42, .42), roughness: .95, envMapIntensity: .35 }),
+  stoneDark: new T.MeshStandardMaterial({ map: stoneTex, color: 0xb7b0a3, normalMap: stoneN, normalScale: new T.Vector2(.42, .42), roughness: .95, envMapIntensity: .35 }),
+  stoneLight: new T.MeshStandardMaterial({ map: stoneTex, color: 0xd6d0c4, normalMap: stoneN, normalScale: new T.Vector2(.42, .42), roughness: .9, envMapIntensity: .35 }),
+  foundation: withRepeat(new T.MeshStandardMaterial({ map: stoneTex, color: 0x79736a, normalMap: stoneN, normalScale: new T.Vector2(.42, .42), roughness: .96, envMapIntensity: .3 }), 6, .5),
   cushion: new T.MeshStandardMaterial({ map: fabricIndigo, normalMap: fabricN, normalScale: new T.Vector2(.5, .5), roughness: .96, envMapIntensity: .22 }),
   cushionNatural: new T.MeshStandardMaterial({ map: fabricNatural, normalMap: fabricN, normalScale: new T.Vector2(.5, .5), roughness: .96, envMapIntensity: .22 }),
   ember: new T.MeshStandardMaterial({ color: 0x120600, emissive: new T.Color("#ff4a0a"), emissiveIntensity: 2.6, roughness: .9 }),
-  paper: new T.MeshStandardMaterial({ color: 0xfff3d8, emissive: new T.Color("#ffcf8a"), emissiveIntensity: .95, roughness: .9, envMapIntensity: .1 }),
-  paperShade: new T.MeshStandardMaterial({ color: 0xfff5de, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .8, roughness: .92, envMapIntensity: .1 }),
-  counter: new T.MeshStandardMaterial({ map: stoneTex, color: 0xe4dccd, normalMap: stoneN, normalScale: new T.Vector2(.25, .25), roughness: .3, envMapIntensity: .8 }),
+  paper: new T.MeshStandardMaterial({ map: washiTex, bumpMap: washiBump, bumpScale: .01, color: 0xfff3d8, emissive: new T.Color("#ffcf8a"), emissiveIntensity: .92, roughness: .9, envMapIntensity: .1 }),
+  paperShade: new T.MeshStandardMaterial({ map: washiTex, bumpMap: washiBump, bumpScale: .008, color: 0xfff5de, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .78, roughness: .92, envMapIntensity: .1 }),
+  counter: new T.MeshStandardMaterial({ map: stoneTex, color: 0xe4dccd, normalMap: stoneN, normalScale: new T.Vector2(.35, .35), roughness: .5, envMapIntensity: .65 }),
   dark: new T.MeshStandardMaterial({ color: 0x2c2a26, roughness: .62, envMapIntensity: .4 }),
   glass: new T.MeshStandardMaterial({ color: 0xe8f3f6, transparent: true, opacity: .15, roughness: .05, metalness: 0, envMapIntensity: .7, side: T.DoubleSide, depthWrite: false }),
   ceramic: new T.MeshStandardMaterial({ color: 0xe9e2d4, roughness: .18, metalness: 0, envMapIntensity: 1.25 }),
   celadon: new T.MeshStandardMaterial({ color: 0x5d7b6d, roughness: .15, metalness: 0, envMapIntensity: 1.3 }),
   lacquer: new T.MeshStandardMaterial({ color: 0x341d12, roughness: .26, metalness: 0, envMapIntensity: .55 }),
   table: new T.MeshStandardMaterial({ color: 0x6a4029, roughness: .3, metalness: .02, envMapIntensity: .6 }),
-  water: new T.MeshStandardMaterial({ color: 0x27373b, roughness: .04, metalness: 0, envMapIntensity: 2.0 }),
+  water: new T.MeshStandardMaterial({ color: 0x27373b, normalMap: waterN, normalScale: new T.Vector2(.22, .22), roughness: .04, metalness: 0, envMapIntensity: 2.0 }),
   bamboo: new T.MeshStandardMaterial({ color: 0x6e7a42, roughness: .58, envMapIntensity: .45 }),
-  leafG: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xb9c4a4, roughness: 1, envMapIntensity: .18 }),
-  leafMid: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xd0d8bc, roughness: 1, envMapIntensity: .18 }),
-  leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0x8a4a3a, roughness: 1, envMapIntensity: .18 }),
-  hill: new T.MeshStandardMaterial({ color: 0x54735a, roughness: 1, envMapIntensity: .1 })
+  leafG: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xffffff, roughness: 1, envMapIntensity: .18 }),
+  leafMid: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xeef4e2, roughness: 1, envMapIntensity: .18 }),
+  leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0xfff0e4, roughness: 1, envMapIntensity: .18 }),
+  hill: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0x6a8068, roughness: 1, envMapIntensity: .1 })
 };
 
 /* ---------- photographic PBR textures ---------- */
@@ -661,14 +737,20 @@ const photoSets = [
   { key: 'moss', mats: [M.moss], repeat: [2, 2] },
   { key: 'raked', mats: [M.raked], repeat: [3, 2] },
   { key: 'thatch', mats: [M.thatch], repeat: [2, 2] },
-  { key: 'doma', mats: [M.doma], repeat: [2, 2] },
-  { key: 'paper', mats: [M.shoji, M.fusuma, M.scroll, M.paper, M.paperShade], repeat: [1, 1] },
-  { key: 'tile', mats: [M.tile], repeat: [2, 2] },
-  { key: 'fabric', mats: [M.cushion, M.cushionNatural], repeat: [1, 1] },
+  { key: 'stone', mats: [M.stone, M.stoneDark, M.stoneLight] },
+  { key: 'stoneWall', mats: [M.foundation] },
+  { key: 'tatami', mats: [M.tatami, M.tatami2, M.tatami3] },
+  { key: 'wood', mats: [M.wood, M.woodDark, M.woodLight] },
+  { key: 'plank', mats: [M.plank, M.floor, M.engawa] },
+  { key: 'cabinet', mats: [M.cabinet] },
+  { key: 'plaster', mats: [M.plaster] },
+  { key: 'counter', mats: [M.counter], repeat: [2, 1] },
+  { key: 'tile', mats: [M.tile], repeat: [2, 1] },
+  { key: 'fabric', mats: [M.cushion, M.cushionNatural], repeat: [2, 2] },
   { key: 'bamboo', mats: [M.bamboo], repeat: [1, 1] },
-  { key: 'ash', mats: [M.ash], repeat: [1, 1] },
   { key: 'table', mats: [M.table], repeat: [1, 1] },
-  { key: 'lacquer', mats: [M.lacquer], repeat: [1, 1] }
+  { key: 'lacquer', mats: [M.lacquer], repeat: [1, 1] },
+  { key: 'doma', mats: [M.doma], repeat: [2, 2] }
 ];
 
 const photoLoader = new T.TextureLoader();
@@ -692,21 +774,30 @@ const clonePhoto = (source, reference, repeat) => {
   return t;
 };
 
-M.plaster.color.setHex(0xfff2df);
+M.plaster.color.setHex(0xfff5e6);
 M.tatami.color.setHex(0xf6efd8);
-const PHOTO_LIFT = {
-  tatami: 1.55, wood: 1.45, plank: 1.45, plaster: 1.5, stone: 1.3,
-  bamboo: 1.15, table: 1.1, lacquer: 1.1, ash: 1.1, fabric: 1.05
+M.doma.color.setHex(0xb7a184);
+M.tile.color.setHex(0xf7f2e8);
+M.cabinet.color.setHex(0xcfc6b8);
+M.plank.color.setHex(0xe6d8c5);
+M.counter.color.setHex(0xe8e0d2);
+const PHOTO_TONE = {
+  tatami: { b: 1.03, s: .9 }, wood: { b: .95, s: .9 }, plank: { b: .94, s: .82 },
+  cabinet: { b: 1.0, s: .55 }, plaster: { b: 1.05, s: .92 }, stone: { b: .98, s: .86 },
+  stoneWall: { b: .96, s: .85 }, counter: { b: 1.0, s: .9 }, grass: { b: 1.0, s: .9 },
+  moss: { b: .97, s: .92 }, raked: { b: 1.0, s: .9 }, thatch: { b: .98, s: .86 },
+  tile: { b: 1.02, s: .9 }, fabric: { b: 1.0, s: .9 }, bamboo: { b: 1.0, s: .9 },
+  table: { b: 1.0, s: .9 }, lacquer: { b: 1.0, s: .9 }, doma: { b: .9, s: .85 }
 };
 const processPhoto = (tex, key) => {
-  const amount = PHOTO_LIFT[key];
-  if (!amount || !tex || !tex.image) return tex;
+  const tone = PHOTO_TONE[key];
+  if (!tone || !tex || !tex.image) return tex;
   const img = tex.image;
   const c = document.createElement('canvas');
   c.width = img.naturalWidth || img.width;
   c.height = img.naturalHeight || img.height;
   const g = c.getContext('2d');
-  g.filter = `brightness(${amount})`;
+  g.filter = `brightness(${tone.b}) saturate(${tone.s}) contrast(1.02)`;
   g.drawImage(img, 0, 0);
   const out = new T.CanvasTexture(c);
   out.encoding = T.sRGBEncoding;
@@ -725,14 +816,20 @@ function loadPhotoSet(set) {
   ]).then(([diffuse, normal, rough]) => {
     if (!diffuse) return;
     const lifted = processPhoto(diffuse, set.key);
-    const rep = set.repeat || (set.mats[0] && set.mats[0].map && set.mats[0].map.repeat) || null;
-    const map = clonePhoto(lifted, null, rep);
-    const nrm = normal ? clonePhoto(normal, null, rep) : null;
-    const rgh = rough ? clonePhoto(rough, null, rep) : null;
+    const cache = new Map();
+    const cloneFor = (source, ref, rep, slot) => {
+      const rx = rep ? rep[0] : 1;
+      const ry = rep ? rep[1] : 1;
+      const key = `${slot}:${rx}x${ry}`;
+      if (!cache.has(key)) cache.set(key, clonePhoto(source, ref, rep));
+      return cache.get(key);
+    };
     set.mats.forEach((mat) => {
-      mat.map = map;
-      if (nrm) mat.normalMap = nrm;
-      if (rgh) mat.roughnessMap = rgh;
+      const ref = mat.map || mat.normalMap || mat.roughnessMap;
+      const rep = set.repeat || (ref && ref.repeat ? [ref.repeat.x, ref.repeat.y] : null);
+      mat.map = cloneFor(lifted, ref, rep, 'map');
+      if (normal) mat.normalMap = cloneFor(normal, ref, rep, 'normal');
+      if (rough) mat.roughnessMap = cloneFor(rough, ref, rep, 'rough');
       mat.needsUpdate = true;
     });
   });
@@ -759,10 +856,9 @@ M.table.color.setHex(0xffffff);
 M.lacquer.color.setHex(0xffffff);
 M.bamboo.color.setHex(0x9ba36e);
 M.wood.color.setHex(0xd6c0a4);
-M.plank.color.setHex(0xe4d2bd);
 M.grass.color.setHex(0xd2d8c0);
 M.thatch.color.setHex(0xd2b486);
-[[M.fusuma, .25], [M.scroll, .25], [M.paper, .3], [M.paperShade, .3], [M.table, .35], [M.lacquer, .3], [M.bamboo, .4], [M.ash, .45], [M.grass, .35], [M.raked, .25], [M.thatch, .5]].forEach(([mat, strength]) => mat.normalScale.set(strength, strength));
+[[M.fusuma, .25], [M.scroll, .25], [M.paper, .3], [M.paperShade, .3], [M.table, .35], [M.lacquer, .3], [M.bamboo, .4], [M.grass, .35], [M.raked, .25], [M.thatch, .5]].forEach(([mat, strength]) => mat.normalScale.set(strength, strength));
 /* ---------- end photographic PBR textures ---------- */
 
 
@@ -927,6 +1023,7 @@ box(2.36, .18, .26, M.wood, -5.45, 2.12, Z1 + .02);
 /* noren drawn to one side of the entry, outside wall lantern and geta */
 {
   const nm = M.cushion.clone(); nm.side = T.DoubleSide;
+  photoSets.find(s => s.key === 'fabric').mats.push(nm);
   [-6.3, -5.98, -5.66].forEach(x => { const p = new T.Mesh(new T.PlaneGeometry(.29, .92), nm); p.position.set(x, 1.98, Z1 - .06); scene.add(p); });
   const nrod = new T.Mesh(new T.CylinderGeometry(.02, .02, .95, 8), M.bamboo); nrod.rotation.z = Math.PI / 2; nrod.position.set(-5.98, 2.45, Z1 - .06); scene.add(nrod);
   const crest = new T.Mesh(new T.CircleGeometry(.075, 18), M.paper); crest.position.set(-5.98, 2.02, Z1 - .055); scene.add(crest);
@@ -1015,6 +1112,7 @@ for (const s of [1, -1]) {
 }
 for (let x = -8.1; x <= 8.1; x += .92) box(.055, .09, 1.92, M.woodDark, x, 3.31, 3.96, { rx: .12, cast: false });
 const gableMat = M.plaster.clone(); gableMat.side = T.DoubleSide;
+photoSets.find(s => s.key === 'plaster').mats.push(gableMat);
 for (const s of [1, -1]) {
   const sh = new T.Shape();
   const zs = s > 0 ? [-EZ, EZ, RZ] : [EZ, -EZ, -RZ];
