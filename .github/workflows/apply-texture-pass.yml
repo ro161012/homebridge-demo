@@ -1,0 +1,41 @@
+name: Apply realistic texture pass
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/apply-texture-pass.yml"
+      - "scripts/build_textures.py"
+      - "texture-pass.patch.gz.b64.*"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow
+        run: pip install --quiet pillow
+      - name: Restore tour patch
+        run: |
+          cat texture-pass.patch.gz.b64.* | gunzip > texture-pass.patch
+          test "$(wc -c < texture-pass.patch)" -eq 40927
+      - name: Rebuild CC0 texture sets
+        run: python scripts/build_textures.py
+      - name: Apply tour and credits patch
+        run: git apply --verbose texture-pass.patch
+      - name: Commit texture pass and remove one-shot files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/apply-texture-pass.yml scripts/build_textures.py texture-pass.patch texture-pass.patch.gz.b64.*
+          git add assets/textures tour.html
+          git add -A
+          git commit -m "Upgrade all tour surfaces to realistic 1K CC0 textures" -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
