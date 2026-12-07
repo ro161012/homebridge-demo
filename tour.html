@@ -561,6 +561,83 @@ const M = {
   leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0x8a4a3a, roughness: 1, envMapIntensity: .18 }),
   hill: new T.MeshStandardMaterial({ color: 0x54735a, roughness: 1, envMapIntensity: .1 })
 };
+
+/* ---------- photographic PBR textures ---------- */
+/* Real CC0 scans replace the procedural maps once decoded. The procedural
+   maps stay in place until each set arrives, so first paint never flashes. */
+const photoSets = [
+  { key: 'tatami', mats: [M.tatami, M.tatami2, M.tatami3] },
+  { key: 'wood', mats: [M.wood, M.woodDark, M.woodLight] },
+  { key: 'plank', mats: [M.plank, M.floor, M.engawa, M.cabinet] },
+  { key: 'plaster', mats: [M.plaster] },
+  { key: 'doma', mats: [M.doma], repeat: [2, 2] },
+  { key: 'paper', mats: [M.shoji, M.fusuma, M.scroll, M.paper, M.paperShade], repeat: [1, 1] },
+  { key: 'grass', mats: [M.grass], repeat: [38, 38] },
+  { key: 'moss', mats: [M.moss], repeat: [2, 2] },
+  { key: 'gravel', mats: [M.gravel] },
+  { key: 'raked', mats: [M.raked], repeat: [3, 2] },
+  { key: 'thatch', mats: [M.thatch], repeat: [2, 2] },
+  { key: 'tile', mats: [M.tile], repeat: [2, 2] },
+  { key: 'stone', mats: [M.stone, M.stoneDark, M.stoneLight, M.foundation, M.counter] },
+  { key: 'fabric', mats: [M.cushion, M.cushionNatural], repeat: [1, 1] },
+  { key: 'bamboo', mats: [M.bamboo], repeat: [1, 1] },
+  { key: 'ash', mats: [M.ash], repeat: [1, 1] },
+  { key: 'table', mats: [M.table], repeat: [1, 1] },
+  { key: 'lacquer', mats: [M.lacquer], repeat: [1, 1] }
+];
+
+const photoLoader = new T.TextureLoader();
+const loadPhoto = (url, srgb) => new Promise((resolve) => {
+  photoLoader.load(url, (t) => {
+    if (srgb) t.encoding = T.sRGBEncoding;
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    t.anisotropy = MAX_ANISO;
+    resolve(t);
+  }, undefined, () => resolve(null));
+});
+const clonePhoto = (source, reference, repeat) => {
+  const t = source.clone();
+  t.encoding = source.encoding;
+  t.wrapS = t.wrapT = T.RepeatWrapping;
+  t.anisotropy = MAX_ANISO;
+  if (repeat) t.repeat.set(repeat[0], repeat[1]);
+  else if (reference && reference.repeat) t.repeat.copy(reference.repeat);
+  else t.repeat.set(1, 1);
+  t.needsUpdate = true;
+  return t;
+};
+
+photoSets.forEach((set) => {
+  const base = `assets/textures/${set.key}/`;
+  Promise.all([
+    loadPhoto(base + 'diffuse.jpg', true),
+    loadPhoto(base + 'normal.jpg', false),
+    loadPhoto(base + 'rough.jpg', false)
+  ]).then(([diffuse, normal, rough]) => {
+    if (!diffuse) return;
+    set.mats.forEach((mat) => {
+      const rep = set.repeat || (mat.map && mat.map.repeat) || (mat.normalMap && mat.normalMap.repeat) || null;
+      mat.map = clonePhoto(diffuse, mat.map, rep);
+      if (normal) mat.normalMap = clonePhoto(normal, mat.normalMap, rep);
+      if (rough && mat !== M.counter) mat.roughnessMap = clonePhoto(rough, mat.roughnessMap, rep);
+      mat.needsUpdate = true;
+    });
+  });
+});
+
+M.cushion.color.setHex(0x4a5570);
+M.cushionNatural.color.setHex(0xb8a184);
+M.table.color.setHex(0xffffff);
+M.lacquer.color.setHex(0xffffff);
+M.bamboo.color.setHex(0x9ba36e);
+M.wood.color.setHex(0xd6c0a4);
+M.plank.color.setHex(0xe4d2bd);
+M.grass.color.setHex(0xd2d8c0);
+M.thatch.color.setHex(0xd2b486);
+[[M.fusuma, .25], [M.scroll, .25], [M.paper, .3], [M.paperShade, .3], [M.table, .35], [M.lacquer, .3], [M.bamboo, .4], [M.ash, .45], [M.grass, .35], [M.gravel, .4], [M.raked, .25], [M.thatch, .5]].forEach(([mat, strength]) => mat.normalScale.set(strength, strength));
+/* ---------- end photographic PBR textures ---------- */
+
+
 const batchTransparent = new Set([M.moss, M.glass]);
 
 
