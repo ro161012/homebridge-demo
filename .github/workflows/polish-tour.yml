@@ -1,0 +1,39 @@
+name: Polish the garden path
+on:
+  push:
+    paths:
+      - .github/workflows/polish-tour.yml
+permissions:
+  contents: write
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the dark gravel path
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tour.html')
+          s = p.read_text()
+          old = 'new T.CircleGeometry(r, 18), M.gravel'
+          if s.count(old) != 1:
+              raise SystemExit(f'expected one gravel path, found {s.count(old)}')
+          s = s.replace(old, 'new T.CircleGeometry(r, 18), M.doma', 1)
+          old_set = "  { key: 'gravel', mats: [M.gravel] },\n"
+          if s.count(old_set) != 1:
+              raise SystemExit(f'expected one gravel set, found {s.count(old_set)}')
+          s = s.replace(old_set, '', 1)
+          p.write_text(s)
+          if 'M.doma' not in s or "key: 'gravel'" in s:
+              raise SystemExit('garden path validation failed')
+          PY
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tour.html
+          git rm .github/workflows/polish-tour.yml
+          git commit -m "Polish the garden path" -m "The dark gravel discs under the stepping stones read as black holes. Use the earthen doma path instead and drop the now-unused gravel texture set." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
