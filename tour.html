@@ -566,10 +566,6 @@ const M = {
 /* Real CC0 scans replace the procedural maps once decoded. The procedural
    maps stay in place until each set arrives, so first paint never flashes. */
 const photoSets = [
-  { key: 'tatami', mats: [M.tatami, M.tatami2, M.tatami3] },
-  { key: 'wood', mats: [M.wood, M.woodDark, M.woodLight] },
-  { key: 'plank', mats: [M.plank, M.floor, M.engawa, M.cabinet] },
-  { key: 'plaster', mats: [M.plaster] },
   { key: 'doma', mats: [M.doma], repeat: [2, 2] },
   { key: 'paper', mats: [M.shoji, M.fusuma, M.scroll, M.paper, M.paperShade], repeat: [1, 1] },
   { key: 'grass', mats: [M.grass], repeat: [38, 38] },
@@ -578,7 +574,6 @@ const photoSets = [
   { key: 'raked', mats: [M.raked], repeat: [3, 2] },
   { key: 'thatch', mats: [M.thatch], repeat: [2, 2] },
   { key: 'tile', mats: [M.tile], repeat: [2, 2] },
-  { key: 'stone', mats: [M.stone, M.stoneDark, M.stoneLight, M.foundation, M.counter] },
   { key: 'fabric', mats: [M.cushion, M.cushionNatural], repeat: [1, 1] },
   { key: 'bamboo', mats: [M.bamboo], repeat: [1, 1] },
   { key: 'ash', mats: [M.ash], repeat: [1, 1] },
@@ -663,10 +658,6 @@ M.thatch.color.setHex(0xd2b486);
 /* ---------- end photographic PBR textures ---------- */
 
 
-renderer.toneMappingExposure = 1.15;
-const interiorFill = new T.HemisphereLight(0xfff4e2, 0x6a5544, 1.1);
-interiorFill.position.set(0, 12, 0);
-scene.add(interiorFill);
 
 const batchTransparent = new Set([M.moss, M.glass]);
 
