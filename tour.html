@@ -1595,6 +1595,8 @@ shots.forEach((s, i) => {
   else { s.travelStart = clock; s.arrive = clock + s.travel; s.leave = s.arrive + s.hold; clock = s.leave; }
 });
 const TOTAL = clock;
+const TOUR_SECONDS = 20;
+const PLAY_SPEED = Math.max(1, TOTAL / TOUR_SECONDS);
 
 function sample(time) {
   time = Math.max(0, Math.min(TOTAL, time));
@@ -1687,7 +1689,7 @@ function frame(now) {
   lastDraw = now;
   const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
   if (playing) {
-    time += dt;
+    time += dt * PLAY_SPEED;
     if (time >= TOTAL) { time = TOTAL; setPlaying(false); }
     yaw *= Math.exp(-dt * 1.8); pitch *= Math.exp(-dt * 1.8);
   }
