@@ -385,11 +385,6 @@ const mossColor = cvs(512, 512, (g, w, h) => {
 });
 const mossN = normalMap(cvs(256, 256, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${.15 + Math.random() * .3})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 2.5, 0, 7); g.fill(); } }), 1.4, 4, 4);
 const mossTex = canvasTex(mossColor, { rx: 4, ry: 4 });
-const gravelColor = cvs(512, 512, (g, w, h) => {
-  g.fillStyle = "#9e9787"; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 6000; i++) { const v = 96 + Math.random() * 84 | 0; g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .8 + Math.random() * 2.2, 0, 7); g.fill(); }
-});
-const gravelTex = canvasTex(gravelColor, { rx: 4, ry: 4 });
 const gravelRaked = canvasTex(cvs(512, 512, (g, w, h) => {
   g.fillStyle = "#a8a18f"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 7000; i++) { const v = 100 + Math.random() * 84 | 0; g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .8 + Math.random() * 1.8, 0, 7); g.fill(); }
@@ -403,6 +398,123 @@ const stoneColor = cvs(512, 512, (g, w, h) => {
 });
 const stoneN = normalMap(cvs(256, 256, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${.12 + Math.random() * .3})`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .6 + Math.random() * 2.2, 0, 7); g.fill(); } }), 1.5);
 const stoneTex = canvasTex(stoneColor);
+
+/* weathered granite for the garden flagstones: mottling, mineral grain, mica, hairline cracks and lichen */
+const stepStoneColor = cvs(512, 512, (g, w, h) => {
+  const base = g.createLinearGradient(0, 0, w, h);
+  base.addColorStop(0, "#aaa295"); base.addColorStop(.48, "#918a7d"); base.addColorStop(1, "#a29a8c");
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 46; i++) {
+    const x = Math.random() * w, y = Math.random() * h, rx = 18 + Math.random() * 150, ry = 10 + Math.random() * 90;
+    g.fillStyle = Math.random() < .55
+      ? `rgba(62,58,50,${.035 + Math.random() * .08})`
+      : `rgba(225,218,202,${.035 + Math.random() * .07})`;
+    g.beginPath(); g.ellipse(x, y, rx, ry, Math.random() * 3, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 11000; i++) {
+    const v = Math.random() < .46 ? 34 + Math.random() * 58 : 158 + Math.random() * 86;
+    const warm = Math.random() < .35 ? 8 : 0;
+    g.fillStyle = `rgba(${v | 0},${(v - warm) | 0},${(v - warm * 2) | 0},${.22 + Math.random() * .5})`;
+    g.fillRect(Math.random() * w, Math.random() * h, .7 + Math.random() * 2.2, .7 + Math.random() * 1.8);
+  }
+  for (let i = 0; i < 190; i++) {
+    g.fillStyle = `rgba(245,238,222,${.12 + Math.random() * .44})`;
+    g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2.5, 1 + Math.random() * 1.2);
+  }
+  for (let i = 0; i < 14; i++) {
+    let x = Math.random() * w, y = Math.random() * h;
+    g.strokeStyle = `rgba(48,43,37,${.12 + Math.random() * .16})`; g.lineWidth = .6 + Math.random() * .8;
+    g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 4; k++) { x += (Math.random() - .32) * 40; y += (Math.random() - .5) * 34; g.lineTo(x, y); }
+    g.stroke();
+    if (i < 7) { g.strokeStyle = "rgba(48,43,37,.09)"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 18 + Math.random() * 26, y + 10 + Math.random() * 22); g.stroke(); }
+  }
+  for (let i = 0; i < 22; i++) {
+    const x = Math.random() * w, y = Math.random() * h, rad = 3 + Math.random() * 13;
+    g.fillStyle = `rgba(${84 + Math.random() * 24 | 0},${100 + Math.random() * 26 | 0},${64 + Math.random() * 20 | 0},${.06 + Math.random() * .12})`;
+    g.beginPath(); g.ellipse(x, y, rad, rad * .55, Math.random() * 3, 0, 7); g.fill();
+  }
+});
+const stepStoneH = cvs(256, 256, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6800; i++) {
+    const v = Math.random() < .5 ? 255 : 0;
+    g.fillStyle = `rgba(${v},${v},${v},${.08 + Math.random() * .22})`;
+    g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .5 + Math.random() * 2.1, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 9; i++) {
+    let x = Math.random() * w, y = Math.random() * h;
+    g.strokeStyle = "rgba(20,20,20,.35)"; g.lineWidth = 1 + Math.random();
+    g.beginPath(); g.moveTo(x, y);
+    for (let k = 0; k < 4; k++) { x += (Math.random() - .4) * 26; y += (Math.random() - .5) * 22; g.lineTo(x, y); }
+    g.stroke();
+  }
+  for (let i = 0; i < 12; i++) {
+    g.fillStyle = "rgba(255,255,255,.18)";
+    g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 5 + Math.random() * 18, 3 + Math.random() * 9, Math.random() * 3, 0, 7); g.fill();
+  }
+});
+const stepStoneN = normalMap(stepStoneH, 1.7, 2.0, 2.0);
+const stepStoneR = roughMap(cvs(256, 256, (g, w, h) => {
+  g.fillStyle = "#d2d2d2"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6200; i++) {
+    const v = 145 + Math.random() * 95 | 0;
+    g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+  for (let i = 0; i < 22; i++) {
+    g.fillStyle = "rgba(245,245,245,.5)";
+    g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 4 + Math.random() * 15, 3 + Math.random() * 8, Math.random() * 3, 0, 7); g.fill();
+  }
+}), 2.0, 2.0);
+const stepStoneTex = canvasTex(stepStoneColor, { rx: 2.0, ry: 2.0 });
+const stepStoneMats = [0xe8dfd0, 0xd4cabb, 0xded3c2].map((color) => new T.MeshStandardMaterial({
+  map: stepStoneTex, color, normalMap: stepStoneN, normalScale: new T.Vector2(1.05, 1.05),
+  roughnessMap: stepStoneR, roughness: .96, envMapIntensity: .28
+}));
+
+/* decomposed-granite path bed: fine warm grit with a soft alpha edge so it blends into the lawn */
+const pathColor = cvs(512, 512, (g, w, h) => {
+  g.fillStyle = "#7f7059"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 34; i++) {
+    g.fillStyle = Math.random() < .5 ? `rgba(56,51,42,${.04 + Math.random() * .07})` : `rgba(224,214,194,${.035 + Math.random() * .06})`;
+    g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 24 + Math.random() * 120, 14 + Math.random() * 70, Math.random() * 3, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 15000; i++) {
+    const v = 78 + Math.random() * 126 | 0;
+    g.fillStyle = `rgba(${v},${v - 3},${v - 12},${.22 + Math.random() * .55})`;
+    g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, .55 + Math.random() * 1.8, .45 + Math.random() * 1.3, Math.random() * 3, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 900; i++) {
+    const v = 110 + Math.random() * 100 | 0;
+    g.fillStyle = `rgba(${v},${v - 4},${v - 14},${.35 + Math.random() * .4})`;
+    g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 1.4 + Math.random() * 2.2, 0, 7); g.fill();
+  }
+  const fade = g.createLinearGradient(0, 0, w, 0);
+  fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(.11, "rgba(0,0,0,1)");
+  fade.addColorStop(.89, "rgba(0,0,0,1)"); fade.addColorStop(1, "rgba(0,0,0,0)");
+  g.globalCompositeOperation = "destination-in"; g.fillStyle = fade; g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = "source-over";
+});
+const pathN = normalMap(cvs(256, 256, (g, w, h) => {
+  g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 7000; i++) {
+    const v = Math.random() < .5 ? 255 : 0;
+    g.fillStyle = `rgba(${v},${v},${v},${.08 + Math.random() * .24})`;
+    g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .5 + Math.random() * 2, 0, 7); g.fill();
+  }
+}), .8);
+const pathR = roughMap(cvs(256, 256, (g, w, h) => {
+  g.fillStyle = "#e8e8e8"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 7000; i++) {
+    const v = 195 + Math.random() * 50 | 0;
+    g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+}));
+const pathTex = canvasTex(pathColor, { rx: 1, ry: 1 });
+const pathMat = new T.MeshStandardMaterial({
+  map: pathTex, normalMap: pathN, normalScale: new T.Vector2(.75, .75), roughnessMap: pathR,
+  roughness: 1, transparent: true, alphaTest: .02, depthWrite: false, envMapIntensity: .13, color: 0xd0c1aa
+});
 const thatchColor = cvs(512, 512, (g, w, h) => {
   g.fillStyle = "#6e614d"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 7200; i++) {
@@ -509,7 +621,6 @@ const M = {
   scroll: new T.MeshStandardMaterial({ map: scrollTex, roughness: .92, envMapIntensity: .15 }),
   grass: new T.MeshStandardMaterial({ map: grassTex, color: 0xb0ad95, roughness: 1, envMapIntensity: .2 }),
   moss: new T.MeshStandardMaterial({ map: mossTex, normalMap: mossN, normalScale: new T.Vector2(.25, .25), alphaMap: canvasTex(cvs(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2); gr.addColorStop(0, "#fff"); gr.addColorStop(.62, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), { srgb: false }), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .22 }),
-  gravel: new T.MeshStandardMaterial({ map: gravelTex, color: 0xb5ab99, roughness: 1, envMapIntensity: .24 }),
   raked: new T.MeshStandardMaterial({ map: gravelRaked, color: 0x9a958a, roughness: 1, envMapIntensity: .24 }),
   thatch: new T.MeshStandardMaterial({ map: thatchTex, color: 0xb8aa90, roughness: .98, envMapIntensity: .16 }),
   tile: new T.MeshStandardMaterial({ map: tileTex, normalMap: tileN, normalScale: new T.Vector2(.5, .5), roughnessMap: tileR, roughness: 1, envMapIntensity: .9 }),
@@ -651,7 +762,7 @@ M.wood.color.setHex(0xd6c0a4);
 M.plank.color.setHex(0xe4d2bd);
 M.grass.color.setHex(0xd2d8c0);
 M.thatch.color.setHex(0xd2b486);
-[[M.fusuma, .25], [M.scroll, .25], [M.paper, .3], [M.paperShade, .3], [M.table, .35], [M.lacquer, .3], [M.bamboo, .4], [M.ash, .45], [M.grass, .35], [M.gravel, .4], [M.raked, .25], [M.thatch, .5]].forEach(([mat, strength]) => mat.normalScale.set(strength, strength));
+[[M.fusuma, .25], [M.scroll, .25], [M.paper, .3], [M.paperShade, .3], [M.table, .35], [M.lacquer, .3], [M.bamboo, .4], [M.ash, .45], [M.grass, .35], [M.raked, .25], [M.thatch, .5]].forEach(([mat, strength]) => mat.normalScale.set(strength, strength));
 /* ---------- end photographic PBR textures ---------- */
 
 
@@ -713,20 +824,47 @@ mossPatch.rotation.x = -Math.PI / 2; mossPatch.position.set(2.7, .008, 6.9); mos
 const mossPatch2 = new T.Mesh(new T.CircleGeometry(1.25, 22), M.moss);
 mossPatch2.rotation.x = -Math.PI / 2; mossPatch2.position.set(9.1, .007, 5.2); mossPatch2.receiveShadow = true; scene.add(mossPatch2);
 
-/* gravel approach path under the stepping stones, made of overlapping patches so it has no hard edges;
-   each disc is staggered .8 mm in Y so the opaque overlaps never share a depth plane, and the top .0078 stays under the .009 moss seams */
-[[-5.9, 4.7, .42], [-5.6, 5.6, .48], [-5.2, 6.5, .5], [-4.6, 7.4, .52], [-3.8, 8.2, .5], [-2.9, 8.8, .46], [-2.0, 9.2, .4]].forEach(([x, z, r], i) => {
-  const c = new T.Mesh(new T.CircleGeometry(r, 18), M.doma);
-  c.rotation.x = -Math.PI / 2; c.position.set(x, .003 + i * .0008, z); c.receiveShadow = true; scene.add(c);
-});
+/* continuous decomposed-granite approach: one soft-edged ribbon instead of overlapping discs */
+const pathLine = [[-6.0, 4.2], [-5.7, 5.05], [-5.2, 6.0], [-4.5, 6.95], [-3.6, 7.8], [-2.6, 8.5], [-1.6, 9.1]];
+const pathCurve = new T.CatmullRomCurve3(pathLine.map(([x, z]) => new T.Vector3(x, 0, z)), false, "centripetal");
+const pathSegments = 36, pathPos = [], pathUv = [], pathIdx = [];
+for (let i = 0; i <= pathSegments; i++) {
+  const t = i / pathSegments, p = pathCurve.getPoint(t), tan = pathCurve.getTangent(t).normalize();
+  const side = new T.Vector3(-tan.z, 0, tan.x).normalize();
+  const half = .30 + .045 * Math.sin(t * 8.2 + .4) + .022 * Math.sin(t * 17.5 + 1.7);
+  for (let k = 0; k < 2; k++) {
+    const sgn = k ? 1 : -1, edge = half * (1 + .07 * Math.sin(t * 31 + sgn * 2));
+    pathPos.push(p.x + side.x * edge * sgn, .0032, p.z + side.z * edge * sgn);
+    pathUv.push(k, t * 9);
+  }
+  if (i < pathSegments) { const a = i * 2; pathIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+}
+const pathGeo = new T.BufferGeometry();
+pathGeo.setAttribute("position", new T.Float32BufferAttribute(pathPos, 3));
+pathGeo.setAttribute("uv", new T.Float32BufferAttribute(pathUv, 2));
+pathGeo.setIndex(pathIdx); pathGeo.computeVertexNormals();
+const pathMesh = new T.Mesh(pathGeo, pathMat);
+pathMesh.receiveShadow = true; scene.add(pathMesh);
 
-/* stepping-stone path from the garden to the entry */
+/* irregular flagstones, sunk into the grit: no cast or contact shadow discs */
+function flagstoneGeometry(r, seed) {
+  const geo = new T.CylinderGeometry(r, r * 1.03, .055, 9, 1);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), rr = Math.hypot(x, z);
+    if (rr < .0001) continue;
+    const a = Math.atan2(z, x);
+    const f = 1 + .105 * Math.sin(a * 3 + seed) + .045 * Math.sin(a * 5 + seed * 2.3);
+    p.setX(i, x * f); p.setZ(i, z * f);
+  }
+  geo.computeVertexNormals(); return geo;
+}
 [[-6.0, 4.3], [-5.7, 5.2], [-5.2, 6.1], [-4.5, 7.0], [-3.6, 7.8], [-2.6, 8.5], [-1.6, 9.1]].forEach(([x, z], i) => {
-  const r = .29 + (i % 3) * .025;
-  const s = new T.Mesh(new T.DodecahedronGeometry(r, 0), M.stone);
-  s.position.set(x, .022, z); s.scale.set(1.08, .22, .92); s.rotation.set(0, i * 1.7, 0);
-  s.receiveShadow = true; s.castShadow = true; scene.add(s);
-
+  const r = .285 + (i % 3) * .022;
+  const stone = new T.Mesh(flagstoneGeometry(r, i * 1.7 + .4), stepStoneMats[i % 3]);
+  stone.position.set(x, .013, z); stone.scale.set(1.16, 1, .9);
+  stone.rotation.y = i * 1.43 + .2; stone.receiveShadow = true; stone.castShadow = false;
+  scene.add(stone);
 });
 
 /* raised tatami floors */
@@ -1145,7 +1283,7 @@ function bush(x, z, s) {
 }
 [[-7.6, 4.7, .48], [-2.15, 4.62, .4], [0.45, 4.68, .46], [4.25, 4.72, .5], [7.7, 4.68, .42]].forEach(([x, z, s]) => bush(x, z, s));
 /* moss seams and a red maple in the garden */
-[[-6.5, 5.1, .5], [-4.8, 6.9, .58], [-3.1, 8.3, .48], [2.2, 5.0, .62], [9.4, 9.9, .55]].forEach(([x, z, r]) => {
+[[2.2, 5.0, .62], [9.4, 9.9, .55]].forEach(([x, z, r]) => {
   const m = new T.Mesh(new T.CircleGeometry(r, 20), M.moss); m.rotation.x = -Math.PI / 2; m.position.set(x, .009, z); m.receiveShadow = true; scene.add(m);
 });
 tree(-7.4, 5.6, .7, true); tree(9.9, 5.4, .75, true);
