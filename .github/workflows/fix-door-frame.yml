@@ -1,0 +1,41 @@
+name: Fix glazed door-frame flicker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Separate the overlapping glazed-door jambs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("tour.html")
+          source = path.read_text()
+          old = "[-.98, .98].forEach(dx => box(.05, shojiH, .05, M.woodDark, x + dx, FL + shojiH / 2, 4.41, { cast: false }));"
+          new = "[-.98, .98].forEach(dx => box(.04, shojiH, .04, M.woodDark, x + dx, FL + shojiH / 2, 4.41, { cast: false }));"
+
+          if source.count(old) != 1:
+              raise SystemExit(f"expected one glazed-door jamb line, found {source.count(old)}")
+
+          path.write_text(source.replace(old, new))
+          PY
+
+      - name: Commit the fix and remove this one-shot workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/fix-door-frame.yml
+          git add tour.html
+          git commit -m "Fix glazed door-frame flicker" -m "Reduce each glazed-door jamb to 4 cm so adjacent frames meet instead of overlapping by 1 cm with coplanar front and back faces." -m "🤖 Generated with Codebuff
+          Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push
