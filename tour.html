@@ -1687,7 +1687,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (now - lastDraw < 1000 / 72) return;
   lastDraw = now;
-  const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+  const dt = Math.max(0, Math.min(.25, (now - last) / 1000)); last = now;
   if (playing) {
     time += dt * PLAY_SPEED;
     if (time >= TOTAL) { time = TOTAL; setPlaying(false); }
