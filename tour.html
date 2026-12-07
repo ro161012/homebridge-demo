@@ -607,8 +607,33 @@ const clonePhoto = (source, reference, repeat) => {
   return t;
 };
 
+M.plaster.color.setHex(0xfff2df);
+M.tatami.color.setHex(0xf6efd8);
+const PHOTO_LIFT = {
+  tatami: 1.55, wood: 1.45, plank: 1.45, plaster: 1.5, stone: 1.3,
+  bamboo: 1.15, table: 1.1, lacquer: 1.1, ash: 1.1, fabric: 1.05
+};
+const processPhoto = (tex, key) => {
+  const amount = PHOTO_LIFT[key];
+  if (!amount || !tex || !tex.image) return tex;
+  const img = tex.image;
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth || img.width;
+  c.height = img.naturalHeight || img.height;
+  const g = c.getContext('2d');
+  g.filter = `brightness(${amount})`;
+  g.drawImage(img, 0, 0);
+  const out = new T.CanvasTexture(c);
+  out.encoding = T.sRGBEncoding;
+  out.wrapS = out.wrapT = T.RepeatWrapping;
+  out.anisotropy = MAX_ANISO;
+  out.needsUpdate = true;
+  return out;
+};
+
 photoSets.forEach((set) => {
   const base = `assets/textures/${set.key}/`;
+  const lifted = processPhoto(diffuse, set.key);
   Promise.all([
     loadPhoto(base + 'diffuse.jpg', true),
     loadPhoto(base + 'normal.jpg', false),
@@ -617,7 +642,7 @@ photoSets.forEach((set) => {
     if (!diffuse) return;
     set.mats.forEach((mat) => {
       const rep = set.repeat || (mat.map && mat.map.repeat) || (mat.normalMap && mat.normalMap.repeat) || null;
-      mat.map = clonePhoto(diffuse, mat.map, rep);
+      mat.map = clonePhoto(lifted, mat.map, rep);
       if (normal) mat.normalMap = clonePhoto(normal, mat.normalMap, rep);
       if (rough && mat !== M.counter) mat.roughnessMap = clonePhoto(rough, mat.roughnessMap, rep);
       mat.needsUpdate = true;
