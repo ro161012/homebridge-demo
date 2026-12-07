@@ -1,0 +1,38 @@
+name: Fix texture lift scope
+on:
+  push:
+    paths:
+      - .github/workflows/texture-lift-fix.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move lift inside texture callback
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tour.html')
+          s = p.read_text()
+          bad = "  const base = `assets/textures/${set.key}/`;\n  const lifted = processPhoto(diffuse, set.key);"
+          good = "  const base = `assets/textures/${set.key}/`;"
+          if s.count(bad) != 1:
+              raise SystemExit(f'expected one misplaced lift, found {s.count(bad)}')
+          s = s.replace(bad, good, 1)
+          anchor = "    if (!diffuse) return;\n    set.mats.forEach((mat) => {"
+          if s.count(anchor) != 1:
+              raise SystemExit(f'expected one resolved-texture guard, found {s.count(anchor)}')
+          s = s.replace(anchor, "    if (!diffuse) return;\n    const lifted = processPhoto(diffuse, set.key);\n    set.mats.forEach((mat) => {", 1)
+          p.write_text(s)
+          PY
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tour.html
+          git rm .github/workflows/texture-lift-fix.yml
+          git commit -m "Fix texture lift scope" -m "Move the processed-map call into the resolved-texture callback so the page no longer throws before the 3D scene builds." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
