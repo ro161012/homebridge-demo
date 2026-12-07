@@ -1,0 +1,67 @@
+name: Smooth walkthrough camera
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  smooth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Damp the camera position and look target
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("tour.html")
+          source = path.read_text()
+          look_line = "const smoothLook = new T.Vector3();"
+          old_frame = "\n".join([
+              "  const st = sample(time);",
+              "  if (instant) { smoothLook.copy(st.look); instant = false; }",
+              "  else smoothLook.lerp(st.look, 1 - Math.exp(-dt * 7));",
+              "",
+              "  camera.position.copy(st.pos);",
+              "  camera.lookAt(smoothLook);"
+          ])
+          new_frame = "\n".join([
+              "  const st = sample(time);",
+              "  if (instant) {",
+              "    smoothLook.copy(st.look);",
+              "    smoothPos.copy(st.pos);",
+              "    instant = false;",
+              "  } else {",
+              "    smoothLook.lerp(st.look, 1 - Math.exp(-dt * 5.5));",
+              "    smoothPos.lerp(st.pos, 1 - Math.exp(-dt * 12));",
+              "  }",
+              "",
+              "  camera.position.copy(smoothPos);",
+              "  camera.lookAt(smoothLook);"
+          ])
+
+          if source.count(look_line) != 1 or source.count(old_frame) != 1:
+              raise SystemExit(
+                  f"expected one camera block, found {source.count(look_line)} "
+                  f"look declarations and {source.count(old_frame)} frame blocks"
+              )
+
+          source = source.replace(look_line, look_line + "\nconst smoothPos = new T.Vector3();")
+          source = source.replace(old_frame, new_frame)
+          path.write_text(source)
+          PY
+
+      - name: Commit and remove this one-shot workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/smooth-camera.yml
+          git add tour.html
+          git commit -m "Smooth the walkthrough camera" -m "Damp the camera position and look target so the accelerated tour eases between stops instead of snapping." -m "🤖 Generated with Codebuff
+          Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push
