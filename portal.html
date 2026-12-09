@@ -1,1 +1,374 @@
-<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>HomeBridge Demo</title><style>html,body{margin:0;min-height:100%;background:#f6f1e7;color:#1b2633;font:16px/1.55 'Noto Sans',system-ui,sans-serif}main{max-width:42rem;margin:12vh auto;padding:24px}h1{font:900 32px/1.1 'Zen Kaku Gothic New','Noto Sans',sans-serif;margin:0 0 12px}a{color:#1f3a5f}</style></head><body><main id='fallback'><h1>HomeBridge Demo</h1><p>Loading the portal.</p><p><a href='/index.html#browse'>Open the main site</a></p></main><noscript><p>JavaScript is needed to open this portal. <a href='/index.html#browse'>Open the main site</a>.</p></noscript><script src='/portal-data-1.js'></script><script src='/portal-data-2.js'></script><script src='/portal-data-3.js'></script><script src='/portal-data-4.js'></script><script>(async()=>{try{const b=atob([P1,P2,P3,P4].join(''));const bytes=Uint8Array.from(b,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const html=await new Response(stream).text();document.open();document.write(html);document.close();}catch(err){document.getElementById('fallback').innerHTML='<h1>HomeBridge Demo</h1><p>The portal could not be opened in this browser.</p><p><a href=/index.html#browse>Open the main site</a></p>';console.error(err)}})();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBridge — Rural homes, clear totals</title>
+<meta name="description" content="Explore vacant rural homes in Japan with transparent all-in costs, a 3D walkthrough and one bilingual coordinator.">
+<script>try{const t=localStorage.getItem("hb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+<script src="portal.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#how" aria-label="HomeBridge home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14v11h16V14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 25c1-4 9-4 10 0" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>HomeBridge</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span><span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#how" data-view="how">How it works</a>
+      <a href="#browse" data-view="browse">Browse homes</a>
+      <a href="#list" data-view="list">List a home</a>
+      <a class="nav-tour" href="tour.html">3D tour <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="saved-btn" id="savedBtn" type="button" aria-haspopup="dialog" aria-controls="shortlistModal">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Saved</span><b id="savedCount">0</b>
+      </button>
+    </div>
+  </div>
+  <div class="demo-bar" id="demoBar">
+    <span><b>Demo site.</b> Listings, prices and accounts are sample data. Nothing is sent to a server.</span>
+    <button id="demoDismiss" type="button" aria-label="Dismiss demo notice">×</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="view-how" data-section="how">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Rural Japan <span></span> Move-in ready</p>
+          <h1>Empty houses.<br><em>New beginnings.</em></h1>
+          <p class="lede">HomeBridge connects foreign buyers with vacant rural homes in Japan. See the full cost before you commit, with one bilingual coordinator and licensed local professionals at every step.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#browse" data-focus="matcher">Find my home <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost-light" href="tour.html">Step inside a 3D tour <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-stats" aria-label="Market facts">
+            <div><b>9.0M</b><span>vacant homes in Japan</span></div>
+            <div><b>13.8%</b><span>of all housing, 2023</span></div>
+            <div><b>¥400k</b><span>search to purchase with us</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <a class="hero-photo" href="tour.html" aria-label="Open the 3D tour of the Kamiyama farmhouse">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Gassho-zukuri_farmhouse-01.jpg/1280px-Gassho-zukuri_farmhouse-01.jpg" width="1280" height="960" alt="Thatched farmhouse in a green valley" fetchpriority="high">
+            <span class="hero-photo-caption"><span>Featured home · Kamiyama, Tokushima</span><b>Walk through the kominka <i aria-hidden="true">→</i></b></span>
+          </a>
+          <div class="hero-sticker" aria-hidden="true"><b>6</b><span>homes to<br>explore</span></div>
+        </div>
+      </div>
+      <div class="wrap hero-paths">
+        <a class="path-card" href="#browse" data-focus="matcher"><span>01</span><div><b>Find a home that fits</b><small>Three quick choices</small></div><i aria-hidden="true">→</i></a>
+        <a class="path-card" href="#browse" data-focus="grid"><span>02</span><div><b>Save and compare</b><small>See every cost side by side</small></div><i aria-hidden="true">→</i></a>
+        <a class="path-card" href="tour.html"><span>03</span><div><b>Step inside</b><small>Play the 3D walkthrough</small></div><i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+
+    <div class="band how-band">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">The process</p>
+            <h2>One clear path, from first call to front door.</h2>
+          </div>
+          <p class="section-note">Choose your side, then click a step to see what happens, who does it and what it costs.</p>
+        </div>
+        <div class="side-toggle" role="group" aria-label="Choose your view">
+          <button type="button" data-side="buyer" aria-pressed="true">I'm a buyer</button>
+          <button type="button" data-side="owner" aria-pressed="false">I own a home</button>
+        </div>
+        <div class="route" id="route" role="tablist" aria-label="Steps"></div>
+        <div class="detail" id="stepDetail" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="band proof-band">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">Why HomeBridge</p>
+            <h2>Less guesswork. More home.</h2>
+          </div>
+        </div>
+        <div class="pros">
+          <div><span class="pros-num">01</span><h3>Full cost upfront</h3><p class="muted">Every home comes with a fixed renovation quote, so you know the total before you sign.</p></div>
+          <div><span class="pros-num">02</span><h3>One bilingual coordinator</h3><p class="muted">One person manages the agents, scriveners and tax professionals, and explains each document in English.</p></div>
+          <div><span class="pros-num">03</span><h3>Move-in ready</h3><p class="muted">An architect inspects every home, and you move into a finished home about three months after closing.</p></div>
+        </div>
+        <div class="try-strip">
+          <div><p class="eyebrow light">Try the demo</p><h3>Take a short route through HomeBridge.</h3></div>
+          <div class="try-links">
+            <a href="#browse" data-focus="matcher">Find your match <span>→</span></a>
+            <a href="#browse" data-focus="grid">Save two homes <span>→</span></a>
+            <a href="tour.html">Walk through Kamiyama <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BROWSE ================= -->
+  <section id="view-browse" data-section="browse" hidden>
+    <div class="browse-hero">
+      <div class="wrap">
+        <div class="browse-head">
+          <div>
+            <p class="eyebrow dark">The catalogue</p>
+            <h1>Browse vacant homes</h1>
+            <p class="lede dark-text">Every total includes the purchase price, the fixed renovation quote and HomeBridge's fees. No surprises at the contract table.</p>
+          </div>
+          <div class="browse-stats">
+            <div><b>6</b><span>homes in the sample</span></div>
+            <div><b>¥4.7M</b><span>lowest all-in total</span></div>
+            <div><b>2 mo</b><span>fastest move-in</span></div>
+          </div>
+        </div>
+        <p class="fine-print">Sample listings for demonstration. Photographs are illustrative, not the actual homes.</p>
+      </div>
+    </div>
+
+    <div class="band matcher-band" id="matcher">
+      <div class="wrap">
+        <div class="matcher">
+          <div class="matcher-copy">
+            <p class="eyebrow light">30-second match</p>
+            <h2>What would make it feel like home?</h2>
+            <p class="matcher-lede">Pick a few priorities. We will point you to the best fit in this sample, then show you the full cost.</p>
+            <div class="match-question">
+              <span class="match-label">Budget</span>
+              <div class="chip-row" role="group" aria-label="Budget">
+                <button type="button" data-match-budget="5000000" aria-pressed="false">Under ¥5M</button>
+                <button type="button" data-match-budget="6000000" aria-pressed="false">Under ¥6M</button>
+                <button type="button" data-match-budget="0" aria-pressed="false">Any budget</button>
+              </div>
+            </div>
+            <div class="match-question">
+              <span class="match-label">Space</span>
+              <div class="chip-row" role="group" aria-label="Space">
+                <button type="button" data-match-rooms="0" aria-pressed="false">Any size</button>
+                <button type="button" data-match-rooms="4" aria-pressed="false">4+ rooms</button>
+                <button type="button" data-match-rooms="5" aria-pressed="false">5+ rooms</button>
+              </div>
+            </div>
+            <div class="match-question">
+              <span class="match-label">Most important</span>
+              <div class="chip-row" role="group" aria-label="Priority">
+                <button type="button" data-match-priority="total" aria-pressed="false">Lowest total</button>
+                <button type="button" data-match-priority="move" aria-pressed="false">Fast move-in</button>
+                <button type="button" data-match-priority="tour" aria-pressed="false">3D tour</button>
+              </div>
+            </div>
+            <div class="matcher-actions">
+              <button class="btn btn-ghost-light btn-small" id="surpriseBtn" type="button">Surprise me <span aria-hidden="true">✦</span></button>
+              <button class="text-btn light" id="matchReset" type="button">Reset choices</button>
+            </div>
+          </div>
+          <div class="match-result" id="matchResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band browse-band">
+      <div class="wrap">
+        <div class="filter-panel">
+          <div class="filter-search">
+            <label for="searchQuery">Search</label>
+            <div class="search-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="searchQuery" type="search" placeholder="Town, prefecture or home name" autocomplete="off">
+            </div>
+          </div>
+          <div class="filter-grid">
+            <div class="field"><label for="fPref">Prefecture</label><select id="fPref"><option value="">All prefectures</option></select></div>
+            <div class="field budget-field">
+              <label for="fBudget">Max all-in budget <output id="budgetOut" class="price"></output></label>
+              <input id="fBudget" type="range" min="4500000" max="7000000" step="100000" value="7000000">
+              <div class="budget-presets" aria-label="Budget presets">
+                <button type="button" data-budget="5000000">Under ¥5M</button>
+                <button type="button" data-budget="6000000">Under ¥6M</button>
+                <button type="button" data-budget="7000000">Any</button>
+              </div>
+            </div>
+            <div class="field"><label for="fRooms">Rooms</label><select id="fRooms"><option value="0">Any</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></div>
+            <div class="field"><label for="fSort">Sort by</label><select id="fSort"><option value="total">Total cost: low to high</option><option value="size">Size: large to small</option><option value="move">Fastest move-in</option><option value="year">Newest build</option></select></div>
+          </div>
+          <div class="filter-foot">
+            <label class="check-pill"><input id="tourOnly" type="checkbox"> <span>Only homes with a 3D tour</span></label>
+            <button class="text-btn" id="clearFilters" type="button">Clear all</button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div class="results-summary"><p id="resultCount" class="result-count" aria-live="polite"></p><span class="results-hint">Tap a heart to save and compare.</span></div>
+          <div class="results-actions">
+            <button class="btn btn-red btn-small" id="compareBtn" type="button" hidden>Compare <span id="compareCount">0</span></button>
+            <div class="view-switch" role="group" aria-label="Card layout">
+              <button type="button" data-view-mode="grid" aria-pressed="true" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="9.5" y="1" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="1" y="9.5" width="5.5" height="5.5" rx="1" fill="currentColor"/><rect x="9.5" y="9.5" width="5.5" height="5.5" rx="1" fill="currentColor"/></svg></button>
+              <button type="button" data-view-mode="list" aria-pressed="false" aria-label="List view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="2.5" rx="1" fill="currentColor"/><rect x="1" y="7" width="14" height="2.5" rx="1" fill="currentColor"/><rect x="1" y="12" width="14" height="2.5" rx="1" fill="currentColor"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="listing-grid" id="grid"></div>
+
+        <details class="credits">
+          <summary>Photo credits and licences</summary>
+          <ul>
+            <li><b>Hero and Kamiyama</b> — Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Gassho-zukuri_farmhouse-01.jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Shimanto</b> — wilford peloquin, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:71-1221a_Kyoto_Hamasaka,_Japan_1971_(51371250636).jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Kozagawa</b> — phosphor, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Old_Main_House_of_the_Ando_Family_in_Jidayubori_Park" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Iiyama</b> — Babarracus, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chiiori_House_Winter.jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Hokuto</b> — lumoplank, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiyoshida_-_Fujiyoshida6763.jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Minamikyushu</b> — Daderot, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Shinden_Rest_House_in_tea_fields_-_Korakuen_(Okayama)_-_DSC01549.JPG" target="_blank" rel="noopener">source</a>.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIST YOUR HOME ================= -->
+  <section id="view-list" data-section="list" hidden>
+    <div class="browse-hero list-hero">
+      <div class="wrap">
+        <p class="eyebrow dark">For owners</p>
+        <h1>List your vacant home. Free.</h1>
+        <p class="lede dark-text">Tell us about the home. A HomeBridge coordinator and a licensed local agent verify it before it goes live to buyers around the world.</p>
+      </div>
+    </div>
+    <div class="band list-band">
+      <div class="wrap list-layout">
+        <aside class="list-aside">
+          <p class="eyebrow dark">Why list with us</p>
+          <h2>A new family, not another empty year.</h2>
+          <ul class="check-list">
+            <li>Free listing and translation</li>
+            <li>Local ownership check included</li>
+            <li>Buyers see the full renovation cost</li>
+            <li>One coordinator explains every step in Japanese</li>
+          </ul>
+          <div class="aside-note"><b>Demo only</b><span>Your form stays in this browser. No data is sent.</span></div>
+        </aside>
+
+        <div class="form-shell">
+          <div class="form-top">
+            <div><span class="form-kicker">Home details</span><h2 id="formTitle">Start with the location</h2></div>
+            <span class="form-count" id="formCount">1 / 4</span>
+          </div>
+          <div class="form-progress" aria-hidden="true"><span id="formProgressBar"></span></div>
+          <ol class="form-steps" id="formSteps">
+            <li class="is-on">Location</li><li>The home</li><li>Photos</li><li>Review</li>
+          </ol>
+
+          <div id="formSuccess" aria-live="polite" hidden></div>
+          <form id="ownerForm" novalidate>
+            <fieldset class="form-page" data-page="0">
+              <legend class="sr-only">Location</legend>
+              <div class="form-grid">
+                <div class="field"><label for="oName">Your name</label><input id="oName" autocomplete="name" placeholder="Tanaka Hiroshi"></div>
+                <div class="field"><label for="oPref">Prefecture</label><select id="oPref"></select></div>
+              </div>
+              <div class="field"><label for="oTown">Town or village</label><input id="oTown" placeholder="Kamiyama"></div>
+              <div class="field"><label for="oRel">Your relationship to the home</label><select id="oRel"><option>I own it</option><option>I inherited it</option><option>I'm helping a family member</option></select></div>
+            </fieldset>
+
+            <fieldset class="form-page" data-page="1" hidden>
+              <legend class="sr-only">The home</legend>
+              <div class="field"><label for="oTitle">Listing title</label><input id="oTitle" placeholder="Hillside farmhouse with garden"></div>
+              <div class="form-grid three">
+                <div class="field"><label for="oPrice">Asking price (yen)</label><input id="oPrice" type="number" inputmode="numeric" min="0" step="100000" placeholder="1500000"></div>
+                <div class="field"><label for="oYear">Year built</label><input id="oYear" type="number" inputmode="numeric" placeholder="1972"></div>
+                <div class="field"><label for="oSize">Floor area (m²)</label><input id="oSize" type="number" inputmode="numeric" placeholder="110"></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="oRooms">Rooms</label><input id="oRooms" type="number" inputmode="numeric" placeholder="5"></div>
+                <div class="field"><label for="oEmpty">Empty since</label><input id="oEmpty" type="number" inputmode="numeric" placeholder="2019"></div>
+              </div>
+              <span class="field-label">Known condition</span>
+              <div class="checks" id="oCond">
+                <label><input type="checkbox" value="Roof needs repair"><span>Roof needs repair</span></label>
+                <label><input type="checkbox" value="Water and power connected"><span>Water and power connected</span></label>
+                <label><input type="checkbox" value="Tatami needs replacing"><span>Tatami needs replacing</span></label>
+                <label><input type="checkbox" value="Includes farmland"><span>Includes farmland</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-page" data-page="2" hidden>
+              <legend class="sr-only">Photos</legend>
+              <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">
+                <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <b>Drop photos here or click to choose</b>
+                <span class="muted small">Outside, main room, kitchen, bath. Up to 8 images.</span>
+              </div>
+              <input type="file" id="oPhotos" accept="image/*" multiple hidden>
+              <div class="thumbs" id="thumbs"></div>
+              <p class="fine-print">Photos stay in this browser in the demo. Nothing is uploaded.</p>
+            </fieldset>
+
+            <fieldset class="form-page" data-page="3" hidden>
+              <legend class="sr-only">Review</legend>
+              <div id="review"></div>
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert"></p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="formBack">Back</button>
+              <button type="button" class="btn btn-red" id="formNext">Next</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#how"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 5l12 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14v11h16V14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 25c1-4 9-4 10 0" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/></svg><span>HomeBridge</span></a>
+      <p>Brighter futures for Japan's empty homes.</p>
+    </div>
+    <div><h3>Explore</h3><a href="#how">How it works</a><a href="#browse">Browse homes</a><a href="#list">List a home</a><a href="tour.html">3D walkthrough</a></div>
+    <div><h3>Demo tools</h3><button type="button" id="resetDemo">Reset demo data</button><a href="#browse" data-focus="matcher">Try the match finder</a><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Photo sources</a></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>DECA International Business Plan demonstration · 2026</span>
+    <span>HomeBridge never buys or brokers homes. Licensed Japanese professionals handle all regulated work.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="modal" id="detailModal" hidden>
+  <div class="modal-backdrop" data-close-detail></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"></aside>
+</div>
+
+<div class="modal" id="shortlistModal" hidden>
+  <div class="modal-backdrop" data-close-shortlist></div>
+  <section class="shortlist-panel" role="dialog" aria-modal="true" aria-labelledby="shortlistTitle">
+    <button class="modal-close" type="button" data-close-shortlist aria-label="Close shortlist">×</button>
+    <div id="shortlistBody"></div>
+  </section>
+</div>
+</body>
+</html>
