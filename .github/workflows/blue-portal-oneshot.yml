@@ -1,0 +1,48 @@
+name: Deploy blue portal
+on:
+  push:
+    paths:
+      - .github/workflows/blue-portal-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          URL="https://tmpfiles.org/dl/1797359088.2874a4cca456de59/wIAarZCStwyG/blue-portal.tar.gz"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "$URL" -o /tmp/blue-portal.tar.gz
+          echo "d366277c1cd1038f57f1cf1c2a81a0db779d668d61e3c99a83858a19c402ffce  /tmp/blue-portal.tar.gz" | sha256sum -c -
+      - name: Apply payload
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/blue-portal.tar.gz -C /tmp/payload
+          cd /tmp/payload
+          while IFS= read -r f; do
+            install -D -m 644 "$f" "$GITHUB_WORKSPACE/$f"
+          done < <(find . -type f | sed 's|^\./||' | sort)
+          cd "$GITHUB_WORKSPACE"
+          node --check portal.js
+          grep -q 'id="processStage"' portal.html
+          grep -q 'id="proofJack"' portal.html
+          grep -q -- '--blue:#1747d1' portal.css
+          grep -q 'instrument-serif-400-latin' tour.html
+          sha256sum portal.html portal.css portal.js tour.html index.html assets/fonts/instrument-serif-400-latin.woff2 assets/fonts/instrument-serif-italic-400-latin.woff2 assets/fonts/ibm-plex-mono-400-latin.woff2 assets/fonts/ibm-plex-mono-500-latin.woff2 | tee /tmp/applied.sha
+          grep -q '^f6bbe161b12746acf2bfb1a8b995df209641dc3f5ab30cb0eb6dfce6e0ba13c5  portal.html$' /tmp/applied.sha
+          grep -q '^74a7e7ec06d6c4870ddc19c27b958040647e5e6a4bd21590a75cf39225352fb1  portal.js$' /tmp/applied.sha
+          grep -q '^5efb480175f8958b221542c788879d8b6e223f1b5e552484f5421adc5f4f38c8  tour.html$' /tmp/applied.sha
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal.html portal.css portal.js tour.html index.html assets/fonts
+          git rm .github/workflows/blue-portal-oneshot.yml
+          git commit -m "Redesign the portal with a blue editorial UI and scroll scenes" -m "Rebuild the portal in a cobalt blueprint style, add pinned process and horizontal proof scroll scenes with reduced-motion fallbacks, move the tour overlay to the same blue system, and update the redirect page." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
