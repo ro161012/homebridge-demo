@@ -66,6 +66,16 @@ const DATA = {
   }
 };
 
+/* Local WebP copies of the Wikimedia photos; photo credits stay in the page footer. */
+const LOCAL_PHOTOS = {
+  kamiyama: "assets/photos/kamiyama-720.webp",
+  kozagawa: "assets/photos/kozagawa-720.webp",
+  shimanto: "assets/photos/shimanto-720.webp",
+  iiyama: "assets/photos/iiyama-720.webp",
+  hokuto: "assets/photos/hokuto-720.webp",
+  minamikyushu: "assets/photos/minamikyushu-720.webp"
+};
+DATA.listings.forEach(h => { if (LOCAL_PHOTOS[h.id]) h.photo = LOCAL_PHOTOS[h.id]; });
 const F = DATA.fees;
 const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
@@ -715,7 +725,6 @@ function init() {
   persistSaved();
   renderSteps();
   renderMatcher();
-  renderGrid();
   renderSavedCount();
   syncSaveControls();
   showFormPage();

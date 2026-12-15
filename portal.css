@@ -4,6 +4,8 @@
   persimmon markers, marigold tabs and topographic contours.
   Type: Bricolage Grotesque (display) + Instrument Sans (UI and body).
 */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:100%;font-display:swap;src:url("assets/fonts/instrument-sans-latin.woff2") format("woff2")}
 :root{
   color-scheme:light;
   --font-display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
