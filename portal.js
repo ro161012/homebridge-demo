@@ -221,6 +221,13 @@ function renderSteps(animate = false) {
   const routeEl = $("#route");
   if (!routeEl) return;
   routeEl.innerHTML = steps.map((s, index) => `<button type="button" class="step" role="tab" aria-selected="${index === state.step}" aria-controls="stepDetail" tabindex="${index === state.step ? "0" : "-1"}" data-i="${index}"><span class="n">${String(index + 1).padStart(2, "0")}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`).join("");
+  const activeStep = routeEl.querySelector('.step[aria-selected="true"]');
+  if (activeStep && routeEl.scrollWidth > routeEl.clientWidth + 1) {
+    const rail = routeEl.getBoundingClientRect(), tab = activeStep.getBoundingClientRect();
+    const max = routeEl.scrollWidth - routeEl.clientWidth;
+    const left = Math.max(0, Math.min(max, routeEl.scrollLeft + tab.left - rail.left - (routeEl.clientWidth - tab.width) / 2));
+    routeEl.scrollTo({ left, behavior: animate && !REDUCE_MOTION ? "smooth" : "auto" });
+  }
   const s = steps[state.step];
   const sideLabel = state.side === "buyer" ? "Your cost at this step" : "Cost to you";
   const detailEl = $("#stepDetail");
