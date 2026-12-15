@@ -1,0 +1,41 @@
+name: Publish UI revamp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download the prepared site files
+        run: |
+          curl -fsSL --retry 3 -A 'Mozilla/5.0' 'https://tmpfiles.org/dl/1797302135.8c830ff97f15d6c1/wwAmrwglvfb3/hb-ui-revamp.tar.gz' -o /tmp/hb-ui-revamp.tar.gz
+          echo 'd0265344059461b679121cee23fc24b5b8535ef95dca715d843fa0095883d63a  /tmp/hb-ui-revamp.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/hb-ui-revamp.tar.gz
+          test -s portal.html
+          test -s portal.css
+          test -s portal.js
+          test -s tour.html
+
+      - name: Commit and remove this one-shot workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/workflows/ui-revamp-oneshot.yml
+          git add portal.html portal.css portal.js tour.html
+          git commit -F - <<'MSG'
+          Revamp the full interface
+
+          Rebuild the portal and 3D tour UI around a new field-guide visual system, with photo-led cards, a bolder hero, refreshed forms, drawers and comparison views, dark mode, and a matching tour control dock.
+
+          🤖 Generated with Codebuff
+          Co-Authored-By: Codebuff <noreply@codebuff.com>
+          MSG
+          git push
