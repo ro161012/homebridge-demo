@@ -174,7 +174,7 @@ function route() {
   });
   closeNav();
   if (view === "browse") renderGrid();
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 function initRouting() {
   window.addEventListener("hashchange", route);
@@ -198,7 +198,7 @@ function renderSteps() {
   const s = steps[state.step];
   $("#stepDetail").innerHTML = `<div><span class="muted small">Step ${state.step + 1} of ${steps.length}</span><h3>${esc(s.t)}</h3><ul>${s.what.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>
     <div class="detail-side"><span class="muted small">${state.side === "buyer" ? "Your cost at this step" : "Cost to you"}</span><div class="fee price">${esc(s.fee)}</div><p class="muted small" style="margin-bottom:2px">Handled by</p><b class="who">${esc(s.who)}</b>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">${state.step > 0 ? '<button type="button" class="btn btn-ghost btn-small" data-go="-1">Previous</button>' : ""}${state.step < steps.length - 1 ? '<button type="button" class="btn btn-red btn-small" data-go="1">Next step <span aria-hidden="true">→</span></button>' : `<a class="btn btn-red btn-small" href="${state.side === "buyer" ? "#browse" : "#list"}">${state.side === "buyer" ? "Browse homes" : "List your home"} <span aria-hidden="true">→</span></a>`}</div></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">${state.step > 0 ? '<button type="button" class="btn btn-ghost btn-small" data-go="-1">Previous</button>' : ""}${state.step < steps.length - 1 ? '<button type="button" class="btn btn-primary btn-small" data-go="1">Next step <span aria-hidden="true">→</span></button>' : `<a class="btn btn-primary btn-small" href="${state.side === "buyer" ? "#browse" : "#list"}">${state.side === "buyer" ? "Browse homes" : "List your home"} <span aria-hidden="true">→</span></a>`}</div></div>`;
   $$(".side-toggle button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.side === state.side)));
 }
 function initSteps() {
@@ -252,16 +252,16 @@ function listingCard(h) {
     <div class="listing-media">
       <button class="listing-image-btn" type="button" data-open="${esc(h.id)}" aria-label="View details for ${esc(h.title)}">${imageHTML(h)}</button>
       <div class="media-scrim"></div>
-      <span class="loc-chip">${esc(h.pref)}</span>
+      <span class="loc-chip">${esc(h.town)}</span>
       ${saveButton(h)}
-      ${h.tour ? '<span class="tour-flag">3D tour</span>' : ""}
+      ${h.tour ? '<span class="tour-flag"><i aria-hidden="true"></i> 3D tour</span>' : ""}
     </div>
     <div class="listing-body">
-      <span class="listing-kicker">${esc(h.town)}, ${esc(h.pref)}</span>
+      <span class="listing-kicker">${esc(h.pref)} <i aria-hidden="true">/</i> ${h.pending ? "Owner listing" : "True-Cost home"}</span>
       <button class="listing-title-btn" type="button" data-open="${esc(h.id)}">${esc(h.title)}</button>
-      <p class="listing-specs">${esc(h.size)} m² · ${esc(h.rooms)} rooms · built ${esc(h.year)}</p>
-      <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Verification" : h.move === 2 ? "~2 months" : `~${esc(h.move)} months`}</span></div>
-      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">View details <span aria-hidden="true">→</span></button>${h.tour ? '<a class="tour-link" href="tour.html">Play 3D tour <span aria-hidden="true">↗</span></a>' : ""}</div>
+      <p class="listing-specs">${esc(h.size)} m² <span>·</span> ${esc(h.rooms)} rooms <span>·</span> built ${esc(h.year)}</p>
+      <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Pending review" : h.move === 2 ? "~2 months" : `~${esc(h.move)} months`}</span></div>
+      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">View full ${h.pending ? "listing" : "costs"} <span aria-hidden="true">→</span></button>${h.tour ? '<a class="tour-link" href="tour.html"><i aria-hidden="true"></i> Play 3D tour</a>' : ""}</div>
     </div>
   </article>`;
 }
@@ -278,9 +278,10 @@ function renderGrid() {
   const list = sortListings(allListings().filter(matchesFilters));
   $("#budgetOut").textContent = yen(state.filters.budget);
   $("#fBudget").value = String(state.filters.budget);
+  $$(".budget-presets button").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.budget) === Number(state.filters.budget))));
   $("#resultCount").innerHTML = `<b>${list.length}</b> home${list.length === 1 ? "" : "s"} match`;
   $("#grid").classList.toggle("is-list", state.view === "list");
-  $("#grid").innerHTML = list.length ? list.map(listingCard).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-red btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
+  $("#grid").innerHTML = list.length ? list.map(listingCard).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-primary btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
   $$(".view-switch button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.viewMode === state.view)));
   updateCompareButton();
 }
@@ -390,7 +391,7 @@ function closeShortlist(restore = true) {
   if (restore && state.lastFocus?.focus) state.lastFocus.focus();
 }
 function shortlistEmpty() {
-  return `<div class="shortlist-empty"><b>Your shortlist is empty.</b><p>Tap the heart on any home to keep it here. Save two homes to compare the purchase price, renovation quote and fees side by side.</p><button class="btn btn-red btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
+  return `<div class="shortlist-empty"><b>Your shortlist is empty.</b><p>Tap the heart on any home to keep it here. Save two homes to compare the purchase price, renovation quote and fees side by side.</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
 }
 function renderShortlistBody() {
   const body = $("#shortlistBody");
@@ -401,8 +402,10 @@ function renderShortlistBody() {
   if (!list.length) {
     html += shortlistEmpty();
   } else if (comparable.length >= 2) {
-    html += `<div class="compare-wrap"><table class="compare-table"><thead><tr><th>Home</th>${comparable.map(h => `<th><div class="compare-head">${thumbHTML(h)}<div><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}</span></div></div></th>`).join("")}</tr></thead><tbody>
-      <tr><th>All-in total</th>${comparable.map(h => `<td><b>${yen(totalOf(h))}</b></td>`).join("")}</tr>
+    const lowest = Math.min(...comparable.map(totalOf));
+    html += `<p class="compare-hint">Swipe the table sideways to see every home.</p><div class="compare-wrap"><table class="compare-table"><thead><tr><th>Home</th>${comparable.map(h => `<th><div class="compare-head">${thumbHTML(h)}<div><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}</span></div></div></th>`).join("")}</tr></thead><tbody>
+      <tr><th>All-in total</th>${comparable.map(h => `<td class="compare-total ${totalOf(h) === lowest ? "is-best" : ""}"><b>${yen(totalOf(h))}</b>${totalOf(h) === lowest ? '<span class="best-tag">Lowest</span>' : ""}</td>`).join("")}</tr>
+      <tr><th>Difference</th>${comparable.map(h => `<td>${totalOf(h) === lowest ? "Lowest total" : `+${yen(totalOf(h) - lowest)}`}</td>`).join("")}</tr>
       <tr><th>Purchase price</th>${comparable.map(h => `<td>${yen(h.price)}</td>`).join("")}</tr>
       <tr><th>Renovation quote</th>${comparable.map(h => `<td>${yen(h.reno)}</td>`).join("")}</tr>
       <tr><th>HomeBridge fees</th>${comparable.map(h => `<td>${yen(F.assessment + F.coordination + F.renovation)}</td>`).join("")}</tr>
@@ -418,7 +421,7 @@ function renderShortlistBody() {
     }
   } else {
     html += list.map(h => `<div class="mini-listing">${thumbHTML(h)}<div class="mini-listing-info"><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}${h.pending ? " · Pending verification" : ` · ${yen(totalOf(h))} all-in`}</span></div><div class="mini-listing-actions"><button class="card-more" type="button" data-shortlist-view="${esc(h.id)}">View details</button><button class="remove-link" type="button" data-shortlist-remove="${esc(h.id)}">Remove</button></div></div>`).join("");
-    html += `<div class="shortlist-empty" style="margin-top:12px"><b>${comparable.length ? "Add one more home to compare." : "This home is still being verified."}</b><p>${comparable.length ? "Save another home and the cost comparison will appear here automatically." : "Owner listings become comparable after verification."}</p><button class="btn btn-red btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
+    html += `<div class="shortlist-empty" style="margin-top:12px"><b>${comparable.length ? "Add one more home to compare." : "This home is still being verified."}</b><p>${comparable.length ? "Save another home and the cost comparison will appear here automatically." : "Owner listings become comparable after verification."}</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
   }
   body.innerHTML = html;
 }
@@ -453,11 +456,11 @@ function renderMatcher() {
   const result = $("#matchResult");
   if (!result) return;
   if (!home) {
-    result.innerHTML = `<div class="match-empty"><span class="match-kicker">No exact match</span><b>Try a little more room.</b><p>No home in this sample fits those choices. Raise the budget or choose fewer rooms.</p><button class="btn btn-red btn-small" type="button" data-match-reset>Reset choices</button></div>`;
+    result.innerHTML = `<div class="match-empty"><span class="match-kicker">No exact match</span><b>Try a little more room.</b><p>No home in this sample fits those choices. Raise the budget or choose fewer rooms.</p><button class="btn btn-primary btn-small" type="button" data-match-reset>Reset choices</button></div>`;
     return;
   }
   const reason = state.match.priority === "move" ? `Fastest move-in in this sample · about ${home.move} months` : state.match.priority === "tour" ? "This home has a full 3D walkthrough" : `Lowest all-in total in this sample at ${yen(totalOf(home))}`;
-  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}<span>Best fit</span></div><div class="match-result-body"><span class="match-kicker">${esc(home.pref)} · ${esc(home.town)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · built ${esc(home.year)}</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in total</span><b>${yen(totalOf(home))}</b></div><small>${esc(home.rooms)} rooms · ${home.move === 2 ? "~2 months" : `~${home.move} months`} to move in</small></div><div class="match-actions"><button class="btn btn-red btn-small" type="button" data-match-view="${esc(home.id)}">View full cost <span aria-hidden="true">→</span></button>${home.tour ? '<a class="btn btn-ghost btn-small" href="tour.html">3D tour</a>' : ""}</div></div>`;
+  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}<span>Best fit</span></div><div class="match-result-body"><span class="match-kicker">${esc(home.pref)} · ${esc(home.town)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · built ${esc(home.year)}</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in total</span><b>${yen(totalOf(home))}</b></div><small>${esc(home.rooms)} rooms · ${home.move === 2 ? "~2 months" : `~${home.move} months`} to move in</small></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">View full cost <span aria-hidden="true">→</span></button>${home.tour ? '<a class="btn btn-ghost btn-small" href="tour.html">3D tour</a>' : ""}</div></div>`;
 }
 function resetMatch() {
   state.match = { budget:"0", rooms:"0", priority:"total" };
@@ -488,19 +491,28 @@ function renderDrawer(h) {
   const total = pending ? 0 : totalOf(h);
   const fees = F.assessment + F.coordination + F.renovation;
   const pct = value => total ? Math.max(0, Math.min(100, value / total * 100)).toFixed(2) : 0;
-  const costMarkup = pending ? `<div class="detail-section"><h3>Verification in progress</h3><p class="muted small">This owner listing is waiting for ownership and condition checks. It will get a True-Cost Report before a buyer can proceed.</p></div>` : `<div class="detail-section"><h3>The full total</h3><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><div class="cost-bar" aria-hidden="true"><span class="b-price" style="width:${pct(h.price)}%"></span><span class="b-reno" style="width:${pct(h.reno)}%"></span><span class="b-fees" style="width:${pct(fees)}%"></span></div><div class="cost-legend"><span><i class="l-price"></i>Purchase ${yen(h.price)}</span><span><i class="l-reno"></i>Renovation ${yen(h.reno)}</span><span><i class="l-fees"></i>Fees ${yen(fees)}</span></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><p class="drawer-note">Taxes, registration fees and the licensed agent's commission are confirmed in the True-Cost Report. Sample figures.</p></div>`;
-  return `<button class="drawer-close" type="button" data-close-detail aria-label="Close details">×</button><div style="clear:both"></div>
-    <div class="drawer-photo">${imageHTML(h)}</div>
-    <div class="detail-kicker">${pending ? "Owner listing · Verification" : "True-Cost home"}</div>
-    <h2 id="drawerTitle">${esc(h.title)}</h2>
-    <p class="drawer-location">${esc(h.town)}, ${esc(h.pref)} Prefecture</p>
-    <div class="detail-tags">${h.tour ? '<span class="pill red">3D tour included</span>' : ""}<span class="pill">${esc(h.size)} m²</span><span class="pill">${esc(h.rooms)} rooms</span><span class="pill">Built ${esc(h.year)}</span>${pending ? '<span class="pill">Pending verification</span>' : `<span class="pill">~${esc(h.move)} months to move in</span>`}</div>
-    <div class="drawer-specs"><div><b>${esc(h.size)}</b><span>m² floor area</span></div><div><b>${esc(h.rooms)}</b><span>rooms</span></div><div><b>${esc(h.year)}</b><span>year built</span></div></div>
-    <p class="drawer-blurb">${esc(h.blurb || "Submitted by the owner. A HomeBridge coordinator will verify this listing before it goes live.")}</p>
-    ${h.works ? `<div class="detail-section"><h3>Included in the renovation</h3><ul class="works-list">${h.works.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
-    ${costMarkup}
-    <div class="drawer-actions">${h.tour ? '<a class="btn btn-red" href="tour.html">Take the 3D tour <span aria-hidden="true">↗</span></a>' : ""}<button class="btn btn-ghost drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save home"}</span></button>${pending ? "" : '<button class="btn btn-ghost" type="button" data-request>Request an assessment</button>'}</div>
-    <div id="reqArea"></div>`;
+  const costMarkup = pending
+    ? `<div class="detail-section cost-pending"><h3>Verification in progress</h3><p class="muted small">This owner listing is waiting for ownership and condition checks. It will get a True-Cost Report before a buyer can proceed.</p></div>`
+    : `<div class="detail-section cost-card"><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><div class="cost-bar" aria-hidden="true"><span class="b-price" style="width:${pct(h.price)}%"></span><span class="b-reno" style="width:${pct(h.reno)}%"></span><span class="b-fees" style="width:${pct(fees)}%"></span></div><div class="cost-legend"><span><i class="l-price"></i>Purchase ${yen(h.price)}</span><span><i class="l-reno"></i>Renovation ${yen(h.reno)}</span><span><i class="l-fees"></i>Fees ${yen(fees)}</span></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><p class="drawer-note">Taxes, registration fees and the licensed agent's commission are confirmed in the True-Cost Report. Sample figures.</p></div>`;
+  return `<div class="drawer-hero">
+      ${imageHTML(h)}
+      <div class="drawer-hero-top">
+        <span class="drawer-kind">${pending ? "Owner listing" : "True-Cost home"}</span>
+        <button class="drawer-close" type="button" data-close-detail aria-label="Close details">×</button>
+      </div>
+      ${h.tour ? '<a class="drawer-tour-link" href="tour.html"><span class="play-dot" aria-hidden="true">▶</span> Take the 3D tour <span aria-hidden="true">↗</span></a>' : ""}
+    </div>
+    <div class="drawer-content">
+      <div class="detail-kicker">${pending ? "Awaiting verification" : h.tour ? "Walkthrough included" : "Fixed price, fixed scope"}</div>
+      <h2 id="drawerTitle">${esc(h.title)}</h2>
+      <p class="drawer-location">${esc(h.town)}, ${esc(h.pref)} Prefecture</p>
+      <div class="drawer-specs"><div><b>${esc(h.size)}</b><span>m² floor area</span></div><div><b>${esc(h.rooms)}</b><span>rooms</span></div><div><b>${esc(h.year)}</b><span>year built</span></div><div><b>${pending ? "—" : `~${esc(h.move)}`}</b><span>${pending ? "move-in tbc" : "months to move in"}</span></div></div>
+      <p class="drawer-blurb">${esc(h.blurb || "Submitted by the owner. A HomeBridge coordinator will verify this listing before it goes live.")}</p>
+      ${h.works ? `<div class="detail-section"><h3>Included in the renovation</h3><ul class="works-list">${h.works.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
+      ${costMarkup}
+      <div class="drawer-actions"><button class="${pending ? "btn btn-primary" : "btn btn-ghost"} drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save home"}</span></button>${pending ? "" : '<button class="btn btn-primary" type="button" data-request>Request an assessment</button>'}</div>
+      <div id="reqArea"></div>
+    </div>`;
 }
 function openDrawer(id) {
   const home = allListings().find(h => h.id === id);
@@ -533,7 +545,7 @@ function initDrawer() {
     const save = e.target.closest("[data-drawer-save]");
     if (save) { toggleSaved(save.dataset.drawerSave); return; }
     if (e.target.closest("[data-request]")) {
-      $("#reqArea").innerHTML = `<div class="detail-form"><form id="reqForm" novalidate><div class="field"><label for="rName">Your name</label><input id="rName" autocomplete="name" placeholder="Michelle Carter"></div><div class="field"><label for="rMail">Email</label><input id="rMail" type="email" autocomplete="email" placeholder="you@example.com"></div><p class="form-error" id="reqError" role="alert"></p><button class="btn btn-red btn-small" type="submit">Book assessment · ¥50,000</button></form></div>`;
+      $("#reqArea").innerHTML = `<div class="detail-form"><form id="reqForm" novalidate><div class="field"><label for="rName">Your name</label><input id="rName" autocomplete="name" placeholder="Michelle Carter"></div><div class="field"><label for="rMail">Email</label><input id="rMail" type="email" autocomplete="email" placeholder="you@example.com"></div><p class="form-error" id="reqError" role="alert"></p><button class="btn btn-primary btn-small" type="submit">Book assessment · ¥50,000</button></form></div>`;
       $("#rName").focus();
     }
   });
@@ -578,7 +590,7 @@ function showFormPage() {
   $("#formProgressBar").style.width = `${((state.page + 1) / 4) * 100}%`;
   $("#formCount").textContent = `${state.page + 1} / 4`;
   $("#formTitle").textContent = formTitles[state.page];
-  $$("#formSteps li").forEach((item, index) => item.classList.toggle("is-on", index <= state.page));
+  $$("#formSteps li").forEach((item, index) => { item.classList.toggle("is-on", index <= state.page); item.classList.toggle("is-current", index === state.page); });
   $("#formBack").style.visibility = state.page ? "visible" : "hidden";
   $("#formNext").textContent = state.page === 3 ? "Submit listing" : "Next";
   $("#formError").textContent = "";
@@ -618,8 +630,8 @@ function submitListing() {
   $("#formSuccess").hidden = false;
   $("#formProgressBar").style.width = "100%";
   $("#formTitle").textContent = "Listing submitted";
-  $("#formSuccess").innerHTML = `<div class="success-mark">✓</div><h2>Your home is on the board.</h2><p>It is listed as <b>“Pending verification.”</b> A coordinator would now confirm ownership and note the repairs before buyers can see it.</p><p class="drawer-note">Demo only: nothing was sent. This listing is saved in this browser.</p><a class="btn btn-red" href="#browse">See it in Browse homes <span aria-hidden="true">→</span></a><button class="text-btn" type="button" data-reset-owner>List another home</button>`;
-  window.scrollTo({ top: $("#view-list").offsetTop + 20, behavior: "smooth" });
+  $("#formSuccess").innerHTML = `<div class="success-mark">✓</div><h2>Your home is on the board.</h2><p>It is listed as <b>“Pending verification.”</b> A coordinator would now confirm ownership and note the repairs before buyers can see it.</p><p class="drawer-note">Demo only: nothing was sent. This listing is saved in this browser.</p><a class="btn btn-primary" href="#browse">See it in Browse homes <span aria-hidden="true">→</span></a><button class="text-btn" type="button" data-reset-owner>List another home</button>`;
+  $(".form-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function resetOwnerForm() {
   $("#ownerForm").reset();
@@ -636,15 +648,16 @@ function addFiles(files) {
 }
 function initOwnerForm() {
   $("#ownerForm").addEventListener("submit", e => e.preventDefault());
+  const revealForm = () => $(".form-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
   $("#formNext").addEventListener("click", () => {
     const error = validateForm();
     if (error) { $("#formError").textContent = error; return; }
-    if (state.page < 3) { state.page += 1; showFormPage(); return; }
+    if (state.page < 3) { state.page += 1; showFormPage(); revealForm(); return; }
     submitListing();
   });
-  $("#formBack").addEventListener("click", () => { if (state.page) { state.page -= 1; showFormPage(); } });
+  $("#formBack").addEventListener("click", () => { if (state.page) { state.page -= 1; showFormPage(); revealForm(); } });
   $("#formSuccess").addEventListener("click", e => {
-    if (e.target.closest("[data-reset-owner]")) resetOwnerForm();
+    if (e.target.closest("[data-reset-owner]")) { resetOwnerForm(); revealForm(); }
   });
   const drop = $("#drop"), fileInput = $("#oPhotos");
   drop.addEventListener("click", () => fileInput.click());
