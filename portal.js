@@ -104,8 +104,12 @@ const state = {
   filters: { query:"", pref:"", budget:7000000, rooms:0, sort:"total", tourOnly:false },
   match: { budget:"0", rooms:"0", priority:"total" },
   lastFocus: null,
-  toastTimer: null
+  toastTimer: null,
+  processLockUntil: 0,
+  proofIndex: -1
 };
+const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const scrollMode = () => REDUCE_MOTION ? "auto" : "smooth";
 
 const houseIcon = `<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 16 5l13 11M7 15v12h18V15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 27v-8h6v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 const heartIcon = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
@@ -184,61 +188,185 @@ function route() {
   });
   closeNav();
   if (view === "browse") renderGrid();
+  state.processLockUntil = 0;
+  state.proofIndex = -1;
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  requestAnimationFrame(() => { requestSceneUpdate(); observeReveals(); });
 }
 function initRouting() {
   window.addEventListener("hashchange", route);
   document.addEventListener("click", e => {
+    const viewLink = e.target.closest('a[href^="#"]');
+    if (viewLink) {
+      const id = viewLink.getAttribute("href").slice(1);
+      if (views.includes(id) && location.hash === "#" + id) {
+        e.preventDefault();
+        route();
+      }
+    }
     const focusLink = e.target.closest("[data-focus]");
     if (!focusLink) return;
     const target = focusLink.dataset.focus;
     if (location.hash !== "#browse") location.hash = "browse";
     window.setTimeout(() => {
-      document.getElementById(target)?.scrollIntoView({ behavior:"smooth", block:"start" });
+      document.getElementById(target)?.scrollIntoView({ behavior: scrollMode(), block: "start" });
     }, 120);
   });
 }
 
-/* ---------- how it works ---------- */
-function renderSteps() {
+/* ---------- how it works: scroll-driven process ---------- */
+function renderSteps(animate = false) {
   const steps = DATA.steps[state.side];
   state.step = Math.max(0, Math.min(state.step, steps.length - 1));
   const routeEl = $("#route");
-  routeEl.innerHTML = steps.map((s, index) => `<button type="button" class="step" role="tab" aria-selected="${index === state.step}" aria-controls="stepDetail" tabindex="${index === state.step ? "0" : "-1"}" data-i="${index}"><span class="n">${index + 1}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`).join("");
+  if (!routeEl) return;
+  routeEl.innerHTML = steps.map((s, index) => `<button type="button" class="step" role="tab" aria-selected="${index === state.step}" aria-controls="stepDetail" tabindex="${index === state.step ? "0" : "-1"}" data-i="${index}"><span class="n">${String(index + 1).padStart(2, "0")}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`).join("");
   const s = steps[state.step];
-  $("#stepDetail").innerHTML = `<div><span class="muted small">Step ${state.step + 1} of ${steps.length}</span><h3>${esc(s.t)}</h3><ul>${s.what.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>
-    <div class="detail-side"><span class="muted small">${state.side === "buyer" ? "Your cost at this step" : "Cost to you"}</span><div class="fee price">${esc(s.fee)}</div><p class="muted small" style="margin-bottom:2px">Handled by</p><b class="who">${esc(s.who)}</b>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">${state.step > 0 ? '<button type="button" class="btn btn-ghost btn-small" data-go="-1">Previous</button>' : ""}${state.step < steps.length - 1 ? '<button type="button" class="btn btn-primary btn-small" data-go="1">Next step <span aria-hidden="true">→</span></button>' : `<a class="btn btn-primary btn-small" href="${state.side === "buyer" ? "#browse" : "#list"}">${state.side === "buyer" ? "Browse homes" : "List your home"} <span aria-hidden="true">→</span></a>`}</div></div>`;
+  const sideLabel = state.side === "buyer" ? "Your cost at this step" : "Cost to you";
+  const detailEl = $("#stepDetail");
+  if (detailEl) {
+    detailEl.innerHTML = `<div class="detail-main">
+      <div class="detail-top"><span class="mono">Step ${String(state.step + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}</span><span class="detail-who">${state.side === "buyer" ? "Buyer route" : "Owner route"}</span></div>
+      <h3>${esc(s.t)}</h3>
+      <p class="detail-sub">${esc(s.s)}</p>
+      <ul>${s.what.map(item => `<li>${esc(item)}</li>`).join("")}</ul>
+    </div>
+    <aside class="detail-ledger">
+      <span class="mono">${sideLabel}</span>
+      <div class="fee price">${esc(s.fee)}</div>
+      <div class="ledger-who"><span class="mono">Handled by</span><b class="who">${esc(s.who)}</b></div>
+      <div class="detail-actions">${state.step > 0 ? '<button type="button" class="btn btn-ghost btn-small" data-go="-1">← Previous</button>' : ""}${state.step < steps.length - 1 ? '<button type="button" class="btn btn-primary btn-small" data-go="1">Next step <span aria-hidden="true">→</span></button>' : `<a class="btn btn-primary btn-small" href="${state.side === "buyer" ? "#browse" : "#list"}">${state.side === "buyer" ? "Browse homes" : "List your home"} <span aria-hidden="true">→</span></a>`}</div>
+    </aside>`;
+    detailEl.classList.remove("is-swap");
+    if (animate && !REDUCE_MOTION) { void detailEl.offsetWidth; detailEl.classList.add("is-swap"); }
+  }
   $$(".side-toggle button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.side === state.side)));
+  const stage = $("#processStage");
+  if (stage) { stage.dataset.step = String(state.step); stage.dataset.stepLabel = String(state.step + 1).padStart(2, "0"); }
+  const counter = $("#stepCounter");
+  if (counter) counter.textContent = `${String(state.step + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}`;
 }
 function initSteps() {
   $("#route").addEventListener("click", e => {
     const button = e.target.closest(".step");
     if (!button) return;
-    state.step = Number(button.dataset.i);
-    renderSteps();
+    seekProcessStep(Number(button.dataset.i));
   });
   $("#route").addEventListener("keydown", e => {
     if (!["ArrowRight","ArrowLeft","Home","End"].includes(e.key)) return;
     e.preventDefault();
     const steps = DATA.steps[state.side];
-    if (e.key === "Home") state.step = 0;
-    else if (e.key === "End") state.step = steps.length - 1;
-    else state.step = Math.max(0, Math.min(steps.length - 1, state.step + (e.key === "ArrowRight" ? 1 : -1)));
-    renderSteps();
-    $(`.step[data-i="${state.step}"]`)?.focus();
+    let next = state.step;
+    if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = steps.length - 1;
+    else next = Math.max(0, Math.min(steps.length - 1, state.step + (e.key === "ArrowRight" ? 1 : -1)));
+    seekProcessStep(next, true);
   });
   $("#stepDetail").addEventListener("click", e => {
     const button = e.target.closest("[data-go]");
     if (!button) return;
-    state.step += Number(button.dataset.go);
-    renderSteps();
+    seekProcessStep(state.step + Number(button.dataset.go));
   });
   $$(".side-toggle button").forEach(button => button.addEventListener("click", () => {
+    if (state.side === button.dataset.side) return;
     state.side = button.dataset.side;
     state.step = 0;
-    renderSteps();
+    seekProcessStep(0);
   }));
+}
+
+/* ---------- scroll scenes, reveal and progress ---------- */
+let revealObserver = null;
+let sceneFrame = 0;
+function processPinned() { return !REDUCE_MOTION; }
+function proofPinned() { return !REDUCE_MOTION && window.matchMedia("(min-width: 921px)").matches; }
+function stepTargetTop(index) {
+  const jack = $("#process");
+  if (!jack) return 0;
+  const total = Math.max(0, jack.offsetHeight - window.innerHeight);
+  const steps = DATA.steps[state.side];
+  return jack.getBoundingClientRect().top + window.scrollY + total * ((index + 0.5) / steps.length);
+}
+function seekProcessStep(index, focusStep = false) {
+  const steps = DATA.steps[state.side];
+  const next = Math.max(0, Math.min(steps.length - 1, index));
+  state.step = next;
+  renderSteps(true);
+  if (focusStep) $(`.step[data-i="${next}"]`)?.focus();
+  if (!processPinned()) return;
+  state.processLockUntil = performance.now() + 1000;
+  window.scrollTo({ top: stepTargetTop(next), left: 0, behavior: scrollMode() });
+}
+function updateProcessScene() {
+  const jack = $("#process"), stage = $("#processStage");
+  if (!jack || !stage) return;
+  if (!processPinned()) { stage.style.setProperty("--process-p", "0"); return; }
+  const total = jack.offsetHeight - window.innerHeight;
+  if (total <= 0) { stage.style.setProperty("--process-p", "0"); return; }
+  const raw = Math.min(1, Math.max(0, -jack.getBoundingClientRect().top / total));
+  stage.style.setProperty("--process-p", raw.toFixed(4));
+  if (performance.now() < state.processLockUntil) return;
+  const steps = DATA.steps[state.side];
+  const idx = Math.min(steps.length - 1, Math.floor(raw * steps.length * 0.99999));
+  if (idx !== state.step) { state.step = idx; renderSteps(true); }
+}
+function updateProofScene() {
+  const jack = $("#proofJack"), stage = $("#proofStage"), viewport = $("#proofViewport"), track = $("#proofTrack");
+  if (!jack || !stage || !viewport || !track) return;
+  const slides = $$(".proof-slide", track);
+  if (!slides.length) return;
+  if (!proofPinned()) { track.style.transform = ""; stage.style.setProperty("--proof-p", "0"); return; }
+  const total = jack.offsetHeight - window.innerHeight;
+  const raw = total > 0 ? Math.min(1, Math.max(0, -jack.getBoundingClientRect().top / total)) : 0;
+  const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
+  track.style.transform = `translate3d(${(-raw * maxShift).toFixed(2)}px,0,0)`;
+  stage.style.setProperty("--proof-p", raw.toFixed(4));
+  const idx = Math.min(slides.length - 1, Math.round(raw * (slides.length - 1)));
+  if (idx !== state.proofIndex) {
+    state.proofIndex = idx;
+    const counter = $("#proofCounter");
+    if (counter) counter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  }
+}
+function updateHeaderProgress() {
+  const root = document.documentElement;
+  const max = Math.max(1, root.scrollHeight - window.innerHeight);
+  root.style.setProperty("--scroll-p", Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4));
+}
+function updateHeroParallax() {
+  const hero = $(".hero");
+  if (!hero) return;
+  hero.style.setProperty("--hero-y", Math.max(0, Math.min(12, window.scrollY * 0.035)).toFixed(2) + "px");
+}
+function updateScenes() {
+  updateHeaderProgress();
+  if (currentView() === "how") {
+    updateHeroParallax();
+    updateProcessScene();
+    updateProofScene();
+  }
+}
+function requestSceneUpdate() {
+  if (sceneFrame) return;
+  sceneFrame = requestAnimationFrame(() => { sceneFrame = 0; updateScenes(); });
+}
+function observeReveals() {
+  const items = $$("[data-reveal]:not(.is-in)");
+  if (!items.length) return;
+  if (REDUCE_MOTION || !("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("is-in")); return; }
+  if (!revealObserver) revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+  items.forEach(el => revealObserver.observe(el));
+}
+function initScenes() {
+  window.addEventListener("scroll", requestSceneUpdate, { passive: true });
+  window.addEventListener("resize", requestSceneUpdate);
+  window.addEventListener("load", requestSceneUpdate);
 }
 
 /* ---------- browse ---------- */
@@ -256,9 +384,10 @@ function matchesFilters(h) {
   if (!h.pending && totalOf(h) > Number(state.filters.budget)) return false;
   return true;
 }
-function listingCard(h) {
+function listingCard(h, index = 0) {
   const allIn = h.pending ? "Pending review" : yen(totalOf(h));
-  return `<article class="listing-card" data-id="${esc(h.id)}">
+
+  return `<article class="listing-card" data-id="${esc(h.id)}" style="--i:${index}">
     <div class="listing-media">
       <button class="listing-image-btn" type="button" data-open="${esc(h.id)}" aria-label="View details for ${esc(h.title)}">${imageHTML(h)}</button>
       <div class="media-scrim"></div>
@@ -291,7 +420,7 @@ function renderGrid() {
   $$(".budget-presets button").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.budget) === Number(state.filters.budget))));
   $("#resultCount").innerHTML = `<b>${list.length}</b> home${list.length === 1 ? "" : "s"} match`;
   $("#grid").classList.toggle("is-list", state.view === "list");
-  $("#grid").innerHTML = list.length ? list.map(listingCard).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-primary btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
+  $("#grid").innerHTML = list.length ? list.map((h, index) => listingCard(h, index)).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-primary btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
   $$(".view-switch button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.viewMode === state.view)));
   updateCompareButton();
 }
@@ -638,10 +767,11 @@ function submitListing() {
   renderGrid();
   $("#ownerForm").hidden = true;
   $("#formSuccess").hidden = false;
+  $("#formSuccess").classList.add("form-success");
   $("#formProgressBar").style.width = "100%";
   $("#formTitle").textContent = "Listing submitted";
   $("#formSuccess").innerHTML = `<div class="success-mark">✓</div><h2>Your home is on the board.</h2><p>It is listed as <b>“Pending verification.”</b> A coordinator would now confirm ownership and note the repairs before buyers can see it.</p><p class="drawer-note">Demo only: nothing was sent. This listing is saved in this browser.</p><a class="btn btn-primary" href="#browse">See it in Browse homes <span aria-hidden="true">→</span></a><button class="text-btn" type="button" data-reset-owner>List another home</button>`;
-  $(".form-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  $(".form-shell")?.scrollIntoView({ behavior: scrollMode(), block: "start" });
 }
 function resetOwnerForm() {
   $("#ownerForm").reset();
@@ -658,7 +788,7 @@ function addFiles(files) {
 }
 function initOwnerForm() {
   $("#ownerForm").addEventListener("submit", e => e.preventDefault());
-  const revealForm = () => $(".form-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const revealForm = () => $(".form-shell")?.scrollIntoView({ behavior: scrollMode(), block: "start" });
   $("#formNext").addEventListener("click", () => {
     const error = validateForm();
     if (error) { $("#formError").textContent = error; return; }
@@ -728,6 +858,7 @@ function init() {
   renderSavedCount();
   syncSaveControls();
   showFormPage();
+  initScenes();
   route();
 }
 init();
