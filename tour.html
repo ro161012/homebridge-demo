@@ -647,14 +647,20 @@ const photoSets = [
   { key: 'lacquer', mats: [M.lacquer], repeat: [1, 1] }
 ];
 
-const photoLoader = new T.TextureLoader();
 const loadPhoto = (url, srgb) => new Promise((resolve) => {
-  photoLoader.load(url, (t) => {
+  const img = new Image();
+  img.decoding = "async";
+  img.fetchPriority = "low";
+  const loaded = new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; });
+  img.src = url;
+  loaded.then(() => img.decode ? img.decode().catch(() => {}) : null).then(() => {
+    const t = new T.Texture(img);
     if (srgb) t.encoding = T.sRGBEncoding;
     t.wrapS = t.wrapT = T.RepeatWrapping;
     t.anisotropy = MAX_ANISO;
+    t.needsUpdate = true;
     resolve(t);
-  }, undefined, () => resolve(null));
+  }, () => resolve(null));
 });
 const clonePhoto = (source, reference, repeat) => {
   const t = source.clone();
@@ -668,44 +674,59 @@ const clonePhoto = (source, reference, repeat) => {
   return t;
 };
 
-function loadPhotoSet(set) {
+function preparePhotoSet(set) {
   const base = `assets/textures/${set.key}/`;
   return Promise.all([
     loadPhoto(base + 'diffuse.webp', true),
     loadPhoto(base + 'normal.webp', false),
     loadPhoto(base + 'rough.webp', false)
-  ]).then(([diffuse, normal, rough]) => {
-    if (!diffuse) return;
-    set.mats.forEach((mat) => {
-      const rep = set.repeat || (mat.map && mat.map.repeat) || (mat.normalMap && mat.normalMap.repeat) || null;
-      mat.map = clonePhoto(diffuse, mat.map, rep);
-      if (normal) mat.normalMap = clonePhoto(normal, mat.normalMap, rep);
-      if (rough && mat !== M.counter) mat.roughnessMap = clonePhoto(rough, mat.roughnessMap, rep);
-      mat.needsUpdate = true;
-    });
+  ]).then(([diffuse, normal, rough]) => diffuse ? { set, diffuse, normal, rough } : null);
+}
+function applyPhotoSet({ set, diffuse, normal, rough }) {
+  set.mats.forEach((mat) => {
+    const rep = set.repeat || (mat.map && mat.map.repeat) || (mat.normalMap && mat.normalMap.repeat) || null;
+    mat.map = clonePhoto(diffuse, mat.map, rep);
+    if (normal) mat.normalMap = clonePhoto(normal, mat.normalMap, rep);
+    if (rough && mat !== M.counter) mat.roughnessMap = clonePhoto(rough, mat.roughnessMap, rep);
+    mat.needsUpdate = true;
   });
+  return 1 + (normal ? 1 : 0) + (rough ? 1 : 0);
 }
 
-/* First paint uses the procedural maps. Small WebP photo textures stream in two
-   sets at a time after the first frame, visible rooms first, so they never block. */
+/* First paint uses the procedural maps. After the first frame, all small WebP
+   photo textures download together. Full sets move into the scene a few at a
+   time, paced by the frame time, so uploads never bunch into one long frame. */
 const PHOTO_ORDER = ['grass','thatch','gravel','stone','wood','plank','plaster','doma','tile','paper','raked','moss','bamboo','ash','tatami','table','lacquer','fabric'];
+const photoJobs = [];
+const photoDebug = location.search.includes("debug") ? (window.__tourPhotos = { loaded: 0, applied: 0, total: 54 }) : null;
 let photoStarted = false;
 function startPhotoTextures() {
   if (photoStarted) return;
   photoStarted = true;
-  const queue = PHOTO_ORDER.map(key => photoSets.find(set => set.key === key)).filter(Boolean);
-  let active = 0;
-  const pump = () => {
-    while (active < 2 && queue.length) {
-      const set = queue.shift();
-      active++;
-      loadPhotoSet(set).catch(() => {}).finally(() => {
-        active--;
-        setTimeout(pump, 60);
-      });
-    }
-  };
-  pump();
+  PHOTO_ORDER.forEach(key => {
+    const set = photoSets.find(s => s.key === key);
+    if (!set) return;
+    const job = { state: 0, result: null, count: 0 };
+    photoJobs.push(job);
+    preparePhotoSet(set).then(result => {
+      job.result = result; job.state = result ? 1 : 2;
+      if (result) {
+        job.count = 1 + (result.normal ? 1 : 0) + (result.rough ? 1 : 0);
+        if (photoDebug) photoDebug.loaded += job.count;
+      }
+    }).catch(() => { job.state = 2; });
+  });
+}
+function applyReadyPhotoSets(limit) {
+  for (let i = 0, done = 0; i < photoJobs.length && done < limit; i++) {
+    const job = photoJobs[i];
+    if (job.state !== 1) continue;
+    job.state = 2;
+    applyPhotoSet(job.result);
+    job.result = null;
+    if (photoDebug) photoDebug.applied += job.count;
+    done++;
+  }
 }
 
 M.cushion.color.setHex(0x4a5570);
@@ -1531,6 +1552,7 @@ function frame(now) {
   }
   const rawDt = Math.max(0, (now - last) / 1000);
   const dt = Math.min(.25, rawDt); last = now;
+  const photoBatch = rawDt > .08 ? 4 : rawDt > .04 ? 2 : 1;
   if (playing) {
     time += rawDt * PLAY_SPEED;
     if (time >= TOTAL) { time = TOTAL; setPlaying(false); }
@@ -1561,6 +1583,7 @@ function frame(now) {
   flames.forEach((f, n) => { f.scale.y = 1 + Math.sin(now * .009 + n * 2.1) * .18; f.scale.x = f.scale.z = 1 + Math.sin(now * .011 + n) * .07; f.material.opacity = .18 + Math.sin(now * .017 + n) * .05; f.rotation.y = now * .001 + n; });
   lamp.intensity = .2 + Math.sin(now * .0017) * .015;
 
+  if (photoStarted) applyReadyPhotoSets(photoBatch);
   renderer.render(scene, camera);
   if (!live) { live = true; if (location.search.includes("debug")) window.__tourReadyMs = Math.round(performance.now() - tBuildStart); document.body.classList.add("live"); startPhotoTextures(); }
 }
