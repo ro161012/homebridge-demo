@@ -196,10 +196,10 @@ function swatch(hex) {
 }
 /* mean colour of each graded photo scan, used only before the scan arrives */
 const SW = {
-  tatami: "#8f8463", wood: "#392a1d", plank: "#955b16", plaster: "#93908d", doma: "#9d7c5d",
-  paper: "#f4f3f1", grass: "#94825b", moss: "#635540", gravel: "#4f3d2a", raked: "#6c6150",
-  thatch: "#4f4b44", tile: "#54311b", stone: "#76736b", fabric: "#8c8f7f", bamboo: "#cfac84",
-  ash: "#605447", table: "#5d3c27", lacquer: "#2a180c"
+  tatami: "#8a7f61", wood: "#75593f", plank: "#705942", plaster: "#e1ddda", doma: "#9c7d60",
+  paper: "#f4f3f1", grass: "#93825e", moss: "#635542", gravel: "#503e2b", raked: "#6c6152",
+  thatch: "#4f4c46", tile: "#d0cbbb", stone: "#6b6054", fabric: "#94a9c8", bamboo: "#cead88",
+  ash: "#625548", table: "#5c3e2a", lacquer: "#2a190e"
 };
 
 /* shoji emissive lattice (the colour map comes from the paper photo set) */
@@ -211,19 +211,25 @@ const shojiGlow = canvasTex(cvs(256, 512, (g, w, h) => {
   g.fillRect(0, 0, 8.5, h); g.fillRect(w - 8.5, 0, 8.5, h); g.fillRect(0, 0, w, 8.5); g.fillRect(0, h - 8.5, w, 8.5);
 }));
 
-/* mottled leaf canopies (not part of the photo sets) */
+/* mottled leaf canopies with veins and leaf-scale flecks (not part of the photo sets) */
 function leafCanvas(base, tones) {
-  return cvs(256, 256, (g, w, h) => {
+  return cvs(384, 384, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1900; i++) {
-      const x = Math.random() * w, y = Math.random() * h, r = 1.5 + Math.random() * 4;
+    for (let i = 0; i < 90; i++) { g.fillStyle = tones[(Math.random() * tones.length) | 0]; g.globalAlpha = .08 + Math.random() * .1; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 18 + Math.random() * 68, 12 + Math.random() * 45, Math.random() * 3, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    for (let i = 0; i < 3400; i++) {
+      const x = Math.random() * w, y = Math.random() * h, r = 1.1 + Math.random() * 3.8;
       g.fillStyle = tones[(Math.random() * tones.length) | 0];
-      g.save(); g.translate(x, y); g.rotate(Math.random() * 6.28); g.beginPath(); g.ellipse(0, 0, r, r * .55, 0, 0, 7); g.fill(); g.restore();
+      g.save(); g.translate(x, y); g.rotate(Math.random() * 6.28);
+      g.beginPath(); g.ellipse(0, 0, r, r * .52, 0, 0, 7); g.fill();
+      if (r > 2.2) { g.strokeStyle = `rgba(226,235,196,${.04 + Math.random() * .075})`; g.lineWidth = .4; g.beginPath(); g.moveTo(-r * .7, 0); g.lineTo(r * .7, 0); g.stroke(); }
+      g.restore();
     }
+    for (let i = 0; i < 1000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "18,28,15" : "218,229,181"},${.025 + Math.random() * .07})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
   });
 }
-const leafGreenTex = canvasTex(leafCanvas("#35502c", ["#2c4726", "#3d5b31", "#4b6b3a", "#25401f", "#577a44"]), { rx: 2, ry: 2 });
-const leafRedTex = canvasTex(leafCanvas("#6f331d", ["#8a3418", "#a34622", "#5e2a16", "#b25a2c", "#7c3a20"]), { rx: 2, ry: 2 });
+const leafGreenTex = canvasTex(leafCanvas("#4a6d3b", ["#3b5a30", "#537844", "#628c4f", "#33502a", "#739b5c"]), { rx: 2, ry: 2 });
+const leafRedTex = canvasTex(leafCanvas("#94472a", ["#aa542c", "#bd6537", "#7c3a20", "#ce7a45", "#a84b2a"]), { rx: 2, ry: 2 });
 
 /* glow and contact-shadow sprites */
 const glowTex = canvasTex(cvs(128, 128, (g) => {
@@ -243,6 +249,38 @@ const mossAlpha = canvasTex(cvs(64, 64, (g, w, h) => {
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
 }), { srgb: false });
 
+/* fusuma: ink landscape on warm paper, gold flecks, dark frame (not part of the photo sets) */
+const fusumaTex = canvasTex(cvs(384, 768, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#f1e7d0"); gr.addColorStop(1, "#e4d6b8");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(255,244,210,${.05 + Math.random() * .12})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
+  g.fillStyle = "rgba(64,82,70,.26)"; g.beginPath(); g.moveTo(0, h * .74); g.lineTo(w * .28, h * .56); g.lineTo(w * .5, h * .66); g.lineTo(w * .78, h * .49); g.lineTo(w, h * .6); g.lineTo(w, h * .84); g.lineTo(0, h * .84); g.fill();
+  g.fillStyle = "rgba(48,64,54,.20)"; g.beginPath(); g.moveTo(0, h * .64); g.lineTo(w * .22, h * .58); g.lineTo(w * .42, h * .69); g.lineTo(w * .68, h * .56); g.lineTo(w, h * .67); g.lineTo(w, h * .74); g.lineTo(0, h * .74); g.fill();
+  g.strokeStyle = "rgba(32,42,36,.30)"; g.lineWidth = 1.6;
+  for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(w * (.1 + i * .14), h * .8); g.bezierCurveTo(w * .2, h * .7, w * .3, h * .78, w * .4, h * .66); g.stroke(); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(190,154,72,${.2 + Math.random() * .35})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 1.5); }
+  g.fillStyle = "#3a2414"; g.fillRect(0, 0, w, 8); g.fillRect(0, h - 8, w, 8); g.fillRect(0, 0, 8, h); g.fillRect(w - 8, 0, 8, h);
+  g.fillStyle = "#1f1f1f"; g.beginPath(); g.arc(w * .82, h * .5, 7, 0, 7); g.fill();
+  g.fillStyle = "#b8321e"; g.beginPath(); g.arc(w * .82, h * .5, 3, 0, 7); g.fill();
+}));
+
+/* hanging scroll with calligraphy (not part of the photo sets) */
+const scrollTex = canvasTex(cvs(192, 576, (g, w, h) => {
+  g.fillStyle = "#43564d"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#f3e8ce"; g.fillRect(16, 45, w - 32, h - 105);
+  for (let i = 0; i < 250; i++) { g.fillStyle = `rgba(120,104,76,${Math.random() * .06})`; g.fillRect(16 + Math.random() * (w - 32), 45 + Math.random() * (h - 105), 1, 1); }
+  g.strokeStyle = "#1a1a1a"; g.lineCap = "round";
+  g.lineWidth = 5; g.beginPath(); g.moveTo(w * .34, h * .63); g.bezierCurveTo(w * .4, h * .51, w * .52, h * .44, w * .64, h * .34); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.moveTo(w * .46, h * .51); g.quadraticCurveTo(w * .56, h * .46, w * .69, h * .47); g.stroke();
+  g.lineWidth = 2; g.beginPath(); g.moveTo(w * .42, h * .55); g.quadraticCurveTo(w * .34, h * .5, w * .29, h * .43); g.stroke();
+  [[.4, .53], [.48, .47], [.56, .41], [.63, .35], [.69, .46], [.33, .43]].forEach(([px, py], i) => {
+    g.fillStyle = i % 2 ? "#b8321e" : "#d9695a"; g.beginPath(); g.arc(w * px, h * py, 5, 0, 7); g.fill();
+    g.fillStyle = "#f3e8ce"; g.beginPath(); g.arc(w * px, h * py, 2, 0, 7); g.fill();
+  });
+  g.fillStyle = "#b8321e"; g.fillRect(w * .56, h * .62, 9, 9);
+  g.fillStyle = "#2b2b2b"; g.fillRect(4, h - 30, w - 8, 12);
+}));
+
 /* ---------- materials ---------- */
 const M = {
   tatami: new T.MeshStandardMaterial({ map: swatch(SW.tatami), normalMap: flatNormal, normalScale: new T.Vector2(.32, .32), roughnessMap: flatRough, roughness: 1, envMapIntensity: .3 }),
@@ -258,8 +296,8 @@ const M = {
   plaster: withRepeat(new T.MeshStandardMaterial({ map: swatch(SW.plaster), normalMap: flatNormal, normalScale: new T.Vector2(.2, .2), roughnessMap: flatRough, roughness: 1, envMapIntensity: .3 }), 10, 4),
   doma: new T.MeshStandardMaterial({ map: swatch(SW.doma), normalMap: flatNormal, normalScale: new T.Vector2(.45, .45), roughnessMap: flatRough, roughness: 1, envMapIntensity: .3 }),
   shoji: new T.MeshStandardMaterial({ map: swatch(SW.paper), emissiveMap: shojiGlow, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .32, normalMap: flatNormal, normalScale: new T.Vector2(.5, .5), roughnessMap: flatRough, roughness: .94, side: T.DoubleSide, envMapIntensity: .25 }),
-  fusuma: new T.MeshStandardMaterial({ map: swatch(SW.paper), normalMap: flatNormal, roughnessMap: flatRough, roughness: .9, side: T.DoubleSide, envMapIntensity: .2 }),
-  scroll: new T.MeshStandardMaterial({ map: swatch(SW.paper), normalMap: flatNormal, roughnessMap: flatRough, roughness: .92, envMapIntensity: .15 }),
+  fusuma: new T.MeshStandardMaterial({ map: fusumaTex, roughness: .9, side: T.DoubleSide, envMapIntensity: .2 }),
+  scroll: new T.MeshStandardMaterial({ map: scrollTex, roughness: .92, envMapIntensity: .15 }),
   grass: new T.MeshStandardMaterial({ map: swatch(SW.grass), color: 0xb0ad95, normalMap: flatNormal, normalScale: new T.Vector2(.35, .35), roughnessMap: flatRough, roughness: 1, envMapIntensity: .2 }),
   moss: new T.MeshStandardMaterial({ map: swatch(SW.moss), normalMap: flatNormal, normalScale: new T.Vector2(.25, .25), roughnessMap: flatRough, alphaMap: mossAlpha, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 1, envMapIntensity: .22 }),
   gravel: new T.MeshStandardMaterial({ map: swatch(SW.gravel), color: 0xb5ab99, normalMap: flatNormal, normalScale: new T.Vector2(.4, .4), roughnessMap: flatRough, roughness: 1, envMapIntensity: .24 }),
@@ -278,21 +316,21 @@ const M = {
   cushion: new T.MeshStandardMaterial({ map: swatch(SW.fabric), normalMap: flatNormal, normalScale: new T.Vector2(.5, .5), roughnessMap: flatRough, roughness: .96, envMapIntensity: .22 }),
   cushionNatural: new T.MeshStandardMaterial({ map: swatch(SW.fabric), normalMap: flatNormal, normalScale: new T.Vector2(.5, .5), roughnessMap: flatRough, roughness: .96, envMapIntensity: .22 }),
   ember: new T.MeshStandardMaterial({ color: 0x120600, emissive: new T.Color("#ff4a0a"), emissiveIntensity: 2.6, roughness: .9 }),
-  paper: new T.MeshStandardMaterial({ map: swatch(SW.paper), normalMap: flatNormal, roughnessMap: flatRough, color: 0xfff3d8, emissive: new T.Color("#ffcf8a"), emissiveIntensity: .95, roughness: .9, envMapIntensity: .1 }),
-  paperShade: new T.MeshStandardMaterial({ map: swatch(SW.paper), normalMap: flatNormal, roughnessMap: flatRough, color: 0xfff5de, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .8, roughness: .92, envMapIntensity: .1 }),
+  paper: new T.MeshStandardMaterial({ map: swatch(SW.paper), normalMap: flatNormal, normalScale: new T.Vector2(.3, .3), roughnessMap: flatRough, color: 0xfff3d8, emissive: new T.Color("#ffcf8a"), emissiveIntensity: .95, roughness: .9, envMapIntensity: .1 }),
+  paperShade: new T.MeshStandardMaterial({ map: swatch(SW.paper), normalMap: flatNormal, normalScale: new T.Vector2(.3, .3), roughnessMap: flatRough, color: 0xfff5de, emissive: new T.Color("#ffd9a0"), emissiveIntensity: .8, roughness: .92, envMapIntensity: .1 }),
   counter: new T.MeshStandardMaterial({ map: swatch(SW.stone), color: 0xe4dccd, normalMap: flatNormal, normalScale: new T.Vector2(.25, .25), roughness: .3, envMapIntensity: .8 }),
   dark: new T.MeshStandardMaterial({ color: 0x2c2a26, roughness: .62, envMapIntensity: .4 }),
   glass: new T.MeshStandardMaterial({ color: 0xe8f3f6, transparent: true, opacity: .15, roughness: .05, metalness: 0, envMapIntensity: .7, side: T.DoubleSide, depthWrite: false }),
   ceramic: new T.MeshStandardMaterial({ color: 0xe9e2d4, roughness: .18, metalness: 0, envMapIntensity: 1.25 }),
   celadon: new T.MeshStandardMaterial({ color: 0x5d7b6d, roughness: .15, metalness: 0, envMapIntensity: 1.3 }),
-  lacquer: new T.MeshStandardMaterial({ map: swatch(SW.lacquer), normalMap: flatNormal, roughnessMap: flatRough, color: 0x341d12, roughness: .26, metalness: 0, envMapIntensity: .55 }),
-  table: new T.MeshStandardMaterial({ map: swatch(SW.table), normalMap: flatNormal, roughnessMap: flatRough, color: 0x6a4029, roughness: .3, metalness: .02, envMapIntensity: .6 }),
+  lacquer: new T.MeshStandardMaterial({ map: swatch(SW.lacquer), normalMap: flatNormal, normalScale: new T.Vector2(.3, .3), roughnessMap: flatRough, color: 0x341d12, roughness: .26, metalness: 0, envMapIntensity: .55 }),
+  table: new T.MeshStandardMaterial({ map: swatch(SW.table), normalMap: flatNormal, normalScale: new T.Vector2(.35, .35), roughnessMap: flatRough, color: 0x6a4029, roughness: .3, metalness: .02, envMapIntensity: .6 }),
   water: new T.MeshStandardMaterial({ color: 0x27373b, roughness: .04, metalness: 0, envMapIntensity: 2.0 }),
-  bamboo: new T.MeshStandardMaterial({ map: swatch(SW.bamboo), normalMap: flatNormal, roughnessMap: flatRough, color: 0x6e7a42, roughness: .58, envMapIntensity: .45 }),
-  leafG: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xb9c4a4, roughness: 1, envMapIntensity: .18 }),
-  leafMid: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xd0d8bc, roughness: 1, envMapIntensity: .18 }),
-  leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0x8a4a3a, roughness: 1, envMapIntensity: .18 }),
-  hill: new T.MeshStandardMaterial({ color: 0x54735a, roughness: 1, envMapIntensity: .1 })
+  bamboo: new T.MeshStandardMaterial({ map: swatch(SW.bamboo), normalMap: flatNormal, normalScale: new T.Vector2(.4, .4), roughnessMap: flatRough, color: 0x6e7a42, roughness: .58, envMapIntensity: .45 }),
+  leafG: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xffffff, roughness: 1, envMapIntensity: .18 }),
+  leafMid: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0xeef4e2, roughness: 1, envMapIntensity: .18 }),
+  leafR: new T.MeshStandardMaterial({ map: leafRedTex, color: 0xfff0e4, roughness: 1, envMapIntensity: .18 }),
+  hill: new T.MeshStandardMaterial({ map: leafGreenTex, color: 0x6a8068, roughness: 1, envMapIntensity: .1 })
 };
 
 /* ---------- photographic PBR textures ---------- */
@@ -302,7 +340,7 @@ const photoSets = [
   { key: 'plank', mats: [M.plank, M.floor, M.engawa, M.cabinet] },
   { key: 'plaster', mats: [M.plaster] },
   { key: 'doma', mats: [M.doma], repeat: [2, 2] },
-  { key: 'paper', mats: [M.shoji, M.fusuma, M.scroll, M.paper, M.paperShade], repeat: [1, 1] },
+  { key: 'paper', mats: [M.shoji, M.paper, M.paperShade], repeat: [1, 1] },
   { key: 'grass', mats: [M.grass], repeat: [38, 38] },
   { key: 'moss', mats: [M.moss], repeat: [2, 2] },
   { key: 'gravel', mats: [M.gravel] },
@@ -316,33 +354,6 @@ const photoSets = [
   { key: 'table', mats: [M.table], repeat: [1, 1] },
   { key: 'lacquer', mats: [M.lacquer], repeat: [1, 1] }
 ];
-
-/* Tone grades from the texture pass, applied when a scan decodes. */
-const PHOTO_TONE = {
-  tatami: { b: 1.03, s: .9 }, wood: { b: .95, s: .9 }, plank: { b: .94, s: .82 },
-  cabinet: { b: 1.0, s: .55 }, plaster: { b: 1.05, s: .92 }, stone: { b: .98, s: .86 },
-  counter: { b: 1.0, s: .9 }, grass: { b: 1.0, s: .9 }, moss: { b: .97, s: .92 },
-  raked: { b: 1.0, s: .9 }, thatch: { b: .98, s: .86 }, tile: { b: 1.02, s: .9 },
-  fabric: { b: 1.0, s: .9 }, bamboo: { b: 1.0, s: .9 }, table: { b: 1.0, s: .9 },
-  lacquer: { b: 1.0, s: .9 }, doma: { b: .9, s: .85 }
-};
-function tonePhoto(tex, key) {
-  const tone = PHOTO_TONE[key];
-  if (!tone || !tex || !tex.image) return tex;
-  const img = tex.image;
-  const c = document.createElement('canvas');
-  c.width = img.naturalWidth || img.width;
-  c.height = img.naturalHeight || img.height;
-  const g = c.getContext('2d');
-  g.filter = `brightness(${tone.b}) saturate(${tone.s}) contrast(1.02)`;
-  g.drawImage(img, 0, 0);
-  const out = new T.CanvasTexture(c);
-  out.encoding = T.sRGBEncoding;
-  out.wrapS = out.wrapT = T.RepeatWrapping;
-  out.anisotropy = MAX_ANISO;
-  out.needsUpdate = true;
-  return out;
-}
 
 const loadPhoto = (url, srgb, priority) => new Promise((resolve) => {
   const img = new Image();
@@ -377,7 +388,7 @@ function preparePhotoSet(set, priority) {
     loadPhoto(base + 'diffuse.webp', true, priority),
     loadPhoto(base + 'normal.webp', false, priority),
     loadPhoto(base + 'rough.webp', false, priority)
-  ]).then(([diffuse, normal, rough]) => diffuse ? { set, diffuse: tonePhoto(diffuse, set.key), normal, rough } : null);
+  ]).then(([diffuse, normal, rough]) => diffuse ? { set, diffuse, normal, rough } : null);
 }
 function applyPhotoSet({ set, diffuse, normal, rough }) {
   const cache = new Map();
