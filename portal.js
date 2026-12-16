@@ -169,6 +169,8 @@ const state = {
   bookReturnFocus: null,
   toastTimer: null,
   processLockUntil: 0,
+  processTargetY: null,
+  processLockTimer: 0,
   proofIndex: -1
 };
 const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -253,6 +255,8 @@ function route() {
   closeNav();
   if (view === "browse") renderGrid();
   state.processLockUntil = 0;
+  state.processTargetY = null;
+  window.clearTimeout(state.processLockTimer);
   state.proofIndex = -1;
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   requestAnimationFrame(() => { requestSceneUpdate(); observeReveals(); });
@@ -318,6 +322,12 @@ function renderSteps(animate = false) {
   if (stage) { stage.dataset.step = String(state.step); stage.dataset.stepLabel = String(state.step + 1).padStart(2, "0"); }
   const counter = $("#stepCounter");
   if (counter) counter.textContent = `${String(state.step + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}`;
+  $$(".bp-node").forEach((node, index) => {
+    const title = steps[index]?.t || "";
+    node.setAttribute("aria-label", `Show step ${index + 1}${title ? ": " + title : ""}`);
+    if (index === state.step) node.setAttribute("aria-current", "step");
+    else node.removeAttribute("aria-current");
+  });
 }
 function initSteps() {
   $("#route").addEventListener("click", e => {
@@ -340,6 +350,18 @@ function initSteps() {
     if (!button) return;
     seekProcessStep(state.step + Number(button.dataset.go));
   });
+  const blueprint = $(".blueprint");
+  blueprint?.addEventListener("click", e => {
+    const node = e.target.closest(".bp-node");
+    if (node) seekProcessStep(Number(node.dataset.node));
+  });
+  blueprint?.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const node = e.target.closest(".bp-node");
+    if (!node) return;
+    e.preventDefault();
+    seekProcessStep(Number(node.dataset.node));
+  });
   $$(".side-toggle button").forEach(button => button.addEventListener("click", () => {
     if (state.side === button.dataset.side) return;
     state.side = button.dataset.side;
@@ -351,7 +373,11 @@ function initSteps() {
 /* ---------- scroll scenes, reveal and progress ---------- */
 let revealObserver = null;
 let sceneFrame = 0;
-function processPinned() { return !REDUCE_MOTION; }
+const PROCESS_STATIC_MQ = "(max-height: 560px), (max-width: 600px) and (max-height: 700px)";
+function processPinned() {
+  if (REDUCE_MOTION) return false;
+  return !(window.matchMedia && window.matchMedia(PROCESS_STATIC_MQ).matches);
+}
 function proofPinned() { return !REDUCE_MOTION && window.matchMedia("(min-width: 921px)").matches; }
 function stepTargetTop(index) {
   const jack = $("#process");
@@ -360,25 +386,57 @@ function stepTargetTop(index) {
   const steps = DATA.steps[state.side];
   return jack.getBoundingClientRect().top + window.scrollY + total * ((index + 0.5) / steps.length);
 }
+function cancelProcessSeek() {
+  if (state.processTargetY === null && !state.processLockUntil) return;
+  state.processTargetY = null;
+  state.processLockUntil = 0;
+  window.clearTimeout(state.processLockTimer);
+  requestSceneUpdate();
+}
 function seekProcessStep(index, focusStep = false) {
   const steps = DATA.steps[state.side];
   const next = Math.max(0, Math.min(steps.length - 1, index));
   state.step = next;
   renderSteps(true);
-  if (focusStep) $(`.step[data-i="${next}"]`)?.focus();
-  if (!processPinned()) return;
-  state.processLockUntil = performance.now() + 1000;
-  window.scrollTo({ top: stepTargetTop(next), left: 0, behavior: scrollMode() });
+  if (focusStep) $(`#route .step[data-i="${next}"]`)?.focus({ preventScroll: true });
+  window.clearTimeout(state.processLockTimer);
+  if (!processPinned()) {
+    state.processTargetY = null;
+    state.processLockUntil = 0;
+    return;
+  }
+  const targetY = stepTargetTop(next);
+  state.processTargetY = targetY;
+  state.processLockUntil = performance.now() + 2600;
+  state.processLockTimer = window.setTimeout(() => {
+    state.processTargetY = null;
+    state.processLockUntil = 0;
+    requestSceneUpdate();
+  }, 2700);
+  window.scrollTo({ top: targetY, left: 0, behavior: scrollMode() });
 }
 function updateProcessScene() {
   const jack = $("#process"), stage = $("#processStage");
   if (!jack || !stage) return;
-  if (!processPinned()) { stage.style.setProperty("--process-p", "0"); return; }
+  if (!processPinned()) {
+    state.processTargetY = null;
+    state.processLockUntil = 0;
+    window.clearTimeout(state.processLockTimer);
+    stage.style.setProperty("--process-p", "0");
+    return;
+  }
   const total = jack.offsetHeight - window.innerHeight;
   if (total <= 0) { stage.style.setProperty("--process-p", "0"); return; }
   const raw = Math.min(1, Math.max(0, -jack.getBoundingClientRect().top / total));
   stage.style.setProperty("--process-p", raw.toFixed(4));
-  if (performance.now() < state.processLockUntil) return;
+  if (state.processTargetY !== null) {
+    const arrived = Math.abs(window.scrollY - state.processTargetY) <= 2;
+    const expired = performance.now() > state.processLockUntil;
+    if (!arrived && !expired) return;
+    state.processTargetY = null;
+    state.processLockUntil = 0;
+    window.clearTimeout(state.processLockTimer);
+  } else if (performance.now() < state.processLockUntil) return;
   const steps = DATA.steps[state.side];
   const idx = Math.min(steps.length - 1, Math.floor(raw * steps.length * 0.99999));
   if (idx !== state.step) { state.step = idx; renderSteps(true); }
@@ -440,6 +498,8 @@ function initScenes() {
   window.addEventListener("scroll", requestSceneUpdate, { passive: true });
   window.addEventListener("resize", requestSceneUpdate);
   window.addEventListener("load", requestSceneUpdate);
+  window.addEventListener("wheel", cancelProcessSeek, { passive: true });
+  window.addEventListener("touchstart", cancelProcessSeek, { passive: true });
 }
 
 /* ---------- browse ---------- */

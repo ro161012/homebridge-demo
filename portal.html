@@ -158,8 +158,8 @@
             </div>
 
             <div class="process-panel">
-              <svg class="blueprint" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                <g class="bp-plan">
+              <svg class="blueprint" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Process step map" focusable="false">
+                <g class="bp-plan" aria-hidden="true">
                   <rect x="118" y="108" width="564" height="312"/>
                   <path d="M326 108v128M326 328v92M520 108v96M520 298v122M118 252h208M520 252h162M612 108v140M612 358v62"/>
                   <path class="bp-dim" d="M78 448h644M118 462V70M682 462V70"/>
@@ -171,12 +171,12 @@
                   <text x="342" y="352">KITCHEN</text>
                   <text x="536" y="276">GARDEN</text>
                 </g>
-                <path class="bp-route" pathLength="100" d="M28 456 L110 420 L245 344 L380 272 L520 204 L690 130 L772 92"/>
-                <g class="bp-node" data-node="0"><circle cx="110" cy="420" r="10"/><text x="127" y="425">01</text></g>
-                <g class="bp-node" data-node="1"><circle cx="245" cy="344" r="10"/><text x="262" y="349">02</text></g>
-                <g class="bp-node" data-node="2"><circle cx="380" cy="272" r="10"/><text x="397" y="277">03</text></g>
-                <g class="bp-node" data-node="3"><circle cx="520" cy="204" r="10"/><text x="537" y="209">04</text></g>
-                <g class="bp-node" data-node="4"><circle cx="690" cy="130" r="10"/><text x="707" y="135">05</text></g>
+                <path class="bp-route" pathLength="100" d="M28 456 L110 420 L245 344 L380 272 L520 204 L690 130 L772 92" aria-hidden="true"/>
+                <g class="bp-node" data-node="0" role="button" tabindex="0" aria-label="Show step 1"><circle class="bp-hit" cx="110" cy="420" r="24"/><circle cx="110" cy="420" r="10"/><text x="127" y="425" aria-hidden="true">01</text></g>
+                <g class="bp-node" data-node="1" role="button" tabindex="0" aria-label="Show step 2"><circle class="bp-hit" cx="245" cy="344" r="24"/><circle cx="245" cy="344" r="10"/><text x="262" y="349" aria-hidden="true">02</text></g>
+                <g class="bp-node" data-node="2" role="button" tabindex="0" aria-label="Show step 3"><circle class="bp-hit" cx="380" cy="272" r="24"/><circle cx="380" cy="272" r="10"/><text x="397" y="277" aria-hidden="true">03</text></g>
+                <g class="bp-node" data-node="3" role="button" tabindex="0" aria-label="Show step 4"><circle class="bp-hit" cx="520" cy="204" r="24"/><circle cx="520" cy="204" r="10"/><text x="537" y="209" aria-hidden="true">04</text></g>
+                <g class="bp-node" data-node="4" role="button" tabindex="0" aria-label="Show step 5"><circle class="bp-hit" cx="690" cy="130" r="24"/><circle cx="690" cy="130" r="10"/><text x="707" y="135" aria-hidden="true">05</text></g>
               </svg>
               <div class="detail" id="stepDetail" aria-live="polite"></div>
             </div>
