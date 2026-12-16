@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interior studio — build your own room | HomeBridge demo</title>
+<meta name="description" content="Build your own sample Japanese rural interior in 3D. Pick wall and floor finishes, lighting, furniture and decor from preset options.">
+<meta name="theme-color" content="#051426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231747d1'/%3E%3Cpath d='M14 31 32 16l18 15M20 28v21h24V28M26 49c2-8 10-8 12 0' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<div class="st-app" id="studioApp" data-ready="false">
+
+  <div class="st-loader" id="loader" role="status" aria-live="polite">
+    <div class="st-ld-top">
+      <div class="st-ld-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.7 12 4l9.5 7.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.2 20c.7-3 4.9-3 5.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>HomeBridge</div>
+      <span class="st-ld-tag">Sample 3D interior studio</span>
+    </div>
+    <div class="st-ld-main">
+      <p class="st-ld-kicker">Preparing the studio</p>
+      <h2>Staging your <em>room</em></h2>
+      <p class="st-ld-sub">Loading natural surface textures, building the room and warming the light.</p>
+      <div class="st-ld-progress">
+        <div class="st-ld-track" id="ldTrack" role="progressbar" aria-label="Studio loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="st-ld-fill" id="ldFill"></i></div>
+        <span class="st-ld-pct" id="ldPct">0%</span>
+      </div>
+      <p class="st-ld-note" id="ldNote">Loading the studio</p>
+    </div>
+    <div class="st-ld-foot"><span>HomeBridge demo</span><span>Invented sample room · not a real property</span></div>
+  </div>
+
+  <header class="st-top">
+    <a class="st-back" href="portal.html" aria-label="Back to HomeBridge">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="st-back-word">HomeBridge</span>
+    </a>
+    <div class="st-title">
+      <span class="st-title-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M2.8 11.7 12 4.2l9.2 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.5V20h12.8v-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.4 20c.6-3 4.6-3 5.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <div><small>Interior studio · sample room</small><h1>Build your <em>own interior</em></h1></div>
+    </div>
+    <div class="st-top-actions">
+      <button class="st-btn" id="undoBtn" type="button" title="Undo last change" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11.5h9.2a5 5 0 0 1 0 10H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Undo</span>
+      </button>
+      <button class="st-btn" id="surpriseBtn" type="button" title="Fill the room with a new preset look">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/></svg>
+        <span>Surprise me</span>
+      </button>
+      <button class="st-btn st-btn-accent" id="exportBtn" type="button" title="Save a PNG image of this view">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4.5 16.5v2A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Save image</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="st-stage" id="stage">
+    <canvas id="scene" aria-label="Interactive 3D room. Pick finishes and place sample furniture and decor."></canvas>
+    <div class="st-vignette" aria-hidden="true"></div>
+    <div class="st-room-chip" id="roomChip"><i aria-hidden="true"></i><span id="roomChipText">Warm plaster · Oak planks · Morning sun</span></div>
+
+    <div class="st-placebar" id="placeBar" hidden>
+      <span class="st-place-dot" aria-hidden="true"></span>
+      <span class="st-place-text" id="placeText">Placing piece</span>
+      <div class="st-place-actions">
+        <button type="button" id="placeRotate" title="Rotate piece (R)">Rotate</button>
+        <button type="button" id="placeConfirm" title="Place at this spot (Enter)">Place here</button>
+        <button type="button" id="placeCancel" title="Cancel (Esc)">Cancel</button>
+      </div>
+    </div>
+
+    <div class="st-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <div class="st-dock-wrap">
+      <p class="st-hint" id="stageHint">Drag to look around · Scroll to zoom · Click a piece to edit</p>
+      <div class="st-dock">
+        <div class="st-viewbar" role="group" aria-label="Camera views">
+          <button type="button" data-cam="corner" aria-pressed="true">Corner</button>
+          <button type="button" data-cam="front" aria-pressed="false">Front</button>
+          <button type="button" data-cam="plan" aria-pressed="false">Plan</button>
+          <button type="button" data-cam="eye" aria-pressed="false">Eye level</button>
+        </div>
+        <span class="st-dock-div" aria-hidden="true"></span>
+        <div class="st-zoom" role="group" aria-label="Zoom">
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="st-inspector" id="inspector" aria-label="Selected piece" hidden>
+      <div class="st-insp-head">
+        <div><span class="st-kicker" id="inspCat">Furniture</span><h3 id="inspName">Piece</h3></div>
+        <button class="st-icon-btn" id="inspClose" type="button" aria-label="Close piece editor">×</button>
+      </div>
+      <div class="st-insp-colors" id="inspColors" role="group" aria-label="Colour or finish"></div>
+      <div class="st-insp-actions">
+        <button type="button" id="inspRotL" class="st-mini-btn"><span aria-hidden="true">↺</span> Rotate</button>
+        <button type="button" id="inspRotR" class="st-mini-btn">Rotate <span aria-hidden="true">↻</span></button>
+        <button type="button" id="inspRemove" class="st-mini-btn st-mini-danger">Remove</button>
+      </div>
+      <p class="st-insp-hint" id="inspHint">Drag the piece on the floor to move it.</p>
+    </section>
+
+    <div class="st-fail" id="fail" hidden>
+      <div>
+        <h2>The studio could not load</h2>
+        <p id="failText">Your browser blocked WebGL or the 3D library. Try a newer browser, or go back to the homes.</p>
+        <a class="st-fail-link" href="portal.html">Back to HomeBridge</a>
+      </div>
+    </div>
+  </main>
+
+  <aside class="st-panel" id="panel" aria-label="Design catalog">
+    <div class="st-panel-grip" aria-hidden="true"></div>
+    <div class="st-panel-head">
+      <div><p class="st-kicker">Design catalog</p><h2 id="panelTitle">Start with a set</h2></div>
+      <span class="st-count" id="pieceCount" title="Pieces in your room">0 / 20</span>
+    </div>
+    <nav class="st-tabs" id="tabs" role="tablist" aria-label="Catalog sections">
+      <button type="button" role="tab" data-tab="sets" aria-selected="true">Sets</button>
+      <button type="button" role="tab" data-tab="furniture" aria-selected="false">Furniture</button>
+      <button type="button" role="tab" data-tab="decor" aria-selected="false">Decor</button>
+      <button type="button" role="tab" data-tab="walls" aria-selected="false">Walls</button>
+      <button type="button" role="tab" data-tab="room" aria-selected="false">Room</button>
+    </nav>
+    <div class="st-panel-body" id="panelBody" role="tabpanel" aria-live="polite"></div>
+    <p class="st-panel-note">Sample 3D pieces. Your design saves in this browser. Nothing is sent to a server.</p>
+  </aside>
+</div>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/RoundedBoxGeometry.js"></script>
+<script src="assets/vendor/BufferGeometryUtils.js"></script>
+<script src="design-items.js" defer></script>
+<script src="design.js" defer></script>
+</body>
+</html>

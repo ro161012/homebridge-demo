@@ -62,6 +62,8 @@ body.live #scene{opacity:1}
 .tour-stamp i{width:6px;height:6px;border-radius:50%;background:#77aeff;box-shadow:0 0 0 3px rgba(119,174,255,.2)}
 .tour-stamp span{padding:3px 7px;border-radius:999px;background:rgba(238,244,252,.1);color:#fff}
 .tour-actions{display:flex;align-items:center;gap:8px;justify-self:end}
+.tour-studio{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border:1px solid rgba(216,232,250,.26);border-radius:999px;background:rgba(5,20,38,.88);color:#eef4fc;font:600 12px/1 "Instrument Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.tour-studio:hover{background:#9ec8ff;border-color:#9ec8ff;color:#051426}
 .tour-book{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 17px;border:1px solid #9ec8ff;border-radius:999px;background:#9ec8ff;color:#051426;font:600 12px/1 "Instrument Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
 .tour-book:hover{background:#fff;border-color:#fff;color:#051426}
 .panel{box-sizing:border-box;position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1080px,calc(100% - 28px));padding:22px 26px 20px;display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:36px;row-gap:14px;align-items:center;border:1px solid rgba(216,232,250,.22);border-radius:28px;background:rgba(5,20,38,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#eef4fc;box-shadow:0 28px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(238,244,252,.14)}
@@ -76,7 +78,7 @@ body.live #scene{opacity:1}
 .play-btn{display:grid;place-items:center;width:46px;height:46px;flex:none;padding:0;border:0;border-radius:50%;background:#9ec8ff;color:#051426;transition:background .16s}
 .play-btn:hover{background:#fff}
 .play-btn svg{width:16px;height:16px}
-.play-btn:focus-visible,.stops button:focus-visible,.tour-back:focus-visible,.tour-book:focus-visible,#scrub:focus-visible{outline:2px solid #9ec8ff;outline-offset:3px}
+.play-btn:focus-visible,.stops button:focus-visible,.tour-back:focus-visible,.tour-studio:focus-visible,.tour-book:focus-visible,#scrub:focus-visible{outline:2px solid #9ec8ff;outline-offset:3px}
 #scrub{flex:1;appearance:none;-webkit-appearance:none;width:100%;height:4px;min-height:0;padding:0;border:0;border-radius:999px;background:rgba(238,244,252,.24);cursor:pointer;accent-color:#9ec8ff}
 #scrub::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border:0;border-radius:50%;background:#9ec8ff}
 #scrub::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#9ec8ff}
@@ -124,7 +126,7 @@ body.live .panel{opacity:1}
 #fail p{margin:0;color:rgba(238,244,252,.68);font-size:14px;line-height:1.55}
 #fail a{color:#9ec8ff;font-weight:600}
 @media (max-width:920px){.panel{grid-template-columns:minmax(0,1fr);row-gap:14px;max-width:700px}.panel p{min-height:0}}
-@media (max-width:700px){.top{gap:8px;padding:10px 12px}.top-mark{display:none}.top-title small{display:none}.tour-back{justify-content:center;width:40px;height:40px;min-height:40px;padding:0}.tour-back span{display:none}.tour-stamp{display:none}.tour-actions{gap:0}.tour-book{padding:0 12px;font-size:11px}}
+@media (max-width:700px){.top{gap:8px;padding:10px 12px}.top-mark{display:none}.top-title small{display:none}.tour-back{justify-content:center;width:40px;height:40px;min-height:40px;padding:0}.tour-back span{display:none}.tour-stamp,.tour-studio{display:none}.tour-actions{gap:0}.tour-book{padding:0 12px;font-size:11px}}
 @media (max-width:640px){.panel{width:calc(100% - 20px);bottom:max(10px,env(safe-area-inset-bottom));padding:16px 16px 14px;row-gap:12px}.panel-eyebrow{margin-bottom:8px;gap:6px 10px}.panel-keys span:last-child{display:none}.panel h2{font-size:24px}.panel p{min-height:4.4em;font-size:12.5px;line-height:1.5}.stops{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 3px;scrollbar-width:none}.stops::-webkit-scrollbar{display:none}.stops button{flex:none}.tour-stamp span{display:none}}
 @media (max-width:380px){.panel p{min-height:5.8em}}
 </style>
@@ -161,6 +163,7 @@ body.live .panel{opacity:1}
     <div class="top-title"><small>HomeBridge walkthrough</small><h1 id="tourTitle">Sample home walkthrough</h1></div>
   </div>
   <div class="tour-actions">
+    <a class="tour-studio" href="design.html">Design a room</a>
     <a class="tour-book" id="tourBook" href="portal.html#browse">Book a viewing</a>
     <span class="tour-stamp"><i aria-hidden="true"></i> Sample tour <span>20 sec</span></span>
   </div>
