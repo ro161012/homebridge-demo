@@ -6,10 +6,10 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   const R = Math.PI / 2;
 
   /* ---------- materials ---------- */
-  const snow = mat("#eef4fa", { map: textures.gravel({ base: "#e7eef6", dark: "#d1dde9", light: "#ffffff", rx: 18, ry: 18 }), roughness: .96 });
-  const roofSnow = mat("#f3f7fb", { map: textures.plaster({ base: "#f2f6fb", rx: 4, ry: 2 }), roughness: .92 });
-  const bankSnow = mat("#eef4f9", { roughness: .97, flat: true });
-  const lane = mat("#bcc9d4", { map: textures.gravel({ base: "#c1cdd8", dark: "#93a3b2", light: "#e8eef3", rx: 5, ry: 1 }), roughness: .9 });
+  const snow = mat("#b6c8dc", { map: textures.gravel({ photo: false, base: "#b5c7da", dark: "#879eb6", light: "#d2deea", rx: 18, ry: 18 }), roughness: .96 });
+  const roofSnow = mat("#c8d5e4", { map: textures.plaster({ photo: false, base: "#c7d4e3", rx: 4, ry: 2 }), roughness: .92 });
+  const bankSnow = mat("#bfcee0", { roughness: .97 });
+  const lane = mat("#aebdc9", { map: textures.gravel({ photo: false, base: "#b3c1cd", dark: "#8797a7", light: "#dbe5ec", rx: 5, ry: 1 }), roughness: .9 });
   const plasterIn = mat("#efe6d6", { map: textures.plaster({ base: "#efe6d6", rx: 2, ry: 1.5 }), roughness: .93 });
   const plasterOut = mat("#e5dccb", { map: textures.plaster({ base: "#e5dccb", rx: 2, ry: 1.2 }), roughness: .93 });
   const timber = mat("#433024", { map: textures.wood({ base: "#4b3527", dark: "#2c1e15", light: "#604535", rx: 2, ry: 1, planks: 3 }), roughness: .82 });
@@ -24,25 +24,25 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   const smokeCeil = mat("#5a4737", { map: textures.wood({ base: "#5c4938", dark: "#3b2d21", light: "#725c48", rx: 4, ry: 2, planks: 8, endJoints: false }), roughness: .9 });
   const thatch = mat("#ab8655", { map: textures.thatch({ base: "#a98453", dark: "#6c5330", light: "#c5a26b", rx: 5, ry: 3 }), roughness: .96 });
   const tinRidge = mat("#5c646b", { roughness: .55, metalness: .35 });
-  const glass = mat("#d5e9f6", { transparent: true, opacity: .13, roughness: .08, metalness: 0, depthWrite: false, side: "double" });
+  const glass = mat("#b9d2e4", { transparent: true, opacity: .07, roughness: .08, metalness: 0, depthWrite: false, side: "double" });
   const shoji = mat("#ffffff", { map: textures.shoji({ cols: 4, rows: 5, paper: "#f5efe0", frame: "#5c4230" }), emissive: "#ffe8c2", emissiveIntensity: .2, roughness: .9, side: "double" });
-  const indigo = mat("#2e4664", { roughness: .92 });
-  const rust = mat("#a4513b", { roughness: .92 });
-  const creamCloth = mat("#d9cdb7", { roughness: .95 });
-  const iron = mat("#2c2f33", { roughness: .42, metalness: .58 });
-  const emberMat = mat("#ff7b36", { emissive: "#ff5a1c", emissiveIntensity: 1.9, roughness: .6 });
-  const charcoal = mat("#2a2420", { roughness: .9 });
-  const mountainMat = mat("#73899f", { roughness: .95, flat: true });
-  const mountainMat2 = mat("#8fa4b8", { roughness: .95, flat: true });
-  const snowCapMat = mat("#edf3f8", { roughness: .95, flat: true });
-  const pine = mat("#365141", { roughness: .95, flat: true });
+  const indigo = mat("#2e4664", { map: textures.fabric({ photo: false, base: "#2e4664", dark: "#1e3147", light: "#466182", rx: 3, ry: 3 }), roughness: .93 });
+  const rust = mat("#a4513b", { map: textures.fabric({ photo: false, base: "#a4513b", dark: "#7a3929", light: "#c26d54", rx: 3, ry: 3 }), roughness: .93 });
+  const creamCloth = mat("#d9cdb7", { map: textures.fabric({ photo: false, base: "#d9cdb7", dark: "#b5a88e", light: "#ece2cf", rx: 3, ry: 3 }), roughness: .95 });
+  const iron = mat("#45484c", { map: textures.stone({ photo: false, base: "#4c5054", dark: "#25282b", light: "#74787c", rx: 2, ry: 2, seed: 91 }), roughness: .62, metalness: .4 });
+  const emberMat = mat("#b83e12", { emissive: "#ff4a10", emissiveIntensity: 1.4, roughness: .7 });
+  const charcoal = mat("#2e241c", { map: textures.wood({ photo: false, base: "#2e241c", dark: "#120e0b", light: "#4f3d30", rx: 1, ry: 2 }), roughness: .96 });
+  const mountainMat = mat("#5f7891", { roughness: .95 });
+  const mountainMat2 = mat("#7b92a9", { roughness: .95 });
+  const snowCapMat = mat("#c8d6e4", { roughness: .95 });
+  const pine = mat("#2f4a3c", { map: textures.grass({ photo: false, base: "#2f4a3c", dark: "#22382c", light: "#466351", rx: 3, ry: 4 }), roughness: .95 });
   const skiRed = mat("#d74a3a", { roughness: .55 });
   const skiTeal = mat("#2b8a99", { roughness: .55 });
 
   /* ---------- sky and exterior setting ---------- */
-  sky("#7ea5cf", "#c8dceb", "#edf2f4", { fog: "#e1eaf1", fogNear: 24, fogFar: 115 });
-  light.hemi("#dceaf8", "#8b8b93", 0.86);
-  light.dir("#ffe3bf", 1.85, -9, 12, 10, { tx: 0, ty: 1.2, tz: 0, size: 16, map: 1024 });
+  sky("#7ea5cf", "#c8dceb", "#edf2f4", { fog: "#e1eaf1", fogNear: 26, fogFar: 135 });
+  light.hemi("#dceaf8", "#8b8b93", 0.6);
+  light.dir("#ffe3bf", 1.25, -9, 12, 10, { tx: 0, ty: 1.2, tz: 0, size: 16, map: 1024 });
   plane(140, 140, snow, 0, -0.24, 0, { rx: -R, receive: true });
   plane(24, 2.2, lane, -4.2, -0.228, 6.05, { rx: -R, receive: true });
 
@@ -53,15 +53,24 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
 
   /* trees: snowy conifers and one bare tree */
   function conifer(x, z, s) {
-    cyl(.13 * s, .18 * s, 1.2 * s, 8, mat("#4b3a2b", { roughness: .9 }), x, .35 * s, z, { cast: true });
-    cyl(.02, .95 * s, 1.5 * s, 7, pine, x, 1.35 * s, z, { cast: true });
-    cyl(.02, .72 * s, 1.4 * s, 7, pine, x, 2.15 * s, z, { cast: true });
-    cyl(.02, .5 * s, 1.2 * s, 7, pine, x, 2.9 * s, z, { cast: true });
-    cyl(.02, .5 * s, .62 * s, 7, snowCapMat, x, 3.35 * s, z, { cast: false });
+    cyl(.09 * s, .14 * s, 1.1 * s, 8, mat("#4b3a2b", { roughness: .9 }), x, .4 * s, z, { cast: true });
+    for (let k = 0; k < 4; k++) {
+      const rr = (.95 - k * .2) * s, ch = (1.02 - k * .07) * s, yy = (.98 + k * .58) * s;
+      const px = x + (k % 2 ? .08 : -.06) * s, pz = z + ((k % 3) - 1) * .07 * s;
+      cyl(.02, rr, ch, 12, pine, px, yy, pz, { cast: true });
+      cyl(.02, rr * .62, ch * .36, 12, snowCapMat, px, yy + ch * .3, pz, { cast: false });
+    }
+    cyl(.02, .4 * s, .48 * s, 12, snowCapMat, x, 3.05 * s, z, { cast: false });
   }
   conifer(-8.7, 0.4, 1.05);
   conifer(8.2, 1.6, 1.2);
   conifer(-6.4, -6.8, 1.3);
+  conifer(1.3, -19, 1.05);
+  conifer(5.9, -21, 1.15);
+  conifer(3.4, -23, .9);
+  conifer(2.5, -9.5, .95);
+  conifer(6.1, -11.5, 1.05);
+  conifer(4.4, -12.5, .85);
   function bareTree(x, z, s) {
     cyl(.07 * s, .12 * s, 2.2 * s, 7, mat("#584537", { roughness: .9 }), x, .9 * s, z, { cast: true });
     [[-.35, .9, .5], [.4, 1.25, -.45], [-.2, 1.65, -.2], [.25, 1.9, .35]].forEach(([dx, h, dz]) => cyl(.02 * s, .045 * s, 1.1 * s, 6, mat("#584537", { roughness: .9 }), x + dx * s, h * s, z + dz * s, { rz: dx > 0 ? -.6 : .6, rx: dz > 0 ? .35 : -.25, cast: true }));
@@ -69,22 +78,25 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   bareTree(-7.9, 8.8, 1.0);
 
   /* north mountains, ski slopes and lift (seen from the work-nook window) */
-  [[-19, -43, 15, 12, mountainMat], [4, -47, 19, 15, mountainMat2], [26, -40, 14, 11, mountainMat]].forEach(([x, z, r, h, m]) => {
-    cyl(.1, r, h, 5, m, x, h / 2 - .24, z, { cast: false, receive: false });
-    cyl(.1, r * .4, h * .4, 5, snowCapMat, x, h - .24 - h * .2 + .25, z, { cast: false, receive: false });
+  cyl(.2, 28, 14, 20, mat("#93a8bd", { roughness: .96 }), -8, 6.2, -62, { cast: false, receive: false });
+  sphere(17, mat("#a9bbcd", { roughness: .96 }), -14, 2.4, -36, { sx: 1.35, sy: .34, sz: .8, seg: 20, cast: false, receive: false });
+  sphere(15, mat("#bccbdb", { roughness: .96 }), 15, 2.0, -33, { sx: 1.3, sy: .32, sz: .8, seg: 20, cast: false, receive: false });
+  [[-19, -43, 15, 12, mountainMat, .34], [4, -47, 19, 15, mountainMat2, .27], [26, -40, 14, 11, mountainMat, .3]].forEach(([x, z, r, h, m, sr]) => {
+    cyl(.1, r, h, 20, m, x, h / 2 - .24, z, { cast: false, receive: false });
+    cyl(.1, r * sr, h * sr, 20, snowCapMat, x, h - .24 - h * sr * .5, z, { cast: false, receive: false });
   });
-  const skiHillMat = mat("#8ca2b7", { roughness: .96, flat: true });
-  cyl(.1, 11, 8.4, 6, skiHillMat, 3, 3.96, -28, { cast: false });
-  cyl(.1, 4.6, 3.6, 6, snowCapMat, 3, 6.9, -28, { cast: false });
-  const piste = mat("#eef4f9", { roughness: .9 });
+  const skiHillMat = mat("#8ca2b7", { roughness: .96 });
+  cyl(.1, 11, 8.4, 16, skiHillMat, 3, 3.96, -28, { cast: false });
+  cyl(.1, 4.6, 3.6, 16, snowCapMat, 3, 6.9, -28, { cast: false });
+  const piste = mat("#becfe0", { roughness: .9 });
   [[1.4, -25.8, .16, .42], [4.4, -25.8, -.14, .36]].forEach(([x, z, ry, rx]) => box(1.15, .08, 10.5, piste, x, 3.15, z, { ry, rx, cast: false }));
   for (let i = 0; i < 4; i++) cyl(.035, .035, 1.1, 6, rust, -2.8 + i * 2.1, 2.7 + i * .35, -24 - i * .5, { cast: false });
   cyl(.04, .04, 7.4, 6, beam, 6.4, 4.8, -24.5, { rz: .24, cast: false });
   cyl(.04, .04, 7.4, 6, beam, 7.3, 5.2, -25.4, { rz: .24, cast: false });
-  [[5.5, 2.2, -23.6], [6.5, 4.2, -24.4], [7.5, 6.2, -25.1]].forEach(([x, y, z]) => box(.12, .12, .25, rust, x, y, z, { cast: false }));
+  [[5.5, 2.2, -23.6], [6.5, 4.2, -24.4], [7.5, 6.2, -25.1]].forEach(([x, y, z]) => box(.12, .12, .25, iron, x, y, z, { cast: false }));
   /* soft hills to the south so the living-room window has a horizon */
-  cyl(.1, 16, 7, 6, mountainMat2, 15, 3.2, 34, { cast: false });
-  cyl(.1, 6.8, 3.1, 6, snowCapMat, 15, 6.4, 34, { cast: false });
+  cyl(.1, 16, 7, 14, mountainMat2, 15, 3.2, 34, { cast: false });
+  cyl(.1, 6.8, 3.1, 14, snowCapMat, 15, 6.4, 34, { cast: false });
 
   /* ---------- house shell ---------- */
   rbox(11.1, .16, 8.0, .05, stoneFloor, 0, -.18, 0, { cast: true, receive: true });
@@ -236,13 +248,15 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   const HX = -3.1, HZ = -1.35;
   rbox(1.24, .09, 1.24, .02, smokeBeam, HX, .05, HZ, { cast: false });
   box(.86, .07, .86, mat("#b1aba1", { roughness: .95 }), HX, .085, HZ, { cast: false });
-  [[-.2, -.12], [.13, -.17], [.05, .2], [.24, .08], [-.22, .15]].forEach(([dx, dz], i) => rbox(.12, .07, .1, .02, emberMat, HX + dx, .13, HZ + dz, { ry: i * .7, cast: false }));
-  [[-.02, .16, .5], [.06, -.2, -.38], [-.1, .05, .1]].forEach(([dx, dz, ry]) => cyl(.055, .06, .62, 7, charcoal, HX + dx, .2, HZ + dz, { rz: R, ry, cast: false }));
+  sphere(.32, mat("#b9b4aa", { map: textures.gravel({ photo: false, base: "#b9b4aa", dark: "#8e8a80", light: "#d5d0c5", rx: 3, ry: 3 }), roughness: 1 }), HX, .13, HZ, { sy: .07, seg: 16, cast: false });
+  [[-.2, -.12], [.13, -.17], [.05, .2], [.24, .08], [-.22, .15]].forEach(([dx, dz], i) => rbox(.075, .05, .065, .022, emberMat, HX + dx, .13, HZ + dz, { ry: i * .7, cast: false }));
+  [[-.02, .16, .5, .06, .62], [.06, -.2, -.38, .055, .58], [-.1, .05, .1, .05, .48], [.14, .12, .95, .04, .52]].forEach(([dx, dz, ry, rr, ll]) => cyl(rr * .9, rr, ll, 9, charcoal, HX + dx, .19 + rr * .15, HZ + dz, { rz: R + ry * .08, ry, cast: false }));
   cyl(.024, .024, .56, 8, iron, HX, 2.27, HZ, { cast: false });
   cyl(.02, .02, 1.05, 8, timber, HX + .1, 1.98, HZ, { rz: R, cast: false });
   cyl(.011, .011, .52, 6, iron, HX, 1.72, HZ, { cast: false });
   sphere(.22, iron, HX, 1.18, HZ, { sx: 1, sy: .82, sz: 1, seg: 18, cast: true });
   cyl(.095, .105, .055, 14, iron, HX, 1.37, HZ, { cast: true });
+  const kettleSeam = ctx.add(new T.Mesh(new T.TorusGeometry(.1, .008, 6, 20), iron), { cast: false }); kettleSeam.rotation.x = Math.PI / 2; kettleSeam.position.set(HX, 1.345, HZ);
   sphere(.032, iron, HX, 1.41, HZ, { seg: 10, cast: false });
   const torus = new T.Mesh(new T.TorusGeometry(.16, .016, 6, 16, Math.PI), iron);
   torus.position.set(HX, 1.36, HZ); torus.rotation.y = R; ctx.add(torus, { cast: false });
@@ -256,10 +270,10 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   cyl(.3, .3, .035, 18, timber, -3.1, .22, -.15, { cast: false });
 
   /* flames, embers, steam and hearth glow */
-  const flameMat = basic("#ffb15c", { transparent: true, opacity: .55, depthWrite: false });
-  flameMat.blending = T.AdditiveBlending;
+  const flameMat = basic("#ff6212", { transparent: true, opacity: .92, depthWrite: false });
+  flameMat.toneMapped = false;
   const flames = [0, 1, 2].map(i => {
-    const f = new T.Mesh(new T.ConeGeometry(.09 - i * .018, .3 + i * .05, 7), flameMat);
+    const f = new T.Mesh(new T.ConeGeometry(.11 - i * .022, .26 + i * .05, 9), flameMat);
     f.position.set(HX + (i - 1) * .09, .34, HZ + (i % 2 ? .05 : -.05));
     ctx.add(f, { cast: false, receive: false });
     return f;
@@ -281,7 +295,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   box(.42, .52, 1.55, timber, 4.96, .26, 2.05, { cast: true });
   rbox(.44, .1, 1.45, .04, creamCloth, 4.96, .57, 2.05, { cast: false });
   cyl(.14, .11, .26, 12, mat("#8d6c5d", { roughness: .85 }), 4.95, .75, 1.05, { cast: true });
-  [[0, .22, 0, .2], [.1, .38, .04, .16], [-.08, .32, -.05, .14]].forEach(([dx, dy, dz, r]) => sphere(r, pine, 4.95 + dx, .84 + dy, 1.05 + dz, { seg: 8, cast: true }));
+  [[0, .22, 0, .17, "#2f4a3c"], [.12, .36, .04, .13, "#3a5a45"], [-.09, .31, -.05, .12, "#2a4437"], [.03, .47, .01, .1, "#385540"]].forEach(([dx, dy, dz, r, c]) => sphere(r, mat(c, { roughness: .95 }), 4.95 + dx, .84 + dy, 1.05 + dz, { seg: 10, cast: true }));
   /* pendant lamp over the table */
   cyl(.012, .012, .7, 6, beam, TX, 2.38, TZ - .1, { cast: false });
   cyl(.11, .27, .24, 16, mat("#f4e3c4", { emissive: "#ffd9a0", emissiveIntensity: .45, roughness: .85, side: "double" }), TX, 1.98, TZ - .1, { cast: false });
@@ -311,7 +325,9 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   [[-.2, -.19], [.2, -.19], [-.2, .19], [.2, .19]].forEach(([dx, dz]) => box(.055, .45, .055, timber, 3.42 + dx, .225, -2.36 + dz));
   rbox(.5, .42, .055, .02, timber, 3.42, .76, -2.14, { rx: -.12, cast: true });
   /* a few books on the window sill */
-  box(.036, .22, .15, mat("#b25844", { roughness: .9 }), 3.0, 2.02, -3.5, { cast: false });
+  cyl(.055, .07, .17, 10, mat("#7d6350", { roughness: .85 }), 4.55, 1.1, -3.5, { cast: false });
+  cyl(.012, .016, .3, 6, mat("#4f5f3f", { roughness: .9 }), 4.55, 1.31, -3.5, { cast: false });
+  sphere(.07, mat("#486042", { roughness: .95 }), 4.55, 1.4, -3.5, { sy: .75, seg: 9, cast: false });
 
   /* falling snow outside */
   const flakes = [];
@@ -348,6 +364,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
 
   return {
     fov: 60,
+    exposure: .88,
     shots: [
       {
         key: "Snow lane", title: "A cleared lane in deep snow",
@@ -385,9 +402,9 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
       {
         key: "Slopes", title: "Ski slopes beyond the window",
         text: "The wide north window frames snow-covered slopes, about fifteen minutes from two ski areas in this sample listing.",
-        eye: V(3.55, 1.92, -2.15), look: V(3.85, 2.65, -26), hold: 3.6, travel: 4.0,
-        via: [V(2.55, 1.68, -1.25), V(2.95, 1.76, -1.65), V(3.3, 1.86, -1.95)],
-        lookVia: [V(3.7, 1.35, -3.4), V(3.85, 2.1, -12)]
+        eye: V(3.45, 1.72, -2.55), look: V(3.55, 2.12, -30), hold: 3.6, travel: 4.2,
+        via: [V(2.4, 1.68, -1.2), V(2.9, 1.7, -1.85), V(3.25, 1.72, -2.3)],
+        lookVia: [V(3.3, 1.45, -4), V(3.5, 1.95, -16)]
       }
     ]
   };
