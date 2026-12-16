@@ -1,6 +1,8 @@
 /* HomeBridge portal — sample data, navigation and demo interactions */
 "use strict";
 
+const tourHref = h => !h.tour ? "#" : h.id === "kamiyama" ? "tour.html" : "tour-house.html?home=" + encodeURIComponent(h.id);
+
 const DATA = {
   fees: { assessment: 50000, coordination: 350000, renovation: 600000 },
   prefectures: ["Tokushima","Wakayama","Kochi","Nagano","Yamanashi","Kagoshima","Ehime","Oita","Yamaguchi","Kagawa","Shimane","Akita"],
@@ -17,7 +19,7 @@ const DATA = {
     },
     {
       id:"kozagawa", title:"River-view house near the coast", town:"Kozagawa", pref:"Wakayama",
-      price:1200000, reno:2600000, size:96, rooms:4, year:1974, move:3,
+      price:1200000, reno:2600000, size:96, rooms:4, year:1974, move:3, tour:true,
       land:380, structure:"Timber frame with tiled roof", parking:"3 cars", water:"Municipal water; septic tank",
       heating:"Heat pumps", access:"12 min to Koza Station; 20 min to the Pacific coast", ref:"HB-KZ-02",
       accessList:["Koza Station: 12 min by car","Pacific coast: 20 min by car","Tanabe city centre: 35 min by car","Shop and clinic: within 10 min by car"],
@@ -27,7 +29,7 @@ const DATA = {
     },
     {
       id:"shimanto", title:"Farmhouse with its own rice field", town:"Shimanto", pref:"Kochi",
-      price:900000, reno:3800000, size:142, rooms:6, year:1962, move:4,
+      price:900000, reno:3800000, size:142, rooms:6, year:1962, move:4, tour:true,
       land:1260, structure:"Traditional timber frame", parking:"4 cars", water:"Private well; municipal water available",
       heating:"Wood stove and heat pump", access:"18 min to Ekawasaki Station; 35 min to Shimanto city", ref:"HB-SM-03",
       accessList:["Ekawasaki Station: 18 min by car","Shimanto city centre: 35 min by car","Kochi Airport: about 100 min by car","Rice field and river: on site"],
@@ -37,7 +39,7 @@ const DATA = {
     },
     {
       id:"iiyama", title:"Snow-country house near the slopes", town:"Iiyama", pref:"Nagano",
-      price:2500000, reno:2900000, size:115, rooms:5, year:1980, move:3,
+      price:2500000, reno:2900000, size:115, rooms:5, year:1980, move:3, tour:true,
       land:510, structure:"Timber frame with steep thatched roof", parking:"2 cars", water:"Municipal water; septic tank",
       heating:"New heat pump and floor heating", access:"15 min to Iiyama Station; 25 min to two ski areas", ref:"HB-IY-04",
       accessList:["Iiyama Station: 15 min by car","Two ski areas: within 25 min by car","Nagano city: about 45 min by car","Shop and clinic: within 10 min by car"],
@@ -47,7 +49,7 @@ const DATA = {
     },
     {
       id:"hokuto", title:"Fuji-view townhouse near the station", town:"Hokuto", pref:"Yamanashi",
-      price:3800000, reno:1900000, size:88, rooms:3, year:1991, move:2,
+      price:3800000, reno:1900000, size:88, rooms:3, year:1991, move:2, tour:true,
       land:290, structure:"Two-storey timber frame", parking:"1 car", water:"Municipal water and sewer",
       heating:"Heat pump", access:"8 min on foot to the JR station; 90 min to Tokyo by train", ref:"HB-HK-05",
       accessList:["JR station: 8 min on foot","Kofu city centre: about 35 min by train","Tokyo: about 90 min by train","Shop and clinic: within 10 min by car"],
@@ -57,7 +59,7 @@ const DATA = {
     },
     {
       id:"minamikyushu", title:"Tea-field house with a garden", town:"Minamikyushu", pref:"Kagoshima",
-      price:600000, reno:3100000, size:104, rooms:4, year:1968, move:3,
+      price:600000, reno:3100000, size:104, rooms:4, year:1968, move:3, tour:true,
       land:760, structure:"Single-storey timber frame", parking:"2 cars", water:"Municipal water; septic tank",
       heating:"Heat pump", access:"15 min to the JR station; 20 min to Chiran town centre", ref:"HB-MK-06",
       accessList:["JR station: 15 min by car","Chiran town centre: about 20 min by car","Kagoshima city: about 45 min by car","Shop and clinic: within 10 min by car"],
@@ -468,7 +470,7 @@ function listingCard(h, index = 0) {
       <p class="listing-specs">${specs}</p>
       <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Move-in: tbc" : h.move === 2 ? "~2 months" : `~${esc(h.move)} months`}</span></div>
       <p class="price-break">${priceNote}</p>
-      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">View full ${h.pending ? "listing" : "costs"} <span aria-hidden="true">→</span></button>${h.tour ? '<a class="tour-link" href="tour.html"><i aria-hidden="true"></i> Play 3D tour</a>' : ""}</div>
+      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">View full ${h.pending ? "listing" : "costs"} <span aria-hidden="true">→</span></button>${h.tour ? `<a class="tour-link" href="${tourHref(h)}"><i aria-hidden="true"></i> Play 3D tour</a>` : ""}</div>
     </div>
   </article>`;
 }
@@ -704,7 +706,7 @@ function renderMatcher() {
     return;
   }
   const reason = state.match.priority === "move" ? `Fastest move-in in this sample · about ${home.move} months` : state.match.priority === "tour" ? "This home has a full 3D walkthrough" : `Lowest all-in total in this sample at ${yen(totalOf(home))}`;
-  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}<span>Best fit</span></div><div class="match-result-body"><span class="match-kicker">${esc(home.pref)} · ${esc(home.town)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · built ${esc(home.year)}</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in total</span><b>${yen(totalOf(home))}</b></div><small>${esc(home.rooms)} rooms · ${home.move === 2 ? "~2 months" : `~${home.move} months`} to move in</small></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">View full cost <span aria-hidden="true">→</span></button>${home.tour ? '<a class="btn btn-ghost btn-small" href="tour.html">3D tour</a>' : ""}</div></div>`;
+  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}<span>Best fit</span></div><div class="match-result-body"><span class="match-kicker">${esc(home.pref)} · ${esc(home.town)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · built ${esc(home.year)}</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in total</span><b>${yen(totalOf(home))}</b></div><small>${esc(home.rooms)} rooms · ${home.move === 2 ? "~2 months" : `~${home.move} months`} to move in</small></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">View full cost <span aria-hidden="true">→</span></button>${home.tour ? `<a class="btn btn-ghost btn-small" href="${tourHref(home)}">3D tour</a>` : ""}</div></div>`;
 }
 function resetMatch() {
   state.match = { budget:"0", rooms:"0", priority:"total" };
@@ -756,7 +758,7 @@ function renderDrawer(h) {
         <span class="drawer-kind">${pending ? "Owner listing" : "True-Cost home"}</span>
         <button class="drawer-close" type="button" data-close-detail aria-label="Close details">×</button>
       </div>
-      ${h.tour ? '<a class="drawer-tour-link" href="tour.html"><span class="play-dot" aria-hidden="true">▶</span> Take the 3D tour <span aria-hidden="true">↗</span></a>' : ""}
+      ${h.tour ? `<a class="drawer-tour-link" href="${tourHref(h)}"><span class="play-dot" aria-hidden="true">▶</span> Take the 3D tour <span aria-hidden="true">↗</span></a>` : ""}
     </div>
     <div class="drawer-content">
       <div class="detail-kicker">${pending ? "Awaiting verification" : h.tour ? "Walkthrough included" : "Fixed price, fixed scope"}</div>
