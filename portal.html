@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HomeBridge — Rural homes, whole prices</title>
 <meta name="description" content="Explore vacant rural homes in Japan with clear all-in costs, a 3D walkthrough and one bilingual coordinator.">
+<meta name="theme-color" content="#f1f5f9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231747d1'/%3E%3Cpath d='M14 31 32 16l18 15M20 28v21h24V28M26 49c2-8 10-8 12 0' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("hb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js");</script>
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,13 +35,15 @@
     </a>
 
     <nav class="site-nav" id="siteNav" aria-label="Main">
-      <a href="#how" data-view="how"><span class="nav-i">01</span>How it works</a>
-      <a href="#browse" data-view="browse"><span class="nav-i">02</span>Browse homes</a>
-      <a href="#list" data-view="list"><span class="nav-i">03</span>List a home</a>
+      <a href="#how" data-view="how">How it works</a>
+      <a href="#browse" data-view="browse">Homes for sale</a>
+      <a href="#list" data-view="list">Sell your home</a>
       <a class="nav-tour" href="tour.html"><span class="nav-play" aria-hidden="true">▶</span>3D tour</a>
+      <button class="nav-book" type="button" data-book data-book-intent="call">Book a free call</button>
     </nav>
 
     <div class="header-actions">
+      <button class="header-book" type="button" data-book data-book-intent="call">Book a call</button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
         <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.1M12 19.4v2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M2.5 12h2.1M19.4 12h2.1M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.6 8.6 0 0 1 9.2 3.8a8.6 8.6 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -63,26 +66,25 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span>Rural Japan</span><span>Whole-price homes</span></p>
           <h1 class="hero-title">The whole house.<br><em>The whole price.</em></h1>
           <p class="hero-lede">Vacant rural homes in Japan, prepared for a new chapter. Every listing shows the purchase price, the fixed renovation quote and our fees as one clear total.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#browse" data-focus="grid">Browse the six homes
+            <a class="btn btn-primary" href="#browse" data-focus="catalog">Browse homes for sale
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-outline" href="tour.html"><span class="play-badge" aria-hidden="true">▶</span> Walk through Kamiyama</a>
           </div>
-          <dl class="hero-facts" aria-label="Market facts">
-            <div><dt>Vacant homes across Japan</dt><dd>9.0M</dd></div>
-            <div><dt>Of all housing, 2023</dt><dd>13.8%</dd></div>
-            <div><dt>Search to purchase, with us</dt><dd>¥400k</dd></div>
-          </dl>
+          <ul class="hero-promises" aria-label="What every HomeBridge purchase includes">
+            <li><b>One all-in price</b><span>Purchase, fixed renovation quote and our fee in one figure.</span></li>
+            <li><b>One bilingual coordinator</b><span>From the first video call to the day you get the keys.</span></li>
+            <li><b>Checked before you commit</b><span>Architect inspection, ownership check and contract support.</span></li>
+          </ul>
         </div>
 
         <figure class="hero-plate">
           <a class="hero-photo" href="tour.html" aria-label="Open the 3D tour of the Kamiyama farmhouse">
             <img src="assets/photos/kamiyama-1200.webp" srcset="assets/photos/kamiyama-720.webp 720w, assets/photos/kamiyama-1200.webp 1200w" sizes="(max-width: 1040px) 92vw, 540px" width="1200" height="742" alt="Thatched farmhouse in a green valley" fetchpriority="high" decoding="async">
-            <span class="hero-plate-index">Featured plate / 01</span>
+            <span class="hero-plate-index">Featured home</span>
             <span class="hero-plate-play" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
               <span>20-sec 3D tour</span>
@@ -95,33 +97,39 @@
               <span class="hero-price">¥6,000,000 <small>all-in</small></span>
             </div>
             <p>Original cedar beams, a sunken irori hearth and a rebuilt kitchen. Five rooms, renovated before you move in.</p>
-            <a class="hero-caption-link" href="tour.html">Step inside the tour
-              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+            <div class="hero-caption-actions">
+              <a class="hero-caption-link" href="tour.html">Step inside the tour
+                <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <button class="hero-caption-link hero-caption-btn" type="button" data-open-home="kamiyama">See the full cost breakdown</button>
+            </div>
           </figcaption>
         </figure>
       </div>
 
-      <nav class="index-strip" aria-label="Start here">
-        <div class="wrap index-grid">
-          <span class="index-label">Start here</span>
-          <a class="index-link" href="#browse" data-focus="matcher">
-            <span class="index-n">01</span>
-            <span class="index-t"><b>Find your match</b><small>Three quick choices, one best fit</small></span>
-            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="index-link" href="#browse" data-focus="grid">
-            <span class="index-n">02</span>
-            <span class="index-t"><b>Compare full totals</b><small>Save two homes, side by side</small></span>
-            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="index-link" href="tour.html">
-            <span class="index-n">03</span>
-            <span class="index-t"><b>Explore a home in 3D</b><small>A 20-second walkthrough</small></span>
-            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+      <div class="search-band" role="search" aria-label="Find a home">
+        <div class="wrap">
+          <form class="search-form" id="heroSearch" novalidate>
+            <div class="search-form-head">
+              <span class="search-label" id="heroSearchLabel">Find a home</span>
+              <span class="search-note">6 sample homes · details checked December 2026</span>
+            </div>
+            <div class="search-fields" role="group" aria-labelledby="heroSearchLabel">
+              <div class="field"><label for="hsPref">Prefecture</label><select id="hsPref" name="pref"><option value="">All prefectures</option></select></div>
+              <div class="field"><label for="hsBudget">All-in budget</label><select id="hsBudget" name="budget"><option value="7000000">Any budget</option><option value="5000000">Under ¥5M</option><option value="6000000">Under ¥6M</option></select></div>
+              <div class="field"><label for="hsRooms">Rooms</label><select id="hsRooms" name="rooms"><option value="0">Any</option><option value="4">4+ rooms</option><option value="5">5+ rooms</option></select></div>
+              <button class="btn btn-primary search-submit" type="submit">Search homes</button>
+            </div>
+          </form>
+          <div class="search-quick" aria-label="Quick searches">
+            <span class="quick-label">Quick search</span>
+            <button type="button" class="quick-chip" data-quick="tour">3D tour</button>
+            <button type="button" class="quick-chip" data-quick="budget">Under ¥5M</button>
+            <button type="button" class="quick-chip" data-quick="rooms">4+ rooms</button>
+            <a class="quick-all" href="#browse" data-focus="catalog">See all 6 sample homes <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-      </nav>
+      </div>
     </div>
 
     <!-- Scroll-driven process: the stage pins while five steps play through -->
@@ -262,8 +270,8 @@
                 </div>
                 <div class="slide-visual">
                   <div class="cta-index">
-                    <a href="#browse" data-focus="matcher"><span class="mono">01</span><b>Find my match</b><small>Three quick choices</small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    <a href="#browse" data-focus="grid"><span class="mono">02</span><b>Compare full totals</b><small>Save two homes side by side</small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="#browse" data-focus="catalog"><span class="mono">01</span><b>Browse homes for sale</b><small>Compare full totals</small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="#browse" data-focus="matcher"><span class="mono">02</span><b>Find my match</b><small>Three quick choices</small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     <a href="tour.html"><span class="mono">03</span><b>Step into Kamiyama</b><small>A 20-second 3D walkthrough</small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                   </div>
                 </div>
@@ -271,6 +279,53 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="faq-band" id="buyer-questions" aria-labelledby="faqTitle">
+      <div class="wrap faq-grid">
+        <div class="faq-main" data-reveal>
+          <p class="eyebrow"><span>Buyer questions</span><span>Straight answers</span></p>
+          <h2 id="faqTitle">What buyers ask us <em>before they commit.</em></h2>
+          <div class="faq-list">
+            <details open>
+              <summary>What does “all-in” include?</summary>
+              <div class="faq-answer"><p>The all-in total adds three things: the purchase price, a fixed renovation quote and HomeBridge's three fees (True-Cost Assessment ¥50,000, purchase coordination ¥350,000 and renovation management ¥600,000). Taxes, registration, the licensed agent's commission and furniture are separate. They are confirmed in the True-Cost Report before you sign the purchase contract.</p></div>
+            </details>
+            <details>
+              <summary>Can I buy a home in Japan from abroad?</summary>
+              <div class="faq-answer"><p>Yes. Start with a free video call. Your coordinator arranges the inspection, the quote and the contract through licensed local professionals, and explains every document in English. Remote signing needs a notarised power of attorney; your coordinator confirms what your country requires before you commit.</p></div>
+            </details>
+            <details>
+              <summary>How do I know the house is sound?</summary>
+              <div class="faq-answer"><p>Every verified home has a True-Cost Assessment. A licensed architect inspects the structure, while your coordinator checks ownership, hazard maps and rebuilding limits. You receive a fixed renovation quote and the full list of known costs before you decide to buy.</p></div>
+            </details>
+            <details>
+              <summary>How long does the whole process take?</summary>
+              <div class="faq-answer"><p>After closing, renovation usually takes 2 to 4 months depending on the home; each listing shows its own move-in estimate. The purchase itself takes as long as the document checks, contract and payment steps need. Your coordinator gives you a dated schedule before you commit.</p></div>
+            </details>
+            <details>
+              <summary>Can I see the home before I buy?</summary>
+              <div class="faq-answer"><p>Yes. Book a free video viewing and your coordinator walks through the home live, answers questions and shows what the renovation covers. In-person visits can be arranged through your coordinator. Kamiyama also has a 20-second 3D walkthrough you can try now.</p></div>
+            </details>
+            <details>
+              <summary>Is this a real service I can buy from today?</summary>
+              <div class="faq-answer"><p>No. HomeBridge is a demonstration for the DECA International Business Plan. The listings, costs and forms are samples, and nothing on this site takes payment or sends data. In the planned service, licensed Japanese professionals handle all regulated work.</p></div>
+            </details>
+          </div>
+        </div>
+        <aside class="contact-card" aria-labelledby="contactTitle" data-reveal>
+          <p class="eyebrow eyebrow-light"><span>Talk to a coordinator</span></p>
+          <h3 id="contactTitle">One free call. <em>No obligation.</em></h3>
+          <p>A 30-minute video call in English or Japanese. Tell us your budget, your timeline and the kind of place you want.</p>
+          <ul class="contact-points">
+            <li>Reply within 1 business day (Mon–Fri, JST)</li>
+            <li>Sample homes and costs explained up front</li>
+            <li>No pressure to book an inspection</li>
+          </ul>
+          <button class="btn btn-light" type="button" data-book data-book-intent="call">Book a free call</button>
+          <p class="contact-note">Demo site: the booking form is a sample and sends nothing.</p>
+        </aside>
       </div>
     </section>
   </section>
@@ -281,7 +336,7 @@
       <div class="wrap">
         <div class="browse-head">
           <div class="browse-title" data-reveal>
-            <p class="eyebrow"><span>Catalogue</span><span>Six sample homes</span></p>
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="#how">Home</a><span aria-hidden="true">/</span><span aria-current="page">Homes for sale</span></nav>
             <h1>Six houses.<br><em>Every cost on the table.</em></h1>
             <p class="lede">Every total includes the purchase price, the fixed renovation quote and HomeBridge's fees. No surprises at the contract table.</p>
           </div>
@@ -292,6 +347,72 @@
           </dl>
         </div>
         <p class="fine-print">Sample listings for demonstration. Photographs are illustrative, not the actual homes.</p>
+      </div>
+    </div>
+
+    <div class="band browse-band" id="catalog">
+      <div class="wrap">
+        <div class="filter-panel">
+          <div class="collection-row">
+            <span class="collection-label">Quick filters</span>
+            <div class="collection-chips" id="collectionChips" role="group" aria-label="Quick filters">
+              <button type="button" data-collection="all" aria-pressed="true">All homes</button>
+              <button type="button" data-collection="tour" aria-pressed="false">With 3D tour</button>
+              <button type="button" data-collection="budget" aria-pressed="false">Under ¥5M</button>
+              <button type="button" data-collection="rooms" aria-pressed="false">4+ rooms</button>
+            </div>
+          </div>
+          <div class="filter-search">
+            <label for="searchQuery">Search listings</label>
+            <div class="search-wrap">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="searchQuery" type="search" placeholder="Town, prefecture or name…" autocomplete="off">
+            </div>
+          </div>
+          <div class="filter-grid">
+            <div class="field"><label for="fPref">Prefecture</label><select id="fPref"><option value="">All prefectures</option></select></div>
+            <div class="field budget-field">
+              <label for="fBudget">Max all-in budget <output id="budgetOut" class="price"></output></label>
+              <input id="fBudget" type="range" min="4500000" max="7000000" step="100000" value="7000000">
+              <div class="budget-presets" aria-label="Budget presets">
+                <button type="button" data-budget="5000000">Under ¥5M</button>
+                <button type="button" data-budget="6000000">Under ¥6M</button>
+                <button type="button" data-budget="7000000">Any</button>
+              </div>
+            </div>
+            <div class="field"><label for="fRooms">Rooms</label><select id="fRooms"><option value="0">Any</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></div>
+            <div class="field"><label for="fSort">Sort by</label><select id="fSort"><option value="total">Total: low to high</option><option value="size">Size: large to small</option><option value="move">Fastest move-in</option><option value="year">Newest build</option></select></div>
+          </div>
+          <div class="filter-foot">
+            <label class="check-pill"><input id="tourOnly" type="checkbox"> <span>Only homes with a 3D tour</span></label>
+            <button class="text-btn" id="clearFilters" type="button">Clear all filters</button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div class="results-summary"><p id="resultCount" class="result-count" aria-live="polite"></p><span class="results-hint">Prices include purchase, fixed renovation quote and HomeBridge fees. Save a home with the heart to compare.</span></div>
+          <div class="results-actions">
+            <button class="btn btn-primary btn-small" id="compareBtn" type="button" hidden>Compare <span id="compareCount">0</span></button>
+            <div class="view-switch" role="group" aria-label="Card layout">
+              <button type="button" data-view-mode="grid" aria-pressed="true" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="5.5" height="5.5" fill="currentColor"/><rect x="9.5" y="1" width="5.5" height="5.5" fill="currentColor"/><rect x="1" y="9.5" width="5.5" height="5.5" fill="currentColor"/><rect x="9.5" y="9.5" width="5.5" height="5.5" fill="currentColor"/></svg></button>
+              <button type="button" data-view-mode="list" aria-pressed="false" aria-label="List view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="2.2" fill="currentColor"/><rect x="1" y="6.9" width="14" height="2.2" fill="currentColor"/><rect x="1" y="11.8" width="14" height="2.2" fill="currentColor"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="listing-grid" id="grid"></div>
+
+        <details class="credits">
+          <summary>Photo credits and licences</summary>
+          <ul>
+            <li><b>Hero and Kamiyama</b> — Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Gassho-zukuri_farmhouse-01.jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Shimanto</b> — wilford peloquin, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:71-1221a_Kyoto_Hamasaka,_Japan_1971_(51371250636).jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Kozagawa</b> — phosphor, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Old_Main_House_of_the_Ando_Family_in_Jidayubori_Park" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Iiyama</b> — Babarracus, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chiiori_House_Winter.jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Hokuto</b> — lumoplank, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiyoshida_-_Fujiyoshida6763.jpg" target="_blank" rel="noopener">source</a>.</li>
+            <li><b>Minamikyushu</b> — Daderot, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Shinden_Rest_House_in_tea_fields_-_Korakuen_(Okayama)_-_DSC01549.JPG" target="_blank" rel="noopener">source</a>.</li>
+          </ul>
+        </details>
       </div>
     </div>
 
@@ -335,63 +456,6 @@
         </div>
       </div>
     </div>
-
-    <div class="band browse-band">
-      <div class="wrap">
-        <div class="filter-panel">
-          <div class="filter-search">
-            <label for="searchQuery">Search the guide</label>
-            <div class="search-wrap">
-              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <input id="searchQuery" type="search" placeholder="Town, prefecture or name" autocomplete="off">
-            </div>
-          </div>
-          <div class="filter-grid">
-            <div class="field"><label for="fPref">Prefecture</label><select id="fPref"><option value="">All prefectures</option></select></div>
-            <div class="field budget-field">
-              <label for="fBudget">Max all-in budget <output id="budgetOut" class="price"></output></label>
-              <input id="fBudget" type="range" min="4500000" max="7000000" step="100000" value="7000000">
-              <div class="budget-presets" aria-label="Budget presets">
-                <button type="button" data-budget="5000000">Under ¥5M</button>
-                <button type="button" data-budget="6000000">Under ¥6M</button>
-                <button type="button" data-budget="7000000">Any</button>
-              </div>
-            </div>
-            <div class="field"><label for="fRooms">Rooms</label><select id="fRooms"><option value="0">Any</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></div>
-            <div class="field"><label for="fSort">Sort by</label><select id="fSort"><option value="total">Total: low to high</option><option value="size">Size: large to small</option><option value="move">Fastest move-in</option><option value="year">Newest build</option></select></div>
-          </div>
-          <div class="filter-foot">
-            <label class="check-pill"><input id="tourOnly" type="checkbox"> <span>Only homes with a 3D tour</span></label>
-            <button class="text-btn" id="clearFilters" type="button">Clear all filters</button>
-          </div>
-        </div>
-
-        <div class="results-bar">
-          <div class="results-summary"><p id="resultCount" class="result-count" aria-live="polite"></p><span class="results-hint">Save a home with the heart to compare totals.</span></div>
-          <div class="results-actions">
-            <button class="btn btn-primary btn-small" id="compareBtn" type="button" hidden>Compare <span id="compareCount">0</span></button>
-            <div class="view-switch" role="group" aria-label="Card layout">
-              <button type="button" data-view-mode="grid" aria-pressed="true" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="5.5" height="5.5" fill="currentColor"/><rect x="9.5" y="1" width="5.5" height="5.5" fill="currentColor"/><rect x="1" y="9.5" width="5.5" height="5.5" fill="currentColor"/><rect x="9.5" y="9.5" width="5.5" height="5.5" fill="currentColor"/></svg></button>
-              <button type="button" data-view-mode="list" aria-pressed="false" aria-label="List view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="2.2" fill="currentColor"/><rect x="1" y="6.9" width="14" height="2.2" fill="currentColor"/><rect x="1" y="11.8" width="14" height="2.2" fill="currentColor"/></svg></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="listing-grid" id="grid"></div>
-
-        <details class="credits">
-          <summary>Photo credits and licences</summary>
-          <ul>
-            <li><b>Hero and Kamiyama</b> — Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Gassho-zukuri_farmhouse-01.jpg" target="_blank" rel="noopener">source</a>.</li>
-            <li><b>Shimanto</b> — wilford peloquin, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:71-1221a_Kyoto_Hamasaka,_Japan_1971_(51371250636).jpg" target="_blank" rel="noopener">source</a>.</li>
-            <li><b>Kozagawa</b> — phosphor, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Old_Main_House_of_the_Ando_Family_in_Jidayubori_Park" target="_blank" rel="noopener">source</a>.</li>
-            <li><b>Iiyama</b> — Babarracus, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chiiori_House_Winter.jpg" target="_blank" rel="noopener">source</a>.</li>
-            <li><b>Hokuto</b> — lumoplank, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fujiyoshida_-_Fujiyoshida6763.jpg" target="_blank" rel="noopener">source</a>.</li>
-            <li><b>Minamikyushu</b> — Daderot, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Shinden_Rest_House_in_tea_fields_-_Korakuen_(Okayama)_-_DSC01549.JPG" target="_blank" rel="noopener">source</a>.</li>
-          </ul>
-        </details>
-      </div>
-    </div>
   </section>
 
   <!-- ================= LIST YOUR HOME ================= -->
@@ -400,6 +464,7 @@
       <div class="wrap">
         <div class="list-hero-grid">
           <div data-reveal>
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="#how">Home</a><span aria-hidden="true">/</span><span aria-current="page">Sell your home</span></nav>
             <p class="eyebrow"><span>For owners</span><span>Free listing</span></p>
             <h1>List your vacant home.<br><em>Free, start to finish.</em></h1>
             <p class="lede">Tell us about the home. A HomeBridge coordinator and a licensed local agent verify it before it goes live to buyers around the world.</p>
@@ -508,17 +573,41 @@
           <span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2.8 11.7 12 4.2l9.2 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.5V20h12.8v-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.4 20c.6-3 4.6-3 5.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           <span class="brand-word">HomeBridge<small>Rural Japan · all-in</small></span>
         </a>
-        <p>Brighter futures for Japan's empty homes. Whole prices, clear steps and one coordinator.</p>
-        <a class="footer-tour" href="tour.html">Walk through Kamiyama
-          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <p>Brighter futures for Japan's empty homes. One all-in price, clear steps and one bilingual coordinator from first call to keys.</p>
+        <button class="footer-cta" type="button" data-book data-book-intent="call">Book a free call
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
-      <div class="footer-col"><h3>Explore</h3><a href="#how">How it works</a><a href="#browse">Browse homes</a><a href="#list">List a home</a><a href="tour.html">3D walkthrough</a></div>
-      <div class="footer-col"><h3>Demo tools</h3><button type="button" id="resetDemo">Reset demo data</button><a href="#browse" data-focus="matcher">Try the match finder</a><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Photo sources</a></div>
+      <div class="footer-col">
+        <h3>Homes</h3>
+        <a href="#browse">Homes for sale</a>
+        <a href="#browse" data-focus="matcher">Match finder</a>
+        <a href="tour.html">3D tour: Kamiyama</a>
+        <button type="button" data-open-shortlist>Saved homes</button>
+      </div>
+      <div class="footer-col">
+        <h3>How it works</h3>
+        <a href="#how">Buyer route</a>
+        <button type="button" data-process-side="owner">Owner route</button>
+        <a href="#how" data-focus="buyer-questions">Buyer questions</a>
+        <a href="#list">Sell your home</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <button type="button" data-book data-book-intent="call">Book a free call</button>
+        <button type="button" data-book data-book-intent="question">Ask a question</button>
+        <span class="footer-meta">Mon–Fri, 9:00–18:00 JST</span>
+        <span class="footer-meta">English &amp; 日本語</span>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>DECA International Business Plan demonstration · 2026</span>
-      <span>HomeBridge never buys or brokers homes. Licensed Japanese professionals handle all regulated work.</span>
+      <span>© 2026 HomeBridge demo · DECA International Business Plan demonstration</span>
+      <span>Sample listings and illustrative photographs. HomeBridge never buys or brokers homes. Licensed Japanese professionals handle all regulated work.</span>
+    </div>
+    <div class="footer-tools">
+      <span>Demo tools</span>
+      <button type="button" id="resetDemo">Reset demo data</button>
+      <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Photo sources</a>
     </div>
   </div>
 </footer>
@@ -535,6 +624,14 @@
   <section class="shortlist-panel" role="dialog" aria-modal="true" aria-labelledby="shortlistTitle">
     <button class="modal-close" type="button" data-close-shortlist aria-label="Close shortlist">×</button>
     <div id="shortlistBody"></div>
+  </section>
+</div>
+
+<div class="modal book-modal" id="bookModal" hidden>
+  <div class="modal-backdrop" data-close-book></div>
+  <section class="book-panel" role="dialog" aria-modal="true" aria-labelledby="bookTitle" aria-describedby="bookLede">
+    <button class="modal-close" type="button" data-close-book aria-label="Close booking form">×</button>
+    <div id="bookBody"></div>
   </section>
 </div>
 </body>

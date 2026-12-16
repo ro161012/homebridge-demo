@@ -8,6 +8,9 @@ const DATA = {
     {
       id:"kamiyama", title:"Hillside kominka with irori hearth", town:"Kamiyama", pref:"Tokushima",
       price:1800000, reno:3200000, size:128, rooms:5, year:1958, move:3, tour:true,
+      land:620, structure:"Post-and-beam cedar frame", parking:"2 cars", water:"Municipal water; septic tank",
+      heating:"Irori hearth and new heat pump", access:"10 min to Kamiyama town centre; 50 min to Tokushima city", ref:"HB-KM-01",
+      accessList:["Kamiyama town centre: 10 min by car","JR Tokushima Station: 50 min by car","Tokushima Airport: 55 min by car","Supermarket and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Gassho-zukuri_farmhouse-01.jpg/1280px-Gassho-zukuri_farmhouse-01.jpg",
       blurb:"A 1950s farmhouse above the Akui River valley, with original cedar beams and a sunken irori hearth in the main room. The renovation covers new tatami, a rebuilt kitchen and bath, insulation and roof work.",
       works:["New tatami in three rooms","Kitchen and bath rebuilt","Insulation and double glazing","Thatch roof repaired"]
@@ -15,6 +18,9 @@ const DATA = {
     {
       id:"kozagawa", title:"River-view house near the coast", town:"Kozagawa", pref:"Wakayama",
       price:1200000, reno:2600000, size:96, rooms:4, year:1974, move:3,
+      land:380, structure:"Timber frame with tiled roof", parking:"3 cars", water:"Municipal water; septic tank",
+      heating:"Heat pumps", access:"12 min to Koza Station; 20 min to the Pacific coast", ref:"HB-KZ-02",
+      accessList:["Koza Station: 12 min by car","Pacific coast: 20 min by car","Tanabe city centre: 35 min by car","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Old_Main_House_of_the_Ando_Family_%28%E6%97%A7%E5%AE%89%E8%97%A4%E5%AE%B6%E4%BD%8F%E5%AE%85%E4%B8%BB%E5%B1%8B%29_in_Jidayubori_Park%27s_Old_Farmhouse_Garden_%28%E6%AC%A1%E5%A4%A7%E5%A4%AB%E5%A0%80%E5%85%AC%E5%9C%92%E6%B0%91%E5%AE%B6%E5%9C%92%29_-_panoramio.jpg/1280px-Old_Main_House_of_the_Ando_Family_%28%E6%97%A7%E5%AE%89%E8%97%A4%E5%AE%B6%E4%BD%8F%E5%AE%85%E4%B8%BB%E5%B1%8B%29_in_Jidayubori_Park%27s_Old_Farmhouse_Garden_%28%E6%AC%A1%E5%A4%A7%E5%A4%AB%E5%A0%80%E5%85%AC%E5%9C%92%E6%B0%91%E5%AE%B6%E5%9C%92%29_-_panoramio.jpg",
       blurb:"A tiled-roof family home on the Koza River, about 20 minutes from the Pacific coast. Solid structure with dated interiors and a straightforward renovation.",
       works:["Bathroom replaced","Floors refinished","Exterior walls repainted"]
@@ -22,6 +28,9 @@ const DATA = {
     {
       id:"shimanto", title:"Farmhouse with its own rice field", town:"Shimanto", pref:"Kochi",
       price:900000, reno:3800000, size:142, rooms:6, year:1962, move:4,
+      land:1260, structure:"Traditional timber frame", parking:"4 cars", water:"Private well; municipal water available",
+      heating:"Wood stove and heat pump", access:"18 min to Ekawasaki Station; 35 min to Shimanto city", ref:"HB-SM-03",
+      accessList:["Ekawasaki Station: 18 min by car","Shimanto city centre: 35 min by car","Kochi Airport: about 100 min by car","Rice field and river: on site"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/71-1221a_Kyoto_Hamasaka%2C_Japan_1971_%2851371250636%29.jpg/1280px-71-1221a_Kyoto_Hamasaka%2C_Japan_1971_%2851371250636%29.jpg",
       blurb:"A large farmhouse on the Shimanto River with a 600 m² rice field included. The biggest renovation in the sample set, and the lowest asking price.",
       works:["Foundation reinforced","Kitchen and bath rebuilt","Septic system installed","Roof repaired"]
@@ -29,20 +38,29 @@ const DATA = {
     {
       id:"iiyama", title:"Snow-country house near the slopes", town:"Iiyama", pref:"Nagano",
       price:2500000, reno:2900000, size:115, rooms:5, year:1980, move:3,
+      land:510, structure:"Timber frame with steep thatched roof", parking:"2 cars", water:"Municipal water; septic tank",
+      heating:"New heat pump and floor heating", access:"15 min to Iiyama Station; 25 min to two ski areas", ref:"HB-IY-04",
+      accessList:["Iiyama Station: 15 min by car","Two ski areas: within 25 min by car","Nagano city: about 45 min by car","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Chiiori_House_Winter.jpg/1280px-Chiiori_House_Winter.jpg",
-      blurb:"A steep-roofed house built for heavy snow, 15 minutes from two ski areas. Popular with buyers who work remotely and want a base for winter.",
+      blurb:"A traditional snow-country house with a steep thatched roof built for heavy snow, 15 minutes from two ski areas. Popular with buyers who work remotely and want a base for winter.",
       works:["Heating system replaced","Windows replaced","Interior repainted"]
     },
     {
-      id:"hokuto", title:"Cottage with a view of Mount Fuji", town:"Hokuto", pref:"Yamanashi",
+      id:"hokuto", title:"Fuji-view townhouse near the station", town:"Hokuto", pref:"Yamanashi",
       price:3800000, reno:1900000, size:88, rooms:3, year:1991, move:2,
+      land:290, structure:"Two-storey timber frame", parking:"1 car", water:"Municipal water and sewer",
+      heating:"Heat pump", access:"8 min on foot to the JR station; 90 min to Tokyo by train", ref:"HB-HK-05",
+      accessList:["JR station: 8 min on foot","Kofu city centre: about 35 min by train","Tokyo: about 90 min by train","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Fujiyoshida_-_Fujiyoshida6763.jpg/1280px-Fujiyoshida_-_Fujiyoshida6763.jpg",
-      blurb:"A newer, smaller home with clear views of Mount Fuji. Light renovation, so it has the fastest move-in in the sample set.",
-      works:["Kitchen updated","New flooring","Deck repaired"]
+      blurb:"A compact two-storey town house on a quiet back street, with Mount Fuji closing the view at the end of the road. The light renovation covers the kitchen, flooring and front windows, so it has the fastest move-in in the sample set.",
+      works:["Kitchen updated","New flooring","Front windows replaced"]
     },
     {
       id:"minamikyushu", title:"Tea-field house with a garden", town:"Minamikyushu", pref:"Kagoshima",
       price:600000, reno:3100000, size:104, rooms:4, year:1968, move:3,
+      land:760, structure:"Single-storey timber frame", parking:"2 cars", water:"Municipal water; septic tank",
+      heating:"Heat pump", access:"15 min to the JR station; 20 min to Chiran town centre", ref:"HB-MK-06",
+      accessList:["JR station: 15 min by car","Chiran town centre: about 20 min by car","Kagoshima city: about 45 min by car","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Shinden_Rest_House_in_tea_fields_-_Korakuen_%28Okayama%29_-_DSC01549.JPG/1280px-Shinden_Rest_House_in_tea_fields_-_Korakuen_%28Okayama%29_-_DSC01549.JPG",
       blurb:"A single-story house among green tea fields, with a walled garden and stone lantern. Warm winters and the lowest all-in total in the sample.",
       works:["Roof tiles replaced","Bath rebuilt","Garden wall repaired"]
@@ -82,6 +100,11 @@ const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yen = value => "¥" + Math.round(value).toLocaleString("en-US");
 const totalOf = h => h.price + h.reno + F.assessment + F.coordination + F.renovation;
+const num = n => Number(n || 0).toLocaleString("en-US");
+const yenShort = value => {
+  const millions = Math.round(value / 100000) / 10;
+  return "¥" + (Number.isInteger(millions) ? millions : millions.toFixed(1)) + "M";
+};
 
 const KEYS = { owner:"hb-demo-owner-listings", saved:"hb-demo-shortlist", view:"hb-demo-view", demo:"hb-demo-dismissed" };
 const readStored = (key, fallback) => {
@@ -104,6 +127,7 @@ const state = {
   filters: { query:"", pref:"", budget:7000000, rooms:0, sort:"total", tourOnly:false },
   match: { budget:"0", rooms:"0", priority:"total" },
   lastFocus: null,
+  bookReturnFocus: null,
   toastTimer: null,
   processLockUntil: 0,
   proofIndex: -1
@@ -141,6 +165,7 @@ function updateThemeButton() {
   const next = active === "dark" ? "light" : "dark";
   button.setAttribute("aria-label", `Switch to ${next} mode`);
   button.setAttribute("title", `Switch to ${next} mode`);
+  $('meta[name="theme-color"]')?.setAttribute("content", active === "dark" ? "#061423" : "#f1f5f9");
 }
 function initTheme() {
   updateThemeButton();
@@ -164,7 +189,7 @@ function initHeader() {
     const open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
-  nav?.addEventListener("click", e => { if (e.target.closest("a")) closeNav(); });
+  nav?.addEventListener("click", e => { if (e.target.closest("a, button")) closeNav(); });
   document.addEventListener("click", e => {
     if (nav?.classList.contains("is-open") && !e.target.closest(".site-header")) closeNav();
   });
@@ -207,10 +232,12 @@ function initRouting() {
     const focusLink = e.target.closest("[data-focus]");
     if (!focusLink) return;
     const target = focusLink.dataset.focus;
-    if (location.hash !== "#browse") location.hash = "browse";
+    const href = focusLink.getAttribute("href") || "";
+    const targetView = href.startsWith("#") && views.includes(href.slice(1)) ? href.slice(1) : "browse";
+    if (location.hash !== "#" + targetView) location.hash = targetView;
     window.setTimeout(() => {
       document.getElementById(target)?.scrollIntoView({ behavior: scrollMode(), block: "start" });
-    }, 120);
+    }, 150);
   });
 }
 
@@ -377,9 +404,33 @@ function initScenes() {
 }
 
 /* ---------- browse ---------- */
+const DEFAULT_FILTERS = () => ({ query:"", pref:"", budget:7000000, rooms:0, sort:"total", tourOnly:false });
+function isDefaultFilters() {
+  const f = state.filters;
+  return !f.query.trim() && !f.pref && Number(f.budget) === 7000000 && !Number(f.rooms) && !f.tourOnly;
+}
+function syncFilterControls() {
+  const f = state.filters;
+  const set = (selector, value) => { const el = $(selector); if (el && String(el.value) !== String(value)) el.value = String(value); };
+  set("#searchQuery", f.query);
+  set("#fPref", f.pref);
+  set("#fRooms", f.rooms);
+  set("#fSort", f.sort);
+  set("#fBudget", f.budget);
+  const tour = $("#tourOnly"); if (tour) tour.checked = Boolean(f.tourOnly);
+  const out = $("#budgetOut"); if (out) out.textContent = yen(f.budget);
+  set("#hsPref", f.pref);
+  set("#hsRooms", [4, 5].includes(Number(f.rooms)) ? f.rooms : 0);
+  const hsBudget = $("#hsBudget");
+  if (hsBudget) hsBudget.value = Number(f.budget) === 5000000 ? "5000000" : Number(f.budget) === 6000000 ? "6000000" : "7000000";
+  const collections = { all: isDefaultFilters(), tour: Boolean(f.tourOnly), budget: Number(f.budget) === 5000000, rooms: Number(f.rooms) >= 4 };
+  $$("#collectionChips [data-collection]").forEach(button => button.setAttribute("aria-pressed", String(Boolean(collections[button.dataset.collection]))));
+}
 function populatePrefs() {
   const pref = $("#fPref");
-  pref.innerHTML = `<option value="">All prefectures</option>` + [...new Set(DATA.listings.map(h => h.pref))].sort().map(p => `<option>${esc(p)}</option>`).join("");
+  const options = `<option value="">All prefectures</option>` + [...new Set(DATA.listings.map(h => h.pref))].sort().map(p => `<option>${esc(p)}</option>`).join("");
+  pref.innerHTML = options;
+  $("#hsPref").innerHTML = options;
   $("#oPref").innerHTML = DATA.prefectures.map(p => `<option>${esc(p)}</option>`).join("");
 }
 function matchesFilters(h) {
@@ -393,20 +444,30 @@ function matchesFilters(h) {
 }
 function listingCard(h, index = 0) {
   const allIn = h.pending ? "Pending review" : yen(totalOf(h));
+  const feeTotal = F.assessment + F.coordination + F.renovation;
+  const specs = [
+    `${num(h.size)} m² house`,
+    h.land ? `${num(h.land)} m² land` : "",
+    `${esc(h.rooms)} rooms`,
+    `Built ${esc(h.year)}`
+  ].filter(Boolean).join(' <span aria-hidden="true">·</span> ');
+  const priceNote = h.pending
+    ? "Price and renovation quote are set after verification."
+    : `Purchase ${yenShort(h.price)} + renovation ${yenShort(h.reno)} + fees ${yenShort(feeTotal)}`;
 
   return `<article class="listing-card" data-id="${esc(h.id)}" style="--i:${index}">
     <div class="listing-media">
       <button class="listing-image-btn" type="button" data-open="${esc(h.id)}" aria-label="View details for ${esc(h.title)}">${imageHTML(h)}</button>
-      <div class="media-scrim"></div>
-      <span class="loc-chip">${esc(h.town)}</span>
+      <span class="loc-chip">${esc(h.town)}, ${esc(h.pref)}</span>
       ${saveButton(h)}
       ${h.tour ? '<span class="tour-flag"><i aria-hidden="true"></i> 3D tour</span>' : ""}
     </div>
     <div class="listing-body">
-      <span class="listing-kicker">${esc(h.pref)} <i aria-hidden="true">/</i> ${h.pending ? "Owner listing" : "True-Cost home"}</span>
+      <span class="listing-kicker">${h.pending ? "Owner listing" : "True-Cost home"} <i aria-hidden="true">/</i> ${h.pending ? "Pending verification" : "Fixed renovation quote"}</span>
       <button class="listing-title-btn" type="button" data-open="${esc(h.id)}">${esc(h.title)}</button>
-      <p class="listing-specs">${esc(h.size)} m² <span>·</span> ${esc(h.rooms)} rooms <span>·</span> built ${esc(h.year)}</p>
-      <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Pending review" : h.move === 2 ? "~2 months" : `~${esc(h.move)} months`}</span></div>
+      <p class="listing-specs">${specs}</p>
+      <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Move-in: tbc" : h.move === 2 ? "~2 months" : `~${esc(h.move)} months`}</span></div>
+      <p class="price-break">${priceNote}</p>
       <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">View full ${h.pending ? "listing" : "costs"} <span aria-hidden="true">→</span></button>${h.tour ? '<a class="tour-link" href="tour.html"><i aria-hidden="true"></i> Play 3D tour</a>' : ""}</div>
     </div>
   </article>`;
@@ -421,13 +482,16 @@ function sortListings(list) {
   });
 }
 function renderGrid() {
+  const grid = $("#grid");
+  if (!grid) return;
   const list = sortListings(allListings().filter(matchesFilters));
-  $("#budgetOut").textContent = yen(state.filters.budget);
-  $("#fBudget").value = String(state.filters.budget);
+  syncFilterControls();
   $$(".budget-presets button").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.budget) === Number(state.filters.budget))));
-  $("#resultCount").innerHTML = `<b>${list.length}</b> home${list.length === 1 ? "" : "s"} match`;
-  $("#grid").classList.toggle("is-list", state.view === "list");
-  $("#grid").innerHTML = list.length ? list.map((h, index) => listingCard(h, index)).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-primary btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
+  $("#resultCount").innerHTML = isDefaultFilters()
+    ? `<b>${list.length}</b> home${list.length === 1 ? "" : "s"} for sale`
+    : `<b>${list.length}</b> home${list.length === 1 ? "" : "s"} match your search`;
+  grid.classList.toggle("is-list", state.view === "list");
+  grid.innerHTML = list.length ? list.map((h, index) => listingCard(h, index)).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-primary btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
   $$(".view-switch button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.viewMode === state.view)));
   updateCompareButton();
 }
@@ -444,14 +508,17 @@ function setView(view) {
   renderGrid();
 }
 function resetFilters() {
-  state.filters = { query:"", pref:"", budget:7000000, rooms:0, sort:"total", tourOnly:false };
-  $("#searchQuery").value = "";
-  $("#fPref").value = "";
-  $("#fRooms").value = "0";
-  $("#fSort").value = "total";
-  $("#tourOnly").checked = false;
-  $("#fBudget").value = "7000000";
+  state.filters = DEFAULT_FILTERS();
   renderGrid();
+}
+function goToCatalog() {
+  const scroll = () => $("#catalog")?.scrollIntoView({ behavior: scrollMode(), block: "start" });
+  if (location.hash !== "#browse") {
+    location.hash = "browse";
+    window.setTimeout(scroll, 170);
+  } else {
+    scroll();
+  }
 }
 function initBrowse() {
   populatePrefs();
@@ -469,6 +536,37 @@ function initBrowse() {
     if (!button) return;
     state.filters.budget = Number(button.dataset.budget);
     renderGrid();
+  });
+  $("#collectionChips")?.addEventListener("click", e => {
+    const button = e.target.closest("[data-collection]");
+    if (!button) return;
+    const kind = button.dataset.collection;
+    if (kind === "all") { resetFilters(); return; }
+    if (kind === "tour") state.filters.tourOnly = !state.filters.tourOnly;
+    else if (kind === "budget") state.filters.budget = Number(state.filters.budget) === 5000000 ? 7000000 : 5000000;
+    else if (kind === "rooms") state.filters.rooms = Number(state.filters.rooms) >= 4 ? 0 : 4;
+    renderGrid();
+  });
+  $("#heroSearch")?.addEventListener("submit", e => {
+    e.preventDefault();
+    state.filters = {
+      ...DEFAULT_FILTERS(),
+      pref: $("#hsPref").value,
+      budget: Number($("#hsBudget").value) || 7000000,
+      rooms: Number($("#hsRooms").value) || 0
+    };
+    renderGrid();
+    goToCatalog();
+  });
+  $(".search-quick")?.addEventListener("click", e => {
+    const chip = e.target.closest("[data-quick]");
+    if (!chip) return;
+    state.filters = DEFAULT_FILTERS();
+    if (chip.dataset.quick === "tour") state.filters.tourOnly = true;
+    else if (chip.dataset.quick === "budget") state.filters.budget = 5000000;
+    else if (chip.dataset.quick === "rooms") state.filters.rooms = 4;
+    renderGrid();
+    goToCatalog();
   });
   $$(".view-switch button").forEach(button => button.addEventListener("click", () => setView(button.dataset.viewMode)));
   $("#grid").addEventListener("click", e => {
@@ -533,7 +631,7 @@ function closeShortlist(restore = true) {
   const modal = $("#shortlistModal");
   if (!modal || modal.hidden) return;
   modal.hidden = true;
-  if ($("#detailModal").hidden) document.body.classList.remove("modal-open");
+  if ($("#detailModal").hidden && $("#bookModal").hidden) document.body.classList.remove("modal-open");
   if (restore && state.lastFocus?.focus) state.lastFocus.focus();
 }
 function shortlistEmpty() {
@@ -637,9 +735,21 @@ function renderDrawer(h) {
   const total = pending ? 0 : totalOf(h);
   const fees = F.assessment + F.coordination + F.renovation;
   const pct = value => total ? Math.max(0, Math.min(100, value / total * 100)).toFixed(2) : 0;
+  const fact = (value, fallback = "To be confirmed") => esc(value || fallback);
+  const ref = pending ? "Assigned after verification" : `${h.ref || "HB"} · Checked December 2026`;
   const costMarkup = pending
     ? `<div class="detail-section cost-pending"><h3>Verification in progress</h3><p class="muted small">This owner listing is waiting for ownership and condition checks. It will get a True-Cost Report before a buyer can proceed.</p></div>`
-    : `<div class="detail-section cost-card"><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><div class="cost-bar" aria-hidden="true"><span class="b-price" style="width:${pct(h.price)}%"></span><span class="b-reno" style="width:${pct(h.reno)}%"></span><span class="b-fees" style="width:${pct(fees)}%"></span></div><div class="cost-legend"><span><i class="l-price"></i>Purchase ${yen(h.price)}</span><span><i class="l-reno"></i>Renovation ${yen(h.reno)}</span><span><i class="l-fees"></i>Fees ${yen(fees)}</span></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><p class="drawer-note">Taxes, registration fees and the licensed agent's commission are confirmed in the True-Cost Report. Sample figures.</p></div>`;
+    : `<div class="detail-section cost-card"><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><div class="cost-bar" aria-hidden="true"><span class="b-price" style="width:${pct(h.price)}%"></span><span class="b-reno" style="width:${pct(h.reno)}%"></span><span class="b-fees" style="width:${pct(fees)}%"></span></div><div class="cost-legend"><span><i class="l-price"></i>Purchase ${yen(h.price)}</span><span><i class="l-reno"></i>Renovation ${yen(h.reno)}</span><span><i class="l-fees"></i>Fees ${yen(fees)}</span></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><p class="drawer-note">Taxes, registration fees and the licensed agent's commission are not included. They are confirmed in the True-Cost Report before you sign the purchase contract. Sample figures.</p><button class="cost-report-link" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="assessment">Reserve the True-Cost Report · ¥50,000</button></div>`;
+  const actions = `<div class="drawer-actions">
+      ${pending ? "" : `<button class="btn btn-primary" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="viewing">Book a video viewing</button><button class="btn btn-ghost" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="question">Ask about this home</button>`}
+      <button class="${pending ? "btn btn-primary" : "btn btn-ghost"} drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save home"}</span></button>
+    </div>${pending ? "" : '<p class="drawer-response">Free and no obligation. A bilingual coordinator replies within 1 business day (Mon–Fri, JST).</p>'}`;
+  const target = pending ? 5000000 : total;
+  const similar = DATA.listings
+    .filter(item => item.id !== h.id)
+    .sort((a, b) => Math.abs(totalOf(a) - target) - Math.abs(totalOf(b) - target))
+    .slice(0, 2);
+  const similarMarkup = similar.length ? `<div class="detail-section"><h3>Similar homes</h3><div class="similar-list">${similar.map(item => `<button class="similar-card" type="button" data-open-home="${esc(item.id)}">${thumbHTML(item)}<span class="similar-info"><small>${esc(item.town)}, ${esc(item.pref)}</small><b>${esc(item.title)}</b><em>${esc(yenShort(totalOf(item)))} all-in · ${esc(item.size)} m²</em></span></button>`).join("")}</div></div>` : "";
   return `<div class="drawer-hero">
       ${imageHTML(h)}
       <div class="drawer-hero-top">
@@ -654,20 +764,45 @@ function renderDrawer(h) {
       <p class="drawer-location">${esc(h.town)}, ${esc(h.pref)} Prefecture</p>
       <div class="drawer-specs"><div><b>${esc(h.size)}</b><span>m² floor area</span></div><div><b>${esc(h.rooms)}</b><span>rooms</span></div><div><b>${esc(h.year)}</b><span>year built</span></div><div><b>${pending ? "—" : `~${esc(h.move)}`}</b><span>${pending ? "move-in tbc" : "months to move in"}</span></div></div>
       <p class="drawer-blurb">${esc(h.blurb || "Submitted by the owner. A HomeBridge coordinator will verify this listing before it goes live.")}</p>
+      ${actions}
       ${h.works ? `<div class="detail-section"><h3>Included in the renovation</h3><ul class="works-list">${h.works.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
       ${costMarkup}
-      <div class="drawer-actions"><button class="${pending ? "btn btn-primary" : "btn btn-ghost"} drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save home"}</span></button>${pending ? "" : '<button class="btn btn-primary" type="button" data-request>Request an assessment</button>'}</div>
-      <div id="reqArea"></div>
+      <div class="detail-section">
+        <h3>Home facts</h3>
+        <dl class="facts-grid">
+          <div><dt>Land area</dt><dd>${h.land ? `${num(h.land)} m²` : "To be confirmed"}</dd></div>
+          <div><dt>Structure</dt><dd>${fact(h.structure)}</dd></div>
+          <div><dt>Parking</dt><dd>${fact(h.parking)}</dd></div>
+          <div><dt>Water &amp; waste</dt><dd>${fact(h.water)}</dd></div>
+          <div><dt>Heating</dt><dd>${fact(h.heating)}</dd></div>
+          <div><dt>Access</dt><dd>${fact(h.access)}</dd></div>
+          <div><dt>Furniture</dt><dd>${pending ? "To be confirmed" : fact(h.furniture, "Not included; can be quoted separately")}</dd></div>
+          <div><dt>Listing reference</dt><dd>${esc(ref)}</dd></div>
+        </dl>
+      </div>
+      ${Array.isArray(h.accessList) && h.accessList.length ? `<div class="detail-section"><h3>Getting there &amp; local life</h3><ul class="access-list">${h.accessList.map(item => `<li>${esc(item)}</li>`).join("")}</ul><p class="drawer-note">Sample travel times for this demonstration listing.</p></div>` : ""}
+      ${pending ? "" : `<div class="coordinator-card"><span class="coordinator-mark" aria-hidden="true">HB</span><div><h3>One coordinator, from first call to keys</h3><p>Your bilingual coordinator knows this home. They answer questions, arrange the video viewing and explain every document in English before you commit.</p></div></div>`}
+      <div class="detail-section">
+        <h3>Questions buyers ask</h3>
+        <div class="drawer-faq">
+          <details><summary>Can I buy this home from outside Japan?</summary><div class="faq-answer"><p>Yes. Start with a free video call. Your coordinator arranges the inspection, quote and contract through licensed local professionals, and explains every document in English. Remote signing needs a notarised power of attorney; your coordinator confirms what your country requires before you commit.</p></div></details>
+          <details><summary>What is not included in the all-in total?</summary><div class="faq-answer"><p>Taxes, registration and the licensed agent's commission are not in the figure above, and furniture is not included. These costs are confirmed in the True-Cost Report before you sign the purchase contract.</p></div></details>
+          <details><summary>How long does the renovation take?</summary><div class="faq-answer"><p>${pending ? "The schedule is set after verification." : `About ${esc(h.move)} months after closing is the typical schedule for this home. The scope is fixed before contract, and any change after work starts is quoted and agreed in writing first.`}</p></div></details>
+        </div>
+      </div>
+      ${similarMarkup}
+      <p class="drawer-provenance">Sample listing${pending ? "" : ` · Ref ${esc(h.ref || "HB")}`} · Details checked December 2026. Photographs are illustrative and costs are sample figures, not an offer.</p>
     </div>`;
 }
 function openDrawer(id) {
   const home = allListings().find(h => h.id === id);
   if (!home) return;
   const fromShortlist = !$("#shortlistModal").hidden;
+  const keepFocus = !$("#detailModal").hidden && !fromShortlist;
   const returnFocus = fromShortlist ? $("#savedBtn") : document.activeElement;
   if (fromShortlist) closeShortlist(false);
   hideToast();
-  state.lastFocus = returnFocus;
+  if (!keepFocus) state.lastFocus = returnFocus;
   const drawer = $("#drawer");
   drawer.innerHTML = renderDrawer(home);
   $("#detailModal").hidden = false;
@@ -680,7 +815,7 @@ function closeDrawer(restore = true) {
   const modal = $("#detailModal");
   if (!modal || modal.hidden) return;
   modal.hidden = true;
-  if ($("#shortlistModal").hidden) document.body.classList.remove("modal-open");
+  if ($("#shortlistModal").hidden && $("#bookModal").hidden) document.body.classList.remove("modal-open");
   if (restore && state.lastFocus?.focus) state.lastFocus.focus();
 }
 function initDrawer() {
@@ -689,28 +824,17 @@ function initDrawer() {
   });
   $("#drawer").addEventListener("click", e => {
     const save = e.target.closest("[data-drawer-save]");
-    if (save) { toggleSaved(save.dataset.drawerSave); return; }
-    if (e.target.closest("[data-request]")) {
-      $("#reqArea").innerHTML = `<div class="detail-form"><form id="reqForm" novalidate><div class="field"><label for="rName">Your name</label><input id="rName" autocomplete="name" placeholder="Michelle Carter"></div><div class="field"><label for="rMail">Email</label><input id="rMail" type="email" autocomplete="email" placeholder="you@example.com"></div><p class="form-error" id="reqError" role="alert"></p><button class="btn btn-primary btn-small" type="submit">Book assessment · ¥50,000</button></form></div>`;
-      $("#rName").focus();
-    }
-  });
-  $("#drawer").addEventListener("submit", e => {
-    if (!e.target.closest("#reqForm")) return;
-    e.preventDefault();
-    const name = $("#rName").value.trim();
-    const email = $("#rMail").value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { $("#reqError").textContent = "Enter your name and a valid email."; return; }
-    $("#reqArea").innerHTML = `<div class="detail-success"><b>Demo only: no request was sent.</b><br>In the real service, ${esc(name)} would get a call within 2 business days to schedule the inspection.</div>`;
+    if (save) toggleSaved(save.dataset.drawerSave);
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-      if (!$("#detailModal").hidden) closeDrawer();
+      if (!$("#bookModal").hidden) closeBook();
+      else if (!$("#detailModal").hidden) closeDrawer();
       else if (!$("#shortlistModal").hidden) closeShortlist();
       else closeNav();
     }
     if (e.key === "Tab") {
-      const dialog = !$("#detailModal").hidden ? $("#drawer") : !$("#shortlistModal").hidden ? $(".shortlist-panel") : null;
+      const dialog = !$("#bookModal").hidden ? $(".book-panel") : !$("#detailModal").hidden ? $("#drawer") : !$("#shortlistModal").hidden ? $(".shortlist-panel") : null;
       if (dialog) trapTab(e, dialog);
     }
   });
@@ -721,6 +845,143 @@ function trapTab(event, dialog) {
   const first = focusable[0], last = focusable[focusable.length - 1];
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+
+/* ---------- booking and inquiry modal ---------- */
+const BOOK_INTENTS = {
+  call: { label: "Free 30-minute call", title: "Book a free call", lede: "Tell us a little about your plans. We will suggest a time for a 30-minute video call in English or Japanese.", submit: "Request a call" },
+  viewing: { label: "Video viewing of this home", title: "Book a video viewing", lede: "See this home live with your coordinator. They walk through every room, answer questions and point out what the renovation covers.", submit: "Request a viewing" },
+  question: { label: "Question about a home", title: "Ask about this home", lede: "Send your question and a coordinator will reply by email, or offer a call if that is easier.", submit: "Send question" },
+  assessment: { label: "Reserve the True-Cost Report (¥50,000)", title: "Reserve the True-Cost Report", lede: "An architect inspects the home and returns a fixed renovation quote, an ownership check and a list of known costs. The assessment fee is ¥50,000.", submit: "Request the assessment" }
+};
+function bookMeta(intent) { return BOOK_INTENTS[intent] || BOOK_INTENTS.call; }
+function bookHomeCard(home) {
+  if (!home) return "";
+  return `<div class="book-home">${thumbHTML(home)}<div><small>${home.pending ? "Owner listing" : "True-Cost home"}</small><b>${esc(home.title)}</b><span>${esc(home.town)}, ${esc(home.pref)}${home.pending ? " · Pending verification" : ` · ${yen(totalOf(home))} all-in`}</span></div></div>`;
+}
+function renderBooking({ homeId = null, intent = "call" } = {}) {
+  const home = homeId ? allListings().find(h => h.id === homeId) : null;
+  const safeIntent = BOOK_INTENTS[intent] ? intent : "call";
+  const meta = bookMeta(safeIntent);
+  const intentKeys = home ? ["call", "viewing", "question", "assessment"] : ["call", "question"];
+  const body = $("#bookBody");
+  body.innerHTML = `<p class="book-kicker">${home ? "About this home" : "Talk to HomeBridge"}</p>
+    <h2 id="bookTitle">${esc(meta.title)}</h2>
+    <p class="book-lede" id="bookLede">${esc(meta.lede)}</p>
+    ${bookHomeCard(home)}
+    <form id="bookForm" novalidate>
+      <div class="field"><label for="bkIntent">What do you need?</label><select id="bkIntent" name="intent">${intentKeys.map(key => `<option value="${key}" ${key === safeIntent ? "selected" : ""}>${esc(BOOK_INTENTS[key].label)}</option>`).join("")}</select></div>
+      <div class="book-grid">
+        <div class="field"><label for="bkName">Your name</label><input id="bkName" name="name" autocomplete="name" placeholder="Michelle Carter" aria-describedby="bkNameErr"><span class="field-error" id="bkNameErr"></span></div>
+        <div class="field"><label for="bkEmail">Email</label><input id="bkEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" aria-describedby="bkEmailErr"><span class="field-error" id="bkEmailErr"></span></div>
+      </div>
+      <div class="book-grid">
+        <div class="field"><label for="bkCountry">Country or time zone <span class="optional">(optional)</span></label><input id="bkCountry" name="country" autocomplete="country-name" placeholder="United Kingdom · GMT"></div>
+        <div class="field"><label for="bkTime">Best time to talk</label><select id="bkTime" name="time"><option>Any weekday (JST)</option><option>Weekday morning (JST)</option><option>Weekday afternoon (JST)</option><option>Weekday evening (JST)</option><option>Weekend (JST)</option><option>Flexible — suggest a time</option></select></div>
+      </div>
+      <div class="field"><label for="bkMsg">Anything we should know? <span class="optional">(optional)</span></label><textarea id="bkMsg" name="message" rows="3" placeholder="Your budget, timeline or questions…"></textarea></div>
+      <p class="book-error" id="bookError" role="alert"></p>
+      <div class="book-submit-row">
+        <button class="btn btn-primary" id="bookSubmit" type="submit"><span id="bookSubmitLabel">${esc(meta.submit)}</span></button>
+        <p class="book-demo-note"><b>Demo only.</b> This form checks your entries in the browser. Nothing is sent or stored on a server.</p>
+      </div>
+    </form>`;
+  $("#bkIntent")?.addEventListener("change", e => {
+    const next = bookMeta(e.target.value);
+    $("#bookTitle").textContent = next.title;
+    $("#bookLede").textContent = next.lede;
+    $("#bookSubmitLabel").textContent = next.submit;
+  });
+  $("#bookForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    const nameEl = $("#bkName"), emailEl = $("#bkEmail");
+    const name = nameEl.value.trim(), email = emailEl.value.trim();
+    const nameErr = $("#bkNameErr"), emailErr = $("#bkEmailErr");
+    nameErr.textContent = ""; emailErr.textContent = ""; $("#bookError").textContent = "";
+    nameEl.removeAttribute("aria-invalid"); emailEl.removeAttribute("aria-invalid");
+    let firstBad = null;
+    if (!name) { nameErr.textContent = "Enter your name so we know who to ask for."; nameEl.setAttribute("aria-invalid", "true"); firstBad = nameEl; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailErr.textContent = "Enter a valid email address, such as you@example.com."; emailEl.setAttribute("aria-invalid", "true"); firstBad = firstBad || emailEl; }
+    if (firstBad) { firstBad.focus(); return; }
+    const metaNow = bookMeta($("#bkIntent").value);
+    const time = $("#bkTime").value;
+    const country = $("#bkCountry").value.trim();
+    const message = $("#bkMsg").value.trim();
+    $("#bookBody").innerHTML = `<div class="book-success" role="status">
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <p class="book-kicker">Demo request ready</p>
+      <h2 id="bookTitle">Thank you, ${esc(name)}.</h2>
+      <p class="book-success-lede" id="bookLede">In the live service, your coordinator would reply within 1 business day (Mon–Fri, JST) to confirm a time.</p>
+      <dl class="book-summary">
+        <div><dt>Request</dt><dd>${esc(metaNow.label)}</dd></div>
+        ${home ? `<div><dt>Home</dt><dd>${esc(home.title)} · ${esc(home.town)}, ${esc(home.pref)}</dd></div>` : ""}
+        <div><dt>Email</dt><dd>${esc(email)}</dd></div>
+        <div><dt>Best time</dt><dd>${esc(time)}</dd></div>
+        ${country ? `<div><dt>Country / time zone</dt><dd>${esc(country)}</dd></div>` : ""}
+        ${message ? `<div><dt>Message</dt><dd>${esc(message)}</dd></div>` : ""}
+      </dl>
+      <div class="book-success-actions">
+        <button class="btn btn-primary" type="button" data-close-book>${home ? "Back to the home" : "Close"}</button>
+        ${home ? `<button class="text-btn" type="button" data-book data-book-home="${esc(home.id)}" data-book-intent="question">Ask another question</button>` : ""}
+      </div>
+      <p class="book-demo-note"><b>Demo only.</b> Nothing was sent or stored. This summary disappears when you close this window.</p>
+    </div>`;
+    $(".book-success .btn")?.focus();
+  });
+}
+function openBooking({ homeId = null, intent = "call", trigger = null } = {}) {
+  const modal = $("#bookModal");
+  const home = homeId ? allListings().find(h => h.id === homeId) : null;
+  let safeIntent = BOOK_INTENTS[intent] ? intent : "call";
+  if (!home && !["call", "question"].includes(safeIntent)) safeIntent = "call";
+  if (modal.hidden) state.bookReturnFocus = trigger || document.activeElement;
+  hideToast();
+  renderBooking({ homeId: home ? home.id : null, intent: safeIntent });
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  $(".modal-close", modal)?.focus();
+}
+function closeBook(restore = true) {
+  const modal = $("#bookModal");
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  if ($("#detailModal").hidden && $("#shortlistModal").hidden) document.body.classList.remove("modal-open");
+  if (restore && state.bookReturnFocus?.isConnected && state.bookReturnFocus.focus) state.bookReturnFocus.focus();
+  state.bookReturnFocus = null;
+}
+function initBooking() {
+  $("#bookModal").addEventListener("click", e => {
+    if (e.target.closest("[data-close-book]")) closeBook();
+  });
+  document.addEventListener("click", e => {
+    const openHome = e.target.closest("[data-open-home]");
+    if (openHome) { openDrawer(openHome.dataset.openHome); return; }
+    const book = e.target.closest("[data-book]");
+    if (book) {
+      e.preventDefault();
+      openBooking({ homeId: book.dataset.bookHome || null, intent: book.dataset.bookIntent || (book.dataset.bookHome ? "viewing" : "call"), trigger: book });
+      return;
+    }
+    if (e.target.closest("[data-open-shortlist]")) { openShortlist(); return; }
+    const sideButton = e.target.closest("[data-process-side]");
+    if (sideButton) {
+      state.side = sideButton.dataset.processSide === "owner" ? "owner" : "buyer";
+      state.step = 0;
+      renderSteps();
+      if (location.hash !== "#how") location.hash = "how";
+      window.setTimeout(() => seekProcessStep(0), 170);
+    }
+  });
+}
+function openBookingFromQuery() {
+  const params = new URLSearchParams(location.search);
+  const book = params.get("book");
+  if (!book) return;
+  const home = allListings().find(h => h.id === book);
+  openBooking({ homeId: home ? home.id : null, intent: home ? "viewing" : (book === "assessment" ? "assessment" : "call") });
+  params.delete("book");
+  const query = params.toString();
+  try { history.replaceState(null, "", location.pathname + (query ? `?${query}` : "") + location.hash); } catch {}
 }
 
 /* ---------- owner listing form ---------- */
@@ -855,6 +1116,7 @@ function init() {
   initShortlist();
   initMatcher();
   initDrawer();
+  initBooking();
   initOwnerForm();
   initReset();
   const validIds = new Set(allListings().map(h => h.id));
@@ -867,5 +1129,6 @@ function init() {
   showFormPage();
   initScenes();
   route();
+  openBookingFromQuery();
 }
 init();

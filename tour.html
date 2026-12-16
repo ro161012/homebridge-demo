@@ -36,6 +36,9 @@ body.live #scene{opacity:1}
 .tour-stamp{display:inline-flex;align-items:center;gap:8px;justify-self:end;padding:8px 10px;border:1px solid rgba(216,232,250,.22);border-radius:2px;background:rgba(5,20,38,.88);color:rgba(238,244,252,.82);font:500 9px/1 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
 .tour-stamp i{width:6px;height:6px;border-radius:50%;background:#77aeff;box-shadow:0 0 0 3px rgba(119,174,255,.2)}
 .tour-stamp span{padding:3px 6px;border-radius:0;background:rgba(238,244,252,.1);color:#fff}
+.tour-actions{display:flex;align-items:center;gap:8px;justify-self:end}
+.tour-book{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border:1px solid #9ec8ff;border-radius:2px;background:#9ec8ff;color:#051426;font:600 12px/1 "Instrument Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.tour-book:hover{background:#fff;border-color:#fff;color:#051426}
 .panel{box-sizing:border-box;position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1080px,calc(100% - 28px));padding:22px 26px 20px;display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:36px;row-gap:14px;align-items:center;border:1px solid rgba(216,232,250,.2);border-top:2px solid #9ec8ff;border-radius:0;background:rgba(5,20,38,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#eef4fc;box-shadow:0 24px 60px rgba(0,0,0,.46)}
 .panel-copy{min-width:0}
 .panel-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;margin-bottom:10px;color:#9ec8ff;font:500 9px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
@@ -48,7 +51,7 @@ body.live #scene{opacity:1}
 .play-btn{display:grid;place-items:center;width:46px;height:46px;flex:none;padding:0;border:0;border-radius:0;background:#9ec8ff;color:#051426;transition:background .16s}
 .play-btn:hover{background:#fff}
 .play-btn svg{width:16px;height:16px}
-.play-btn:focus-visible,.stops button:focus-visible,.tour-back:focus-visible,#scrub:focus-visible{outline:2px solid #9ec8ff;outline-offset:3px}
+.play-btn:focus-visible,.stops button:focus-visible,.tour-back:focus-visible,.tour-book:focus-visible,#scrub:focus-visible{outline:2px solid #9ec8ff;outline-offset:3px}
 #scrub{flex:1;appearance:none;-webkit-appearance:none;width:100%;height:3px;min-height:0;padding:0;border:0;border-radius:0;background:rgba(238,244,252,.24);cursor:pointer;accent-color:#9ec8ff}
 #scrub::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:20px;border:0;border-radius:0;background:#9ec8ff}
 #scrub::-moz-range-thumb{width:8px;height:20px;border:0;border-radius:0;background:#9ec8ff}
@@ -65,7 +68,7 @@ body.live #scene{opacity:1}
 #fail p{margin:0;color:rgba(238,244,252,.68);font-size:14px;line-height:1.55}
 #fail a{color:#9ec8ff;font-weight:600}
 @media (max-width:920px){.panel{grid-template-columns:minmax(0,1fr);row-gap:14px;max-width:700px}.panel p{min-height:0}}
-@media (max-width:700px){.top{gap:8px;padding:10px 12px}.top-mark{display:none}.top-title small{display:none}.tour-back{justify-content:center;width:40px;height:40px;min-height:40px;padding:0}.tour-back span{display:none}.tour-stamp{padding:7px 9px;font-size:8.5px}}
+@media (max-width:700px){.top{gap:8px;padding:10px 12px}.top-mark{display:none}.top-title small{display:none}.tour-back{justify-content:center;width:40px;height:40px;min-height:40px;padding:0}.tour-back span{display:none}.tour-stamp{display:none}.tour-actions{gap:0}.tour-book{padding:0 12px;font-size:11px}}
 @media (max-width:640px){.panel{width:calc(100% - 20px);bottom:max(10px,env(safe-area-inset-bottom));padding:16px 16px 14px;row-gap:12px}.panel-eyebrow{margin-bottom:8px;gap:6px 10px}.panel-keys span:last-child{display:none}.panel h2{font-size:24px}.panel p{min-height:4.4em;font-size:12.5px;line-height:1.5}.stops{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 3px;scrollbar-width:none}.stops::-webkit-scrollbar{display:none}.stops button{flex:none}.tour-stamp span{display:none}}
 @media (max-width:380px){.panel p{min-height:5.8em}}
 </style>
@@ -76,7 +79,7 @@ body.live #scene{opacity:1}
 <div id="grain" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="tour-back" href="index.html#browse" aria-label="Back to all homes">
+  <a class="tour-back" href="portal.html#browse" aria-label="Back to all homes">
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>All homes</span>
   </a>
@@ -84,7 +87,10 @@ body.live #scene{opacity:1}
     <span class="top-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M2.5 11.7 12 4l9.5 7.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.2 20c.7-3 4.9-3 5.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
     <div class="top-title"><small>HomeBridge walkthrough</small><h1>Hillside kominka, Kamiyama</h1></div>
   </div>
-  <span class="tour-stamp"><i aria-hidden="true"></i> Sample tour <span>20 sec</span></span>
+  <div class="tour-actions">
+    <a class="tour-book" href="portal.html?book=kamiyama#browse">Book a viewing</a>
+    <span class="tour-stamp"><i aria-hidden="true"></i> Sample tour <span>20 sec</span></span>
+  </div>
 </header>
 
 <section class="panel" aria-live="polite">
@@ -102,7 +108,7 @@ body.live #scene{opacity:1}
   </div>
 </section>
 
-<div id="fail"><div><h2>The 3D tour could not load</h2><p>Your browser blocked WebGL or the 3D library. <a href="index.html#browse">Back to homes</a></p></div></div>
+<div id="fail"><div><h2>The 3D tour could not load</h2><p>Your browser blocked WebGL or the 3D library. <a href="portal.html#browse">Back to homes</a></p></div></div>
 
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/vendor/RoundedBoxGeometry.js"></script>
