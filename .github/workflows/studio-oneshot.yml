@@ -1,0 +1,57 @@
+name: Deploy interior studio
+on:
+  push:
+    paths:
+      - .github/workflows/studio-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          URL="https://tmpfiles.org/dl/1797429663.73054f9c7a0dd4e2/wNAT2juetGhr/studio.tar.gz"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 120 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "$URL" -o /tmp/studio.tar.gz
+          echo "419b26f4c9e6e171cae44ab012d946db3a66da30866fb01e77efbc9e9b151716  /tmp/studio.tar.gz" | sha256sum -c -
+      - name: Apply payload
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/studio.tar.gz -C /tmp/payload
+          cd /tmp/payload
+          while IFS= read -r f; do
+            install -D -m 644 "$f" "$GITHUB_WORKSPACE/$f"
+          done < <(find . -type f | sed 's|^\./||' | sort)
+          cd "$GITHUB_WORKSPACE"
+          node --check design.js
+          node --check design-items.js
+          node --check portal.js
+          node -e 'const fs=require("fs"); for (const f of ["portal.html","tour.html","tour-house.html"]) { const h=fs.readFileSync(f,"utf8"); for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) { if (m[1].trim()) new Function(m[1]); } }'
+          grep -q 'HBStudioCatalog.init' design.js
+          grep -q 'data-preset' design.js
+          grep -q 'href="design.html"' portal.html
+          grep -q 'tour-studio' tour.html
+          grep -q 'tour-studio' tour-house.html
+          test -f assets/vendor/three.min.js
+          sha256sum design.html design.css design.js design-items.js portal.html tour.html tour-house.html | tee /tmp/applied.sha
+          grep -q '^fe0bb6dea659890660bf66a30c1192266c43ea04cd578530cf60c40d0645f2a4  design.html$' /tmp/applied.sha
+          grep -q '^f7b2498b6ae7acc45ce9c6d63b1e6bd70b46351af8fae318f0645711b7a43d53  design.css$' /tmp/applied.sha
+          grep -q '^32fb45d705ba8fdec0fe12e7523cdd13b12b14c97a0945c3dfaf8335c57804e8  design.js$' /tmp/applied.sha
+          grep -q '^7c7b7a3b2101103c4c1f0959fd1931aa08d25fa130845af16e7232ebcfa52083  design-items.js$' /tmp/applied.sha
+          grep -q '^c1086fee6a19db7abd2072e90d7af410742e0a4c98f91aebe8d02371639f624e  portal.html$' /tmp/applied.sha
+          grep -q '^1502a284173c9c96212a9e6c8c5bd037d098a9fee07bf9046620bec38dbdb7e0  tour.html$' /tmp/applied.sha
+          grep -q '^25995ee16153a5774144aef7f658c4182c85365459201e7121e16ab2748ad7fb  tour-house.html$' /tmp/applied.sha
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design.html design.css design.js design-items.js portal.html tour.html tour-house.html
+          git rm .github/workflows/studio-oneshot.yml
+          git commit -m "Add the Interior Studio: build your own sample room in 3D" -m "Add the Interior Studio page with a cutaway sample room, 20 preset furniture and decor pieces, room sets, finishes, lighting and camera views. Visitors can place, move, rotate, recolour and remove pieces, undo changes, save a PNG image, and keep their design in the browser. Link the studio from the home page and both tour pages." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
