@@ -374,23 +374,23 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
       {
         key: "Genkan", title: "Skis, boots and a warm threshold",
         text: "Skis and boots wait by the sliding door, where a small genkan keeps snow and cold out of the home.",
-        eye: V(-3.75, 1.58, 2.75), look: V(-3.6, 1.15, .2), hold: 3.1, travel: 4.8,
-        via: [V(-6.6, 1.62, 5.5), V(-4.7, 1.6, 4.65), V(-3.85, 1.6, 3.85)],
-        lookVia: [V(-3.5, 1.8, 3.8), V(-3.7, 1.35, 1.4)]
+        eye: V(-3.35, 1.52, 5.5), look: V(-3.75, 1.05, 3.5), hold: 3.1, travel: 4.8,
+        via: [V(-6.9, 1.6, 5.8), V(-5.2, 1.55, 5.5), V(-4.1, 1.53, 5.55)],
+        lookVia: [V(-3.6, 1.5, 4.6), V(-3.8, 1.15, 3.7)]
       },
       {
         key: "Irori", title: "Kettle over the sunken hearth",
         text: "An iron kettle hangs above the glowing irori, the traditional heart of a snow-country farmhouse kitchen and living room.",
         eye: V(-1.45, 1.86, .1), look: V(-3.1, .78, -1.35), hold: 3.3, travel: 4.2,
-        via: [V(-3.66, 1.7, 1.2), V(-2.65, 1.85, .55)],
-        lookVia: [V(-3.6, .95, -.4), V(-3.2, .8, -1.15)]
+        via: [V(-3.62, 1.56, 4.35), V(-3.8, 1.6, 3.6), V(-3.85, 1.65, 2.4), V(-3.65, 1.72, 1.2), V(-2.65, 1.85, .55)],
+        lookVia: [V(-3.7, 1.25, 3.0), V(-3.6, .95, -.4), V(-3.2, .8, -1.15)]
       },
       {
         key: "Warm room", title: "New windows and warm wood floors",
         text: "New heating, replacement windows and fresh paint warm this sample living room, with a low table beside the front window.",
-        eye: V(1.55, 1.68, .95), look: V(3.4, 1.08, 2.45), hold: 3.2, travel: 4.6,
-        via: [V(-.45, 1.82, -.45), V(.45, 1.74, -1.05), V(1.65, 1.68, -.9), V(1.68, 1.68, .1)],
-        lookVia: [V(-2.6, .9, -1.2), V(.8, 1.2, .9), V(2.7, 1.1, .6)]
+        eye: V(1.5, 1.72, -.1), look: V(3.25, 1.0, 2.5), hold: 3.2, travel: 4.6,
+        via: [V(-.45, 1.82, -.45), V(.45, 1.76, -.65), V(1.0, 1.74, -.35)],
+        lookVia: [V(-2.6, .9, -1.2), V(.8, 1.2, .9), V(2.7, 1.05, .9)]
       },
       {
         key: "Work nook", title: "A desk for long snow-light days",

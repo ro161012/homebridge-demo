@@ -12,12 +12,12 @@
 <link rel="preload" href="assets/vendor/three.min.js" as="script">
 <script>
 (function(){
-  var map={shimanto:["wood","plank","plaster","tatami","doma","stone","thatch","grass","gravel"],kozagawa:["plaster","plank","stone","grass","tatami"],iiyama:["plaster","plank","tatami","stone","thatch","grass"],hokuto:["plaster","grass","plank","stone","gravel","tatami","fabric"],minamikyushu:["plaster","plank","tatami","grass","thatch","gravel","tile"]};
+  var map={shimanto:["wood","plank","plaster","tatami","doma","stone","thatch","grass","gravel"],kozagawa:["plaster","plank","stone","grass","tatami"],iiyama:["plaster","plank","tatami","stone","thatch","grass"],hokuto:["plaster","grass","plank","stone","gravel","tatami","fabric"],minamikyushu:["plaster","plank","tatami","grass","thatch","gravel","walltile"]};
   var id=(new URLSearchParams(location.search).get("home")||"").toLowerCase();
   var keys=map[id]||[], imgs=window.__hbTexImg=window.__hbTexImg||{};
   keys.forEach(function(k){
     ["diffuse.webp","normal.webp","rough.webp"].forEach(function(f){
-      var url="assets/textures-opt/"+k+"/"+f;
+      var url="assets/textures-hi/"+k+"/"+f;
       if (imgs[url]) return;
       var img=new Image(); img.decoding="async"; if ("fetchPriority" in img) img.fetchPriority="low";
       img.src=url; imgs[url]=img;
@@ -190,7 +190,7 @@ body.live .panel{opacity:1}
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/vendor/RoundedBoxGeometry.js"></script>
 <script src="assets/vendor/BufferGeometryUtils.js"></script>
-<script src="tour-engine.js"></script>
+<script src="tour-engine.js?v=20261216c"></script>
 <script>HBtour.boot();</script>
 </body>
 </html>

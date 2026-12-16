@@ -13,11 +13,11 @@
 <link rel="preload" href="assets/vendor/three.min.js" as="script">
 <script>
 (function(){
-  var keys=["grass","thatch","gravel","stone","fabric","wood","plank","plaster","tile","doma","tatami","paper","raked","moss","bamboo","ash","table","lacquer"];
+  var keys=["grass","thatch","gravel","stone","fabric","wood","plank","plaster","walltile","doma","tatami","paper","raked","moss","bamboo","ash","table","lacquer"];
   var imgs=window.__hbTexImg=window.__hbTexImg||{};
   keys.forEach(function(k){
     ["diffuse.webp","normal.webp","rough.webp"].forEach(function(f){
-      var url="assets/textures-opt/"+k+"/"+f;
+      var url="assets/textures-hi/"+k+"/"+f;
       if (imgs[url]) return;
       var img=new Image(); img.decoding="async"; if ("fetchPriority" in img) img.fetchPriority="low";
       img.src=url; imgs[url]=img;
@@ -445,7 +445,7 @@ const photoSets = [
   { key: 'gravel', mats: [M.gravel] },
   { key: 'raked', mats: [M.raked], repeat: [3, 2] },
   { key: 'thatch', mats: [M.thatch], repeat: [2, 2] },
-  { key: 'tile', mats: [M.tile], repeat: [2, 2] },
+  { key: 'walltile', mats: [M.tile], repeat: [2, 2] },
   { key: 'stone', mats: [M.stone, M.stoneDark, M.stoneLight, M.foundation, M.counter] },
   { key: 'fabric', mats: [M.cushion, M.cushionNatural], repeat: [1, 1] },
   { key: 'bamboo', mats: [M.bamboo], repeat: [1, 1] },
@@ -502,7 +502,7 @@ const clonePhoto = (source, reference, repeat) => {
 };
 
 function preparePhotoSet(set, priority) {
-  const base = `assets/textures-opt/${set.key}/`, legacy = `assets/textures/${set.key}/`;
+  const base = `assets/textures-hi/${set.key}/`, legacy = `assets/textures-opt/${set.key}/`;
   return Promise.all([
     loadPhoto(base + 'diffuse.webp', true, priority, legacy + 'diffuse.webp'),
     loadPhoto(base + 'normal.webp', false, priority, legacy + 'normal.webp'),
@@ -530,7 +530,7 @@ function applyPhotoSet({ set, diffuse, normal, rough }) {
 
 /* The first frame uses the swatches. After it, all small WebP scans download
    together and move into the scene a few sets at a time, paced by frame time. */
-const PHOTO_ORDER = ['grass', 'thatch', 'gravel', 'stone', 'fabric', 'wood', 'plank', 'plaster', 'paper', 'tile', 'doma', 'raked', 'moss', 'bamboo', 'ash', 'tatami', 'table', 'lacquer'];
+const PHOTO_ORDER = ['grass', 'thatch', 'gravel', 'stone', 'fabric', 'wood', 'plank', 'plaster', 'paper', 'walltile', 'doma', 'raked', 'moss', 'bamboo', 'ash', 'tatami', 'table', 'lacquer'];
 const photoJobs = [];
 const photoDebug = location.search.includes("debug") ? (window.__tourPhotos = { loaded: 0, applied: 0, total: 54 }) : null;
 let photoStarted = false;
@@ -1272,9 +1272,9 @@ const shots = [
   {
     key: "Engawa", title: "Engawa veranda",
     text: "The veranda opens onto the garden through new double-glazed doors set outside the shoji. Total for this home in the demo: ¥6,000,000 all-in.",
-    eye: V(4.8, 1.72, 4.05), look: V(-0.2, 1.42, 4.02), hold: 4.2, travel: 7.2,
-    via: [V(4.4, 1.98, 2.6), V(4.9, 1.8, 3.5)],
-    lookVia: [V(4.2, 1.4, 3.4)]
+    eye: V(5.0, 1.72, 3.58), look: V(-0.4, 1.42, 3.62), hold: 4.2, travel: 7.2,
+    via: [V(4.35, 1.92, 2.55), V(4.85, 1.8, 3.25)],
+    lookVia: [V(4.3, 1.45, 3.5)]
   }
 ];
 

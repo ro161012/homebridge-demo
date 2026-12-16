@@ -383,9 +383,9 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
       {
         key: "Genkan", title: "Genkan: tile, timber and a step up",
         text: "A sunken tile floor and raised step mark the sample genkan, with geta sandals and a slim umbrella stand beside the sliding door.",
-        eye: V(-2.95, 1.76, -3.85), look: V(-4.3, 1.06, -2.6), hold: 3.0, travel: 5.4,
-        via: [V(-8.9, 1.8, 4.6), V(-8.3, 1.74, .5), V(-8.0, 1.7, -4.4), V(-6.3, 1.68, -5.55), V(-4.55, 1.7, -5.7)],
-        lookVia: [V(-5.0, 1.5, 1.5), V(-4.0, 1.35, -3.0)]
+        eye: V(-3.1, 1.6, -1.6), look: V(-4.05, .72, -3.7), hold: 3.0, travel: 5.4,
+        via: [V(-8.9, 1.8, 4.6), V(-8.3, 1.74, .5), V(-8.0, 1.7, -4.4), V(-6.6, 1.68, -5.5), V(-5.0, 1.66, -5.45), V(-4.0, 1.62, -5.0), V(-3.72, 1.6, -4.35), V(-3.5, 1.6, -3.1)],
+        lookVia: [V(-5.0, 1.5, 1.5), V(-4.3, 1.2, -2.6), V(-4.0, .9, -3.4)]
       },
       {
         key: "Living", title: "Living room, refinished floors",

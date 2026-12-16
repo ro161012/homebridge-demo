@@ -59,7 +59,7 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   plane(17.0, 11.2, mat("#3c4f42", { map: textures.gravel({ photo: false, base: "#405247", dark: "#2f4036", light: "#526456", rx: 4, ry: 3 }), roughness: .86 }), 4.3, -0.035, 10.5, { rx: -Math.PI / 2 });
   for (let i = 0; i < 8; i++) {
     const gbase = i % 2 ? "#6b8c48" : "#759650", gdark = i % 2 ? "#4a6a33" : "#527139";
-    box(16.6 - (i % 3) * .25, 0.2 + (i % 2) * .04, 0.72, mat(i % 2 ? "#6f914d" : "#789953", { map: textures.grass({ photo: false, rx: 3, ry: 1, base: gbase, dark: gdark, light: "#8fae6a" }), roughness: .92 }), 4.3 + ((i % 3) - 1) * .1, -0.07, 5.45 + i * 1.4);
+    box(16.6 - (i % 3) * .25, 0.2 + (i % 2) * .04, 0.72, mat(i % 2 ? "#5f8448" : "#6a8f4f", { map: textures.grass({ rx: 10, ry: 1, base: gbase, dark: gdark, light: "#84a45e" }), roughness: .92 }), 4.3 + ((i % 3) - 1) * .1, -0.07, 5.45 + i * 1.4);
   }
   box(3.0, 0.18, 12.5, pathMat, -6.15, -0.24, 9.0);
   box(3.9, 0.12, 2.3, pathMat, -3.0, -0.18, 4.2);
@@ -365,23 +365,23 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
         lookVia: [V(-0.8, 1.5, 1.8)] },
       { key: "Kitchen", title: "A rebuilt kitchen in the old frame",
         text: "The sample renovation rebuilds the kitchen with pale cabinets, a steel sink and a window over the fields.",
-        eye: V(-2.35, 2.02, -0.2), look: V(-3.65, 1.45, -2.55), hold: 3.2, travel: 4.4,
-        via: [V(-2.62, 1.95, 3.0), V(-2.22, 2.0, 1.4), V(-2.28, 2.02, 0.5)],
-        lookVia: [V(-3.0, 1.35, -0.6)] },
+        eye: V(-1.95, 1.7, 0.35), look: V(-3.6, 1.3, -2.5), hold: 3.2, travel: 4.4,
+        via: [V(-2.62, 1.9, 3.0), V(-2.3, 1.78, 1.4), V(-2.25, 1.72, 0.7), V(-2.1, 1.7, 0.45)],
+        lookVia: [V(-3.0, 1.35, -0.6), V(-3.3, 1.25, -1.6)] },
       { key: "Hearth", title: "Irori at the centre of the home",
         text: "A sunken irori with a hanging kettle warms the tatami room, its smoke-dark beams part of the original timber frame.",
-        eye: V(-0.95, 1.82, 2.45), look: V(0.25, 0.8, 1.12), hold: 3.3, travel: 4.0,
-        via: [V(-1.98, 2.02, 0.02), V(-1.15, 1.95, 0.95), V(-0.95, 1.86, 2.0)],
-        lookVia: [V(-0.7, 1.0, 0.4)] },
+        eye: V(-1.0, 1.45, 2.65), look: V(0.3, 0.9, 1.0), hold: 3.3, travel: 4.0,
+        via: [V(-1.68, 1.62, -0.1), V(-1.45, 1.52, 0.7), V(-1.15, 1.47, 1.8)],
+        lookVia: [V(-0.2, 1.3, 0.1), V(0.2, 1.0, 0.8)] },
       { key: "Paddies", title: "Paddies, river and drying rack",
         text: "The engawa looks over the sample's 600 m² rice field, a drying rack of sheaves, the Shimanto River and low hills.",
-        eye: V(1.25, 1.9, 3.88), look: V(4.0, 0.95, 11.5), hold: 3.4, travel: 4.2,
-        via: [V(-0.45, 1.86, 2.9), V(0.2, 1.85, 3.5)],
-        lookVia: [V(1.2, 1.15, 6.5)] },
+        eye: V(0.55, 1.72, 3.9), look: V(3.2, 1.0, 11.0), hold: 3.4, travel: 4.2,
+        via: [V(-0.5, 1.6, 2.5), V(-0.05, 1.65, 3.2), V(0.3, 1.7, 3.75)],
+        lookVia: [V(0.2, 1.3, 5.5), V(2.0, 1.1, 9.0)] },
       { key: "Engawa", title: "Timber veranda under deep eaves",
         text: "The timber engawa connects the tatami rooms to the paddies, a shaded place for tea, boots and open sliding doors.",
         eye: V(3.95, 1.86, 3.78), look: V(-0.8, 1.55, 3.25), hold: 3.3, travel: 4.6,
-        via: [V(2.9, 1.88, 3.98), V(1.95, 1.88, 3.95)],
+        via: [V(1.6, 1.74, 3.95), V(2.9, 1.82, 3.95)],
         lookVia: [V(2.6, 1.3, 7.5)] }
     ]
   };

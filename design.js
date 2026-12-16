@@ -30,10 +30,10 @@
   ];
 
   const FLOORS = [
-    { id: "oak", name: "Oak planks", key: "wood", color: "#f6e6cf", repeat: [3.2, 2.4], roughness: 0.5, normalScale: 0.5, chip: "linear-gradient(135deg,#d3ae80,#a37b50)" },
-    { id: "cedar", name: "Cedar honey", key: "wood", color: "#ffd9a8", repeat: [2.6, 2.0], roughness: 0.55, normalScale: 0.55, rotation: Math.PI / 2, chip: "linear-gradient(135deg,#dfb076,#b07c46)" },
-    { id: "smoked", name: "Smoked oak", key: "wood", color: "#9c8c82", repeat: [3.2, 2.4], roughness: 0.46, normalScale: 0.5, chip: "linear-gradient(135deg,#88786c,#5d4e44)" },
-    { id: "walnut", name: "Walnut", key: "plank", color: "#d9b391", repeat: [2.8, 2.2], roughness: 0.5, normalScale: 0.62, chip: "linear-gradient(135deg,#9a6d47,#5f4029)" },
+    { id: "oak", name: "Oak planks", key: "oakfloor", color: "#fff3e0", repeat: [3.2, 2.4], roughness: 0.5, normalScale: 0.5, chip: "linear-gradient(135deg,#d3ae80,#a37b50)" },
+    { id: "cedar", name: "Cedar honey", key: "plank", color: "#f8ead9", repeat: [2.6, 2.0], roughness: 0.55, normalScale: 0.55, rotation: Math.PI / 2, chip: "linear-gradient(135deg,#dfb076,#b07c46)" },
+    { id: "smoked", name: "Smoked oak", key: "oakfloor", color: "#a99b8f", repeat: [3.2, 2.4], roughness: 0.46, normalScale: 0.5, chip: "linear-gradient(135deg,#88786c,#5d4e44)" },
+    { id: "walnut", name: "Walnut", key: "table", color: "#e6d0b5", repeat: [2.8, 2.2], roughness: 0.5, normalScale: 0.62, chip: "linear-gradient(135deg,#9a6d47,#5f4029)" },
     { id: "tatami", name: "Tatami mats", key: "tatami", color: "#f6edcc", repeat: [4, 3.1], roughness: 0.86, normalScale: 0.35, chip: "linear-gradient(135deg,#cdc690,#9e9862)" }
   ];
 
@@ -88,8 +88,8 @@
     room: { title: "Room finishes" }
   };
 
-  const TEX_KEYS = ["ash", "bamboo", "doma", "fabric", "grass", "gravel", "lacquer", "moss", "paper", "plank", "plaster", "raked", "stone", "table", "tatami", "wood"];
-  const NEUTRAL_KEYS = { fabric: [0.82, 1.35], plaster: [0.9, 1.25], paper: [0.93, 1.2] };
+  const TEX_KEYS = ["ash", "bamboo", "doma", "grass", "gravel", "lacquer", "linen", "moss", "oakfloor", "paper", "plank", "plaster", "raked", "stone", "table", "tatami", "wood"];
+  const NEUTRAL_KEYS = { linen: [0.8, 1.3], plaster: [0.9, 1.25], paper: [0.93, 1.2] };
 
   /* ---------- preset room sets ---------- */
   const SETS = [
@@ -258,21 +258,29 @@
     });
   }
 
+  function loadTexSet(hiBase, fallbackBase, key, file) {
+    return loadImg(`${hiBase}/${key}/${file}`).then(img => img || loadImg(`${fallbackBase}/${key}/${file}`));
+  }
+
   async function loadAllTextures() {
     const files = ["diffuse.webp", "normal.webp", "rough.webp"];
     let total = TEX_KEYS.length * 3, done = 0;
     const jobs = [];
     TEX_KEYS.forEach(key => {
-      rawTex[key] = { key, diffuse: null, normal: null, rough: null, neutral: null };
+      rawTex[key] = { key, diffuse: null, normal: null, rough: null, neutral: null, sizes: {} };
       files.forEach((file, idx) => {
-        jobs.push(loadImg(`assets/textures-opt/${key}/${file}`).then(img => {
-          if (img) rawTex[key][idx === 0 ? "diffuse" : idx === 1 ? "normal" : "rough"] = img;
+        const field = idx === 0 ? "diffuse" : idx === 1 ? "normal" : "rough";
+        jobs.push(loadTexSet("assets/textures-hi", "assets/textures-opt", key, file).then(img => {
+          if (img) {
+            rawTex[key][field] = img;
+            rawTex[key].sizes[field] = [img.naturalWidth, img.naturalHeight];
+          }
           done++;
-          setLoad(8 + (done / total) * 62, "Loading natural surface textures");
+          setLoad(8 + (done / total) * 62, "Loading high-resolution surface textures");
         }));
       });
     });
-    await Promise.race([Promise.all(jobs), new Promise(res => window.setTimeout(res, 7500))]);
+    await Promise.all(jobs);
     texturesReady = true;
     try {
       Object.keys(NEUTRAL_KEYS).forEach(key => {
@@ -283,7 +291,8 @@
   }
 
   function makeNeutralCanvas(img, target, contrast) {
-    const w = 192, h = 192;
+    const sw = img.naturalWidth || 512, sh = img.naturalHeight || 512;
+    const w = 512, h = Math.max(1, Math.round(512 * sh / sw));
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
     const g = c.getContext("2d", { willReadFrequently: true });
@@ -486,7 +495,8 @@
 
   /* ---------- custom canvas textures for the room and garden ---------- */
   function makeShojiTexture() {
-    return K.makeTex(384, 512, (g, w, h) => {
+    return K.makeTex(768, 1024, (g, w, h) => {
+      g.scale(2, 2); w = 384; h = 512;
       const r = rng(118);
       g.fillStyle = "#f2ead8"; g.fillRect(0, 0, w, h);
       const glow = g.createLinearGradient(0, 0, 0, h);
@@ -498,7 +508,7 @@
         rg.addColorStop(0, r() > 0.5 ? "rgba(255,255,248,.12)" : "rgba(160,138,105,.07)"); rg.addColorStop(1, "rgba(0,0,0,0)");
         g.fillStyle = rg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
       }
-      for (let i = 0; i < 180; i++) {
+      for (let i = 0; i < 380; i++) {
         g.strokeStyle = r() > 0.5 ? "rgba(150,128,98,.10)" : "rgba(255,255,250,.2)";
         g.lineWidth = 0.6;
         const x = r() * w, y = r() * h, len = 3 + r() * 8, a = r() * TAU;
@@ -517,7 +527,8 @@
   }
 
   function makeRakedCanvas() {
-    return K.makeCanvas(512, 384, (g, w, h) => {
+    return K.makeCanvas(1024, 768, (g, w, h) => {
+      g.scale(2, 2); w = 512; h = 384;
       const r = rng(91);
       g.fillStyle = "#d8d0bd"; g.fillRect(0, 0, w, h);
       for (let i = 0; i < 26; i++) {
@@ -546,7 +557,8 @@
   }
 
   function makeFoliageTexture(palette, seed, count, spread) {
-    return K.makeTex(256, 256, (g, w, h) => {
+    return K.makeTex(512, 512, (g, w, h) => {
+      g.scale(2, 2); w = 256; h = 256;
       const r = rng(seed);
       g.clearRect(0, 0, w, h);
       for (let i = 0; i < count; i++) {
@@ -612,7 +624,7 @@
   const backdropCache = new Map();
   function makeBackdrop(L) {
     if (backdropCache.has(L.id)) return backdropCache.get(L.id);
-    const cv = K.makeCanvas(1024, 640, (g, w, h) => {
+    const cv = K.makeCanvas(1600, 1000, (g, w, h) => {
       const gr = g.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, L.bg[0]); gr.addColorStop(0.52, L.bg[1]); gr.addColorStop(1, L.bg[2]);
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -2098,7 +2110,7 @@
     try {
       const pm = new T.PMREMGenerator(renderer);
       const envScene = new T.Scene();
-      const cv = K.makeCanvas(512, 256, (g, w, h) => {
+      const cv = K.makeCanvas(1024, 512, (g, w, h) => {
         const gr = g.createLinearGradient(0, 0, 0, h);
         gr.addColorStop(0, "#dfeaf5"); gr.addColorStop(0.42, "#a9c0d4"); gr.addColorStop(0.5, "#e8d8bd");
         gr.addColorStop(0.55, "#6d6253"); gr.addColorStop(1, "#2a2520");
@@ -2175,7 +2187,7 @@
     renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
-    MAX_ANISO = Math.min(LOW_POWER ? 3 : 8, renderer.capabilities.getMaxAnisotropy());
+    MAX_ANISO = Math.min(LOW_POWER ? 8 : 16, renderer.capabilities.getMaxAnisotropy());
 
     scene = new T.Scene();
     camera = new T.PerspectiveCamera(33, 1, 0.1, 150);
@@ -2212,7 +2224,7 @@
     rafId = requestAnimationFrame(frame);
 
     const dbg = window.__studio = {
-      get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; },
+      get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get textures() { return rawTex; },
       get world() { return world; }, get catalog() { return CAT; }, state, history, SETS, WALLS, FLOORS, LIGHTS, applyWall, applyFloor, applyLight, setCamera, setTab, resetRoom,
       applyPreset: applyPresetById, surpriseMe, exportImage,
       get presetThumbs() { return presetThumbs; },

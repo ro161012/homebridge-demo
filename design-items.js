@@ -101,6 +101,8 @@
       map: opts.map || null,
       normalMap: opts.normalMap || null,
       roughnessMap: opts.roughnessMap || null,
+      bumpMap: opts.bumpMap || null,
+      bumpScale: opts.bumpScale ?? 0.01,
       emissive: new T.Color(opts.emissive || "#000000"),
       emissiveIntensity: opts.emissiveIntensity ?? 0,
       transparent: !!opts.transparent,
@@ -120,7 +122,7 @@
     });
   }
   function fabricMat(hex, repeat) {
-    return K.pbr("fabric", {
+    return K.pbr("linen", {
       neutral: true, color: hex, repeat: repeat || [2, 2], roughness: 0.96,
       normalScale: 0.45, envMapIntensity: 0.14
     });
@@ -142,12 +144,22 @@
     return K.mat({ color: hex, roughness: rough ?? 0.38, metalness: metal ?? 0.72, envMapIntensity: 0.95 });
   }
   function rattanMat(rx, ry, tint) {
-    return std({ map: repTex(cachedTex("rattan", rattanCanvas), rx || 3, ry || 2), color: tint || "#e6c18d", roughness: 0.8, envMapIntensity: 0.3 });
+    const x = rx || 3, y = ry || 2;
+    return std({
+      map: repTex(cachedTex("rattan", rattanCanvas), x, y),
+      bumpMap: repTex(cachedBump("rattan", rattanCanvas), x, y),
+      bumpScale: 0.02,
+      color: tint || "#e6c18d", roughness: 0.8, envMapIntensity: 0.3
+    });
   }
 
   function cachedTex(key, make) {
     if (!caches["tex:" + key]) caches["tex:" + key] = K.texFromCanvas(make(), { wrap: false });
     return caches["tex:" + key];
+  }
+  function cachedBump(key, make) {
+    if (!caches["bump:" + key]) caches["bump:" + key] = K.texFromCanvas(make(), { wrap: false, srgb: false });
+    return caches["bump:" + key];
   }
   function repTex(base, rx, ry) {
     const t = base.clone();
@@ -159,7 +171,8 @@
 
   /* ---------- foliage cards ---------- */
   function foliageMat(palette, seed, count, spread, opts = {}) {
-    const tex = K.makeTex(256, 256, (g, w, h) => {
+    const tex = K.makeTex(512, 512, (g, w, h) => {
+      g.scale(2, 2); w = 256; h = 256;
       const r = rng(seed);
       g.clearRect(0, 0, w, h);
       for (let i = 0; i < count; i++) {
@@ -209,24 +222,33 @@
 
   /* ---------- procedural canvases for soft-furnishing patterns ---------- */
   function rattanCanvas() {
-    return K.makeCanvas(128, 128, (g, w, h) => {
-      const n = 8, c = w / n;
-      g.fillStyle = "#7a5836"; g.fillRect(0, 0, w, h);
+    return K.makeCanvas(512, 512, (g, w, h) => {
+      g.scale(4, 4); w = 128; h = 128;
+      const r = rng(31), n = 8, c = w / n;
+      g.fillStyle = "#6f5032"; g.fillRect(0, 0, w, h);
       for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
         const x = i * c, y = j * c, over = (i + j) % 2 === 0;
         const gx = g.createLinearGradient(x, y, x + c, y + c);
-        if (over) { gx.addColorStop(0, "#c0945d"); gx.addColorStop(0.45, "#e8c48d"); gx.addColorStop(1, "#a67a49"); }
-        else { gx.addColorStop(0, "#a17546"); gx.addColorStop(0.5, "#d0a46c"); gx.addColorStop(1, "#8d653c"); }
-        g.fillStyle = gx; g.fillRect(x + 1, y + 1, c - 2, c - 2);
-        if (over) { g.fillStyle = "rgba(58,34,14,.24)"; g.fillRect(x, y, 1.5, c); g.fillRect(x + c - 1.5, y, 1.5, c); }
-        else { g.fillStyle = "rgba(58,34,14,.22)"; g.fillRect(x, y, c, 1.5); g.fillRect(x, y + c - 1.5, c, 1.5); }
-        g.fillStyle = "rgba(255,240,205,.2)"; g.fillRect(x + 2, y + 2, c - 4, 2);
+        if (over) { gx.addColorStop(0, "#c0945d"); gx.addColorStop(0.45, "#eccb96"); gx.addColorStop(1, "#a67a49"); }
+        else { gx.addColorStop(0, "#a17546"); gx.addColorStop(0.5, "#d4a973"); gx.addColorStop(1, "#8d653c"); }
+        g.fillStyle = gx; g.fillRect(x + 0.8, y + 0.8, c - 1.6, c - 1.6);
+        if (over) {
+          g.fillStyle = "rgba(58,34,14,.30)"; g.fillRect(x, y, 1.6, c); g.fillRect(x + c - 1.6, y, 1.6, c);
+          g.fillStyle = "rgba(255,244,214,.26)"; g.fillRect(x + 2.2, y + 2, 2, c - 4);
+          for (let k = 0; k < 5; k++) { g.fillStyle = r() > 0.5 ? "rgba(255,240,205,.16)" : "rgba(60,36,16,.16)"; g.fillRect(x + 4 + k * 7 + r() * 2, y + 3, 0.7, c - 6); }
+        } else {
+          g.fillStyle = "rgba(58,34,14,.28)"; g.fillRect(x, y, c, 1.6); g.fillRect(x, y + c - 1.6, c, 1.6);
+          g.fillStyle = "rgba(255,244,214,.22)"; g.fillRect(x + 2, y + 2.2, c - 4, 2);
+          for (let k = 0; k < 5; k++) { g.fillStyle = r() > 0.5 ? "rgba(255,240,205,.14)" : "rgba(60,36,16,.15)"; g.fillRect(x + 3, y + 4 + k * 7 + r() * 2, c - 6, 0.7); }
+        }
+        g.fillStyle = "rgba(255,246,222,.35)"; g.fillRect(x + 2, y + 2, c - 4, 1.2);
       }
     });
   }
 
   function mirrorCanvas() {
-    return K.makeCanvas(256, 256, (g, w, h) => {
+    return K.makeCanvas(512, 512, (g, w, h) => {
+      g.scale(2, 2); w = 256; h = 256;
       const gr = g.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, "#a9c4de"); gr.addColorStop(0.34, "#e7d8bd"); gr.addColorStop(0.58, "#cfa878");
       gr.addColorStop(0.72, "#8d6a4a"); gr.addColorStop(1, "#5b4331");
@@ -242,6 +264,22 @@
       sh.addColorStop(0, "rgba(255,255,255,.3)"); sh.addColorStop(0.35, "rgba(255,255,255,0)");
       sh.addColorStop(0.62, "rgba(255,255,255,.15)"); sh.addColorStop(0.75, "rgba(255,255,255,0)");
       g.fillStyle = sh; g.fillRect(0, 0, w, h);
+      /* reflected shoji panel and garden foliage */
+      g.fillStyle = "rgba(248,238,220,.42)"; g.fillRect(150, 76, 58, 82);
+      g.strokeStyle = "rgba(72,52,36,.5)"; g.lineWidth = 2.6; g.strokeRect(150, 76, 58, 82);
+      for (let i = 1; i < 3; i++) { g.beginPath(); g.moveTo(150 + i * 19.3, 76); g.lineTo(150 + i * 19.3, 158); g.stroke(); }
+      for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(150, 76 + j * 20.5); g.lineTo(208, 76 + j * 20.5); g.stroke(); }
+      g.fillStyle = "rgba(120,150,114,.42)"; g.beginPath(); g.ellipse(182, 140, 25, 15, 0, 0, TAU); g.fill();
+      g.fillStyle = "rgba(40,58,44,.32)"; g.beginPath(); g.ellipse(196, 128, 17, 10, -0.3, 0, TAU); g.fill();
+      /* faint diagonal sheen and dust */
+      g.save(); g.globalAlpha = 0.16; g.strokeStyle = "#ffffff"; g.lineWidth = 13;
+      g.beginPath(); g.moveTo(-8, 150); g.lineTo(170, 42); g.stroke();
+      g.globalAlpha = 0.1; g.lineWidth = 5; g.beginPath(); g.moveTo(70, 250); g.lineTo(250, 140); g.stroke(); g.restore();
+      for (let i = 0; i < 260; i++) {
+        const r = rng(5 + i);
+        g.fillStyle = r() > 0.5 ? "rgba(255,255,255,.05)" : "rgba(20,14,10,.05)";
+        g.fillRect(r() * w, r() * h, 1.2, 1.2);
+      }
       const vg = g.createRadialGradient(w / 2, h / 2, w * 0.2, w / 2, h / 2, w * 0.55);
       vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(20,14,10,.42)");
       g.fillStyle = vg; g.fillRect(0, 0, w, h);
@@ -249,10 +287,11 @@
   }
 
   function artCanvas() {
-    return K.makeCanvas(640, 460, (g, w, h) => {
+    return K.makeCanvas(1280, 920, (g, w, h) => {
+      g.scale(2, 2); w = 640; h = 460;
       const r = rng(77);
       g.fillStyle = "#efe6d3"; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 260; i++) {
+      for (let i = 0; i < 420; i++) {
         g.strokeStyle = r() > 0.5 ? "rgba(255,252,240,.35)" : "rgba(150,130,100,.12)";
         g.lineWidth = 0.7;
         const x = r() * w, y = r() * h, len = 6 + r() * 18, a = r() * TAU;
@@ -314,6 +353,14 @@
       g.strokeStyle = "rgba(246,236,220,.88)"; g.lineWidth = 3.4;
       g.strokeRect(555, 369, 10, 10); g.beginPath(); g.moveTo(555, 382); g.lineTo(565, 369); g.stroke();
       g.strokeRect(571, 380, 8, 12);
+      /* fine paper grain and ink bloom */
+      for (let i = 0; i < 900; i++) {
+        g.fillStyle = r() > 0.5 ? "rgba(255,252,240,.10)" : "rgba(120,100,74,.07)";
+        g.fillRect(r() * w, r() * h, 1 + r() * 1.4, 0.8 + r());
+      }
+      const bloom = g.createRadialGradient(180, 250, 4, 180, 250, 120);
+      bloom.addColorStop(0, "rgba(246,238,222,.22)"); bloom.addColorStop(1, "rgba(246,238,222,0)");
+      g.fillStyle = bloom; g.fillRect(60, 130, 240, 240);
     });
   }
 
@@ -325,7 +372,8 @@
   };
   function screenCanvas(key) {
     const p = SCREEN_PALETTES[key] || SCREEN_PALETTES.gold;
-    return K.makeCanvas(1024, 640, (g, w, h) => {
+    return K.makeCanvas(2048, 1280, (g, w, h) => {
+      g.scale(2, 2); w = 1024; h = 640;
       const r = rng(key === "gold" ? 11 : key === "mist" ? 23 : 37);
       const gr = g.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, p.bg0); gr.addColorStop(1, p.bg1);
@@ -335,6 +383,11 @@
         g.fillStyle = r() > 0.5 ? "rgba(255,244,208,.08)" : "rgba(60,40,20,.06)";
         g.fillRect(x, y, 32, 32);
         g.strokeStyle = "rgba(70,50,25,.1)"; g.lineWidth = 0.8; g.strokeRect(x + 0.5, y + 0.5, 31, 31);
+      }
+      for (let i = 0; i < 620; i++) {
+        g.fillStyle = r() > 0.5 ? "rgba(255,238,190,.10)" : "rgba(88,58,22,.07)";
+        const s = 2 + r() * 8;
+        g.fillRect(r() * w, r() * h, s, s * (0.5 + r() * 0.8));
       }
       /* far hills */
       const hill = (base, amp, alpha) => {
@@ -418,7 +471,8 @@
   };
   function kilimCanvas(key) {
     const p = KILIM[key] || KILIM.oat;
-    return K.makeCanvas(640, 448, (g, w, h) => {
+    return K.makeCanvas(1280, 896, (g, w, h) => {
+      g.scale(2, 2); w = 640; h = 448;
       const r = rng(53);
       g.fillStyle = p.bg; g.fillRect(0, 0, w, h);
       const dia = (cx, cy, rx, ry, col) => {
@@ -475,13 +529,19 @@
         g.fillStyle = r() > 0.5 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.07)";
         g.fillRect(0, y, w, 1.2);
       }
-      for (let i = 0; i < 900; i++) {
+      for (let i = 0; i < 1700; i++) {
         g.fillStyle = r() > 0.5 ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.08)";
         g.fillRect(r() * w, r() * h, 2 + r() * 4, 1);
+      }
+      /* finer wool threads for close views */
+      for (let x = 0; x < w; x += 6) {
+        g.fillStyle = r() > 0.5 ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.045)";
+        g.fillRect(x, 0, 1, h);
       }
     });
   }
   function kilimTex(key) { return cachedTex("kilim:" + key, () => kilimCanvas(key)); }
+  function kilimBump(key) { return cachedBump("kilim:" + key, () => kilimCanvas(key)); }
 
   /* ---------- woven wall hanging patterns ---------- */
   const HANGINGS = {
@@ -493,7 +553,8 @@
   };
   function hangingCanvas(key) {
     const p = HANGINGS[key] || HANGINGS.oat;
-    return K.makeCanvas(512, 640, (g, w, h) => {
+    return K.makeCanvas(1024, 1280, (g, w, h) => {
+      g.scale(2, 2); w = 512; h = 640;
       const r = rng(67);
       g.clearRect(0, 0, w, h);
       const x0 = 46, x1 = w - 46, y0 = 26, y1 = 462;
@@ -552,6 +613,7 @@
     });
   }
   function hangingTex(key) { return cachedTex("hang:" + key, () => hangingCanvas(key)); }
+  function hangingBump(key) { return cachedBump("hang:" + key, () => hangingCanvas(key)); }
 
   /* ---------- colour sets ---------- */
   const RUG_COLORS = ["oat", "rust", "indigo", "moss", "onyx"].map(k => ({ name: KILIM[k].name, hex: KILIM[k].hex, key: k, ui: KILIM[k].bg }));
@@ -1085,7 +1147,7 @@
     const g = new T.Group();
     const key = (col && col.key) || "oat";
     const pal = KILIM[key] || KILIM.oat;
-    const mat = std({ map: kilimTex(key), roughness: 0.95, envMapIntensity: 0.16 });
+    const mat = std({ map: kilimTex(key), bumpMap: kilimBump(key), bumpScale: 0.012, roughness: 0.95, envMapIntensity: 0.16 });
     const fringeMat = std({ color: pal.fringe, roughness: 0.95, envMapIntensity: 0.12 });
     box(g, 2.4, 0.014, 1.66, mat, 0, 0.008, 0, { cast: false });
     for (let s = -1; s <= 1; s += 2) {
@@ -1097,7 +1159,7 @@
     const onColor = (mats, c) => {
       const k = (c && c.key) || "oat";
       const p = KILIM[k] || KILIM.oat;
-      mats[0].map = kilimTex(k); mats[0].needsUpdate = true;
+      mats[0].map = kilimTex(k); mats[0].bumpMap = kilimBump(k); mats[0].needsUpdate = true;
       mats[1].color.set(p.fringe);
     };
     g.userData.mainMats = mainMats; g.userData.onColor = onColor;
@@ -1193,7 +1255,7 @@
   function buildHanging(col) {
     const g = new T.Group();
     const key = (col && col.key) || "oat";
-    const body = std({ map: hangingTex(key), alphaTest: 0.36, side: "double", roughness: 0.92, envMapIntensity: 0.2 });
+    const body = std({ map: hangingTex(key), bumpMap: hangingBump(key), bumpScale: 0.008, alphaTest: 0.36, side: "double", roughness: 0.92, envMapIntensity: 0.2 });
     const rod = woodMat("#b08a64", [1, 1], 0.6);
     const knob = woodMat("#8a6848", [1, 1], 0.6);
     const hanging = plane(g, 0.74, 0.925, body, 0, 1.432, 0.034, { receive: false });
@@ -1206,7 +1268,7 @@
     sph(g, 0.02, metalMat("#8a7658", 0.4, 0.6), 0, 2.165, 0.02, { seg: 8 });
     const mainMats = [body];
     const onColor = (mats, c) => {
-      mats[0].map = hangingTex((c && c.key) || "oat"); mats[0].needsUpdate = true;
+      mats[0].map = hangingTex((c && c.key) || "oat"); mats[0].bumpMap = hangingBump((c && c.key) || "oat"); mats[0].needsUpdate = true;
     };
     hanging.renderOrder = 2;
     g.userData.mainMats = mainMats; g.userData.onColor = onColor;

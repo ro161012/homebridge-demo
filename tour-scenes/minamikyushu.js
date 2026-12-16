@@ -26,8 +26,8 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   const ceilingWood = mat("#73583f", { map: textures.wood({ base: "#7b6046", dark: "#513d2c", light: "#927457", planks: 5, rx: 4, ry: 4 }), roughness: .85 });
   const tatamiMat = mat("#ffffff", { map: textures.tatami({ base: "#ada672", dark: "#6e6945", rx: 3, ry: 2 }), roughness: .96 });
   const kitchenFloorMat = mat("#8b6a48", { map: textures.wood({ base: "#94724f", dark: "#634a33", light: "#ab8760", planks: 6, rx: 3, ry: 3 }), roughness: .88 });
-  const bathTile = mat("#ffffff", { map: textures.tile({ base: "#d7cdb9", dark: "#a59780", light: "#e6dece", rx: 4, ry: 3 }), roughness: .58 });
-  const bathFloor = mat("#e2dac9", { map: textures.tile({ base: "#dbd3c2", dark: "#b2a58f", light: "#eee7d9", rx: 4, ry: 4 }), roughness: .62 });
+  const bathTile = mat("#ffffff", { map: textures.tile({ scan: "walltile", base: "#d7cdb9", dark: "#a59780", light: "#e6dece", rx: 4, ry: 3 }), roughness: .58 });
+  const bathFloor = mat("#e2dac9", { map: textures.tile({ scan: "walltile", base: "#dbd3c2", dark: "#b2a58f", light: "#eee7d9", rx: 4, ry: 4 }), roughness: .62 });
   const stoneMat = mat("#ffffff", { map: textures.stone({ photo: false, base: "#938e82", dark: "#55524b", light: "#b5b0a2", rx: 1, ry: 1 }), roughness: .96 });
   const wallStone = mat("#ffffff", { map: tex(256, 192, (g, w, h) => { g.fillStyle = "#4a463f"; g.fillRect(0, 0, w, h); let seed = 19; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; const rows = 6, rh = h / rows, cs = ["#8f8a7e", "#827d73", "#999488", "#7a756c", "#8a857b", "#847f76"]; for (let r = 0; r < rows; r++) { let x = -(r % 2) * 20; while (x < w) { const bw = 20 + rnd() * 36, yy = r * rh + 1.6; g.fillStyle = cs[(rnd() * cs.length) | 0]; g.fillRect(x + 1.4, yy, bw - 2.8, rh - 3.2); g.fillStyle = "rgba(255,255,244,.08)"; g.fillRect(x + 3, yy + 1.5, bw - 7, 1.3); g.fillStyle = "rgba(36,34,28,.14)"; g.fillRect(x + 1.4, yy + rh - 4.6, bw - 2.8, 1.4); x += bw; } } for (let i = 0; i < 10; i++) { const sx = rnd() * w, sy = h * .35 + rnd() * h * .3; const gr = g.createLinearGradient(sx, sy, sx + 2, h); gr.addColorStop(0, "rgba(46,48,40,.22)"); gr.addColorStop(1, "rgba(46,48,40,0)"); g.fillStyle = gr; g.fillRect(sx, sy, 4 + rnd() * 6, h - sy); } for (let i = 0; i < 90; i++) { g.fillStyle = rnd() > .45 ? "rgba(58,72,44,.24)" : "rgba(170,168,152,.10)"; g.beginPath(); g.arc(rnd() * w, h * .58 + rnd() * h * .42, 1.5 + rnd() * 4, 0, 7); g.fill(); } }, { rx: 2, ry: 1.4 }), roughness: .97 });
   const stoneDark = mat("#ffffff", { map: textures.stone({ photo: false, base: "#7c786d", dark: "#48453f", light: "#9d998c", rx: 1, ry: 1, seed: 33 }), roughness: .96 });
@@ -170,7 +170,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   cyl(0.024, 0.03, 0.28, 10, mat("#b6bdbd", { metalness: .75, roughness: .25 }), -3.72, F + 1.08, -0.7);
   cyl(0.02, 0.02, 0.20, 10, mat("#b6bdbd", { metalness: .75, roughness: .25 }), -3.72, F + 1.22, -0.62, { rx: Math.PI / 2 });
   // Backsplash and shelf with jars
-  box(2.96, 0.48, 0.03, mat("#e9e0cd", { map: textures.tile({ base: "#ece3d1", dark: "#c3b7a1", light: "#f8f2e6", rx: 5, ry: 1 }), roughness: .55 }), -3.33, F + 1.16, -0.77, { cast: false });
+  box(2.96, 0.48, 0.03, mat("#e9e0cd", { map: textures.tile({ scan: "walltile", base: "#ece3d1", dark: "#c3b7a1", light: "#f8f2e6", rx: 5, ry: 1 }), roughness: .55 }), -3.33, F + 1.16, -0.77, { cast: false });
   box(1.9, 0.055, 0.24, darkWood, -3.3, F + 1.63, -0.68);
   cyl(0.075, 0.085, 0.19, 12, mat("#c9c2b0", { roughness: .74 }), -3.92, F + 1.76, -0.68);
   cyl(0.06, 0.07, 0.16, 12, mat("#9c6a45", { roughness: .72 }), -3.48, F + 1.745, -0.68);
@@ -421,9 +421,9 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
       {
         key: "Kitchen", title: "Kitchen and tea-field tools",
         text: "Dark counters and a tiled worktop sit under exposed beams, with a tea basket and straw hats ready for the fields.",
-        eye: V(-2.52, 1.95, 1.48), look: V(-3.78, 1.04, -0.38), hold: 3.2, travel: 4.4,
-        via: [V(-0.12, 1.95, 1.34), V(-1.22, 1.95, 1.22)],
-        lookVia: [V(-1.3, 1.2, 0.7), V(-2.7, 1.12, 0.25)]
+        eye: V(-1.9, 1.72, 1.75), look: V(-3.85, 1.1, -0.3), hold: 3.2, travel: 4.4,
+        via: [V(-0.12, 1.9, 1.34), V(-1.0, 1.8, 1.55)],
+        lookVia: [V(-1.3, 1.2, 0.7), V(-2.6, 1.12, 0.45)]
       },
       {
         key: "Bath", title: "Rebuilt cream-tile bath",

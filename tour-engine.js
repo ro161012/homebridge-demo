@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-    load.src = `tour-scenes/${id}.js`;
+    load.src = `tour-scenes/${id}.js?v=20261216c`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -121,12 +121,12 @@
         tex.userData.hbPhoto = { key, mean: canvasMean(tex.image) };
         return tex;
       }
-      const NORMAL_SCALE = { wood: .7, plank: .85, tatami: .45, plaster: .32, thatch: 1.0, tile: .55, stone: .85, grass: .65, gravel: .8, doma: .65, table: .7, lacquer: .4, fabric: .5, bamboo: .5, moss: .6, raked: .7, ash: .8, paper: .25 };
+      const NORMAL_SCALE = { wood: .7, plank: .85, tatami: .45, plaster: .32, thatch: 1.0, tile: .55, stone: .85, grass: .65, gravel: .8, doma: .65, table: .7, lacquer: .4, fabric: .5, bamboo: .5, moss: .6, raked: .7, ash: .8, paper: .25, walltile: .4 };
       function requestPhoto(key) {
         if (photoLoads.has(key)) return photoLoads.get(key);
-        const rec = { ready: false, diffuse: null, normal: null, rough: null, mean: null };
+        const rec = { ready: false, diffuse: null, normal: null, rough: null, mean: null, dims: null };
         photoLoads.set(key, rec);
-        const base = `assets/textures-opt/${key}/`, fallbackBase = `assets/textures/${key}/`;
+        const base = `assets/textures-hi/${key}/`, fallbackBase = `assets/textures-opt/${key}/`;
         const preImgs = window.__hbTexImg || (window.__hbTexImg = {});
         const loadOne = (file, srgb) => new Promise(resolve => {
           const url = base + file, fallback = fallbackBase + file;
@@ -173,8 +173,18 @@
           useImage(img);
         });
         Promise.all([loadOne("diffuse.webp", true), loadOne("normal.webp", false), loadOne("rough.webp", false)]).then(([diffuse, normal, rough]) => {
-          if (!diffuse) { rec.ready = true; rec.failed = true; return; }
-          rec.diffuse = diffuse.tex; rec.mean = diffuse.mean; rec.normal = normal ? normal.tex : null; rec.rough = rough ? rough.tex : null; rec.ready = true;
+          if (!diffuse) {
+            rec.ready = true; rec.failed = true;
+            if (window.__tourPhotos) window.__tourPhotos.failed = (window.__tourPhotos.failed || 0) + 1;
+            return;
+          }
+          rec.diffuse = diffuse.tex; rec.mean = diffuse.mean; rec.normal = normal ? normal.tex : null; rec.rough = rough ? rough.tex : null;
+          rec.dims = {
+            diffuse: [diffuse.tex.image.naturalWidth, diffuse.tex.image.naturalHeight],
+            normal: normal ? [normal.tex.image.naturalWidth, normal.tex.image.naturalHeight] : null,
+            rough: rough ? [rough.tex.image.naturalWidth, rough.tex.image.naturalHeight] : null
+          };
+          rec.ready = true;
           applyPhotoKey(key);
         });
         return rec;
@@ -413,7 +423,7 @@
             for (let i = 0; i < 200; i++) { g.fillStyle = r() > .52 ? "rgba(20,24,22,.16)" : "rgba(235,238,226,.09)"; g.beginPath(); g.arc(r() * w, r() * h, .5 + r() * 2.2, 0, 7); g.fill(); }
             for (let i = 0; i < 9; i++) { const x = r() * w, y = r() * h, rad = 12 + r() * 28; const rg = g.createRadialGradient(x, y, 0, x, y, rad); rg.addColorStop(0, r() > .4 ? "rgba(62,74,52,.20)" : "rgba(160,150,124,.12)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
           });
-          return photoTag(canvasTex(c, { rx, ry }), o.photo === undefined ? "tile" : o.photo);
+          return photoTag(canvasTex(c, { rx, ry }), o.photo === undefined ? (o.scan || "tile") : o.photo);
         },
         stone(o = {}) {
           const base = o.base || "#8f8b80", dark = o.dark || "#625f57", light = o.light || "#aba79b", rx = o.rx || 1, ry = o.ry || 1, r = rng(o.seed || 31);
@@ -810,6 +820,8 @@
         const st = sample(time);
         if (instant) { smoothLook.copy(st.look); smoothPos.copy(st.pos); instant = false; }
         else { smoothLook.lerp(st.look, 1 - Math.exp(-dt * 5.5)); smoothPos.lerp(st.pos, 1 - Math.exp(-dt * 12)); }
+        const peek = window.__tourPeekView;
+        if (peek) { smoothPos.fromArray(peek.e); smoothLook.fromArray(peek.l); }
         camera.position.copy(smoothPos);
         camera.lookAt(smoothLook);
         camera.rotation.y += yaw;
@@ -840,6 +852,7 @@
       });
       if (location.search.includes("debug")) {
         window.__tour = { renderer, scene, camera, ctx };
+        window.__tourPhotoLoads = photoLoads;
         window.__tourHome = id;
         window.__tourShots = shots.length;
         window.__tourBuildMs = Math.round(performance.now() - bootStart);
