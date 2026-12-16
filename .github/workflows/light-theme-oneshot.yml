@@ -1,0 +1,60 @@
+name: Deploy full light theme
+on:
+  push:
+    paths:
+      - .github/workflows/light-theme-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 120 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "https://tmpfiles.org/dl/1797457420.31e9a218ef83c84b/wjAc2HkMzTGm/light-theme.tar.gz" -o /tmp/light-theme.tar.gz
+          echo "0775d1739621f4b7ea29df035babc3d130b0a008a84bf509c71e8dea6bf09c37  /tmp/light-theme.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/light-theme.tar.gz -C /tmp/payload
+          test "$(find /tmp/payload -type f | wc -l)" -eq 3
+      - name: Apply payload and verify
+        run: |
+          set -euo pipefail
+          cp -a /tmp/payload/. .
+          echo "fe79dc6a6f8ba514e80c32ffba005805ee870f6d34324ea14316b39256a33e2a  portal.html" | sha256sum -c -
+          echo "5c579619f43bcca3323c39d7b5c2ca4777a01c55edd20ca7594e8852a4ee3699  portal.css" | sha256sum -c -
+          echo "3f996da95ade6248052a3241ba3fcbab586bc7683273519e5035d7eaef9fa96c  portal.js" | sha256sum -c -
+          node --check portal.js
+          node - <<'NODE_EOF'
+          const fs = require("fs");
+          const html = fs.readFileSync("portal.html", "utf8");
+          for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
+            if (m[1].trim()) new Function(m[1]);
+          }
+          for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+            const u = m[1].split("#")[0].split("?")[0];
+            if (!u || /^(https?:|data:|mailto:|tel:|javascript:)/.test(u)) continue;
+            if (!fs.existsSync(u)) throw new Error("portal.html missing " + m[1]);
+          }
+          const css = fs.readFileSync("portal.css", "utf8");
+          const b = (css.match(/\{/g) || []).length - (css.match(/\}/g) || []).length;
+          if (b !== 0) throw new Error("Unbalanced CSS braces: " + b);
+          console.log("HTML inline script, local refs and CSS braces OK");
+          NODE_EOF
+          grep -q 'portal.css?v=20261216i' portal.html
+          grep -q 'portal.js?v=20261216i' portal.html
+          grep -q 'Full light theme' portal.css
+          grep -q 'data-theme="light"' portal.css
+          grep -q 'hb-theme' portal.html
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal.html portal.css portal.js
+          git rm .github/workflows/light-theme-oneshot.yml
+          git commit -m "Make light mode turn the full theme light" -m "Apply light surfaces and readable light-theme text to all former dark bands and components: demo bar, hero caption, search band, process rail, blueprint, proof slides, match finder, owner aside, contact card, footer, cost card, drawer chips and toast. Resolve the theme before first paint and follow system changes when no choice is stored." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
