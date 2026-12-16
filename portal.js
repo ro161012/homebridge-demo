@@ -3,6 +3,43 @@
 
 const tourHref = h => !h.tour ? "#" : h.id === "kamiyama" ? "tour.html" : "tour-house.html?home=" + encodeURIComponent(h.id);
 
+/* Warm the 3D tour assets after the portal is usable, so the first tour opens fast. */
+const TOUR_TEX_KEYS = ["grass","thatch","gravel","stone","fabric","wood","plank","plaster","tile","doma","tatami","paper","raked","moss","bamboo","ash","table","lacquer"];
+let tourWarmStarted = false;
+function warmTourAssets() {
+  if (tourWarmStarted) return; tourWarmStarted = true;
+  const scripts = ["assets/vendor/three.min.js","assets/vendor/RoundedBoxGeometry.js","assets/vendor/BufferGeometryUtils.js","tour-engine.js",...["shimanto","kozagawa","iiyama","hokuto","minamikyushu"].map(id => `tour-scenes/${id}.js`)];
+  let s = 0;
+  const nextScript = () => {
+    if (s >= scripts.length) return;
+    const url = scripts[s++];
+    fetch(url, { priority: "low" }).catch(() => {}).finally(() => { if (s < scripts.length) setTimeout(nextScript, 20); });
+  };
+  nextScript();
+  const urls = [];
+  TOUR_TEX_KEYS.forEach(k => ["diffuse", "normal", "rough"].forEach(f => urls.push(`assets/textures-opt/${k}/${f}.webp`)));
+  let next = 0;
+  const worker = () => {
+    if (next >= urls.length) return;
+    const img = new Image();
+    img.decoding = "async";
+    if ("fetchPriority" in img) img.fetchPriority = "low";
+    img.src = urls[next++];
+    const done = () => worker();
+    if (img.decode) img.decode().then(done, done);
+    else if (img.complete) done();
+    else { img.onload = done; img.onerror = done; }
+  };
+  for (let w = 0; w < 3; w++) worker();
+}
+function initTourWarm() {
+  const trigger = e => { const a = e.target && e.target.closest && e.target.closest('a[href*="tour"]'); if (a) warmTourAssets(); };
+  document.addEventListener("pointerover", trigger, { passive: true });
+  document.addEventListener("focusin", trigger);
+  const go = () => { if ("requestIdleCallback" in window) requestIdleCallback(() => warmTourAssets(), { timeout: 1400 }); else setTimeout(warmTourAssets, 250); };
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+}
+
 const DATA = {
   fees: { assessment: 50000, coordination: 350000, renovation: 600000 },
   prefectures: ["Tokushima","Wakayama","Kochi","Nagano","Yamanashi","Kagoshima","Ehime","Oita","Yamaguchi","Kagawa","Shimane","Akita"],
@@ -1130,6 +1167,7 @@ function init() {
   syncSaveControls();
   showFormPage();
   initScenes();
+  initTourWarm();
   route();
   openBookingFromQuery();
 }

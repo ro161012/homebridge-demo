@@ -37,6 +37,7 @@
     if (canvasEl) canvasEl.setAttribute("aria-label", `3D walkthrough of ${data.title} in ${data.town}, ${data.pref}. Sample tour.`);
 
     if (!window.THREE) { fail(); return; }
+    if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
     load.src = `tour-scenes/${id}.js`;
@@ -44,8 +45,8 @@
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
       if (typeof build !== "function") { fail("The 3D tour scene is missing."); return; }
-      /* Paint the UI first, then build the 3D scene. */
-      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => start(build, data), 0)));
+      if (window.__hbLoad) window.__hbLoad(52, "Building the room");
+      start(build, data);
     };
     document.head.appendChild(load);
   }
@@ -125,11 +126,13 @@
         if (photoLoads.has(key)) return photoLoads.get(key);
         const rec = { ready: false, diffuse: null, normal: null, rough: null, mean: null };
         photoLoads.set(key, rec);
-        const base = `assets/textures/${key}/`;
+        const base = `assets/textures-opt/${key}/`, fallbackBase = `assets/textures/${key}/`;
+        const preImgs = window.__hbTexImg || (window.__hbTexImg = {});
         const loadOne = (file, srgb) => new Promise(resolve => {
-          const img = new Image();
-          img.decoding = "async";
-          img.onload = () => {
+          const url = base + file, fallback = fallbackBase + file;
+          let settled = false;
+          function finish(img) {
+            if (settled) return; settled = true;
             photoLoaded++;
             if (window.__tourPhotos) window.__tourPhotos.loaded = photoLoaded;
             let mean = null;
@@ -142,15 +145,32 @@
                 const n = d.length / 4; mean = [r / n / 255, gg / n / 255, b / n / 255];
               } catch { mean = [.5, .5, .5]; }
             }
-            const t = new T.Texture(img);
-            if (srgb) t.encoding = T.sRGBEncoding;
-            t.wrapS = t.wrapT = T.RepeatWrapping;
-            t.anisotropy = MAX_ANISO;
-            t.needsUpdate = true;
-            resolve({ tex: t, mean });
-          };
-          img.onerror = () => resolve(null);
-          img.src = base + file;
+            (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => {
+              const t = new T.Texture(img);
+              if (srgb) t.encoding = T.sRGBEncoding;
+              t.wrapS = t.wrapT = T.RepeatWrapping;
+              t.anisotropy = MAX_ANISO;
+              t.needsUpdate = true;
+              resolve({ tex: t, mean });
+            });
+          }
+          function useImage(img) {
+            const ok = () => finish(img);
+            const bad = () => {
+              const alt = new Image(); alt.decoding = "async";
+              alt.onload = () => finish(alt); alt.onerror = () => resolve(null);
+              alt.src = fallback;
+            };
+            if (img.complete) { if (img.naturalWidth > 0) ok(); else bad(); }
+            else { img.addEventListener("load", ok, { once: true }); img.addEventListener("error", bad, { once: true }); }
+          }
+          let img = preImgs[url];
+          if (!img) {
+            img = new Image(); img.decoding = "async";
+            if ("fetchPriority" in img) img.fetchPriority = "high";
+            preImgs[url] = img; img.src = url;
+          }
+          useImage(img);
         });
         Promise.all([loadOne("diffuse.webp", true), loadOne("normal.webp", false), loadOne("rough.webp", false)]).then(([diffuse, normal, rough]) => {
           if (!diffuse) { rec.ready = true; rec.failed = true; return; }
@@ -722,8 +742,8 @@
             const left = active.getBoundingClientRect().left - stopsEl.getBoundingClientRect().left + stopsEl.scrollLeft - 8;
             stopsEl.scrollTo({ left, behavior: first || reduce ? "auto" : "smooth" });
           }
+          [...stopsEl.children].forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === idx)));
         }
-        [...stopsEl.children].forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === idx)));
       }
       function setPlaying(v) {
         playing = v;
@@ -775,14 +795,12 @@
       /* All shadow casters and lights are static, so render shadow maps once. */
       renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
-      let live = false, lastDraw = 0, updateErr = false;
+      let live = false, lastDraw = 0, updateErr = false, rafOn = 0;
       function frame(now) {
-        requestAnimationFrame(frame);
-        if (live) {
-          if (now - lastDraw < 1000 / 64) return;
-          lastDraw = now;
-        } else { lastDraw = now; last = now; }
-        const rawDt = Math.max(0, (now - last) / 1000);
+        rafOn = 0;
+        if (live && now - lastDraw < 1000 / 64) { if (!document.hidden) rafOn = requestAnimationFrame(frame); return; }
+        if (live) lastDraw = now; else { lastDraw = now; last = now; }
+        const rawDt = Math.min(.12, Math.max(0, (now - last) / 1000));
         const dt = Math.min(.25, rawDt); last = now; animClock += rawDt;
         if (playing) {
           time += rawDt * PLAY_SPEED;
@@ -796,7 +814,7 @@
         camera.lookAt(smoothLook);
         camera.rotation.y += yaw;
         camera.rotation.x += pitch;
-        if (document.activeElement !== scrub) scrub.value = Math.round(time / TOTAL * 1000);
+        if (document.activeElement !== scrub) { const sv = Math.round(time / TOTAL * 1000); if (+scrub.value !== sv) scrub.value = sv; }
         caption(st);
         if (!updateErr) {
           try { for (const fn of updates) fn(now, time, dt); }
@@ -806,13 +824,20 @@
         renderer.render(scene, camera);
         if (!live) {
           live = true;
+          if (window.__hbLoad) window.__hbLoad(100, "Entering the walkthrough");
           document.body.classList.add("live");
           if (location.search.includes("debug")) {
             window.__tourReadyMs = Math.round(performance.now() - bootStart);
             window.__tourLiveAt = Math.round(performance.now());
           }
         }
+        if (!document.hidden) rafOn = requestAnimationFrame(frame);
       }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) return;
+        last = performance.now();
+        if (!rafOn) rafOn = requestAnimationFrame(frame);
+      });
       if (location.search.includes("debug")) {
         window.__tour = { renderer, scene, camera, ctx };
         window.__tourHome = id;
