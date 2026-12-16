@@ -1,0 +1,54 @@
+name: Deploy 3D tours for all sample homes
+on:
+  push:
+    paths:
+      - .github/workflows/all-tours-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          URL="https://tmpfiles.org/dl/1797386153.5750dcd5ebc87437/wvAV2pAb6Got/all-tours.tar.gz"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "$URL" -o /tmp/all-tours.tar.gz
+          echo "8d7124ec5f1aefb08f8afd17b6746f081bef7a17fb6c85c7a5a7a57fdb7bdf20  /tmp/all-tours.tar.gz" | sha256sum -c -
+      - name: Apply payload
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/all-tours.tar.gz -C /tmp/payload
+          cd /tmp/payload
+          while IFS= read -r f; do
+            install -D -m 644 "$f" "$GITHUB_WORKSPACE/$f"
+          done < <(find . -type f | sed 's|^\./||' | sort)
+          cd "$GITHUB_WORKSPACE"
+          node --check portal.js
+          node --check data.js
+          node --check tour-engine.js
+          for f in tour-scenes/shimanto.js tour-scenes/kozagawa.js tour-scenes/iiyama.js tour-scenes/hokuto.js tour-scenes/minamikyushu.js; do node --check "$f"; done
+          sha256sum portal.js data.js tour.html tour-house.html tour-engine.js tour-scenes/shimanto.js tour-scenes/kozagawa.js tour-scenes/iiyama.js tour-scenes/hokuto.js tour-scenes/minamikyushu.js | tee /tmp/applied.sha
+          grep -q '^1097a1b317729565fbabbf4452fdf00c7b340207146b00d065cc1f35f69e3e03  portal.js$' /tmp/applied.sha
+          grep -q '^b03ed75239266d6dae9cdcd83e1f6fb6db1251cc74b5ebf341c8cc6f56751c92  data.js$' /tmp/applied.sha
+          grep -q '^5cc2e2ed3fb6fcad53a0aadc8124978537fddabc3e679f0d2c6ebc3e7a7a319b  tour.html$' /tmp/applied.sha
+          grep -q '^f5a9b85da059e0ec190d0dba94d8ac21223fae07aa8bba92314ff74a8b0c17f0  tour-house.html$' /tmp/applied.sha
+          grep -q '^4c169b3e7b44f06b4ac450eacf6e5eb81663cc4ce7574759fab8b403b52d4578  tour-engine.js$' /tmp/applied.sha
+          grep -q '^3ccba60ae715fa7c3c71ff8d5e3ad79896d874af13c588e9f7ca7164b39ff789  tour-scenes/shimanto.js$' /tmp/applied.sha
+          grep -q '^e73457626e87bff80b479f49eedd604527c33ea6f6cfe7fd4ec0fdf985e03ff6  tour-scenes/kozagawa.js$' /tmp/applied.sha
+          grep -q '^7625b35bbed2c4bbafbc4473f74cd2007ed5456539b21c024c6f3277b934a9a5  tour-scenes/iiyama.js$' /tmp/applied.sha
+          grep -q '^72084f074c18433f32063c88634bea4e2ee69788e1ba7c186b274fe6fe356d11  tour-scenes/hokuto.js$' /tmp/applied.sha
+          grep -q '^70f411d88660d7476ac6d82d931c2658f8f8417e1a1bfd106314581e2af52e65  tour-scenes/minamikyushu.js$' /tmp/applied.sha
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal.js data.js tour.html tour-house.html tour-engine.js tour-scenes
+          git rm .github/workflows/all-tours-oneshot.yml
+          git commit -m "Add a 3D walkthrough for every sample home" -m "Build five new grounded Three.js scenes (Shimanto, Kozagawa, Iiyama, Hokuto, Minamikyushu) behind a shared fast walkthrough engine, link each listing to its own tour, and keep the original Kamiyama tour." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
