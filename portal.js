@@ -373,12 +373,8 @@ function initSteps() {
 /* ---------- scroll scenes, reveal and progress ---------- */
 let revealObserver = null;
 let sceneFrame = 0;
-const PROCESS_STATIC_MQ = "(max-height: 560px), (max-width: 600px) and (max-height: 700px)";
-function processPinned() {
-  if (REDUCE_MOTION) return false;
-  return !(window.matchMedia && window.matchMedia(PROCESS_STATIC_MQ).matches);
-}
-function proofPinned() { return !REDUCE_MOTION && window.matchMedia("(min-width: 921px)").matches; }
+function processPinned() { return !REDUCE_MOTION; }
+function proofPinned() { return !REDUCE_MOTION; }
 function stepTargetTop(index) {
   const jack = $("#process");
   if (!jack) return 0;
