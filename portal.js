@@ -224,7 +224,14 @@ function initTheme() {
     try { localStorage.setItem("hb-theme", next); } catch {}
     updateThemeButton();
   });
-  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", updateThemeButton);
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  media?.addEventListener?.("change", event => {
+    let saved = null;
+    try { saved = localStorage.getItem("hb-theme"); } catch {}
+    if (saved === "light" || saved === "dark") return;
+    document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+    updateThemeButton();
+  });
 }
 function closeNav() {
   const nav = $("#siteNav"), toggle = $("#navToggle");
