@@ -1,0 +1,138 @@
+/*
+  HomeBridge — shared ambient motion layer.
+  New overlay layer only. Does not restyle page backgrounds, existing grain or
+  vignette layers, or any existing layout element.
+*/
+.hb-ambient{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  isolation:isolate;contain:layout paint style;
+}
+.hb-ambient,.hb-ambient *{pointer-events:none!important}
+.hb-ambient--page{position:fixed;inset:0;z-index:0}
+.hb-ambient--hero{position:absolute;inset:0;z-index:0}
+.hb-ambient--stage{position:absolute;inset:0;z-index:1}
+.hb-ambient--tour{position:fixed;inset:0;z-index:2}
+.hb-ambient canvas{
+  position:absolute;inset:0;z-index:3;display:block;
+  width:100%;height:100%;opacity:.58;mix-blend-mode:normal;
+}
+.hb-ambient--hero canvas{opacity:.62}
+.hb-ambient--stage canvas{opacity:.34}
+.hb-ambient--tour canvas{opacity:.32}
+/* 3D pages: particles only. The 3D overlay owns glow, sheen and grain there. */
+.hb-ambient--particles::before,.hb-ambient--particles::after{content:none;display:none}
+.hb-ambient--particles .hb-aurora,.hb-ambient--particles .hb-light-sweep,.hb-ambient--particles .hb-grain-drift{display:none}
+
+/* slow drifting aurora blobs */
+.hb-aurora{position:absolute;inset:-14%;z-index:0;overflow:hidden}
+.hb-aurora span{
+  position:absolute;display:block;border-radius:50%;filter:blur(66px);
+  opacity:.42;will-change:transform;transform:translate3d(0,0,0);
+}
+.hb-aurora span:nth-child(1){
+  left:-10%;top:-24%;width:48vmax;height:48vmax;
+  background:radial-gradient(circle at 42% 42%,rgba(23,71,209,.5),rgba(23,71,209,0) 66%);
+  animation:hbAmbDriftA 22s ease-in-out infinite alternate;
+}
+.hb-aurora span:nth-child(2){
+  right:-12%;top:-18%;width:44vmax;height:44vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(158,200,255,.42),rgba(158,200,255,0) 68%);
+  animation:hbAmbDriftB 26s ease-in-out infinite alternate;
+}
+.hb-aurora span:nth-child(3){
+  left:24%;bottom:-32%;width:40vmax;height:40vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(255,188,126,.32),rgba(255,188,126,0) 68%);
+  animation:hbAmbDriftC 18s ease-in-out infinite alternate;
+}
+.hb-ambient--hero .hb-aurora span{opacity:.34}
+:root[data-theme="dark"] .hb-ambient--hero .hb-aurora span{opacity:.46}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hb-ambient--hero .hb-aurora span{opacity:.46}
+}
+
+/* slow moving light sweep */
+.hb-light-sweep{
+  position:absolute;z-index:1;top:-35%;left:-45%;width:62%;height:190%;
+  background:linear-gradient(100deg,transparent 12%,rgba(255,244,224,.22) 38%,rgba(158,200,255,.2) 54%,transparent 80%);
+  filter:blur(18px);opacity:.62;mix-blend-mode:soft-light;
+  will-change:transform;
+  animation:hbAmbSweep 26s cubic-bezier(.45,.05,.55,.95) infinite alternate;
+}
+.hb-ambient--hero .hb-light-sweep{opacity:.4}
+.hb-ambient--stage .hb-light-sweep{opacity:.5}
+
+/* fine film grain drift */
+.hb-grain-drift{
+  position:absolute;inset:-16%;z-index:4;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='hbg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23hbg)' opacity='.6'/%3E%3C/svg%3E");
+  background-size:180px 180px;mix-blend-mode:soft-light;
+  will-change:transform;animation:hbAmbGrain 9s steps(6,end) infinite;
+}
+.hb-ambient--hero .hb-grain-drift{opacity:.055}
+
+/* floating gradient glints */
+.hb-ambient::before,.hb-ambient::after{
+  content:"";position:absolute;z-index:2;width:36vmax;height:36vmax;border-radius:50%;
+  pointer-events:none;filter:blur(10px);will-change:transform,opacity;
+  background:radial-gradient(circle at 50% 50%,rgba(255,224,176,.2),rgba(255,224,176,.06) 36%,transparent 68%);
+  animation:hbAmbGlint 18s ease-in-out infinite alternate;
+}
+.hb-ambient::before{left:4%;top:8%}
+.hb-ambient::after{
+  right:2%;bottom:4%;
+  background:radial-gradient(circle at 50% 50%,rgba(158,200,255,.2),rgba(158,200,255,.05) 36%,transparent 68%);
+  animation-duration:24s;animation-delay:-8s;
+}
+
+@keyframes hbAmbDriftA{
+  0%{transform:translate3d(-4%,-2%,0) scale(1)}
+  50%{transform:translate3d(5%,4%,0) scale(1.08)}
+  100%{transform:translate3d(-1%,7%,0) scale(.96)}
+}
+@keyframes hbAmbDriftB{
+  0%{transform:translate3d(4%,-3%,0) scale(1.02)}
+  50%{transform:translate3d(-5%,5%,0) scale(.94)}
+  100%{transform:translate3d(2%,-6%,0) scale(1.06)}
+}
+@keyframes hbAmbDriftC{
+  0%{transform:translate3d(-3%,3%,0) scale(.98)}
+  50%{transform:translate3d(6%,-4%,0) scale(1.07)}
+  100%{transform:translate3d(-2%,-6%,0) scale(1)}
+}
+@keyframes hbAmbSweep{
+  0%{transform:rotate(14deg) translate3d(-16%,0,0)}
+  100%{transform:rotate(14deg) translate3d(170%,0,0)}
+}
+@keyframes hbAmbGrain{
+  0%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(-1.5%,1%,0)}
+  50%{transform:translate3d(1%,-1.5%,0)}
+  75%{transform:translate3d(1.5%,1%,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes hbAmbGlint{
+  0%{transform:translate3d(-3%,2%,0) scale(.92);opacity:.55}
+  50%{transform:translate3d(4%,-3%,0) scale(1.06);opacity:.85}
+  100%{transform:translate3d(-1%,4%,0) scale(.98);opacity:.62}
+}
+
+/* fewer paint-heavy layers and lighter particles on small screens */
+@media (max-width:640px){
+  .hb-ambient canvas{opacity:.42}
+  .hb-ambient--hero canvas{opacity:.48}
+  .hb-ambient--stage canvas{opacity:.3}
+  .hb-ambient--tour canvas{opacity:.28}
+  .hb-grain-drift{display:none}
+  .hb-light-sweep{opacity:.3;animation-duration:36s;filter:blur(10px)}
+  .hb-aurora span{filter:blur(42px);opacity:.3}
+  .hb-ambient--hero .hb-aurora span{opacity:.26}
+  .hb-aurora span:nth-child(3){display:none}
+  .hb-ambient::after{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hb-ambient{display:none!important}
+  .hb-ambient *,.hb-ambient::before,.hb-ambient::after{animation:none!important;transition:none!important}
+}
+@media print{.hb-ambient{display:none!important}}

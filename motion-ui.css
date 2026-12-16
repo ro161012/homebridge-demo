@@ -1,0 +1,259 @@
+/* Universal HomeBridge micro-interactions: focus, press, form states, details, scrollbars.
+   Loaded on portal.html, design.html, tour.html and tour-house.html.
+   Additive only: page motion packs keep ownership of their entrance/ambient effects. */
+
+:root {
+  --hb-ui-ease: cubic-bezier(.2, .7, .2, 1);
+  --hb-ui-ring: rgba(158, 200, 255, .55);
+}
+
+/* ---------- skip link slide ---------- */
+.skip-link {
+  transition: top .28s var(--hb-ui-ease), box-shadow .2s ease, opacity .2s ease;
+}
+.skip-link:focus {
+  box-shadow: 0 10px 26px rgba(2, 10, 22, .28);
+}
+
+/* ---------- focus-visible glow ---------- */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  animation: hbUIFocusRing .42s ease-out;
+}
+@keyframes hbUIFocusRing {
+  0% { box-shadow: 0 0 0 0 var(--hb-ui-ring); }
+  70% { box-shadow: 0 0 0 5px rgba(158, 200, 255, 0); }
+  100% { box-shadow: 0 0 0 5px rgba(158, 200, 255, 0); }
+}
+
+/* ---------- links: underline sweep where no page pack owns the hover ---------- */
+.credits a,
+.footer-tools a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1.5px;
+  transition: color .18s ease, background-size .3s var(--hb-ui-ease);
+}
+.credits a:hover,
+.credits a:focus-visible,
+.footer-tools a:hover,
+.footer-tools a:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- press feedback (JS adds .hb-ui-press for ~190ms) ---------- */
+.hb-ui-press {
+  animation: hbUIPress .2s var(--hb-ui-ease);
+}
+@keyframes hbUIPress {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(.972); }
+}
+
+/* ---------- forms: field focus + change feedback ---------- */
+.field label,
+.field .field-label,
+.filter-foot .check-pill span {
+  transition: color .2s ease, transform .24s var(--hb-ui-ease);
+}
+.field label {
+  transform-origin: 0 50%;
+}
+.field.hb-field-focus > label,
+.field.hb-field-focus > .field-label,
+.field.hb-field-focus > .form-grid label {
+  color: var(--blue, #9ec8ff);
+}
+.field.hb-field-focus > label {
+  transform: translateX(2px);
+}
+.search-wrap svg {
+  transition: color .2s ease, transform .24s var(--hb-ui-ease), opacity .2s ease;
+}
+.search-wrap.hb-field-focus svg {
+  color: var(--blue, #9ec8ff);
+  transform: translateY(-50%) scale(1.12);
+}
+select {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+select:hover {
+  border-color: var(--ink-2, rgba(238, 244, 252, .55));
+}
+textarea {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input[type="checkbox"],
+input[type="range"] {
+  transition: transform .18s var(--hb-ui-ease), box-shadow .2s ease, border-color .18s ease;
+}
+input[type="checkbox"]:active {
+  transform: scale(.9);
+}
+input[type="checkbox"]:checked {
+  transform: scale(1.04);
+}
+.check-pill input:checked {
+  animation: hbUICheckPop .28s var(--hb-ui-ease);
+}
+@keyframes hbUICheckPop {
+  0% { transform: scale(.82); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+input[type="range"]:active {
+  transform: scaleY(1.15);
+}
+.hb-ui-changed {
+  animation: hbUIChanged .36s var(--hb-ui-ease);
+}
+@keyframes hbUIChanged {
+  0% { box-shadow: 0 0 0 0 var(--hb-ui-ring); }
+  55% { box-shadow: 0 0 0 4px rgba(158, 200, 255, .2); }
+  100% { box-shadow: 0 0 0 0 rgba(158, 200, 255, 0); }
+}
+.hb-ui-changed:is(input[type="checkbox"]) {
+  animation: hbUICheckPop .28s var(--hb-ui-ease);
+}
+.field-error {
+  animation: hbUIErrorIn .26s var(--hb-ui-ease) both;
+}
+@keyframes hbUIErrorIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.drop:focus-visible {
+  border-color: var(--blue, #9ec8ff);
+  box-shadow: 0 0 0 3px rgba(158, 200, 255, .24);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue, #9ec8ff) 24%, transparent);
+}
+.drop .drop-icon svg {
+  transition: transform .3s var(--hb-ui-ease);
+}
+.drop:hover .drop-icon svg,
+.drop.over .drop-icon svg {
+  transform: translateY(-2px);
+}
+
+/* ---------- details / accordion polish ---------- */
+details > summary {
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.credits > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.credits > summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
+  transition: transform .28s var(--hb-ui-ease), color .2s ease;
+}
+.credits[open] > summary::before {
+  transform: rotate(45deg) translateX(-1px);
+  color: var(--blue, #1747d1);
+}
+.credits > summary:hover::before {
+  color: var(--blue, #1747d1);
+}
+/* JS sets overflow:hidden inline only while animating, then clears it. */
+.hb-details-body {
+  display: block;
+}
+summary:focus-visible {
+  border-radius: 2px;
+}
+
+/* ---------- modal / drawer controls ---------- */
+.modal-close,
+.drawer-close {
+  transition: transform .28s var(--hb-ui-ease), background-color .18s ease, color .18s ease, box-shadow .2s ease;
+}
+.modal-close:active,
+.drawer-close:active {
+  transform: scale(.92);
+}
+
+/* ---------- scrollbar polish (scrolling itself is untouched) ---------- */
+.drawer,
+.shortlist-panel,
+.book-panel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 200, 255, .38) transparent;
+  scrollbar-color: color-mix(in srgb, var(--blue, #9ec8ff) 38%, transparent) transparent;
+}
+.drawer::-webkit-scrollbar,
+.shortlist-panel::-webkit-scrollbar,
+.book-panel::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.drawer::-webkit-scrollbar-track,
+.shortlist-panel::-webkit-scrollbar-track,
+.book-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer::-webkit-scrollbar-thumb,
+.shortlist-panel::-webkit-scrollbar-thumb,
+.book-panel::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(158, 200, 255, .36);
+  background: color-mix(in srgb, var(--blue, #9ec8ff) 36%, transparent);
+  background-clip: content-box;
+  transition: background-color .2s ease;
+}
+.drawer::-webkit-scrollbar-thumb:hover,
+.shortlist-panel::-webkit-scrollbar-thumb:hover,
+.book-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(158, 200, 255, .78);
+  background-color: color-mix(in srgb, var(--blue, #9ec8ff) 78%, transparent);
+}
+
+/* ---------- subtle reveal for filter/tool blocks (WAAPI drives the actual motion) ---------- */
+.hb-ui-in {
+  --hb-ui-seen: 1;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .credits a,
+  .footer-tools a,
+  .field label,
+  .field .field-label,
+  .search-wrap svg,
+  select,
+  textarea,
+  input[type="checkbox"],
+  input[type="range"],
+  .drop .drop-icon svg,
+  .credits > summary::before,
+  .modal-close,
+  .drawer-close {
+    transition: none !important;
+  }
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible,
+  .hb-ui-press,
+  .check-pill input:checked,
+  .hb-ui-changed,
+  .hb-ui-changed:is(input[type="checkbox"]),
+  .field-error {
+    animation: none !important;
+  }
+  .field.hb-field-focus > label {
+    transform: none !important;
+  }
+  .hb-details-body {
+    overflow: visible !important;
+  }
+}

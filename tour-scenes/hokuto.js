@@ -146,7 +146,8 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
     for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,.15)" : "rgba(86,104,112,.10)"; g.fillRect(i * w / 12, 0, w / 24, h); }
     g.fillStyle = "rgba(70,92,66,.35)"; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(10 + i * 19, 74 + (i % 2) * 4, 12, 0, 7); g.fill(); }
   });
-  box(1.4, 1.17, .06, mat("#ffffff", { map: frontView, roughness: .8, emissive: "#fff0d2", emissiveIntensity: .12 }), -1.95, 1.535, 3.55, { cast: false });
+  const frontWindowMat = mat("#ffffff", { map: frontView, roughness: .8, emissive: "#fff0d2", emissiveIntensity: .12 });
+  box(1.4, 1.17, .06, frontWindowMat, -1.95, 1.535, 3.55, { cast: false });
   box(1.56, .08, .1, timber, -1.95, 2.14, 3.61);
   box(1.56, .08, .1, timber, -1.95, .93, 3.61);
   box(.08, 1.28, .1, timber, -2.67, 1.535, 3.61);
@@ -236,7 +237,7 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   cyl(.035, .03, .055, 10, white, 1.12, .98, .93);
   cyl(.008, .008, .48, 6, dark, 1.35, 2.4, 1.05);
   cyl(.09, .25, .18, 18, mat("#3f454b", { roughness: .5, metalness: .3 }), 1.35, 2.2, 1.05);
-  sphere(.062, basic("#fff0cc"), 1.35, 2.13, 1.05, { cast: false });
+  const diningBulb = sphere(.062, basic("#fff0cc"), 1.35, 2.13, 1.05, { cast: false });
 
   /* ---------- living room ---------- */
   const sofa = mat("#5d7185", { map: textures.fabric({ photo: false, base: "#5d7185", dark: "#415364", light: "#7b90a5", rx: 4, ry: 4 }), roughness: .94 });
@@ -263,15 +264,22 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   box(.25, .025, .34, mat("#3f5b78", { roughness: .7 }), -1.38, .492, 1.93, { ry: .3 });
   cyl(.22, .17, .38, 14, mat("#b8a48e", { roughness: .8 }), -2.75, .34, 3.02);
   cyl(.035, .05, .62, 8, mat("#5a4635", { roughness: .9 }), -2.75, .8, 3.02);
-  [[-2.75, 1.12, 3.02, .24, "#48633f"], [-2.56, 1.26, 2.96, .19, "#567349"], [-2.92, 1.3, 3.08, .18, "#3f593a"], [-2.68, 1.42, 2.99, .16, "#58754b"], [-2.86, 1.46, 3.12, .14, "#4c6941"]].forEach(([x, y, z, r, c]) => sphere(r, mat(c, { roughness: .95 }), x, y, z, { sy: .76, seg: 11 }));
+  const plantLeaves = [];
+  [[-2.75, 1.12, 3.02, .24, "#48633f"], [-2.56, 1.26, 2.96, .19, "#567349"], [-2.92, 1.3, 3.08, .18, "#3f593a"], [-2.68, 1.42, 2.99, .16, "#58754b"], [-2.86, 1.46, 3.12, .14, "#4c6941"]].forEach(([x, y, z, r, c], i) => {
+    const leaf = sphere(r, mat(c, { roughness: .95 }), x, y, z, { sy: .76, seg: 11 });
+    plantLeaves.push({ m: leaf, x, y, z, ph: i * 1.37 });
+  });
   cyl(.02, .02, 1.42, 8, concrete, -3.12, .86, 2.96);
   cyl(.15, .2, .26, 16, mat("#e8ddc8", { roughness: .9 }), -3.12, 1.66, 2.96);
-  sphere(.055, basic("#fff0cc"), -3.12, 1.56, 2.96, { cast: false });
+  const livingBulb = sphere(.055, basic("#fff0cc"), -3.12, 1.56, 2.96, { cast: false });
   box(.04, .56, .76, timberDark, -3.455, 1.9, 1.72, { cast: false });
   box(.05, .44, .62, basic("#e6dfd0"), -3.445, 1.9, 1.72, { cast: false });
   cyl(.016, .016, 1.72, 6, timberDark, -1.95, 2.22, 3.39, { rz: M / 2 });
-  box(.2, 1.26, .07, mat("#d8c9ae", { roughness: .95 }), -2.62, 1.57, 3.39, { cast: false });
-  box(.2, 1.26, .07, mat("#d8c9ae", { roughness: .95 }), -1.28, 1.57, 3.39, { cast: false });
+  const curtainMat = mat("#d8c9ae", { roughness: .95 });
+  const curtains = [
+    box(.2, 1.26, .07, curtainMat, -2.62, 1.57, 3.39, { cast: false }),
+    box(.2, 1.26, .07, curtainMat, -1.28, 1.57, 3.39, { cast: false })
+  ];
 
   /* ---------- tatami corner, bath partitions ---------- */
   box(2.25, .05, 2.45, tatami, -2.33, .175, -1.75, { cast: false });
@@ -308,7 +316,13 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   box(.8, .08, .13, timber, 2.4, 2.17, -1.55, { cast: false });
   const noren = mat("#566b7d", { map: textures.fabric({ base: "#566b7d", dark: "#3d5062", light: "#748898", rx: 2, ry: 2 }), roughness: .95, side: "double" });
   const nw = 0.095, nxs = [2.155, 2.235, 2.315, 2.4, 2.48, 2.56, 2.645, 2.725];
-  nxs.forEach((x, i) => { const hh = [.94, .87, .98, .9, .96, .86, .99, .91][i]; box(nw, hh, .012, noren, x, 2.12 - hh / 2, -1.548 + (i % 2 ? .022 : -.01), { cast: false, ry: (i % 2 ? .08 : -.05) }); });
+  const norenPanels = [];
+  nxs.forEach((x, i) => {
+    const hh = [.94, .87, .98, .9, .96, .86, .99, .91][i];
+    const baseRy = (i % 2 ? .08 : -.05);
+    const panel = box(nw, hh, .012, noren, x, 2.12 - hh / 2, -1.548 + (i % 2 ? .022 : -.01), { cast: false, ry: baseRy });
+    norenPanels.push({ m: panel, baseRy, ph: i * .62 });
+  });
 
   /* ---------- wooden stairs and upper-floor rail ---------- */
   const treadB = mat("#f6f4ef", { map: textures.wood({ base: "#d3ab7a", dark: "#b58c5c", light: "#e4c193", planks: 5, rx: 1.2, ry: 1.2, seed: 9, rotation: Math.PI / 2 }), roughness: .76 });
@@ -351,10 +365,14 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   rbox(.46, .42, .1, .04, mat("#4f6275", { roughness: .92 }), .15, 3.24, -1.4, { rx: -.12 });
   cyl(.19, .15, .32, 14, mat("#b39c83", { roughness: .85 }), .95, 3.11, -2.68);
   cyl(.028, .04, .55, 8, mat("#5a4635", { roughness: .9 }), .95, 3.54, -2.68);
-  [[.95, 3.84, -2.68, .18], [.82, 3.96, -2.64, .15], [1.07, 3.98, -2.72, .14], [.9, 4.08, -2.66, .12]].forEach(([x, y, z, r]) => sphere(r, mat("#4d6a44", { roughness: .95 }), x, y, z, { sy: .8, seg: 9 }));
+  const upstairsLeaves = [];
+  [[.95, 3.84, -2.68, .18], [.82, 3.96, -2.64, .15], [1.07, 3.98, -2.72, .14], [.9, 4.08, -2.66, .12]].forEach(([x, y, z, r], i) => {
+    const leaf = sphere(r, mat("#4d6a44", { roughness: .95 }), x, y, z, { sy: .8, seg: 9 });
+    upstairsLeaves.push({ m: leaf, x, y, z, ph: i * 1.21 + .4 });
+  });
   cyl(.007, .007, .3, 6, dark, 1.05, 5.12, -1.45);
   cyl(.11, .24, .2, 16, mat("#efe4d0", { roughness: .9 }), 1.05, 4.95, -1.45);
-  sphere(.055, basic("#fff1cf"), 1.05, 4.86, -1.45, { cast: false });
+  const upstairsBulb = sphere(.055, basic("#fff1cf"), 1.05, 4.86, -1.45, { cast: false });
   box(.16, 2.0, .05, mat("#e6dcc9", { roughness: .96 }), -2.05, 4.1, -3.02, { cast: false });
   box(.16, 2.0, .05, mat("#e6dcc9", { roughness: .96 }), 1.35, 4.1, -3.02, { cast: false });
   cyl(.016, .016, 3.8, 6, timberDark, -.35, 5.15, -3.0, { rz: M / 2 });
@@ -378,19 +396,128 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   box(.04, .06, .5, timberDark, .93, .93, 4.5);
   box(.24, .055, .11, dark, .39, .9, 4.5);
   rbox(.3, .22, .26, .03, mat("#b58d56", { map: textures.wood({ base: "#b58d56", dark: "#907043", light: "#cba671", planks: 5, rx: 1, ry: 1, seed: 21 }), roughness: .9 }), 1.04, .8, 4.5);
-  [[1.52, 3.96, .19], [3.08, 3.96, .16]].forEach(([x, z, r]) => {
+  const doorstepLeaves = [];
+  [[1.52, 3.96, .19], [3.08, 3.96, .16]].forEach(([x, z, r], i) => {
     cyl(r, r * .82, r * 1.7, 12, mat("#b09a80", { roughness: .85 }), x, r * .85, z);
     cyl(r * .22, r * .3, r * 1.8, 8, mat("#5a4635", { roughness: .9 }), x, r * 2.4, z);
-    sphere(r * 1.35, mat("#536e48", { roughness: .95 }), x, r * 3.9, z, { sy: .85 });
+    const leaf = sphere(r * 1.35, mat("#536e48", { roughness: .95 }), x, r * 3.9, z, { sy: .85 });
+    doorstepLeaves.push({ m: leaf, x, y: r * 3.9, z, ph: i * 1.9 });
   });
   box(.34, .16, .03, basic("#e9e4d8"), 3.22, 1.62, 3.65, { cast: false });
   box(.18, .04, .01, dark, 3.22, 1.62, 3.67, { cast: false });
 
   /* ---------- interior lights ---------- */
   const livingLamp = light.point("#ffe2b8", .5, -.6, 2.3, 1.3, { distance: 12, decay: 1.2 });
-  light.point("#ffe6c2", .34, .6, 4.8, -1.4, { distance: 9, decay: 1.2 });
-  light.point("#ffe8cc", .28, 1.2, 2.25, -1.5, { distance: 7, decay: 1.2 });
-  ctx.onFrame(now => { livingLamp.intensity = .5 + Math.sin(now * .0019) * .025; });
+  const diningLamp = light.point("#ffe6c2", .34, .6, 4.8, -1.4, { distance: 9, decay: 1.2 });
+  const stairLamp = light.point("#ffe8cc", .28, 1.2, 2.25, -1.5, { distance: 7, decay: 1.2 });
+
+  /* ---------- ambient life: steam, dust motes, light, fabric and foliage ---------- */
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const steamTex = tex(64, 64, (g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 1, w / 2, h / 2, w / 2);
+    rg.addColorStop(0, "rgba(255,248,236,.75)");
+    rg.addColorStop(.45, "rgba(255,244,228,.28)");
+    rg.addColorStop(1, "rgba(255,244,228,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  }, { wrap: false });
+  const steam = [];
+  if (!reduceMotion) {
+    for (let i = 0; i < 4; i++) {
+      const sp = new T.Sprite(new T.SpriteMaterial({ map: steamTex, transparent: true, opacity: 0, depthWrite: false, color: 0xfff3df }));
+      sp.position.set(1.55, 1.12, .95);
+      ctx.scene.add(sp);
+      steam.push({ sp, ph: i / 4 });
+    }
+  }
+
+  const narrow = (window.innerWidth || 1024) < 700;
+  const moteCount = narrow ? 8 : 16;
+  const motePos = new Float32Array(moteCount * 3);
+  const motes = [];
+  let motePts = null;
+  if (!reduceMotion) {
+    for (let i = 0; i < moteCount; i++) {
+      const x = -2.9 + (i / moteCount) * 3.4 + Math.sin(i * 5.3) * .25;
+      const y = .85 + ((i * .37) % 1.25);
+      const z = 1.1 + ((i * .61) % 2.2);
+      motePos[i * 3] = x; motePos[i * 3 + 1] = y; motePos[i * 3 + 2] = z;
+      motes.push({ x, y, z, ph: i * 1.13, sp: .3 + (i % 5) * .08 });
+    }
+    const mg = new T.BufferGeometry();
+    mg.setAttribute("position", new T.BufferAttribute(motePos, 3));
+    const moteTex = tex(32, 32, (g, w, h) => {
+      const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      rg.addColorStop(0, "rgba(255,246,226,.95)");
+      rg.addColorStop(.35, "rgba(255,240,214,.45)");
+      rg.addColorStop(1, "rgba(255,240,214,0)");
+      g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    }, { wrap: false });
+    const moteMat = new T.PointsMaterial({ map: moteTex, size: .036, transparent: true, opacity: .42, depthWrite: false, blending: T.AdditiveBlending, color: 0xfff0d8, sizeAttenuation: true });
+    motePts = new T.Points(mg, moteMat);
+    motePts.frustumCulled = false;
+    ctx.scene.add(motePts);
+  }
+
+  const leafSway = [...plantLeaves, ...upstairsLeaves, ...doorstepLeaves];
+  const bulbs = [
+    { m: livingBulb, amp: .025, sp: 1.7 },
+    { m: diningBulb, amp: .03, sp: 1.9 },
+    { m: upstairsBulb, amp: .025, sp: 1.4 }
+  ];
+  bulbs.forEach(b => { b.col = b.m.material.color.clone(); });
+  const glassBase = glassMat.opacity;
+  const curtainBase = curtains.map(c => c.rotation.z);
+
+  ctx.onFrame(now => {
+    if (reduceMotion) {
+      livingLamp.intensity = .5;
+      return;
+    }
+    const t = now * .001;
+    livingLamp.intensity = .5 + Math.sin(t * 1.9) * .025 + Math.sin(t * 4.1 + 1.3) * .007;
+    diningLamp.intensity = .34 + Math.sin(t * 1.45 + .8) * .016;
+    stairLamp.intensity = .28 + Math.sin(t * 1.65 + 2.1) * .014;
+    sun.intensity = 1.2 + Math.sin(t * .22) * .025;
+    frontWindowMat.emissiveIntensity = .12 + Math.sin(t * .55) * .022 + Math.sin(t * 1.3 + 1.1) * .006;
+    glassMat.opacity = glassBase + Math.sin(t * .4 + .6) * .012;
+    bulbs.forEach((b, i) => {
+      const k = 1 + Math.sin(t * b.sp + i * 1.4) * b.amp;
+      b.m.material.color.copy(b.col).multiplyScalar(k);
+      const s = 1 + Math.sin(t * b.sp * 1.7 + i) * .018;
+      b.m.scale.set(s, s, s);
+    });
+    norenPanels.forEach(n => {
+      n.m.rotation.x = Math.sin(t * 1.15 + n.ph) * .045 + Math.sin(t * 2.3 + n.ph * .7) * .012;
+      n.m.rotation.y = n.baseRy + Math.sin(t * .85 + n.ph * 1.3) * .022;
+    });
+    curtains.forEach((c, i) => {
+      c.rotation.z = curtainBase[i] + Math.sin(t * .7 + i * 1.4) * .012;
+      c.rotation.x = Math.sin(t * .52 + i * .9) * .012;
+    });
+    leafSway.forEach(l => {
+      l.m.position.y = l.y + Math.sin(t * 1.15 + l.ph) * .012;
+      l.m.position.x = l.x + Math.sin(t * .72 + l.ph * 1.3) * .007;
+      l.m.rotation.z = Math.sin(t * .95 + l.ph) * .06;
+      l.m.rotation.x = Math.cos(t * .78 + l.ph) * .035;
+    });
+    steam.forEach((p, i) => {
+      const f = ((t * .21 + p.ph) % 1 + 1) % 1;
+      p.sp.position.set(1.55 + Math.sin(t * .7 + i * 2.1) * .035 * f + f * .03, 1.12 + f * .42, .95 + Math.cos(t * .55 + i) * .03 * f);
+      const s = .09 + f * .2;
+      p.sp.scale.set(s, s, 1);
+      p.sp.material.opacity = Math.sin(f * Math.PI) * .19 * (1 - f * .35);
+    });
+    if (motePts) {
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        motePos[i * 3] = m.x + Math.sin(t * .21 + m.ph) * .22;
+        const yy = m.y + Math.sin(t * .34 + m.ph * 1.7) * .13 + t * .018 * m.sp;
+        motePos[i * 3 + 1] = .85 + ((yy - .85) % 1.3 + 1.3) % 1.3;
+        motePos[i * 3 + 2] = m.z + Math.cos(t * .17 + m.ph * .8) * .18;
+      }
+      motePts.geometry.attributes.position.needsUpdate = true;
+    }
+  });
 
   return {
     fov: 60,

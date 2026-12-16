@@ -3,6 +3,8 @@
 window.HB_TOUR_SCENES = window.HB_TOUR_SCENES || {};
 window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   const { T, V, textures, mat, basic, box, rbox, cyl, sphere, plane, sky, light } = ctx;
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let ambClock = 0;
   /* Sky and light: bright, humid late spring on the Koza River */
   sky("#8fbfda", "#d5e5e3", "#eef0dd", { fog: "#d8e5e1", fogNear: 22, fogFar: 104 });
   light.hemi("#dceef8", "#647052", 0.78);
@@ -66,14 +68,19 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
     sphere(s, mat(i % 2 ? "#486e52" : "#527a5a", { roughness: .95 }), x, -.3, z, { sy: .62, seg: 10, cast: false, receive: false });
   });
   plane(44, 10.4, waterMat, 0, -.95, 12.35, { rx: -Math.PI / 2, cast: false });
+  const reedBlades = [];
   {
     const reedMat = mat("#576a43", { map: textures.grass({ photo: false, base: "#576a43", dark: "#3c4f33", light: "#74885d", rx: 1, ry: 2 }), roughness: .95 });
     const reedHead = mat("#5f4a33", { roughness: .92 });
     [[-11.2, 7.05, 1.15], [-8.7, 6.98, .9], [-4.4, 7.02, 1.05], [3.9, 6.99, .95], [4.6, 7.06, 1.2], [8.3, 7.0, .85], [11.6, 7.04, 1.1]].forEach(([bx, bz, bh]) => {
       for (let k = 0; k < 6; k++) {
         const hh = bh * (.55 + ((k * 37) % 11) / 22), ox = (k - 2.5) * .075, oz = (((k * 13) % 5) - 2) * .045;
-        cyl(.008, .016, hh, 5, reedMat, bx + ox, -.56 + hh / 2, bz + oz, { rx: ((k % 3) - 1) * .08, rz: ((k * 7) % 5 - 2) * .05, cast: false, receive: false });
-        if (k % 3 === 0) cyl(.02, .026, hh * .16, 6, reedHead, bx + ox + .03, -.42 + hh, bz + oz, { cast: false, receive: false });
+        const blade = cyl(.008, .016, hh, 5, reedMat, bx + ox, -.56 + hh / 2, bz + oz, { rx: ((k % 3) - 1) * .08, rz: ((k * 7) % 5 - 2) * .05, cast: false, receive: false });
+        reedBlades.push({ m: blade, rx: blade.rotation.x, rz: blade.rotation.z, phase: bx * .41 + k * .77, speed: .82 + (k % 4) * .11, amp: .018 + (k % 3) * .009 });
+        if (k % 3 === 0) {
+          const head = cyl(.02, .026, hh * .16, 6, reedHead, bx + ox + .03, -.42 + hh, bz + oz, { cast: false, receive: false });
+          reedBlades.push({ m: head, rx: head.rotation.x, rz: head.rotation.z, phase: bx * .41 + k * .77 + .2, speed: .82 + (k % 4) * .11, amp: .014 + (k % 3) * .007 });
+        }
       }
     });
   }
@@ -275,7 +282,7 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   sphere(.16, leafMat2, -4.38, 1.16, 1.9, { seg: 8 });
   /* paper pendant over the table */
   cyl(.012, .012, .5, 6, ink, .2, 2.44, -.85);
-  cyl(.15, .26, .26, 16, lampPaper, .2, 2.08, -.85);
+  const pendantLamp = cyl(.15, .26, .26, 16, lampPaper, .2, 2.08, -.85);
   /* ---------- kitchen ---------- */
   box(2.45, .82, .58, midWood, 3.82, .77, -3.95);
   box(2.55, .05, .64, mat("#8d9291", { roughness: .45, metalness: .25 }), 3.82, 1.2, -3.94);
@@ -362,14 +369,96 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   sphere(.13, leafMat2, -4.24, 1.1, 3.44, { seg: 8 });
   /* interior point lights: living, kitchen, bath */
   const livingLight = light.point("#ffd6a0", .95, .2, 2.15, -.55, { distance: 8.5, decay: 1.2 });
-  light.point("#ffe4bd", .36, 3.8, 2.15, -2.9, { distance: 5.5, decay: 1.2 });
-  light.point("#e6f2ff", .34, 3.7, 2.15, -.2, { distance: 5, decay: 1.2 });
+  const kitchenLight = light.point("#ffe4bd", .36, 3.8, 2.15, -2.9, { distance: 5.5, decay: 1.2 });
+  const bathLight = light.point("#e6f2ff", .34, 3.7, 2.15, -.2, { distance: 5, decay: 1.2 });
+
+  /* Collect the loose foliage clusters so they can breathe and sway gently. */
+  const foliage = [];
+  ctx.scene.traverse(obj => {
+    if (obj.isMesh && (obj.material === leafMat || obj.material === leafMat2)) {
+      foliage.push({ m: obj, y: obj.position.y, rx: obj.rotation.x, rz: obj.rotation.z, phase: obj.position.x * 1.31 + obj.position.z * .73 });
+    }
+  });
+
+  /* A few sunlit pollen/dust motes drifting through the open engawa. */
+  let motes = null, moteBase = null, motePhase = null;
+  if (!reduceMotion) {
+    const N = 16, pos = new Float32Array(N * 3);
+    moteBase = new Float32Array(N * 3);
+    motePhase = new Float32Array(N);
+    let seed = 0x5eed1234;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    for (let i = 0; i < N; i++) {
+      const x = -5.6 + rnd() * 11.2, y = .55 + rnd() * 2.15, z = -2.8 + rnd() * 7.2;
+      pos[i * 3] = moteBase[i * 3] = x;
+      pos[i * 3 + 1] = moteBase[i * 3 + 1] = y;
+      pos[i * 3 + 2] = moteBase[i * 3 + 2] = z;
+      motePhase[i] = rnd() * Math.PI * 2;
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+    const moteTex = ctx.tex(32, 32, (g, w, h) => {
+      const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      rg.addColorStop(0, "rgba(255,246,220,.95)");
+      rg.addColorStop(.45, "rgba(255,238,198,.4)");
+      rg.addColorStop(1, "rgba(255,238,198,0)");
+      g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    }, { wrap: false });
+    const pm = new T.PointsMaterial({ map: moteTex, color: 0xfff0cf, size: .045, sizeAttenuation: true, transparent: true, opacity: .5, depthWrite: false, blending: T.AdditiveBlending });
+    motes = new T.Points(geo, pm);
+    motes.frustumCulled = false;
+    motes.renderOrder = 2;
+    ctx.scene.add(motes);
+  }
+
   ctx.onFrame((now, time, dt) => {
-    waterTex.offset.x = (waterTex.offset.x + dt * .012) % 1;
-    waterTex.offset.y = (waterTex.offset.y + dt * .005) % 1;
+    if (reduceMotion) return;
+    ambClock += dt;
+    const t = ambClock;
+    /* River and bath water: slow surface flow with a light shimmer. */
+    waterTex.offset.x = (waterTex.offset.x + dt * .018) % 1;
+    waterTex.offset.y = (waterTex.offset.y + dt * .006) % 1;
+    waterMat.roughness = .15 + Math.sin(now * .0011) * .022;
+    if (bathWater.map) {
+      bathWater.map.offset.x = Math.sin(t * .22) * .025;
+      bathWater.map.offset.y = (bathWater.map.offset.y + dt * .016) % 1;
+    }
+    /* Reeds along the riverbank. */
+    for (let i = 0; i < reedBlades.length; i++) {
+      const r = reedBlades[i];
+      r.m.rotation.z = r.rz + Math.sin(t * r.speed + r.phase) * r.amp;
+      r.m.rotation.x = r.rx + Math.cos(t * r.speed * .83 + r.phase * 1.3) * r.amp * .55;
+    }
+    /* Potted foliage around the rooms and engawa. */
+    for (let i = 0; i < foliage.length; i++) {
+      const f = foliage[i];
+      f.m.rotation.z = f.rz + Math.sin(t * .72 + f.phase) * .035;
+      f.m.rotation.x = f.rx + Math.cos(t * .58 + f.phase * .7) * .022;
+      f.m.position.y = f.y + Math.sin(t * .64 + f.phase) * .006;
+    }
+    /* Warm interior lights and paper lanterns. */
     const fl = .93 + Math.sin(now * .0021) * .05 + Math.sin(now * .0057 + 1.3) * .025;
     livingLight.intensity = .95 * fl;
+    kitchenLight.intensity = .36 * (.94 + Math.sin(now * .0018 + .8) * .04 + Math.sin(now * .0049) * .018);
+    bathLight.intensity = .34 * (.95 + Math.sin(now * .0016 + 2.1) * .035);
     lampPaper.emissiveIntensity = .86 + Math.sin(now * .0019) * .06;
+    shojiMat.emissiveIntensity = .22 + Math.sin(now * .0012 + .5) * .028;
+    if (pendantLamp) {
+      pendantLamp.rotation.z = Math.sin(t * .78 + .4) * .02;
+      pendantLamp.rotation.x = Math.cos(t * .61) * .014;
+    }
+    /* Slow drifting pollen in the afternoon light. */
+    if (motes) {
+      const arr = motes.geometry.attributes.position.array;
+      for (let i = 0, n = motePhase.length; i < n; i++) {
+        const ph = motePhase[i];
+        arr[i * 3] = moteBase[i * 3] + Math.sin(t * .16 + ph) * .26;
+        arr[i * 3 + 1] = moteBase[i * 3 + 1] + Math.sin(t * .23 + ph * 1.7) * .13;
+        arr[i * 3 + 2] = moteBase[i * 3 + 2] + Math.cos(t * .14 + ph * .6) * .2;
+      }
+      motes.geometry.attributes.position.needsUpdate = true;
+      motes.material.opacity = .42 + Math.sin(t * .38) * .08;
+    }
   });
   return {
     fov: 62,

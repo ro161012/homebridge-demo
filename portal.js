@@ -3,6 +3,13 @@
 
 const tourHref = h => !h.tour ? "#" : h.id === "kamiyama" ? "tour.html" : "tour-house.html?home=" + encodeURIComponent(h.id);
 
+/* Lightweight animation event hook. Never let a motion listener break app logic. */
+function hbEmit(name, detail) {
+  try {
+    if (typeof CustomEvent === "function") document.dispatchEvent(new CustomEvent(name, { detail: detail || {} }));
+  } catch (e) { /* motion hooks are optional */ }
+}
+
 /* Warm the 3D tour assets after the portal is usable, so the first tour opens fast. */
 const TOUR_TEX_KEYS = ["grass","thatch","gravel","stone","fabric","wood","plank","plaster","tile","doma","tatami","paper","raked","moss","bamboo","ash","table","lacquer"];
 let tourWarmStarted = false;
@@ -241,17 +248,21 @@ function initHeader() {
   });
 }
 const views = ["how","browse","list"];
+let lastRoutedView = null;
 function currentView() {
   const hash = location.hash.slice(1);
   return views.includes(hash) ? hash : "how";
 }
 function route() {
   const view = currentView();
+  const viewChanged = view !== lastRoutedView;
+  lastRoutedView = view;
   $$("[data-section]").forEach(section => { section.hidden = section.dataset.section !== view; });
   $$(".site-nav a[data-view]").forEach(link => {
     if (link.dataset.view === view) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  document.body.dataset.hbView = view;
   closeNav();
   if (view === "browse") renderGrid();
   state.processLockUntil = 0;
@@ -259,7 +270,11 @@ function route() {
   window.clearTimeout(state.processLockTimer);
   state.proofIndex = -1;
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  requestAnimationFrame(() => { requestSceneUpdate(); observeReveals(); });
+  requestAnimationFrame(() => {
+    requestSceneUpdate();
+    observeReveals();
+    if (viewChanged) hbEmit("hb:viewchange", { view });
+  });
 }
 function initRouting() {
   window.addEventListener("hashchange", route);
@@ -328,6 +343,7 @@ function renderSteps(animate = false) {
     if (index === state.step) node.setAttribute("aria-current", "step");
     else node.removeAttribute("aria-current");
   });
+  hbEmit("hb:stepchange", { step: state.step, side: state.side });
 }
 function initSteps() {
   $("#route").addEventListener("click", e => {
@@ -589,6 +605,7 @@ function renderGrid() {
   grid.innerHTML = list.length ? list.map((h, index) => listingCard(h, index)).join("") : `<div class="empty-grid"><b>No homes match those filters.</b><p>Try a higher budget, another prefecture or clear one filter.</p><button class="btn btn-primary btn-small" type="button" data-clear-filters>Clear all filters</button></div>`;
   $$(".view-switch button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.viewMode === state.view)));
   updateCompareButton();
+  hbEmit("hb:gridrender", { count: list.length, view: state.view });
 }
 function updateCompareButton() {
   const button = $("#compareBtn");
@@ -721,6 +738,7 @@ function openShortlist() {
   modal.hidden = false;
   document.body.classList.add("modal-open");
   $(".modal-close", modal)?.focus();
+  hbEmit("hb:modalopen", { modal: "shortlist" });
 }
 function closeShortlist(restore = true) {
   const modal = $("#shortlistModal");
@@ -728,6 +746,7 @@ function closeShortlist(restore = true) {
   modal.hidden = true;
   if ($("#detailModal").hidden && $("#bookModal").hidden) document.body.classList.remove("modal-open");
   if (restore && state.lastFocus?.focus) state.lastFocus.focus();
+  hbEmit("hb:modalclose", { modal: "shortlist" });
 }
 function shortlistEmpty() {
   return `<div class="shortlist-empty"><b>Your shortlist is empty.</b><p>Tap the heart on any home to keep it here. Save two homes to compare the purchase price, renovation quote and fees side by side.</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
@@ -905,6 +924,7 @@ function openDrawer(id) {
   drawer.scrollTop = 0;
   $(".drawer-close", drawer)?.focus();
   syncSaveControls();
+  hbEmit("hb:modalopen", { modal: "detail" });
 }
 function closeDrawer(restore = true) {
   const modal = $("#detailModal");
@@ -912,6 +932,7 @@ function closeDrawer(restore = true) {
   modal.hidden = true;
   if ($("#shortlistModal").hidden && $("#bookModal").hidden) document.body.classList.remove("modal-open");
   if (restore && state.lastFocus?.focus) state.lastFocus.focus();
+  hbEmit("hb:modalclose", { modal: "detail" });
 }
 function initDrawer() {
   $("#detailModal").addEventListener("click", e => {
@@ -1035,6 +1056,7 @@ function openBooking({ homeId = null, intent = "call", trigger = null } = {}) {
   modal.hidden = false;
   document.body.classList.add("modal-open");
   $(".modal-close", modal)?.focus();
+  hbEmit("hb:modalopen", { modal: "book" });
 }
 function closeBook(restore = true) {
   const modal = $("#bookModal");
@@ -1043,6 +1065,7 @@ function closeBook(restore = true) {
   if ($("#detailModal").hidden && $("#shortlistModal").hidden) document.body.classList.remove("modal-open");
   if (restore && state.bookReturnFocus?.isConnected && state.bookReturnFocus.focus) state.bookReturnFocus.focus();
   state.bookReturnFocus = null;
+  hbEmit("hb:modalclose", { modal: "book" });
 }
 function initBooking() {
   $("#bookModal").addEventListener("click", e => {
@@ -1097,6 +1120,7 @@ function showFormPage() {
   $("#formNext").textContent = state.page === 3 ? "Submit listing" : "Next";
   $("#formError").textContent = "";
   if (state.page === 3) renderReview();
+  hbEmit("hb:formpage", { page: state.page });
 }
 function renderReview() {
   const conditions = $$("#oCond input:checked").map(input => input.value);
@@ -1199,6 +1223,7 @@ function showToast(message, actionLabel, action) {
   toast.hidden = false;
   if (actionLabel) toast.querySelector("button").addEventListener("click", () => { toast.hidden = true; action && action(); });
   state.toastTimer = window.setTimeout(() => { toast.hidden = true; }, 4500);
+  hbEmit("hb:toast", { message });
 }
 
 /* ---------- start ---------- */

@@ -7,6 +7,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   const TOP = 2.95;        // wall plate height
   const ZF = 2.70;         // front wall line
   const ZB = -4.60;        // back wall line
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   /* ---------- sky, fog and lights ---------- */
   sky("#7fa9bd", "#c9dcd6", "#f1e2c5", { fog: "#dfe7dd", fogNear: 22, fogFar: 88 });
   light.hemi("#d8eaf0", "#667555", 0.58);
@@ -129,6 +130,13 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   const handle = new T.Mesh(new T.TorusGeometry(0.085, 0.011, 6, 14, Math.PI), blackPot);
   handle.position.set(tableX - 0.07, F + 0.53, tableZ - 0.05); handle.rotation.z = 0.15; ctx.add(handle, { cast: false });
   [[0.22, -0.14], [0.34, 0.02], [0.16, 0.08]].forEach(([dx, dz]) => cyl(0.034, 0.027, 0.055, 12, mat("#e9e2d2", { roughness: .5 }), tableX + dx, F + 0.41, tableZ + dz));
+  // Faint steam above the teapot (animated)
+  const teaSteamMat = basic("#ffffff", { transparent: true, opacity: 0.13, depthWrite: false });
+  const teaSteam = [
+    sphere(1, teaSteamMat, tableX - 0.07, F + 0.67, tableZ - 0.05, { sx: 0.055, sy: 0.045, sz: 0.05, seg: 8, cast: false, receive: false }),
+    sphere(1, teaSteamMat, tableX - 0.04, F + 0.80, tableZ - 0.07, { sx: 0.075, sy: 0.055, sz: 0.065, seg: 8, cast: false, receive: false })
+  ];
+  const teaSteamBase = teaSteam.map(s => s.position.clone());
   // Floor cushions
   const indigo = mat("#314d68", { map: textures.fabric({ photo: false, base: "#314d68", dark: "#22384f", light: "#48657f", rx: 3, ry: 3 }), roughness: .96 });
   const ochre = mat("#b28a4d", { map: textures.fabric({ photo: false, base: "#b28a4d", dark: "#8a6837", light: "#cba86c", rx: 3, ry: 3 }), roughness: .96 });
@@ -157,7 +165,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   // Hanging paper lamp
   cyl(0.008, 0.008, 0.42, 6, darkWood, 2.9, TOP - 0.26, 0.3, { cast: false });
   const lampShade = mat("#f6e7c8", { roughness: .92, emissive: "#ffdca4", emissiveIntensity: .5 });
-  cyl(0.20, 0.26, 0.30, 16, lampShade, 2.9, F + 2.0, 0.3, { cast: false });
+  const lampShadeMesh = cyl(0.20, 0.26, 0.30, 16, lampShade, 2.9, F + 2.0, 0.3, { cast: false });
   /* ---------- kitchen: dark counter, tile worktop, tea basket, hats, window ---------- */
   const cabinetMat = mat("#403024", { map: textures.wood({ base: "#453326", dark: "#2a1e16", light: "#5c4532", planks: 4, rx: 2, ry: 1 }), roughness: .8 });
   box(2.98, 0.84, 0.66, cabinetMat, -3.33, F + 0.42, -0.45);
@@ -192,7 +200,8 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   box(0.06, 0.85, 0.06, darkWood, -4.93, 2.025, 1.225);
   // Pendant enamel shade over the kitchen
   cyl(0.008, 0.008, 0.5, 6, darkWood, -2.85, TOP - 0.3, 0.75, { cast: false });
-  cyl(0.08, 0.34, 0.2, 16, mat("#e8e1d0", { roughness: .6, side: "double", emissive: "#ffe4ba", emissiveIntensity: .18 }), -2.85, F + 1.95, 0.75, { cast: false });
+  const kitchenShadeMat = mat("#e8e1d0", { roughness: .6, side: "double", emissive: "#ffe4ba", emissiveIntensity: .18 });
+  cyl(0.08, 0.34, 0.2, 16, kitchenShadeMat, -2.85, F + 1.95, 0.75, { cast: false });
   // Straw hats on the left wall above the counter and a tea-picking basket on the floor
   const straw = mat("#c6a76a", { map: textures.thatch({ base: "#caab6e", dark: "#8f7445", light: "#e0c58d", rx: 2, ry: 2 }), roughness: .95 });
   cyl(0.02, 0.27, 0.09, 16, straw, -4.86, 2.24, -0.18, { rz: -Math.PI / 2 + 0.06 });
@@ -220,7 +229,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   const tubWood = mat("#9c6c46", { map: textures.wood({ base: "#a3744d", dark: "#6d4b30", light: "#bd8c60", planks: 10, rx: 3, ry: 1 }), roughness: .62 });
   const tubX = 0.22, tubZ = -3.05;
   cyl(0.78, 0.72, 0.78, 22, tubWood, tubX, F + 0.39, tubZ);
-  cyl(0.69, 0.69, 0.025, 22, mat("#4d7772", { roughness: .18, metalness: .15 }), tubX, F + 0.745, tubZ, { cast: false });
+  const tubWater = cyl(0.69, 0.69, 0.025, 22, mat("#4d7772", { roughness: .18, metalness: .15 }), tubX, F + 0.745, tubZ, { cast: false });
   [F + 0.42, F + 0.66].forEach(y => {
     const hoop = new T.Mesh(new T.TorusGeometry(0.765, 0.024, 6, 22), mat("#2e2924", { roughness: .55, metalness: .2 }));
     hoop.rotation.x = Math.PI / 2; hoop.position.set(tubX, y, tubZ); ctx.add(hoop, { cast: false });
@@ -231,7 +240,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   [[-0.19, -0.11], [0.19, -0.11], [-0.19, 0.11], [0.19, 0.11]].forEach(([dx, dz]) => box(0.055, 0.35, 0.055, darkWood, 1.14 + dx, F + 0.175, -2.28 + dz, { cast: false }));
   cyl(0.19, 0.15, 0.25, 14, tubWood, 1.16, F + 0.125, -2.88);
   cyl(0.20, 0.20, 0.03, 14, mat("#3f3832", { roughness: .6 }), 1.16, F + 0.24, -2.88, { cast: false });
-  cyl(0.155, 0.155, 0.015, 14, mat("#6d9b95", { roughness: .2 }), 1.16, F + 0.235, -2.88, { cast: false });
+  const bucketWater = cyl(0.155, 0.155, 0.015, 14, mat("#6d9b95", { roughness: .2 }), 1.16, F + 0.235, -2.88, { cast: false });
   // Tap, pipe and mirror on the right wall
   box(0.09, 0.10, 0.22, mat("#b9c0c0", { metalness: .75, roughness: .25 }), 1.62, F + 1.02, -2.48);
   cyl(0.024, 0.024, 0.72, 8, mat("#b9c0c0", { metalness: .75, roughness: .25 }), 1.62, F + 1.34, -2.48, { cast: false });
@@ -256,6 +265,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
     sphere(1, steamMat, tubX - 0.05, F + 1.48, tubZ, { sx: 0.3, sy: 0.2, sz: 0.26, seg: 10, cast: false, receive: false })
   ];
   const steamBase = steam.map(s => s.position.clone());
+  const steamScale = steam.map(s => s.scale.clone());
   /* ---------- walled garden, gate, lantern, path and moss ---------- */
   plane(13.2, 7.15, gardenGround, 0, 0.018, 7.72, { rx: -Math.PI / 2, cast: false });
   // Boundary wall at z = 11.35 with an opening for the gate x -1.1..1.1
@@ -303,7 +313,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   cyl(0.36, 0.42, 0.34, 12, basin, -1.95, 0.20, 7.45);
   sphere(.22, mossMat, -1.6, .05, 7.66, { sy: .25, seg: 9, cast: false });
   sphere(.16, mossMat, -2.32, .05, 7.2, { sy: .25, seg: 8, cast: false });
-  cyl(0.27, 0.27, 0.025, 12, mat("#517c78", { roughness: .2, metalness: .1 }), -1.95, 0.375, 7.45, { cast: false });
+  const basinWater = cyl(0.27, 0.27, 0.025, 12, mat("#517c78", { roughness: .2, metalness: .1 }), -1.95, 0.375, 7.45, { cast: false });
   cyl(0.035, 0.045, 0.75, 8, mat("#8a9a55", { roughness: .85 }), -2.38, 0.50, 7.45, { rz: 0.85, cast: false });
   // Clipped shrubs, camellia bush and moss
   rbox(1.15, 0.75, 1.05, 0.34, hedgeMat, -4.65, 0.40, 8.85, { ry: 0.3 });
@@ -314,10 +324,16 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   [[-4.65, .72, 8.85, .24], [-4.2, .66, 8.7, .18], [-4.95, .62, 9.05, .17], [-2.15, .58, 9.65, .2], [3.95, .68, 8.35, .22], [4.35, .6, 8.2, .17], [5.25, .58, 5.85, .19]].forEach(([x, y, z, s]) => sphere(s, bushFluff, x, y + .08, z, { sy: .75, seg: 12, cast: false }));
   // Camellia bush with red blooms near the path
   const cx = 3.15, cz = 6.95;
+  const swayLeaves = [];
   cyl(0.07, 0.10, 0.95, 8, darkWood, cx, 0.48, cz);
-  sphere(0.52, mat("#3d5e3c", { roughness: 1, flat: true }), cx, 1.12, cz, { sx: 1.05, sy: 0.85, sz: 0.95, seg: 10 });
-  sphere(0.42, mat("#4b6e46", { roughness: 1, flat: true }), cx - 0.36, 0.95, cz + 0.1, { sy: 0.85, seg: 10 });
-  [[0.25, 1.28, 0.34], [-0.2, 1.04, 0.38], [0.36, 1.05, 0.14]].forEach(([dx, y, dz]) => sphere(0.07, mat("#b84a40", { roughness: .8 }), cx + dx, y, cz + dz, { seg: 8, cast: false }));
+  const camA = sphere(0.52, mat("#3d5e3c", { roughness: 1, flat: true }), cx, 1.12, cz, { sx: 1.05, sy: 0.85, sz: 0.95, seg: 10 });
+  const camB = sphere(0.42, mat("#4b6e46", { roughness: 1, flat: true }), cx - 0.36, 0.95, cz + 0.1, { sy: 0.85, seg: 10 });
+  [camA, camB].forEach(m => { m.userData.hbBase = m.position.clone(); swayLeaves.push(m); });
+  [[0.25, 1.28, 0.34], [-0.2, 1.04, 0.38], [0.36, 1.05, 0.14]].forEach(([dx, y, dz]) => {
+    const bloom = sphere(0.07, mat("#b84a40", { roughness: .8 }), cx + dx, y, cz + dz, { seg: 8, cast: false });
+    bloom.userData.hbBase = bloom.position.clone();
+    swayLeaves.push(bloom);
+  });
   // Moss patches
   cyl(0.85, 0.9, 0.04, 12, mossMat, -3.6, 0.03, 5.6, { cast: false });
   cyl(0.60, 0.64, 0.04, 10, mossMat, 1.55, 0.03, 6.2, { cast: false });
@@ -331,24 +347,30 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   cyl(0.04, 0.034, 0.055, 12, mat("#e9e2d2", { roughness: .5 }), -2.65, F + 0.115, 3.42);
   // Potted plant near the right end
   cyl(0.17, 0.13, 0.28, 12, mat("#4b5154", { roughness: .6 }), 3.95, F + 0.14, 3.62);
-  sphere(0.22, mat("#5c8049", { roughness: 1, flat: true }), 3.95, F + 0.44, 3.62, { sy: 0.75, seg: 9 });
-  sphere(0.16, mat("#729457", { roughness: 1, flat: true }), 3.82, F + 0.56, 3.56, { sy: 0.8, seg: 8 });
+  const potLeafA = sphere(0.22, mat("#5c8049", { roughness: 1, flat: true }), 3.95, F + 0.44, 3.62, { sy: 0.75, seg: 9 });
+  const potLeafB = sphere(0.16, mat("#729457", { roughness: 1, flat: true }), 3.82, F + 0.56, 3.56, { sy: 0.8, seg: 8 });
+  [potLeafA, potLeafB].forEach(m => { m.userData.hbBase = m.position.clone(); swayLeaves.push(m); });
   // Glass wind chime under the eave
   cyl(0.006, 0.006, 0.25, 5, darkWood, 2.9, 2.06, 3.96, { cast: false });
-  sphere(0.07, mat("#c5e3e2", { roughness: .15, transparent: true, opacity: .6 }), 2.9, 1.91, 3.96, { seg: 10, cast: false });
-  box(0.055, 0.22, 0.006, mat("#f2d9ce", { roughness: .9, side: "double" }), 2.9, 1.72, 3.96, { cast: false });
+  const chimeGlass = sphere(0.07, mat("#c5e3e2", { roughness: .15, transparent: true, opacity: .6 }), 2.9, 1.91, 3.96, { seg: 10, cast: false });
+  const chimePaper = box(0.055, 0.22, 0.006, mat("#f2d9ce", { roughness: .9, side: "double" }), 2.9, 1.72, 3.96, { cast: false });
   /* ---------- tea fields, hills, trees and mist ---------- */
   const farGround = mat("#ffffff", { map: textures.grass({ base: "#5f7947", dark: "#465f38", light: "#7d955a", rx: 12, ry: 10, seed: 47 }), roughness: 1 });
   plane(70, 46, farGround, 0, 0.008, 34.5, { rx: -Math.PI / 2, cast: false });
   const laneMat = mat("#ffffff", { map: textures.gravel({ base: "#c3ae8c", dark: "#a28c6c", light: "#dccbac", rx: 1, ry: 5 }), roughness: .98 });
   plane(2.15, 12.5, laneMat, 0, 0.022, 17.7, { rx: -Math.PI / 2, cast: false });
   const rowsZ = [13.1, 14.9, 16.6, 18.4, 20.3];
+  const teaRows = [], teaTips = [];
   rowsZ.forEach((z, i) => {
     const len = 8.1 - Math.abs(i - 2) * 0.4;
     [-1, 1].forEach(side => {
       const cx = side * (1.45 + len / 2);
-      rbox(len, 0.60, 0.70, 0.25, teaMat, cx, 0.31, z, { ry: side * 0.035, cast: i < 2 });
-      rbox(len - 0.18, 0.07, 0.40, 0.035, teaTip, cx, 0.645, z, { ry: side * 0.035, cast: false });
+      const row = rbox(len, 0.60, 0.70, 0.25, teaMat, cx, 0.31, z, { ry: side * 0.035, cast: i < 2 });
+      const tip = rbox(len - 0.18, 0.07, 0.40, 0.035, teaTip, cx, 0.645, z, { ry: side * 0.035, cast: false });
+      row.userData.hbBase = { y: row.position.y, ry: side * 0.035, phase: i * 0.8 + (side > 0 ? 1.4 : 0) };
+      tip.userData.hbBase = { y: tip.position.y, x: tip.position.x, ry: side * 0.035, phase: i * 0.9 + (side > 0 ? 2.1 : 0.3) };
+      teaRows.push(row);
+      teaTips.push(tip);
     });
   });
   // Distant rolling hills
@@ -372,7 +394,30 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
     sphere(1, mistMat, 0.5, 2.7, 26.5, { sx: 6.2, sy: 0.7, sz: 2.1, seg: 10, cast: false, receive: false })
   ];
   const mistBase = mist.map(m => m.position.clone());
+
+  /* Drifting pollen and tea-leaf motes in the garden light */
+  let motes = null, moteBase = null;
+  if (!reduceMotion && T.Points && T.BufferGeometry && T.PointsMaterial) {
+    const moteCount = window.innerWidth < 640 ? 8 : 16;
+    const positions = new Float32Array(moteCount * 3);
+    moteBase = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      const x = -2.6 + ((i * 7) % 11) * 0.62;
+      const y = 1.0 + ((i * 5) % 9) * 0.22;
+      const z = 4.6 + ((i * 3) % 8) * 0.72;
+      positions[i * 3] = x; positions[i * 3 + 1] = y; positions[i * 3 + 2] = z;
+      moteBase[i * 3] = x; moteBase[i * 3 + 1] = y; moteBase[i * 3 + 2] = z;
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(positions, 3));
+    const pm = new T.PointsMaterial({ color: 0xffeac4, size: 0.045, transparent: true, opacity: 0.5, depthWrite: false, sizeAttenuation: true });
+    motes = new T.Points(geo, pm);
+    motes.frustumCulled = false;
+    ctx.scene.add(motes);
+  }
+
   ctx.onFrame((now, time) => {
+    if (reduceMotion) return;
     const t = now * 0.001;
     mist.forEach((m, i) => {
       const b = mistBase[i];
@@ -380,13 +425,62 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
       m.position.y = b.y + Math.sin(t * 0.11 + i) * 0.12;
     });
     steam.forEach((s, i) => {
-      const b = steamBase[i];
+      const b = steamBase[i], bs = steamScale[i];
       s.position.y = b.y + Math.sin(t * 0.55 + i * 1.3) * 0.07 + ((t * 0.045 + i * 0.3) % 1) * 0.10;
       s.position.x = b.x + Math.sin(t * 0.4 + i * 0.9) * 0.06;
+      s.scale.set(bs.x * (1 + Math.sin(t * 0.31 + i) * 0.06), bs.y * (1 + Math.cos(t * 0.27 + i * 1.4) * 0.05), bs.z * (1 + Math.sin(t * 0.35 + i * 0.7) * 0.05));
     });
-    livingLamp.intensity = 0.60 + Math.sin(t * 1.4) * 0.03;
-    kitchenLamp.intensity = 0.56 + Math.sin(t * 1.1 + 1) * 0.025;
-    bathLight.intensity = 0.36 + Math.sin(t * 0.9 + 2) * 0.02;
+    teaSteam.forEach((s, i) => {
+      const b = teaSteamBase[i];
+      s.position.y = b.y + ((t * 0.16 + i * 0.45) % 1) * 0.16;
+      s.position.x = b.x + Math.sin(t * 0.7 + i * 1.8) * 0.018;
+      s.position.z = b.z + Math.cos(t * 0.5 + i) * 0.012;
+    });
+    teaSteamMat.opacity = 0.10 + Math.sin(t * 0.9) * 0.035;
+    teaRows.forEach(row => {
+      const b = row.userData.hbBase;
+      row.rotation.y = b.ry + Math.sin(t * 0.55 + b.phase) * 0.010;
+      row.position.y = b.y + Math.sin(t * 0.8 + b.phase) * 0.006;
+    });
+    teaTips.forEach(tip => {
+      const b = tip.userData.hbBase;
+      tip.position.x = b.x + Math.sin(t * 0.7 + b.phase) * 0.012;
+      tip.position.y = b.y + Math.sin(t * 0.95 + b.phase) * 0.012;
+      tip.rotation.y = b.ry + Math.sin(t * 0.6 + b.phase) * 0.014;
+    });
+    swayLeaves.forEach((m, i) => {
+      const b = m.userData.hbBase;
+      if (!b) return;
+      m.position.x = b.x + Math.sin(t * 1.05 + i * 1.7) * 0.010;
+      m.position.y = b.y + Math.sin(t * 1.3 + i * 0.9) * 0.008;
+    });
+    lampShadeMesh.rotation.z = Math.sin(t * 0.72) * 0.018;
+    lampShadeMesh.rotation.x = Math.sin(t * 0.53 + 1) * 0.012;
+    lampShade.emissiveIntensity = 0.5 + Math.sin(t * 1.3) * 0.08;
+    chimeGlass.rotation.z = Math.sin(t * 1.15) * 0.035;
+    chimePaper.rotation.x = Math.sin(t * 1.55) * 0.07;
+    chimePaper.rotation.z = Math.sin(t * 1.1 + 1) * 0.055;
+    kitchenShadeMat.emissiveIntensity = 0.18 + Math.sin(t * 0.95 + 0.7) * 0.035;
+    tubWater.scale.x = tubWater.scale.z = 1 + Math.sin(t * 0.85) * 0.006;
+    tubWater.position.y = F + 0.745 + Math.sin(t * 0.6) * 0.0025;
+    bucketWater.scale.x = bucketWater.scale.z = 1 + Math.sin(t * 1.1 + 1) * 0.010;
+    bucketWater.position.y = F + 0.235 + Math.sin(t * 0.8 + 1) * 0.0018;
+    basinWater.scale.x = basinWater.scale.z = 1 + Math.sin(t * 0.75 + 2) * 0.008;
+    basinWater.position.y = 0.375 + Math.sin(t * 0.55 + 2) * 0.002;
+    livingLamp.intensity = 0.60 + Math.sin(t * 1.4) * 0.035;
+    kitchenLamp.intensity = 0.56 + Math.sin(t * 1.1 + 1) * 0.028;
+    bathLight.intensity = 0.36 + Math.sin(t * 0.9 + 2) * 0.022;
+    if (motes) {
+      const pos = motes.geometry.attributes.position.array;
+      const count = pos.length / 3;
+      for (let i = 0; i < count; i++) {
+        const k = i * 3;
+        pos[k] = moteBase[k] + Math.sin(t * 0.27 + i * 1.7) * 0.18;
+        pos[k + 1] = moteBase[k + 1] + Math.sin(t * 0.36 + i * 0.9) * 0.13;
+        pos[k + 2] = moteBase[k + 2] + Math.sin(t * 0.19 + i * 0.6) * 0.14;
+      }
+      motes.geometry.attributes.position.needsUpdate = true;
+    }
   });
   /* ---------- six-stop camera tour ---------- */
   return {

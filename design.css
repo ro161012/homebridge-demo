@@ -391,3 +391,27 @@ html.studio-ready #scene{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
+
+/* ---------- base motion polish (complements motion-design.css) ---------- */
+::selection{background:var(--cobalt);color:#fff}
+::-moz-selection{background:var(--cobalt);color:#fff}
+
+.st-panel,.st-top,.st-inspector,.st-dock,.st-placebar,.st-toast,.st-room-chip,
+.st-card,.st-preset,.st-finish,.st-light,.st-btn{
+  transition:background-color .24s ease,border-color .24s ease,color .24s ease,box-shadow .24s ease;
+}
+
+#scene{transition:opacity .7s cubic-bezier(.22,.61,.36,1) .08s}
+
+.st-panel-body{scroll-behavior:smooth}
+
+.st-app button:focus-visible,.st-app a:focus-visible{
+  outline:2px solid var(--sky);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .st-panel,.st-top,.st-inspector,.st-dock,.st-placebar,.st-toast,.st-room-chip,
+  .st-card,.st-preset,.st-finish,.st-light,.st-btn,#scene{transition:none}
+  .st-panel-body{scroll-behavior:auto}
+}

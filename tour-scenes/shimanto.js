@@ -5,6 +5,7 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   const { V, T, textures, mat, basic, box, rbox, plane, cyl, sphere, sky, light, onFrame } = ctx;
   const F = 0.55, D = 0.22, TOP = 3.25, WY = 1.9, WH = 2.7;
   const rnd = (() => { let s = 73; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* ---------- materials ---------- */
   const woodDark = mat("#433225", { map: textures.wood({ base: "#4b3728", dark: "#2c2018", rx: 2, ry: 2 }) });
@@ -57,9 +58,12 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   plane(74, 74, gardenMat, 0, -0.32, 8, { rx: -Math.PI / 2 });
   plane(18.6, 11.4, waterMat, 4.1, -0.18, 10.5, { rx: -Math.PI / 2 });
   plane(17.0, 11.2, mat("#3c4f42", { map: textures.gravel({ photo: false, base: "#405247", dark: "#2f4036", light: "#526456", rx: 4, ry: 3 }), roughness: .86 }), 4.3, -0.035, 10.5, { rx: -Math.PI / 2 });
+  const paddyMaps = [];
   for (let i = 0; i < 8; i++) {
     const gbase = i % 2 ? "#6b8c48" : "#759650", gdark = i % 2 ? "#4a6a33" : "#527139";
-    box(16.6 - (i % 3) * .25, 0.2 + (i % 2) * .04, 0.72, mat(i % 2 ? "#5f8448" : "#6a8f4f", { map: textures.grass({ rx: 10, ry: 1, base: gbase, dark: gdark, light: "#84a45e" }), roughness: .92 }), 4.3 + ((i % 3) - 1) * .1, -0.07, 5.45 + i * 1.4);
+    const paddyMat = mat(i % 2 ? "#5f8448" : "#6a8f4f", { map: textures.grass({ rx: 10, ry: 1, base: gbase, dark: gdark, light: "#84a45e" }), roughness: .92 });
+    if (paddyMat && paddyMat.map) paddyMaps.push(paddyMat.map);
+    box(16.6 - (i % 3) * .25, 0.2 + (i % 2) * .04, 0.72, paddyMat, 4.3 + ((i % 3) - 1) * .1, -0.07, 5.45 + i * 1.4);
   }
   box(3.0, 0.18, 12.5, pathMat, -6.15, -0.24, 9.0);
   box(3.9, 0.12, 2.3, pathMat, -3.0, -0.18, 4.2);
@@ -103,11 +107,13 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   }
   [0.95, 1.75, 2.55].forEach(y => cyl(0.045, 0.045, 2.5, 8, woodMid, 3.2, y, 6.77, { rz: Math.PI / 2 }));
   const twine = mat("#6f573c", { roughness: .92 });
+  const sheaves = [];
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
     const y = (j ? 1.75 : 0.95) + 0.22, x = 2.5 + i * 0.44 + (j ? 0.1 : 0), hh = 0.64 + ((i + j) % 3) * 0.07;
-    cyl(0.03, 0.16, hh, 12, straw, x, y - hh * .48, 6.77, { rz: (i - 1) * .06 });
+    const sheaf = cyl(0.03, 0.16, hh, 12, straw, x, y - hh * .48, 6.77, { rz: (i - 1) * .06 });
     cyl(0.145, 0.09, 0.08, 12, straw, x, y - hh - .02, 6.77, { cast: false });
     cyl(0.04, 0.043, 0.045, 12, twine, x + (i - 1) * .018, y - 0.1, 6.77, { cast: false });
+    if (sheaf) sheaves.push({ mesh: sheaf, base: (i - 1) * .06, phase: i * 1.7 + j * 0.9 });
   }
 
   /* ---------- house shell ---------- */
@@ -239,7 +245,7 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   box(0.26, 0.05, 0.22, mat("#e7e3d8"), -2.2, 2.64, -2.86);
   /* pendant lamp */
   cyl(0.012, 0.012, 0.5, 6, iron, -3.0, 3.02, -1.1, { cast: false });
-  cyl(0.13, 0.27, 0.22, 14, mat("#e8ddc4", { emissive: "#ffe8be", emissiveIntensity: .35 }), -3.0, 2.74, -1.1, { cast: false });
+  const pendantShade = cyl(0.13, 0.27, 0.22, 14, mat("#e8ddc4", { emissive: "#ffe8be", emissiveIntensity: .35 }), -3.0, 2.74, -1.1, { cast: false });
 
   /* ---------- doma props ---------- */
   const baleTwine = mat("#6f573c", { roughness: .92 });
@@ -330,12 +336,60 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   cyl(0.035, 0.045, 0.06, 8, celadon, 0.16, F + 0.17, 3.64);
   cyl(0.035, 0.045, 0.06, 8, celadon, 0.23, F + 0.17, 3.74);
   cyl(0.18, 0.22, 0.34, 12, mat("#8f6b4c", { roughness: .85 }), 4.28, F + 0.17, 3.98);
-  for (let i = 0; i < 3; i++) sphere(0.17, mat(i % 2 ? "#568549" : "#6e9c57", { flat: true }), 4.28 + (rnd() - .5) * 0.22, F + 0.58 + rnd() * 0.28, 3.98 + (rnd() - .5) * 0.2, { seg: 6, cast: false });
+  const potLeaves = [];
+  for (let i = 0; i < 3; i++) {
+    const leaf = sphere(0.17, mat(i % 2 ? "#568549" : "#6e9c57", { flat: true }), 4.28 + (rnd() - .5) * 0.22, F + 0.58 + rnd() * 0.28, 3.98 + (rnd() - .5) * 0.2, { seg: 6, cast: false });
+    if (leaf) potLeaves.push(leaf);
+  }
   box(0.9, 0.06, 0.34, woodDark, -1.0, 0.76, 4.12, { cast: false });
   box(0.34, 0.06, 0.2, woodDark, -0.84, 0.94, 4.12, { ry: 0.15 });
 
-  /* ---------- animation: gentle water, flickering hearth ---------- */
+  /* ---------- atmosphere: kettle steam and engawa pollen motes ---------- */
+  let steamPoints = null, steamPos = null, steamSeeds = [], steamMat = null;
+  let pollenPoints = null, pollenPos = null, pollenSeeds = [], pollenMat = null;
+  if (!reduceMotion) {
+    const narrow = window.innerWidth < 720;
+    const softDot = ctx.tex(32, 32, (g, w, h) => {
+      const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, "rgba(255,255,255,1)");
+      gr.addColorStop(.38, "rgba(255,255,255,.62)");
+      gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    }, { wrap: false });
+
+    const steamCount = narrow ? 5 : 10;
+    steamPos = new Float32Array(steamCount * 3);
+    for (let i = 0; i < steamCount; i++) {
+      const s = { ox: (rnd() - .5) * .16, oz: (rnd() - .5) * .13, ph: rnd(), sp: .085 + rnd() * .055, sw: (rnd() - .5) * .12 };
+      steamSeeds.push(s);
+      steamPos[i * 3] = IX + s.ox; steamPos[i * 3 + 1] = 1.27 + s.ph * .62; steamPos[i * 3 + 2] = IZ + s.oz;
+    }
+    const steamGeo = new T.BufferGeometry();
+    steamGeo.setAttribute("position", new T.BufferAttribute(steamPos, 3));
+    steamMat = new T.PointsMaterial({ map: softDot, color: 0xfff4e2, size: .085, transparent: true, opacity: .22, depthWrite: false, sizeAttenuation: true, blending: T.AdditiveBlending });
+    steamPoints = new T.Points(steamGeo, steamMat);
+    steamPoints.frustumCulled = false;
+    ctx.scene.add(steamPoints);
+
+    const pollenCount = narrow ? 8 : 16;
+    pollenPos = new Float32Array(pollenCount * 3);
+    for (let i = 0; i < pollenCount; i++) {
+      const m = { x: -1.4 + rnd() * 6.4, y: F + 0.15 + rnd() * 2.3, z: 2.5 + rnd() * 2.7, ph: rnd() * 6.28, s1: .35 + rnd() * .4, s2: .3 + rnd() * .45, s3: .25 + rnd() * .35, a1: .18 + rnd() * .2, a2: .1 + rnd() * .12, a3: .15 + rnd() * .18 };
+      pollenSeeds.push(m);
+      pollenPos[i * 3] = m.x; pollenPos[i * 3 + 1] = m.y; pollenPos[i * 3 + 2] = m.z;
+    }
+    const pollenGeo = new T.BufferGeometry();
+    pollenGeo.setAttribute("position", new T.BufferAttribute(pollenPos, 3));
+    pollenMat = new T.PointsMaterial({ map: softDot, color: 0xffe6b0, size: .048, transparent: true, opacity: .5, depthWrite: false, sizeAttenuation: true });
+    pollenPoints = new T.Points(pollenGeo, pollenMat);
+    pollenPoints.frustumCulled = false;
+    ctx.scene.add(pollenPoints);
+  }
+
+  /* ---------- animation: water, hearth, breeze and lights ---------- */
   onFrame((now, time) => {
+    if (reduceMotion) return;
+    const t = now * 0.001;
     waterMat.map.offset.x = Math.sin(time * 0.22) * 0.02;
     waterMat.map.offset.y = time * 0.012;
     riverMat.map.offset.x = time * 0.035;
@@ -349,6 +403,46 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
     });
     kitchenLight.intensity = 0.84 + Math.sin(now * 0.0017) * 0.02;
     zashikiLight.intensity = 0.5 + Math.sin(now * 0.0013 + 2) * 0.02;
+    if (pendantShade && pendantShade.material) pendantShade.material.emissiveIntensity = .35 + Math.sin(t * 1.9 + 1) * .05;
+
+    for (let i = 0; i < paddyMaps.length; i++) {
+      const tex = paddyMaps[i];
+      tex.offset.x = Math.sin(t * .55 + i * .8) * .006;
+      tex.offset.y = Math.cos(t * .42 + i * .6) * .004;
+    }
+    for (let i = 0; i < sheaves.length; i++) {
+      const s = sheaves[i];
+      s.mesh.rotation.z = s.base + Math.sin(t * 1.05 + s.phase) * .032;
+    }
+    for (let i = 0; i < potLeaves.length; i++) {
+      const l = potLeaves[i];
+      l.rotation.z = Math.sin(t * .9 + i * 1.9) * .05;
+      l.rotation.x = Math.cos(t * .7 + i * 1.3) * .028;
+    }
+    if (lever) lever.rotation.z = Math.PI / 2 + Math.sin(t * .75) * .018;
+
+    if (steamPoints) {
+      const o = steamPos;
+      for (let i = 0; i < steamSeeds.length; i++) {
+        const s = steamSeeds[i], p = (t * s.sp + s.ph) % 1, k = i * 3;
+        o[k] = IX + s.ox + Math.sin(t * .8 + s.ph * 6.28) * s.sw * p;
+        o[k + 1] = 1.26 + p * .68;
+        o[k + 2] = IZ + s.oz + Math.cos(t * .6 + s.ph * 6.28) * s.sw * p * .6;
+      }
+      steamPoints.geometry.attributes.position.needsUpdate = true;
+      steamMat.opacity = .2 + Math.sin(t * 1.1) * .035;
+    }
+    if (pollenPoints) {
+      const o = pollenPos;
+      for (let i = 0; i < pollenSeeds.length; i++) {
+        const m = pollenSeeds[i], k = i * 3;
+        o[k] = m.x + Math.sin(t * m.s1 + m.ph) * m.a1;
+        o[k + 1] = m.y + Math.sin(t * m.s2 + m.ph * 1.7) * m.a2;
+        o[k + 2] = m.z + Math.cos(t * m.s3 + m.ph) * m.a3;
+      }
+      pollenPoints.geometry.attributes.position.needsUpdate = true;
+      pollenMat.opacity = .42 + Math.sin(t * .6 + 1) * .08;
+    }
   });
 
   return {

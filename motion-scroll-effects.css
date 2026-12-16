@@ -1,0 +1,220 @@
+/*
+  HomeBridge — scroll effects pack
+  Loaded after page CSS. Active only after motion-scroll-effects.js adds
+  html.hb-scroll-on, so nothing changes when JS is unavailable.
+  Pinned process/proof geometry is untouched.
+*/
+
+/* ============ header scrolled state ============ */
+html.hb-scroll-on .site-header{
+  transition:background-color .3s ease,border-color .3s ease,box-shadow .35s ease;
+}
+html.hb-scroll-on .site-header.hb-scrolled{
+  background:color-mix(in srgb,var(--paper,#f1f5f9) 89%,transparent);
+  border-bottom-color:color-mix(in srgb,var(--line-strong,#98aec7) 62%,transparent);
+  box-shadow:
+    0 16px 36px -26px color-mix(in srgb,var(--navy,#06172a) 60%,transparent),
+    0 4px 14px -10px color-mix(in srgb,var(--navy,#06172a) 36%,transparent);
+}
+html.hb-scroll-on .site-header .brand-mark{
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),scale .32s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .32s ease;
+}
+html.hb-scroll-on .site-header.hb-scrolled .brand-mark{
+  box-shadow:0 6px 16px -8px rgba(23,71,209,.55);
+}
+html.hb-scroll-on .site-header.hb-scrolled .brand:not(:hover) .brand-mark{
+  scale:.94;
+}
+
+/* ============ back-to-top control ============ */
+.hb-top-btn{
+  position:fixed;
+  right:max(18px,env(safe-area-inset-right));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:35;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:1px solid rgba(158,200,255,.32);
+  border-radius:50%;
+  background:var(--navy,#06172a);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 14px 34px -12px rgba(2,10,22,.6),inset 0 1px 0 rgba(255,255,255,.12);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(0,14px) scale(.92);
+  transition:
+    opacity .28s ease,
+    transform .34s cubic-bezier(.2,.7,.2,1),
+    visibility 0s linear .34s,
+    background-color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.hb-top-btn.is-on{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:none;
+  transition:
+    opacity .28s ease,
+    transform .34s cubic-bezier(.2,.7,.2,1),
+    visibility 0s linear 0s,
+    background-color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+.hb-top-btn:hover{
+  background:var(--navy-2,#0b2340);
+  border-color:var(--sky,#9ec8ff);
+  box-shadow:0 16px 38px -12px rgba(2,10,22,.66),0 0 0 4px rgba(158,200,255,.12);
+}
+.hb-top-btn:active{
+  transform:scale(.94);
+}
+.hb-top-btn:focus-visible{
+  outline:2px solid var(--sky,#9ec8ff);
+  outline-offset:4px;
+}
+.hb-top-ring{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+  overflow:visible;
+  pointer-events:none;
+}
+.hb-top-ring circle{
+  fill:none;
+  stroke-width:2.2;
+}
+.hb-top-ring .hb-top-track{
+  stroke:rgba(158,200,255,.22);
+}
+.hb-top-ring .hb-top-prog{
+  stroke:var(--sky,#9ec8ff);
+  stroke-linecap:round;
+  stroke-dasharray:131.95;
+  stroke-dashoffset:var(--hb-ring-offset,131.95);
+  transition:stroke-dashoffset .14s linear;
+}
+.hb-top-arrow{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:18px;
+  height:18px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1);
+}
+.hb-top-btn:hover .hb-top-arrow{
+  transform:translate(-50%,calc(-50% - 3px));
+}
+
+/* ============ heading underline draw ============ */
+html.hb-scroll-on :is(.faq-main h2,.browse-title h1,.list-hero h1,.matcher-copy h2,.aside-card h2,.site-footer .footer-col h3){
+  position:relative;
+}
+html.hb-scroll-on :is(.faq-main h2,.browse-title h1,.list-hero h1,.matcher-copy h2,.aside-card h2,.site-footer .footer-col h3)::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-.14em;
+  width:min(260px,72%);
+  height:2px;
+  border-radius:2px;
+  pointer-events:none;
+  background:linear-gradient(90deg,var(--blue,#1747d1),var(--sky,#9ec8ff) 55%,transparent);
+  transform:scaleX(0);
+  transform-origin:left center;
+  opacity:.9;
+  transition:transform 1s cubic-bezier(.2,.7,.2,1) .06s;
+}
+html.hb-scroll-on :is(.faq-main h2,.browse-title h1,.list-hero h1,.matcher-copy h2,.aside-card h2,.site-footer .footer-col h3).hb-drawn::after{
+  transform:scaleX(1);
+}
+html.hb-scroll-on :is(.matcher-copy h2,.aside-card h2,.site-footer .footer-col h3)::after{
+  background:linear-gradient(90deg,var(--sky,#9ec8ff),rgba(158,200,255,0));
+}
+html.hb-scroll-on .site-footer .footer-col h3::after{
+  bottom:-.6em;
+  width:100%;
+  height:1px;
+}
+
+/* ============ responsive tuning ============ */
+@media (max-width:760px){
+  html.hb-scroll-on .site-header.hb-scrolled{
+    box-shadow:
+      0 12px 26px -20px color-mix(in srgb,var(--navy,#06172a) 55%,transparent),
+      0 3px 10px -8px color-mix(in srgb,var(--navy,#06172a) 32%,transparent);
+  }
+  html.hb-scroll-on :is(.browse-title h1,.list-hero h1)::after{
+    bottom:-.1em;
+    width:min(180px,58%);
+    height:1.5px;
+  }
+  html.hb-scroll-on .site-footer .footer-col h3::after{
+    width:44px;
+  }
+}
+@media (max-width:640px){
+  .hb-top-btn{
+    right:max(12px,env(safe-area-inset-right));
+    bottom:max(12px,env(safe-area-inset-bottom));
+    width:44px;
+    height:44px;
+  }
+  .hb-top-arrow{
+    width:16px;
+    height:16px;
+  }
+}
+@media (hover:none){
+  .hb-top-btn:hover{
+    background:var(--navy,#06172a);
+    border-color:rgba(158,200,255,.32);
+    box-shadow:0 14px 34px -12px rgba(2,10,22,.6),inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .hb-top-btn:hover .hb-top-arrow{
+    transform:translate(-50%,-50%);
+  }
+  .hb-top-btn:active{
+    transform:scale(.94);
+  }
+}
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html.hb-scroll-on .site-header,
+  html.hb-scroll-on .site-header.hb-scrolled{
+    transition:none;
+  }
+  html.hb-scroll-on .site-header .brand-mark{
+    transition:none;
+    scale:none;
+  }
+  .hb-top-btn,
+  .hb-top-btn.is-on,
+  .hb-top-btn:active{
+    transition:none;
+    transform:none;
+  }
+  .hb-top-btn:hover .hb-top-arrow{
+    transform:translate(-50%,-50%);
+  }
+  .hb-top-ring .hb-top-prog{
+    transition:none;
+  }
+  html.hb-scroll-on :is(.faq-main h2,.browse-title h1,.list-hero h1,.matcher-copy h2,.aside-card h2,.site-footer .footer-col h3)::after{
+    transition:none;
+  }
+}

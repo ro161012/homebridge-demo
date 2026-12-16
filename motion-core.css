@@ -1,0 +1,117 @@
+/* Shared HomeBridge motion core: reveal states, ripple, pulse, focus polish.
+   Hidden initial states apply ONLY after JS adds .hb-motion and .hb-armed. */
+
+:root {
+  --hb-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- data-anim reveal ---------- */
+.hb-motion [data-anim].hb-armed {
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--hb-dur, 720ms);
+  transition-timing-function: var(--hb-ease);
+  transition-delay: var(--hb-delay, 0ms);
+}
+.hb-motion [data-anim].hb-armed:not(.hb-in) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: opacity, transform;
+}
+.hb-motion [data-anim="fade-in"].hb-armed:not(.hb-in) {
+  transform: none;
+}
+.hb-motion [data-anim="slide-left"].hb-armed:not(.hb-in) {
+  transform: translate3d(-34px, 0, 0);
+}
+.hb-motion [data-anim="slide-right"].hb-armed:not(.hb-in) {
+  transform: translate3d(34px, 0, 0);
+}
+.hb-motion [data-anim="zoom"].hb-armed:not(.hb-in) {
+  transform: scale(.92);
+}
+.hb-motion [data-anim="blur"].hb-armed:not(.hb-in) {
+  transform: translate3d(0, 12px, 0);
+  filter: blur(12px);
+}
+.hb-motion [data-anim="tilt"].hb-armed:not(.hb-in) {
+  transform: perspective(900px) translate3d(0, 22px, 0) rotateX(8deg) rotateY(-4deg);
+  transform-origin: 50% 100%;
+}
+.hb-motion [data-anim].hb-armed.hb-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
+/* ---------- staggered groups ---------- */
+.hb-motion .hb-stagger.hb-stagger-on > * {
+  transition: opacity 560ms var(--hb-ease), transform 560ms var(--hb-ease);
+  transition-delay: calc(var(--hb-i, 0) * 55ms + var(--hb-delay, 0ms));
+}
+.hb-motion .hb-stagger.hb-stagger-on:not(.hb-in) > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+.hb-motion .hb-stagger.hb-stagger-on.hb-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- click ripple ---------- */
+.hb-ripple-host {
+  position: relative;
+}
+.hb-ripple-clip {
+  overflow: hidden;
+}
+/* Never let a ripple span look like a hamburger bar inside the menu button. */
+.nav-toggle > .hb-ripple {
+  display: none;
+}
+.hb-ripple {
+  position: absolute;
+  left: calc(var(--hb-x, 0px) - var(--hb-r, 40px));
+  top: calc(var(--hb-y, 0px) - var(--hb-r, 40px));
+  width: calc(var(--hb-r, 40px) * 2);
+  height: calc(var(--hb-r, 40px) * 2);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .22;
+  transform: scale(0);
+  pointer-events: none;
+  animation: hbCoreRipple 620ms var(--hb-ease) forwards;
+}
+@keyframes hbCoreRipple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- small attention pulse ---------- */
+.hb-pulse {
+  animation: hbCorePulse 360ms var(--hb-ease);
+}
+@keyframes hbCorePulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+}
+
+/* ---------- reduced motion: show everything, stop all motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hb-motion [data-anim].hb-armed,
+  .hb-motion .hb-stagger.hb-stagger-on > * {
+    transition: none !important;
+  }
+  .hb-motion [data-anim].hb-armed:not(.hb-in),
+  .hb-motion .hb-stagger.hb-stagger-on:not(.hb-in) > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hb-ripple,
+  .hb-pulse {
+    animation: none !important;
+  }
+}

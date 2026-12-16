@@ -1336,6 +1336,14 @@
 
   function clampIdx(v, n) { v = v | 0; return Math.max(0, Math.min(n - 1, v)); }
 
+  const HB_MOTION_BY_ID = {
+    plant: { type: "sway", amp: 0.018, speed: 1.1 },
+    bonsai: { type: "sway", amp: 0.018, speed: 1.1 },
+    ikebana: { type: "sway", amp: 0.018, speed: 1.1 },
+    andon: { type: "flicker", amp: 0.08, speed: 1.8 },
+    pendant: { type: "flicker", amp: 0.08, speed: 1.8 }
+  };
+
   function build(id, ci) {
     const def = byId[id];
     if (!def || !inited) return null;
@@ -1349,6 +1357,10 @@
     g.userData.mainMats = res.mainMats || [];
     g.userData.onColor = res.onColor || null;
     g.userData.lamp = res.lamp || null;
+    const motion = HB_MOTION_BY_ID[id];
+    if (motion && !(motion.type === "sway" && (def.layer === "wall" || def.layer === "ceiling"))) {
+      g.userData.hbMotion = Object.assign({}, motion);
+    }
     return res;
   }
 

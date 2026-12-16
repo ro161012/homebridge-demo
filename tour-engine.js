@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-    load.src = `tour-scenes/${id}.js?v=20261216c`;
+    load.src = `tour-scenes/${id}.js?v=20261216g`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -753,6 +753,7 @@
             stopsEl.scrollTo({ left, behavior: first || reduce ? "auto" : "smooth" });
           }
           [...stopsEl.children].forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === idx)));
+          try { document.dispatchEvent(new CustomEvent("hb:shotchange", { detail: { index: idx, count: shots.length, key: shots[idx].key } })); } catch (e) { /* CustomEvent unavailable */ }
         }
       }
       function setPlaying(v) {
@@ -769,7 +770,7 @@
         const b = e.target.closest("button"); if (!b) return;
         const i = +b.dataset.i;
         time = shots[i].arrive + .004;
-        yaw = pitch = 0; instant = true;
+        yaw = pitch = 0; instant = reduce;
         if (!reduce) setPlaying(true);
       });
       scrub.addEventListener("input", () => {
@@ -805,7 +806,7 @@
       /* All shadow casters and lights are static, so render shadow maps once. */
       renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
-      let live = false, lastDraw = 0, updateErr = false, rafOn = 0;
+      let live = false, lastDraw = 0, updateErr = false, rafOn = 0, scrubPct = -1;
       function frame(now) {
         rafOn = 0;
         if (live && now - lastDraw < 1000 / 64) { if (!document.hidden) rafOn = requestAnimationFrame(frame); return; }
@@ -823,10 +824,18 @@
         const peek = window.__tourPeekView;
         if (peek) { smoothPos.fromArray(peek.e); smoothLook.fromArray(peek.l); }
         camera.position.copy(smoothPos);
+        const drift = !reduce && !drag && playing && !peek;
+        if (drift) {
+          camera.position.y += Math.sin(animClock * 0.55) * 0.006;
+          camera.position.x += Math.sin(animClock * 0.37 + 1.2) * 0.004;
+        }
         camera.lookAt(smoothLook);
         camera.rotation.y += yaw;
         camera.rotation.x += pitch;
+        if (drift) camera.rotation.z += Math.sin(animClock * 0.31) * 0.0012;
         if (document.activeElement !== scrub) { const sv = Math.round(time / TOTAL * 1000); if (+scrub.value !== sv) scrub.value = sv; }
+        const pct = Math.round(time / TOTAL * 1000) / 10;
+        if (pct !== scrubPct) { scrubPct = pct; scrub.style.setProperty("--hb-p", pct.toFixed(1) + "%"); }
         caption(st);
         if (!updateErr) {
           try { for (const fn of updates) fn(now, time, dt); }
@@ -837,7 +846,8 @@
         if (!live) {
           live = true;
           if (window.__hbLoad) window.__hbLoad(100, "Entering the walkthrough");
-          document.body.classList.add("live");
+          document.body.classList.add("live", "hb-tour-ready");
+          try { document.dispatchEvent(new CustomEvent("hb:tourlive")); } catch (e) { /* CustomEvent unavailable */ }
           if (location.search.includes("debug")) {
             window.__tourReadyMs = Math.round(performance.now() - bootStart);
             window.__tourLiveAt = Math.round(performance.now());

@@ -1,0 +1,279 @@
+/*
+  HomeBridge — FAQ + forms motion pack
+  Scope: buyer FAQ accordion, owner listing form, photo drop zone and success state.
+  Keyframes use the hbFF prefix. JS hooks: .hb-ff-acc-busy, .hb-ff-field-focus,
+  .hb-ff-shake, .hb-ff-bump, .hb-ff-drop-bump, .hb-ff-success-in.
+*/
+
+/* ============ FAQ accordion ============ */
+@keyframes hbFFChevronOpen {
+  0% { transform: translateY(-50%) rotate(0deg) scale(.86); }
+  65% { transform: translateY(-50%) rotate(52deg) scale(1.08); }
+  100% { transform: translateY(-50%) rotate(45deg) scale(1); }
+}
+@keyframes hbFFAnswerIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+
+html.hb-ff-on .faq-list details {
+  transition: border-color .25s ease;
+}
+html.hb-ff-on .faq-list summary {
+  border-radius: 10px;
+  transition: color .2s ease, transform .26s cubic-bezier(.2, .7, .2, 1);
+}
+html.hb-ff-on .faq-list summary:hover {
+  transform: translateX(2px);
+}
+html.hb-ff-on .faq-list summary:active {
+  transform: translateX(1px) scale(.997);
+}
+html.hb-ff-on .faq-list details[open] > summary {
+  color: var(--blue);
+}
+html.hb-ff-on .faq-list summary::after {
+  transition: transform .26s cubic-bezier(.2, .7, .2, 1), background .2s ease, color .2s ease, box-shadow .24s ease;
+}
+html.hb-ff-on .faq-list summary:hover::after {
+  box-shadow: 0 0 0 4px rgba(23, 71, 209, .12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 12%, transparent);
+}
+.faq-list details[open] > summary::after {
+  animation: hbFFChevronOpen .36s cubic-bezier(.2, .7, .2, 1);
+}
+.faq-list details.hb-ff-acc-busy .faq-answer {
+  overflow: hidden;
+  will-change: height, opacity;
+}
+.faq-list details[open] .faq-answer > * {
+  animation: hbFFAnswerIn .34s cubic-bezier(.2, .7, .2, 1) both;
+}
+.faq-list details[open] .faq-answer > *:nth-child(2) {
+  animation-delay: .05s;
+}
+.faq-list details[open] .faq-answer > *:nth-child(3) {
+  animation-delay: .09s;
+}
+
+/* ============ owner form fields ============ */
+@keyframes hbFFFocusGlow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 0%, transparent); }
+  55% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 26%, transparent); }
+  100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 24%, transparent); }
+}
+@keyframes hbFFProgressFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes hbFFBump {
+  0%, 100% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  72% { transform: scale(.97); }
+}
+.form-progress span#formProgressBar {
+  background-image: linear-gradient(90deg, var(--cobalt) 0%, var(--blue) 28%, var(--sky) 50%, var(--blue) 72%, var(--cobalt) 100%);
+  background-size: 200% 100%;
+  animation: hbFFProgressFlow 2.8s linear infinite;
+}
+html.hb-ff-on .form-count.hb-ff-bump {
+  animation: hbFFBump .34s cubic-bezier(.2, .7, .2, 1);
+}
+.form-steps li {
+  transition: color .22s ease;
+}
+/* .form-steps li.is-current pulse is owned by motion-portal.css; JS pops per step change. */
+
+.field > label,
+.field > .field-label {
+  transition: color .2s ease, transform .24s cubic-bezier(.2, .7, .2, 1);
+}
+.field.hb-ff-field-focus > label,
+.field.hb-ff-field-focus > .field-label {
+  color: var(--blue);
+}
+.field.hb-ff-field-focus > label {
+  transform: translateX(2px);
+}
+.field.hb-ff-field-focus input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+.field.hb-ff-field-focus select,
+.field.hb-ff-field-focus textarea {
+  animation: hbFFFocusGlow .42s ease-out;
+}
+
+.checks label {
+  transition: border-color .18s ease, background-color .18s ease, transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .24s ease;
+}
+.checks label:hover {
+  transform: translateY(-1px);
+}
+.checks label:active {
+  transform: scale(.985);
+}
+.checks label:has(input:checked),
+.check-pill:has(input:checked) {
+  animation: hbFFCheckPop .32s cubic-bezier(.2, .7, .2, 1);
+}
+@keyframes hbFFCheckPop {
+  0% { transform: scale(.985); box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 28%, transparent); }
+  58% { transform: scale(1.014); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 0%, transparent); }
+  100% { transform: none; box-shadow: none; }
+}
+
+/* ============ photo drop zone + thumbnails ============ */
+@keyframes hbFFDropPulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 4%, transparent); }
+  to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 16%, transparent); }
+}
+@keyframes hbFFDropBounce {
+  from { transform: translateY(-1px); }
+  to { transform: translateY(-5px); }
+}
+@keyframes hbFFDropBump {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-7px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.drop {
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .26s ease, transform .2s cubic-bezier(.2, .7, .2, 1);
+}
+.drop:hover {
+  box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--blue) 60%, transparent);
+}
+.drop:active {
+  transform: scale(.996);
+}
+.drop.over {
+  animation: hbFFDropPulse .85s ease-in-out infinite alternate;
+}
+.drop .drop-icon {
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1), border-color .2s ease, background-color .2s ease;
+}
+.drop:hover .drop-icon,
+.drop.over .drop-icon {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+}
+.drop.over .drop-icon {
+  animation: hbFFDropBounce .55s ease-in-out infinite alternate;
+}
+.drop.hb-ff-drop-bump .drop-icon {
+  animation: hbFFDropBump .4s cubic-bezier(.2, .7, .2, 1);
+}
+
+html.hb-ff-on .thumb {
+  transition: translate .24s cubic-bezier(.2, .7, .2, 1), box-shadow .24s ease;
+}
+html.hb-ff-on .thumb:hover {
+  translate: 0 -2px;
+  box-shadow: 0 12px 22px -14px rgba(6, 23, 42, .42);
+}
+.thumb img {
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .3s ease;
+}
+.thumb:hover img {
+  transform: scale(1.05);
+}
+.thumb button {
+  transition: background-color .18s ease, transform .24s cubic-bezier(.2, .7, .2, 1);
+}
+.thumb button:hover {
+  background: var(--cobalt);
+  transform: rotate(90deg) scale(1.06);
+}
+
+/* ============ error + success ============ */
+@keyframes hbFFShake {
+  0% { transform: translateX(0); opacity: 0; }
+  14% { opacity: 1; }
+  24% { transform: translateX(-5px); }
+  42% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  78% { transform: translateX(2px); }
+  100% { transform: none; opacity: 1; }
+}
+html.hb-ff-on .form-error.hb-ff-shake {
+  animation: hbFFShake .42s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes hbFFSuccessMark {
+  0% { opacity: 0; transform: scale(.45) rotate(-14deg); }
+  55% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  78% { transform: scale(.96) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hbFFSuccessRing {
+  0% { opacity: 0; transform: scale(.72); }
+  32% { opacity: .68; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+.form-success .success-mark {
+  position: relative;
+}
+.form-success.hb-ff-success-in .success-mark {
+  animation: hbFFSuccessMark .56s cubic-bezier(.2, .7, .2, 1) both;
+}
+.form-success.hb-ff-success-in .success-mark::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: hbFFSuccessRing .78s cubic-bezier(.2, .7, .2, 1) both;
+}
+.form-success.hb-ff-success-in .review-card {
+  border-color: var(--line-strong);
+}
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  html.hb-ff-on .faq-list summary,
+  html.hb-ff-on .faq-list summary::after,
+  .faq-list details .faq-answer,
+  .faq-list details[open] .faq-answer > *,
+  .form-progress span#formProgressBar,
+  html.hb-ff-on .form-count.hb-ff-bump,
+  .form-steps li,
+  .form-steps li.is-current,
+  .field > label,
+  .field > .field-label,
+  .field.hb-ff-field-focus input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  .field.hb-ff-field-focus select,
+  .field.hb-ff-field-focus textarea,
+  .checks label,
+  .checks label:has(input:checked),
+  .check-pill:has(input:checked),
+  .drop,
+  .drop.over,
+  .drop .drop-icon,
+  .drop.over .drop-icon,
+  .drop.hb-ff-drop-bump .drop-icon,
+  html.hb-ff-on .thumb,
+  .thumb img,
+  .thumb button,
+  html.hb-ff-on .form-error.hb-ff-shake,
+  .form-success.hb-ff-success-in .success-mark,
+  .form-success.hb-ff-success-in .success-mark::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.hb-ff-on .faq-list summary:hover,
+  html.hb-ff-on .faq-list summary:active,
+  .field.hb-ff-field-focus > label,
+  .checks label:hover,
+  .checks label:active,
+  .drop:active,
+  html.hb-ff-on .thumb:hover,
+  .thumb:hover img,
+  .thumb button:hover {
+    transform: none !important;
+  }
+  html.hb-ff-on .thumb:hover {
+    translate: none !important;
+  }
+  .form-success.hb-ff-success-in .success-mark::after {
+    opacity: 0;
+  }
+}

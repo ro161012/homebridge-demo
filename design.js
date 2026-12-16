@@ -9,6 +9,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const TAU = Math.PI * 2;
+  const reduceMq = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  let REDUCE_MOTION = !!(reduceMq && reduceMq.matches);
 
   const app = $("#studioApp");
   const stage = $("#stage");
@@ -204,7 +206,12 @@
   let lastDraw = 0;
   let needsRender = true;
   let bootStart = performance.now();
-  function requestRender() { needsRender = true; }
+  let ambientFx = null, lightTween = null;
+  const spawnAnims = [];
+  function requestRender(updateShadows = true) {
+    needsRender = true;
+    if (updateShadows !== false && renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+  }
 
   const cam = { theta: 0.62, phi: 1.08, zoom: 1 };
   const camGoal = { theta: 0.62, phi: 1.08, zoom: 1 };
@@ -961,23 +968,56 @@
     state.light = L.id;
     lampBoost = L.lamp;
     if (!world) { updateChipText(); return; }
-    sun.color.set(L.sun.color); sun.intensity = L.sun.intensity;
+    sun.color.set(L.sun.color);
     sun.position.set(L.sun.pos[0], L.sun.pos[1], L.sun.pos[2]);
     sun.target.position.set(L.sun.target[0], L.sun.target[1], L.sun.target[2]);
     sun.target.updateMatrixWorld();
-    hemi.color.set(L.hemi.sky); hemi.groundColor.set(L.hemi.ground); hemi.intensity = L.hemi.intensity;
-    ambient.color.set(L.ambient.color); ambient.intensity = L.ambient.intensity;
-    fillLight.color.set(L.fill.color); fillLight.intensity = L.fill.intensity;
-    bounceLight.intensity = L.bounce;
-    renderer.toneMappingExposure = L.exposure;
-    if (world.shojiMat) world.shojiMat.emissiveIntensity = L.shoji;
-    if (world.lanternGlowMat) world.lanternGlowMat.emissiveIntensity = 0.25 + L.lamp * 0.55;
+    hemi.color.set(L.hemi.sky); hemi.groundColor.set(L.hemi.ground);
+    ambient.color.set(L.ambient.color);
+    fillLight.color.set(L.fill.color);
     if (scene) scene.background = makeBackdrop(L);
-    world.lampEntries.forEach(entry => {
-      entry.light.intensity = entry.base * Math.max(0.04, L.lamp);
-      const e = entry.emissive * (L.lamp > 1 ? 1.12 : Math.max(0.22, L.lamp));
-      entry.mats.forEach(m => { m.emissiveIntensity = e; });
+    const toShoji = L.shoji;
+    const toLantern = 0.25 + L.lamp * 0.55;
+    const lamps = world.lampEntries.map(entry => {
+      const li = entry.base * Math.max(0.04, L.lamp);
+      const em = entry.emissive * (L.lamp > 1 ? 1.12 : Math.max(0.22, L.lamp));
+      entry.fxLight = li;
+      entry.fxEmissive = em;
+      return { entry, light: li, emissive: em };
     });
+    const animate = ready && !applying && !REDUCE_MOTION;
+    if (animate) {
+      const curShoji = world.shojiMat ? world.shojiMat.emissiveIntensity : toShoji;
+      const curLantern = world.lanternGlowMat ? world.lanternGlowMat.emissiveIntensity : toLantern;
+      lightTween = {
+        start: performance.now(), dur: 350,
+        from: {
+          sun: sun.intensity, hemi: hemi.intensity, ambient: ambient.intensity,
+          fill: fillLight.intensity, bounce: bounceLight.intensity,
+          exposure: renderer.toneMappingExposure, shoji: curShoji, lantern: curLantern
+        },
+        to: { sun: L.sun.intensity, hemi: L.hemi.intensity, ambient: L.ambient.intensity, fill: L.fill.intensity, bounce: L.bounce, exposure: L.exposure, shoji: toShoji, lantern: toLantern },
+        lamps: lamps.map(l => ({
+          entry: l.entry, light: l.light, emissive: l.emissive,
+          fromLight: l.entry.light.intensity,
+          fromEmissive: (l.entry.mats[0] && typeof l.entry.mats[0].emissiveIntensity === "number") ? l.entry.mats[0].emissiveIntensity : l.emissive
+        }))
+      };
+    } else {
+      lightTween = null;
+      sun.intensity = L.sun.intensity;
+      hemi.intensity = L.hemi.intensity;
+      ambient.intensity = L.ambient.intensity;
+      fillLight.intensity = L.fill.intensity;
+      bounceLight.intensity = L.bounce;
+      renderer.toneMappingExposure = L.exposure;
+      if (world.shojiMat) world.shojiMat.emissiveIntensity = toShoji;
+      if (world.lanternGlowMat) world.lanternGlowMat.emissiveIntensity = toLantern;
+      lamps.forEach(({ entry, light, emissive }) => {
+        entry.light.intensity = light;
+        entry.mats.forEach(m => { m.emissiveIntensity = emissive; });
+      });
+    }
     if (opts.save !== false) persist();
     if (ready) syncRoomControls();
     updateChipText();
@@ -1126,6 +1166,7 @@
     if (!ready) return;
     cancelPlacement(true);
     try {
+      if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
       renderer.render(scene, camera);
       const url = canvas.toDataURL("image/png");
       const d = new Date();
@@ -1178,6 +1219,7 @@
         applyLight(set.light, { save: false });
         clearAllItems();
         buildSetItems(set);
+        if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
         renderer.render(scene, camera);
         try { presetThumbs[set.id] = canvas.toDataURL("image/jpeg", 0.86); } catch (e) { presetThumbs[set.id] = null; }
       });
@@ -1268,6 +1310,12 @@
     if (it.lampEntry) {
       const li = world.lampEntries.indexOf(it.lampEntry);
       if (li >= 0) world.lampEntries.splice(li, 1);
+    }
+    for (let i = spawnAnims.length - 1; i >= 0; i--) {
+      if (spawnAnims[i].group === it.group) spawnAnims.splice(i, 1);
+    }
+    if (it.lampEntry && lightTween && Array.isArray(lightTween.lamps)) {
+      lightTween.lamps = lightTween.lamps.filter(l => l.entry !== it.lampEntry);
     }
     itemsGroup.remove(it.group);
     if (CAT) CAT.dispose(it.group);
@@ -1417,10 +1465,16 @@
       entry.light.intensity = entry.base * Math.max(0.04, L0.lamp);
       const ev = entry.emissive * (L0.lamp > 1 ? 1.12 : Math.max(0.22, L0.lamp));
       entry.mats.forEach(m => { m.emissiveIntensity = ev; });
+      entry.fxLight = entry.light.intensity;
+      entry.fxEmissive = ev;
     }
     g.userData.uid = uid;
     g.userData.colorIdx = cidx;
     itemsGroup.add(g);
+    if (ready && !applying && !REDUCE_MOTION && L !== "wall" && L !== "ceiling") {
+      g.scale.setScalar(0.84);
+      spawnAnims.push({ group: g, start: performance.now(), dur: 320 });
+    }
     return it;
   }
 
@@ -1430,7 +1484,7 @@
     const insp = $("#inspector");
     if (insp) insp.hidden = true;
     app.classList.remove("has-inspector");
-    if (had) { syncCardPressed(); updateHint(); if (!immediate) requestRender(); }
+    if (had) { syncCardPressed(); updateHint(); if (!immediate) requestRender(false); }
   }
 
   function clearAllItems() {
@@ -1443,6 +1497,8 @@
       if (CAT) CAT.dispose(it.group);
     });
     state.items.length = 0;
+    spawnAnims.length = 0;
+    if (lightTween && Array.isArray(lightTween.lamps)) lightTween.lamps = [];
     deselect(true);
   }
 
@@ -1555,7 +1611,7 @@
     const rr = def.layer === "rug" ? 1.15 : (def.r || 0.35);
     updateRing(rr, place.ok);
     if (ring) ring.position.set(place.x, 0.028, place.z);
-    updatePlaceBar(); updateHint(); syncCardPressed(); requestRender();
+    updatePlaceBar(); updateHint(); syncCardPressed(); requestRender(false);
   }
 
   function movePlace(x, z) {
@@ -1570,14 +1626,14 @@
     updateRing(rr, free);
     if (ring) ring.position.set(p.x, 0.028, p.z);
     updatePlaceBar();
-    requestRender();
+    requestRender(false);
   }
 
   function rotatePlace() {
     if (!place) return;
     place.ry += Math.PI / 4;
     place.ghost.rotation.y = place.ry;
-    requestRender();
+    requestRender(false);
   }
 
   function endPlacement() {
@@ -1586,7 +1642,7 @@
     if (CAT) CAT.dispose(place.ghost);
     place = null;
     if (ring) ring.visible = false;
-    updatePlaceBar(); updateHint(); syncCardPressed(); requestRender();
+    updatePlaceBar(); updateHint(); syncCardPressed(); requestRender(false);
   }
 
   function cancelPlacement(silent) {
@@ -1645,7 +1701,7 @@
     app.classList.add("has-inspector");
     syncCardPressed();
     updateHint();
-    requestRender();
+    requestRender(false);
   }
 
   function changeItemColor(idx) {
@@ -1662,7 +1718,7 @@
     clearPresetMark();
     $$("#inspColors [data-color]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.color | 0) === idx)));
     persist();
-    requestRender();
+    requestRender(false);
   }
 
   function rotateSelected(dir) {
@@ -1814,7 +1870,7 @@
     if (immediate) { cam.theta = preset.theta; cam.phi = preset.phi; cam.zoom = preset.zoom; }
     $$("[data-cam]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cam === name)));
     stage.dataset.activeView = name;
-    requestRender();
+    requestRender(false);
   }
 
   function clearViewPreset() {
@@ -1825,7 +1881,7 @@
   function zoomBy(delta) {
     camGoal.zoom = clamp(camGoal.zoom * delta, LIMITS.zoomMin, LIMITS.zoomMax);
     clearViewPreset();
-    requestRender();
+    requestRender(false);
   }
 
   function initPointer() {
@@ -1877,7 +1933,7 @@
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
         camGoal.zoom = clamp(pinch.zoom * (pinch.dist / dist), LIMITS.zoomMin, LIMITS.zoomMax);
         clearViewPreset();
-        requestRender();
+        requestRender(false);
         return;
       }
       if (drag && drag.id === e.pointerId) {
@@ -1913,7 +1969,7 @@
         if (!orbit.moved) return;
         camGoal.theta = clamp(orbit.theta - dx * 0.0056, LIMITS.thetaMin, LIMITS.thetaMax);
         camGoal.phi = clamp(orbit.phi - dy * 0.0046, LIMITS.phiMin, LIMITS.phiMax);
-        requestRender();
+        requestRender(false);
         return;
       }
       if (!known && ready && e.pointerType === "mouse") {
@@ -1964,7 +2020,7 @@
       const delta = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
       camGoal.zoom = clamp(camGoal.zoom * Math.exp(delta * 0.001), LIMITS.zoomMin, LIMITS.zoomMax);
       clearViewPreset();
-      requestRender();
+      requestRender(false);
     }, { passive: false });
 
     /* avoid iOS page pinch zoom on the studio */
@@ -2093,6 +2149,205 @@
     showToast("Room reset to the warm morning sample.");
   }
 
+  /* ---------- ambient scene motion: dust, lamps, sway and spawn ---------- */
+  function ambientDebug() {
+    if (!window.__studio) return null;
+    const info = { count: ambientFx ? ambientFx.count : 0, active: !!(ambientFx && !REDUCE_MOTION) };
+    window.__studio.ambient = info;
+    return info;
+  }
+
+  function handleReduceMotionChange(e) {
+    REDUCE_MOTION = !!(e && e.matches);
+    if (REDUCE_MOTION) {
+      for (let i = 0; i < spawnAnims.length; i++) {
+        const a = spawnAnims[i];
+        if (a && a.group) a.group.scale.setScalar(1);
+      }
+      spawnAnims.length = 0;
+      if (state && state.items) {
+        state.items.forEach(it => {
+          const g = it && it.group;
+          if (!g) return;
+          const fx = g.userData && g.userData.hbMotion;
+          const list = Array.isArray(fx) ? fx : (fx ? [fx] : []);
+          if (list.some(m => m && m.type === "sway")) { g.rotation.x = 0; g.rotation.z = 0; }
+        });
+      }
+      if (!lightTween && world && world.lampEntries) {
+        world.lampEntries.forEach(entry => {
+          if (!entry) return;
+          if (entry.light && entry.fxLight != null) entry.light.intensity = entry.fxLight;
+          if (entry.mats && entry.fxEmissive != null) entry.mats.forEach(m => { m.emissiveIntensity = entry.fxEmissive; });
+        });
+      }
+      if (ambientFx) ambientFx.lastTick = 0;
+    } else if (ready) {
+      initAmbientFx();
+    }
+    if (renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+    requestRender(false);
+    ambientDebug();
+  }
+  if (reduceMq) {
+    if (typeof reduceMq.addEventListener === "function") reduceMq.addEventListener("change", handleReduceMotionChange);
+    else if (typeof reduceMq.addListener === "function") reduceMq.addListener(handleReduceMotionChange);
+  }
+
+  function initAmbientFx() {
+    if (REDUCE_MOTION || !T || !scene || !K || ambientFx) return;
+    const count = LOW_POWER ? 14 : 36;
+    const positions = new Float32Array(count * 3);
+    const meta = new Array(count);
+    const rnd = rng(0x51a7);
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      positions[i3] = ROOM.xMin + 0.35 + rnd() * (ROOM.W - 0.7);
+      positions[i3 + 1] = 0.18 + rnd() * (ROOM.H - 0.42);
+      positions[i3 + 2] = ROOM.zMin + 0.3 + rnd() * (ROOM.D - 0.6);
+      meta[i] = {
+        vx: (rnd() - 0.5) * 0.075,
+        vy: 0.006 + rnd() * 0.018,
+        vz: (rnd() - 0.5) * 0.075,
+        ph: rnd() * TAU,
+        drift: 0.25 + rnd() * 0.55
+      };
+    }
+    const sprite = K.texFromCanvas(K.makeCanvas(64, 64, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, "rgba(255,250,240,0.95)");
+      gr.addColorStop(0.35, "rgba(255,242,222,0.55)");
+      gr.addColorStop(1, "rgba(255,242,222,0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, w, h);
+    }), { wrap: false, srgb: false });
+    const geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(positions, 3));
+    const mat = new T.PointsMaterial({
+      map: sprite, color: 0xfff0d8, size: 0.05, sizeAttenuation: true,
+      transparent: true, opacity: 0.4, depthWrite: false, blending: T.AdditiveBlending
+    });
+    const points = new T.Points(geo, mat);
+    points.name = "ambient-dust";
+    points.frustumCulled = false;
+    points.renderOrder = 4;
+    points.raycast = function () {};
+    scene.add(points);
+    ambientFx = { points, material: mat, texture: sprite, positions, meta, count, lastTick: 0 };
+    ambientDebug();
+  }
+
+  function updateAmbient(now, dt) {
+    if (!ambientFx || REDUCE_MOTION || document.hidden) return false;
+    const t = now * 0.001;
+    const { points, material, positions, meta, count } = ambientFx;
+    const xMin = ROOM.xMin + 0.22, xMax = ROOM.xMax - 0.22;
+    const yMin = 0.12, yMax = ROOM.H - 0.12;
+    const zMin = ROOM.zMin + 0.22, zMax = ROOM.zMax - 0.22;
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3, m = meta[i];
+      let x = positions[i3] + (m.vx + Math.sin(t * m.drift + m.ph) * 0.012) * dt;
+      let y = positions[i3 + 1] + (m.vy + Math.sin(t * 0.33 + m.ph * 1.7) * 0.006) * dt;
+      let z = positions[i3 + 2] + (m.vz + Math.cos(t * m.drift * 0.8 + m.ph) * 0.012) * dt;
+      if (x > xMax) x = xMin; else if (x < xMin) x = xMax;
+      if (y > yMax) y = yMin; else if (y < yMin) y = yMax;
+      if (z > zMax) z = zMin; else if (z < zMin) z = zMax;
+      positions[i3] = x; positions[i3 + 1] = y; positions[i3 + 2] = z;
+    }
+    points.geometry.attributes.position.needsUpdate = true;
+    material.opacity = 0.36 + Math.sin(t * 0.42) * 0.07;
+
+    /* item sway + per-item lamp flicker metadata (group.userData.hbMotion) */
+    let itemFlicker = null;
+    for (let k = 0; k < state.items.length; k++) {
+      const it = state.items[k];
+      const g = it && it.group;
+      if (!g) continue;
+      const fx = g.userData && g.userData.hbMotion;
+      if (!fx) continue;
+      const list = Array.isArray(fx) ? fx : [fx];
+      for (let j = 0; j < list.length; j++) {
+        const m = list[j];
+        if (!m || typeof m !== "object") continue;
+        if (m.type === "sway") {
+          const layer = (it.def && it.def.layer) || "floor";
+          if (layer === "wall" || layer === "ceiling") continue;
+          const amp = clamp(Number(m.amp) || 0.02, 0, 0.09);
+          const speed = Math.max(0.05, Number(m.speed) || 1.1);
+          const phase = Number.isFinite(Number(m.phase)) ? Number(m.phase) : (k + 1) * 0.73;
+          g.rotation.z = Math.sin(t * speed + phase) * amp;
+          g.rotation.x = Math.cos(t * speed * 0.82 + phase * 1.3) * amp * 0.55;
+        } else if (m.type === "flicker" && it.lampEntry) {
+          const amp = clamp(Number(m.amp) || 0.06, 0, 0.35);
+          const speed = Math.max(0.05, Number(m.speed) || 2);
+          if (!itemFlicker) itemFlicker = new Map();
+          const prev = itemFlicker.get(it.lampEntry) || { amp: 0, speed, phase: (k + 1) * 1.37 };
+          prev.amp = Math.max(prev.amp, amp);
+          prev.speed = speed;
+          itemFlicker.set(it.lampEntry, prev);
+        }
+      }
+    }
+
+    if (!lightTween && world && world.lampEntries) {
+      for (let i = 0; i < world.lampEntries.length; i++) {
+        const entry = world.lampEntries[i];
+        if (!entry || !entry.light) continue;
+        const baseL = entry.fxLight != null ? entry.fxLight : entry.light.intensity;
+        const baseE = entry.fxEmissive != null ? entry.fxEmissive : ((entry.mats[0] && entry.mats[0].emissiveIntensity) || 0);
+        const seed = i * 1.73 + 0.4;
+        let factor = 1 + Math.sin(t * 5.3 + seed) * 0.026 + Math.sin(t * 11.9 + seed * 2.1) * 0.018 + Math.sin(t * 2.1 + seed * 0.7) * 0.016;
+        const extra = itemFlicker && itemFlicker.get(entry);
+        if (extra) factor += Math.sin(t * extra.speed + extra.phase) * extra.amp + Math.sin(t * extra.speed * 2.13 + extra.phase * 1.9) * extra.amp * 0.35;
+        factor = Math.max(0.35, factor);
+        entry.light.intensity = baseL * factor;
+        const em = baseE * factor;
+        if (entry.mats) entry.mats.forEach(mat => { mat.emissiveIntensity = em; });
+      }
+    }
+    return true;
+  }
+
+  function updateSpawnAnims(now) {
+    if (!spawnAnims.length) return false;
+    for (let i = spawnAnims.length - 1; i >= 0; i--) {
+      const a = spawnAnims[i];
+      const p = clamp((now - a.start) / a.dur, 0, 1);
+      const c1 = 1.35, c3 = c1 + 1;
+      const e = 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+      a.group.scale.setScalar(p >= 1 ? 1 : 0.84 + 0.16 * e);
+      if (p >= 1) {
+        spawnAnims.splice(i, 1);
+        if (renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+      }
+    }
+    return true;
+  }
+
+  function updateLightTween(now) {
+    if (!lightTween) return false;
+    const tw = lightTween;
+    const p = clamp((now - tw.start) / tw.dur, 0, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    const lerp = (a, b) => a + (b - a) * e;
+    sun.intensity = lerp(tw.from.sun, tw.to.sun);
+    hemi.intensity = lerp(tw.from.hemi, tw.to.hemi);
+    ambient.intensity = lerp(tw.from.ambient, tw.to.ambient);
+    fillLight.intensity = lerp(tw.from.fill, tw.to.fill);
+    bounceLight.intensity = lerp(tw.from.bounce, tw.to.bounce);
+    renderer.toneMappingExposure = lerp(tw.from.exposure, tw.to.exposure);
+    if (world.shojiMat) world.shojiMat.emissiveIntensity = lerp(tw.from.shoji, tw.to.shoji);
+    if (world.lanternGlowMat) world.lanternGlowMat.emissiveIntensity = lerp(tw.from.lantern, tw.to.lantern);
+    tw.lamps.forEach(l => {
+      l.entry.light.intensity = lerp(l.fromLight, l.light);
+      const em = lerp(l.fromEmissive, l.emissive);
+      l.entry.mats.forEach(m => { m.emissiveIntensity = em; });
+    });
+    if (p >= 1) lightTween = null;
+    return true;
+  }
+
   /* ---------- renderer and sizing ---------- */
   function softwareGL() {
     try {
@@ -2141,7 +2396,7 @@
     camera.fov = camera.aspect < 0.98 ? 38 : 33;
     camera.updateProjectionMatrix();
     applyCamera();
-    requestRender();
+    requestRender(false);
   }
 
   let rafId = 0;
@@ -2149,12 +2404,30 @@
     rafId = requestAnimationFrame(frame);
     const dt = Math.min(0.06, Math.max(0.001, (now - (lastDraw || now)) / 1000));
     const moving = updateCamera(dt);
+    let tweenActive = false, popActive = false, ambientTick = false;
+    if (ready) {
+      tweenActive = updateLightTween(now);
+      popActive = updateSpawnAnims(now);
+      if (ambientFx && !REDUCE_MOTION && !document.hidden) {
+        const interval = LOW_POWER ? 1000 / 10 : 1000 / 14;
+        if (!ambientFx.lastTick) ambientFx.lastTick = now - interval;
+        if (now - ambientFx.lastTick >= interval) {
+          const adt = Math.min(0.2, Math.max(0.001, (now - ambientFx.lastTick) / 1000));
+          ambientFx.lastTick = now;
+          if (updateAmbient(now, adt)) ambientTick = true;
+        }
+      } else if (ambientFx && document.hidden) {
+        ambientFx.lastTick = 0;
+      }
+      if (tweenActive || popActive || ambientTick) needsRender = true;
+    }
     if (ready && !needsRender && !moving) return;
     if (ready && LOW_POWER && now - lastDraw < 1000 / 42) return;
     lastDraw = now;
     needsRender = false;
     renderer.render(scene, camera);
     if (!ready) {
+      if (renderer.shadowMap) { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false; }
       ready = true;
       setLoad(100, "Entering the studio");
       docEl.classList.add("studio-ready");
@@ -2199,6 +2472,7 @@
     setLoad(84, "Building the room");
     buildLightsEnv();
     buildWorld();
+    initAmbientFx();
     if (window.HBStudioCatalog && typeof window.HBStudioCatalog.init === "function") {
       CAT = window.HBStudioCatalog.init(K, { env: scene.environment, low: LOW_POWER });
       if (CAT) CAT.onThumb(onThumbReady);
@@ -2238,6 +2512,7 @@
         get selectedItem() { return selectedItem(); }
       }
     };
+    ambientDebug();
     if (window.HBStudioItems) window.HBStudioItems.attach(dbg);
   }
 

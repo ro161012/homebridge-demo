@@ -197,8 +197,8 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   box(2.2, .05, .1, timber, 3.2, 1.62, 3.6);
   /* two narrow linen curtains pulled aside */
   const curtain = mat("#e6dcc8", { roughness: .96, side: "double" });
-  plane(.36, 1.28, curtain, 2.26, 1.5, 3.56, { ry: Math.PI });
-  plane(.36, 1.28, curtain, 4.14, 1.5, 3.56, { ry: Math.PI });
+  const curtainL = plane(.36, 1.28, curtain, 2.26, 1.5, 3.56, { ry: Math.PI });
+  const curtainR = plane(.36, 1.28, curtain, 4.14, 1.5, 3.56, { ry: Math.PI });
   plane(1.8, 1.25, glass, 3.5, 1.525, -3.58, { receive: false });
   [[2.6, -3.65], [4.4, -3.65]].forEach(([x]) => box(.11, 1.3, .22, timber, x, 1.525, -3.62));
   box(1.95, .1, .26, timber, 3.5, .9, -3.62);
@@ -238,7 +238,8 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   rbox(.38, .44, .07, .03, mat("#3f6f9a", { roughness: .6 }), -5.1, .16, 3.94, { rz: .28, cast: true });
   /* small warm lantern by the door */
   cyl(.03, .03, .2, 6, beam, -2.55, 2.22, 3.82, { rz: R });
-  sphere(.17, mat("#ffe0a8", { emissive: "#ffc978", emissiveIntensity: .8, roughness: .8 }), -2.35, 2.08, 3.82, { sx: .9, sy: 1.2, sz: .9, cast: false });
+  const genkanLanternMat = mat("#ffe0a8", { emissive: "#ffc978", emissiveIntensity: .8, roughness: .8 });
+  sphere(.17, genkanLanternMat, -2.35, 2.08, 3.82, { sx: .9, sy: 1.2, sz: .9, cast: false });
   /* firewood stacked under the eave */
   const logMat = mat("#7a5a3b", { map: textures.wood({ base: "#7f5f3e", dark: "#553c27", light: "#997552", rx: 1, ry: 2, planks: 4 }), roughness: .9 });
   [[.12, -.52], [.12, -.3], [.12, -.08], [.3, -.41]].forEach(([y, dx]) => cyl(.095, .095, .82, 8, logMat, -1.9 + dx, y, 4.02, { rx: R, cast: true }));
@@ -295,7 +296,10 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   box(.42, .52, 1.55, timber, 4.96, .26, 2.05, { cast: true });
   rbox(.44, .1, 1.45, .04, creamCloth, 4.96, .57, 2.05, { cast: false });
   cyl(.14, .11, .26, 12, mat("#8d6c5d", { roughness: .85 }), 4.95, .75, 1.05, { cast: true });
-  [[0, .22, 0, .17, "#2f4a3c"], [.12, .36, .04, .13, "#3a5a45"], [-.09, .31, -.05, .12, "#2a4437"], [.03, .47, .01, .1, "#385540"]].forEach(([dx, dy, dz, r, c]) => sphere(r, mat(c, { roughness: .95 }), 4.95 + dx, .84 + dy, 1.05 + dz, { seg: 10, cast: true }));
+  const plantLeaves = [[0, .22, 0, .17, "#2f4a3c"], [.12, .36, .04, .13, "#3a5a45"], [-.09, .31, -.05, .12, "#2a4437"], [.03, .47, .01, .1, "#385540"]].map(([dx, dy, dz, r, c], i) => {
+    const leaf = sphere(r, mat(c, { roughness: .95 }), 4.95 + dx, .84 + dy, 1.05 + dz, { seg: 10, cast: true });
+    return { m: leaf, x: leaf.position.x, y: leaf.position.y, p: i * 1.7 };
+  });
   /* pendant lamp over the table */
   cyl(.012, .012, .7, 6, beam, TX, 2.38, TZ - .1, { cast: false });
   cyl(.11, .27, .24, 16, mat("#f4e3c4", { emissive: "#ffd9a0", emissiveIntensity: .45, roughness: .85, side: "double" }), TX, 1.98, TZ - .1, { cast: false });
@@ -335,8 +339,37 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
     const f = sphere(.034 + (i % 3) * .012, basic("#ffffff", { transparent: true, opacity: .85 }), -7 + (i * 2.6) % 13, 1.7 + (i * 2.31) % 5.2, 3.0 + (i * 1.7) % 8, { seg: 6, cast: false, receive: false });
     flakes.push({ m: f, x: f.position.x, s: .22 + (i % 4) * .07, p: i * 1.3 });
   }
+  /* fine snow motes beyond the windows, in one lightweight Points layer */
+  const snowCount = (typeof window.matchMedia === "function" && window.matchMedia("(max-width: 760px)").matches) ? 10 : 20;
+  const snowPos = new Float32Array(snowCount * 3);
+  const snowSeed = [];
+  for (let i = 0; i < snowCount; i++) {
+    const j = i * 3;
+    const sx = -11 + ((i * 7.37 + 3.1) % 22);
+    const sy = .2 + ((i * 3.71 + 1.3) % 7.4);
+    const sz = 3.8 + ((i * 5.13 + 2.7) % 8.5);
+    snowPos[j] = sx; snowPos[j + 1] = sy; snowPos[j + 2] = sz;
+    snowSeed.push({ x: sx, vy: .2 + (i % 5) * .055, p: i * 1.43, w: .22 + (i % 3) * .1 });
+  }
+  const snowGeo = new T.BufferGeometry();
+  snowGeo.setAttribute("position", new T.BufferAttribute(snowPos, 3));
+  const snowDotTex = ctx.tex(32, 32, (g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    rg.addColorStop(0, "rgba(255,255,255,1)");
+    rg.addColorStop(.55, "rgba(255,255,255,.82)");
+    rg.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  }, { srgb: true, wrap: false });
+  const snowMotes = new T.Points(snowGeo, new T.PointsMaterial({ map: snowDotTex, size: .12, transparent: true, opacity: .78, alphaTest: .01, depthWrite: false, sizeAttenuation: true }));
+  snowMotes.frustumCulled = false;
+  ctx.scene.add(snowMotes);
 
-  onFrame((now, time) => {
+  const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  onFrame((now, time, dt) => {
+    if (reduceMotion) return;
+    const step = typeof dt === "number" && isFinite(dt) ? Math.min(dt, .1) : .016;
+    const sec = now * .001;
     const flick = .9 + Math.sin(now * .011) * .12 + Math.sin(now * .027 + 1) * .06;
     hearthLight.intensity = 1.15 * flick + .18;
     emberMat.emissiveIntensity = 1.7 + Math.sin(now * .008) * .45;
@@ -355,11 +388,27 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
     });
     roomLamp.intensity = .8 + Math.sin(now * .0017) * .03;
     deskLamp.intensity = .67 + Math.sin(now * .0023 + 2) * .02;
+    genkanLanternMat.emissiveIntensity = .78 + Math.sin(sec * 1.5) * .07 + Math.sin(sec * 3.2) * .025;
+    curtainL.rotation.z = Math.sin(sec * .82) * .018 + Math.sin(sec * 1.7) * .006;
+    curtainR.rotation.z = Math.sin(sec * .76 + 1.3) * .018 + Math.sin(sec * 1.6 + .7) * .006;
+    plantLeaves.forEach((l, n) => {
+      l.m.rotation.z = Math.sin(sec * .9 + l.p) * .045;
+      l.m.rotation.x = Math.cos(sec * .72 + l.p) * .025;
+      l.m.position.y = l.y + Math.sin(sec * 1.15 + l.p) * .006;
+      if (n === 0) l.m.position.x = l.x + Math.sin(sec * .6) * .003;
+    });
     flakes.forEach(f => {
-      f.m.position.y -= f.s * .003;
+      f.m.position.y -= f.s * .18 * step;
       f.m.position.x = f.x + Math.sin(now * .0007 + f.p) * .35;
       if (f.m.position.y < -.1) f.m.position.y = 7.5;
     });
+    for (let i = 0; i < snowCount; i++) {
+      const j = i * 3, sd = snowSeed[i];
+      snowPos[j + 1] -= sd.vy * step;
+      snowPos[j] = sd.x + Math.sin(sec * .7 + sd.p) * sd.w;
+      if (snowPos[j + 1] < -.2) snowPos[j + 1] = 7.6;
+    }
+    snowGeo.attributes.position.needsUpdate = true;
   });
 
   return {

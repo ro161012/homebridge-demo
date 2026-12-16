@@ -1543,6 +1543,43 @@ input[type=checkbox]{border-radius:6px}
   .drawer-specs div:first-child{padding-left:14px}
 }
 
+/* ---------- motion polish: theme transitions, scroll-driven reveals, list view ---------- */
+::selection{background:var(--sky);color:#06172a;text-shadow:none}
+::-moz-selection{background:var(--sky);color:#06172a;text-shadow:none}
+
+@keyframes hbPcssIn{from{opacity:.01;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  body{transition:background-color .35s ease,color .35s ease}
+  .site-header,.modal,.modal-backdrop,.drawer,.shortlist-panel,.book-panel,.site-footer,.contact-card,.form-shell,.matcher{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+  body .search-form{transition:background-color .35s ease,border-color .24s ease,box-shadow .28s ease,color .35s ease}
+  body .filter-panel{transition:background-color .35s ease,border-color .24s ease,box-shadow .28s ease,color .35s ease}
+  body .listing-card{transition:background-color .35s ease,color .35s ease,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .35s ease}
+  .icon-btn .icon-sun,.icon-btn .icon-moon{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .faq-main:not([data-reveal]),
+    .contact-card:not([data-reveal]){
+      animation:hbPcssIn linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 28%;
+    }
+  }
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .listing-grid.is-list .listing-card:hover{transform:translateX(4px)}
+  .listing-grid.is-list .listing-card:hover .listing-media img{transform:scale(1.03)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body,.site-header,.modal,.modal-backdrop,.drawer,.shortlist-panel,.book-panel,.site-footer,.contact-card,.form-shell,.matcher,body .search-form,body .filter-panel,body .listing-card,.icon-btn .icon-sun,.icon-btn .icon-moon{transition:none!important}
+  .faq-main,.contact-card{animation:none!important;opacity:1!important;transform:none!important}
+  .listing-grid.is-list .listing-card:hover{transform:none!important}
+}
+
 
 
 

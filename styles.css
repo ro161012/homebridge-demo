@@ -29,3 +29,40 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:6px;padding:2px 8px;font:700 13px/1.4 "Zen Kaku Gothic New",sans-serif;transform:rotate(-3deg)}
 .price{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- legacy motion (motion-legacy.css adds the richer pack) ---------- */
+@keyframes hbLegCssRise{from{opacity:.01;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hbLegCssStamp{0%{opacity:.01;transform:rotate(-9deg) scale(1.35)}65%{transform:rotate(-1deg) scale(.96)}100%{opacity:1;transform:rotate(-3deg) scale(1)}}
+@keyframes hbLegCssDrawer{from{opacity:.5;transform:translateX(38px)}to{opacity:1;transform:none}}
+@keyframes hbLegCssField{0%{box-shadow:0 0 0 0 rgba(200,64,42,.34)}100%{box-shadow:0 0 0 4px rgba(200,64,42,0)}}
+@media (prefers-reduced-motion:no-preference){
+  .btn{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.16);filter:saturate(1.06)}
+  .btn:active{transform:translateY(1px) scale(.985);box-shadow:none}
+  .btn:focus-visible{animation:hbLegCssField .45s ease-out 1}
+  .band > *{animation:hbLegCssRise .55s cubic-bezier(.2,.7,.2,1) both}
+  .band > *:nth-child(2){animation-delay:.06s}
+  .band > *:nth-child(3){animation-delay:.12s}
+  .band > *:nth-child(4){animation-delay:.18s}
+  .stamp{animation:hbLegCssStamp .5s cubic-bezier(.2,.7,.2,1) both;transition:rotate .25s cubic-bezier(.2,.7,.2,1),scale .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease}
+  .stamp:hover{rotate:-5deg;scale:1.06;box-shadow:0 5px 14px rgba(200,64,42,.18)}
+  .listing-card{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .25s ease}
+  .listing-card:hover,.listing-card:focus-within{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.16);border-color:var(--cedar)}
+  .listing-card img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+  .listing-card:hover img{transform:scale(1.055);filter:saturate(1.05)}
+  .drawer{animation:hbLegCssDrawer .32s cubic-bezier(.2,.7,.2,1) both;transition:box-shadow .3s ease}
+  input,select,textarea{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(200,64,42,.14);animation:hbLegCssField .45s ease-out 1}
+  label{transition:color .2s ease}
+  :focus-within > label{color:var(--red)}
+  summary{cursor:pointer;transition:color .2s ease,transform .2s ease}
+  summary:hover{color:var(--red)}
+  details[open] > summary{color:var(--red)}
+  details[open] > :not(summary){animation:hbLegCssRise .38s cubic-bezier(.2,.7,.2,1) both}
+  .price{transition:color .2s ease,letter-spacing .2s ease}
+  .stamp + .price,.price:hover{color:var(--red)}
+  .muted{transition:color .25s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.stamp,.listing-card,.listing-card img,.drawer,input,select,textarea,label,summary,.price,.muted{animation:none!important;transition:none!important;transform:none}
+}

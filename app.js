@@ -158,4 +158,112 @@ fileIn.addEventListener("change", () => addFiles(fileIn.files));
 drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
 
 renderRoute(); showPage(); route();
+
+/* ---------- legacy motion hooks (guarded, additive; modern pages untouched) ---------- */
+(function initLegacyMotion() {
+  const docEl = document.documentElement;
+  const isLegacy = $(".toggle button[data-side]") && $(".steps") && $("#fBudgetOut") && !$("#studioApp");
+  if (!isLegacy) return;
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const canAnimate = typeof Element !== "undefined" && Element.prototype && typeof Element.prototype.animate === "function";
+  docEl.classList.add("hb-legacy-on", "hb-legacy-main");
+
+  const replay = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const stagger = (nodes, cls, cap = 12) => {
+    [...nodes].forEach((el, i) => {
+      if (!el || el.nodeType !== 1) return;
+      el.style.setProperty("--hb-leg-i", String(Math.min(i, cap)));
+      replay(el, cls);
+    });
+  };
+  const pop = (el, scale, ms = 230) => {
+    if (reduce || !canAnimate || !el) return;
+    try { el.animate([{ transform: "scale(1)" }, { transform: "scale(" + scale + ")" }, { transform: "scale(1)" }], { duration: ms, easing: "cubic-bezier(.2,.7,.2,1)" }); } catch (e) {}
+  };
+
+  /* reveal legacy bands/cards when they enter the viewport */
+  let io = null;
+  if (!reduce && "IntersectionObserver" in window) {
+    io = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("hb-leg-in"); io.unobserve(entry.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  }
+  const arm = root => {
+    if (!io || !root) return;
+    root.querySelectorAll(".band > *, .detail-grid > *").forEach((el, i) => {
+      if (el.classList.contains("hb-leg-arm")) return;
+      el.style.setProperty("--hb-leg-i", String(Math.min(i, 8)));
+      el.classList.add("hb-leg-arm");
+      io.observe(el);
+    });
+  };
+  arm(document);
+  if (io) window.setTimeout(() => {
+    document.querySelectorAll(".hb-leg-arm:not(.hb-leg-in)").forEach(el => {
+      if (el.closest("[hidden]")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add("hb-leg-in");
+    });
+  }, 1200);
+
+  /* observe dynamic legacy regions without changing app logic */
+  const observeChildren = (sel, fn) => {
+    const el = $(sel);
+    if (!el || typeof MutationObserver !== "function") return;
+    new MutationObserver(() => fn(el)).observe(el, { childList: true });
+  };
+  observeChildren("#grid", el => {
+    const cards = [...el.children].filter(c => c.matches && c.matches(".card, .listing-card"));
+    stagger(cards, "hb-leg-new", 10);
+  });
+  observeChildren("#stepDetail", el => replay(el, "hb-leg-swap"));
+  observeChildren("#review", el => replay(el, "hb-leg-swap"));
+  observeChildren("#drawer", el => {
+    [...el.children].forEach((c, i) => c.style.setProperty("--hb-leg-i", String(Math.min(i, 12))));
+    replay(el, "hb-leg-anim-in");
+    replay($("#scrim"), "hb-leg-anim-in");
+  });
+  const browseSection = $('[data-section="browse"]');
+  if (browseSection && typeof MutationObserver === "function") {
+    new MutationObserver(() => {
+      if (browseSection.hidden) return;
+      const cards = [...($("#grid")?.children || [])].filter(c => c.matches && c.matches(".card, .listing-card"));
+      if (cards.length) stagger(cards, "hb-leg-new", 10);
+    }).observe(browseSection, { attributes: true, attributeFilter: ["hidden"] });
+    if (!browseSection.hidden) {
+      const cards = [...($("#grid")?.children || [])].filter(c => c.matches && c.matches(".card, .listing-card"));
+      if (cards.length) stagger(cards, "hb-leg-new", 10);
+    }
+  }
+
+  /* owner form page changes (fieldsets hidden attribute is toggled by showPage) */
+  const animateFieldset = fs => {
+    if (!fs || fs.hidden) return;
+    stagger(fs.children, "hb-leg-rise", 8);
+  };
+  $$("#ownerForm fieldset").forEach(fs => {
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(() => { if (!fs.hidden) animateFieldset(fs); }).observe(fs, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    if (!fs.hidden) animateFieldset(fs);
+  });
+
+  /* pointer press feedback: class + WAAPI pop + click ping (non-blocking) */
+  document.addEventListener("pointerdown", e => {
+    if (e.button != null && e.button !== 0) return;
+    const t = e.target && e.target.closest ? e.target.closest(".btn, .card, .listing-card, .step, .toggle button, .nav button, summary, .close") : null;
+    if (!t || t.disabled) return;
+    t.classList.add("hb-leg-pressed");
+    window.setTimeout(() => t.classList.remove("hb-leg-pressed"), 220);
+    pop(t, 0.965, 220);
+    if (reduce) return;
+    const ping = document.createElement("span");
+    ping.className = "hb-leg-ping";
+    ping.style.left = e.clientX + "px";
+    ping.style.top = e.clientY + "px";
+    ping.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ping);
+    window.setTimeout(() => { if (ping.parentNode) ping.parentNode.removeChild(ping); }, 560);
+  }, { passive: true });
+})();
 }

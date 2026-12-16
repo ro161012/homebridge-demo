@@ -12,10 +12,31 @@
 <link rel="preload" href="assets/fonts/instrument-serif-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/photos/kamiyama-1200.webp" as="image" type="image/webp" imagesrcset="assets/photos/kamiyama-720.webp 720w, assets/photos/kamiyama-1200.webp 1200w" imagesizes="(max-width: 1040px) 92vw, 540px" fetchpriority="high">
-<link rel="stylesheet" href="portal.css?v=20261216e">
-<script src="portal.js?v=20261216e" defer></script>
+<link rel="stylesheet" href="portal.css?v=20261216g">
+<link rel="stylesheet" href="motion-core.css?v=20261216g">
+<link rel="stylesheet" href="motion-ambient.css?v=20261216g">
+<link rel="stylesheet" href="motion-ui.css?v=20261216g">
+<link rel="stylesheet" href="motion-transition.css?v=20261216g">
+<link rel="stylesheet" href="motion-typography.css?v=20261216g">
+<link rel="stylesheet" href="motion-data-viz.css?v=20261216g">
+<link rel="stylesheet" href="motion-scroll-effects.css?v=20261216g">
+<link rel="stylesheet" href="motion-faq-forms.css?v=20261216g">
+<link rel="stylesheet" href="motion-cursor.css?v=20261216g">
+<link rel="stylesheet" href="motion-portal.css?v=20261216g">
+<script src="portal.js?v=20261216g" defer></script>
+<script src="motion-core.js?v=20261216g" defer></script>
+<script src="motion-transition.js?v=20261216g" defer></script>
+<script src="motion-ambient.js?v=20261216g" defer></script>
+<script src="motion-ui.js?v=20261216g" defer></script>
+<script src="motion-typography.js?v=20261216g" defer></script>
+<script src="motion-data-viz.js?v=20261216g" defer></script>
+<script src="motion-scroll-effects.js?v=20261216g" defer></script>
+<script src="motion-faq-forms.js?v=20261216g" defer></script>
+<script src="motion-cursor.js?v=20261216g" defer></script>
+<script src="motion-portal.js?v=20261216g" defer></script>
+<script src="motion-portal-cards.js?v=20261216g" defer></script>
 </head>
-<body>
+<body data-motion-ambient="leaves">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="demo-bar" id="demoBar">
@@ -403,7 +424,7 @@
 
         <div class="listing-grid" id="grid"></div>
 
-        <details class="credits">
+        <details class="credits" data-anim="fade-in">
           <summary>Photo credits and licences</summary>
           <ul>
             <li><b>Hero and Kamiyama</b> — Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Gassho-zukuri_farmhouse-01.jpg" target="_blank" rel="noopener">source</a>.</li>
@@ -579,7 +600,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <div class="footer-col">
+      <div class="footer-col" data-anim="fade-up">
         <h3>Homes</h3>
         <a href="#browse">Homes for sale</a>
         <a href="#browse" data-focus="matcher">Match finder</a>
@@ -587,14 +608,14 @@
         <a href="design.html">Interior studio</a>
         <button type="button" data-open-shortlist>Saved homes</button>
       </div>
-      <div class="footer-col">
+      <div class="footer-col" data-anim="fade-up" data-anim-delay="70">
         <h3>How it works</h3>
         <a href="#how">Buyer route</a>
         <button type="button" data-process-side="owner">Owner route</button>
         <a href="#how" data-focus="buyer-questions">Buyer questions</a>
         <a href="#list">Sell your home</a>
       </div>
-      <div class="footer-col">
+      <div class="footer-col" data-anim="fade-up" data-anim-delay="140">
         <h3>Contact</h3>
         <button type="button" data-book data-book-intent="call">Book a free call</button>
         <button type="button" data-book data-book-intent="question">Ask a question</button>
@@ -602,7 +623,7 @@
         <span class="footer-meta">English &amp; 日本語</span>
       </div>
     </div>
-    <div class="footer-bottom">
+    <div class="footer-bottom" data-anim="fade-up">
       <span>© 2026 HomeBridge demo · DECA International Business Plan demonstration</span>
       <span>Sample listings and illustrative photographs. HomeBridge never buys or brokers homes. Licensed Japanese professionals handle all regulated work.</span>
     </div>

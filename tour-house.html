@@ -129,9 +129,21 @@ body.live .panel{opacity:1}
 @media (max-width:700px){.top{gap:8px;padding:10px 12px}.top-mark{display:none}.top-title small{display:none}.tour-back{justify-content:center;width:40px;height:40px;min-height:40px;padding:0}.tour-back span{display:none}.tour-stamp,.tour-studio{display:none}.tour-actions{gap:0}.tour-book{padding:0 12px;font-size:11px}}
 @media (max-width:640px){.panel{width:calc(100% - 20px);bottom:max(10px,env(safe-area-inset-bottom));padding:16px 16px 14px;row-gap:12px}.panel-eyebrow{margin-bottom:8px;gap:6px 10px}.panel-keys span:last-child{display:none}.panel h2{font-size:24px}.panel p{min-height:4.4em;font-size:12.5px;line-height:1.5}.stops{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 3px;scrollbar-width:none}.stops::-webkit-scrollbar{display:none}.stops button{flex:none}.tour-stamp span{display:none}}
 @media (max-width:380px){.panel p{min-height:5.8em}}
+@keyframes hbHouseKen{from{transform:scale(1.05)}to{transform:scale(1.12)}}
+@keyframes hbHouseGlow{0%,100%{opacity:.85}50%{opacity:1}}
+#loader::before{animation:hbHouseKen 14s ease-in-out infinite alternate}
+#loader::after{animation:hbHouseGlow 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#loader::before,#loader::after{animation:none}}
 </style>
+<link rel="stylesheet" href="motion-core.css?v=20261216g">
+<link rel="stylesheet" href="motion-ambient.css?v=20261216g">
+<link rel="stylesheet" href="motion-ui.css?v=20261216g">
+<link rel="stylesheet" href="motion-transition.css?v=20261216g">
+<link rel="stylesheet" href="motion-typography.css?v=20261216g">
+<link rel="stylesheet" href="motion-3d.css?v=20261216g">
+<link rel="stylesheet" href="motion-tour.css?v=20261216g">
 </head>
-<body>
+<body data-motion-ambient="dust" data-motion-3d="tour">
 <div id="loader" role="status" aria-live="polite">
   <div class="ld-top">
     <div class="ld-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.7 12 4l9.5 7.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.2 20c.7-3 4.9-3 5.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>HomeBridge</div>
@@ -190,7 +202,14 @@ body.live .panel{opacity:1}
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/vendor/RoundedBoxGeometry.js"></script>
 <script src="assets/vendor/BufferGeometryUtils.js"></script>
-<script src="tour-engine.js?v=20261216c"></script>
+<script src="tour-engine.js?v=20261216g"></script>
 <script>HBtour.boot();</script>
+<script src="motion-core.js?v=20261216g" defer></script>
+<script src="motion-transition.js?v=20261216g" defer></script>
+<script src="motion-ambient.js?v=20261216g" defer></script>
+<script src="motion-ui.js?v=20261216g" defer></script>
+<script src="motion-typography.js?v=20261216g" defer></script>
+<script src="motion-3d.js?v=20261216g" defer></script>
+<script src="motion-tour.js?v=20261216g" defer></script>
 </body>
 </html>

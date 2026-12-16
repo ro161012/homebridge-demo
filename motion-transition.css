@@ -1,0 +1,206 @@
+/* HomeBridge page + view transition overlay.
+   Owned by motion-transition.js. All state is class-driven; no-js pages never see it. */
+
+.hb-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+  -webkit-tap-highlight-color: transparent;
+}
+.hb-curtain.is-active { visibility: visible; }
+
+/* Only accept clicks while the navigation curtain is fully covering the page.
+   Entrance and entrance-exit states stay click-through. */
+.hb-curtain.is-active:not(.is-leaving):not(.is-entering) {
+  pointer-events: auto;
+}
+
+.hb-curtain-panel {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 102%, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.hb-curtain-panel--sky {
+  z-index: 1;
+  background: linear-gradient(168deg, #d6e8ff 0%, #9ec8ff 46%, #6eaaff 100%);
+}
+
+.hb-curtain-panel--cobalt {
+  z-index: 2;
+  background: linear-gradient(168deg, #2a5eea 0%, #1747d1 52%, #0d2f9a 100%);
+}
+
+.hb-curtain-panel--navy {
+  z-index: 3;
+  background: radial-gradient(100% 82% at 78% 12%, #183c68 0%, #0a2038 38%, #051426 72%, #030d1c 100%);
+}
+
+.hb-curtain-panel--navy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(158, 200, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(158, 200, 255, .06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 74%);
+}
+
+/* Cover: sky leads, cobalt follows, navy closes. */
+.hb-curtain.is-active .hb-curtain-panel {
+  transform: translate3d(0, 0, 0);
+  transition: transform .28s cubic-bezier(.65, 0, .35, 1);
+}
+
+.hb-curtain.is-active:not(.is-leaving) .hb-curtain-panel--cobalt {
+  transition-delay: 35ms;
+}
+
+.hb-curtain.is-active:not(.is-leaving) .hb-curtain-panel--navy {
+  transition-delay: 70ms;
+}
+
+/* Entrance starts fully covered, with no transition, then plays the reveal. */
+.hb-curtain.is-active.is-entering .hb-curtain-panel {
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+
+/* Reveal: navy opens first, sky clears last. */
+.hb-curtain.is-active.is-leaving .hb-curtain-panel {
+  transform: translate3d(0, -102%, 0);
+  transition: transform .34s cubic-bezier(.65, 0, .35, 1);
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-panel--navy {
+  transition-delay: 0ms;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-panel--cobalt {
+  transition-delay: 45ms;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-panel--sky {
+  transition-delay: 90ms;
+}
+
+/* Centered brand mark + line. */
+.hb-curtain-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  transform: translate(-50%, -50%);
+  color: #eef4fc;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease, transform .22s cubic-bezier(.2, .7, .2, 1);
+}
+
+.hb-curtain.is-active:not(.is-leaving) .hb-curtain-center {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity .22s ease .16s, transform .26s cubic-bezier(.2, .7, .2, 1) .16s;
+}
+
+.hb-curtain.is-active.is-entering .hb-curtain-center {
+  opacity: 1;
+  transition: none;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-center {
+  opacity: 0;
+  transform: translate(-50%, -58%);
+  transition: opacity .16s ease, transform .22s ease;
+}
+
+.hb-curtain-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(160deg, #2c62ea, #1747d1 55%, #0f34a4);
+  box-shadow: 0 14px 34px rgba(2, 10, 25, .45), inset 0 1px 0 rgba(255, 255, 255, .28);
+  animation: hbTrMark 1.5s ease-in-out infinite;
+}
+
+.hb-curtain-mark svg { display: block; width: 24px; height: 24px; }
+
+.hb-curtain-word {
+  color: #fff;
+  font: 400 clamp(18px, 2.2vw, 24px)/1 "Instrument Serif", Georgia, "Times New Roman", serif;
+  letter-spacing: .02em;
+  text-shadow: 0 4px 18px rgba(2, 10, 25, .45);
+}
+
+.hb-curtain-line {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9ec8ff, transparent);
+  transform-origin: 50% 50%;
+}
+
+.hb-curtain.is-active .hb-curtain-line {
+  animation: hbTrLine 1.05s cubic-bezier(.2, .7, .2, 1) .08s both;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-mark {
+  animation: none;
+}
+
+/* Thin top navigation progress line. */
+.hb-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9981;
+  pointer-events: none;
+  background: linear-gradient(90deg, #1747d1 0%, #9ec8ff 55%, #fff 100%);
+  box-shadow: 0 0 14px rgba(158, 200, 255, .65);
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+
+.hb-navbar.is-on {
+  animation: hbTrNav 1s cubic-bezier(.22, .7, .2, 1) both;
+}
+
+@keyframes hbTrMark {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -2px, 0) scale(1.035); }
+}
+
+@keyframes hbTrLine {
+  0% { opacity: .2; transform: scaleX(.2); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes hbTrNav {
+  0% { opacity: 0; transform: scaleX(0); }
+  7% { opacity: 1; }
+  72% { opacity: 1; transform: scaleX(.86); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-curtain, .hb-navbar { display: none !important; }
+  .hb-curtain *, .hb-navbar { animation: none !important; transition: none !important; }
+}
+@media print { .hb-curtain, .hb-navbar { display: none !important; } }
