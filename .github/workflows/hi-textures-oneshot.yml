@@ -1,0 +1,75 @@
+name: Deploy hi-res textures and camera fixes
+on:
+  push:
+    paths:
+      - .github/workflows/hi-textures-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          URL="https://tmpfiles.org/dl/1797435334.d4feecaf641f5609/w3An2IR9HTIv/studio-hi.tar.gz"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "$URL" -o /tmp/studio-hi.tar.gz
+          echo "71bd572f01a6c4a74c7439d2ea03fe8420a62d442465f28c0aaabef89c8f8853  /tmp/studio-hi.tar.gz" | sha256sum -c -
+      - name: Apply payload
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/studio-hi.tar.gz -C /tmp/payload
+          cd /tmp/payload
+          COUNT=$(find . -type f | wc -l)
+          test "$COUNT" -eq 74
+          while IFS= read -r f; do
+            install -D -m 644 "$f" "$GITHUB_WORKSPACE/$f"
+          done < <(find . -type f | sed 's|^\./||' | sort)
+          cd "$GITHUB_WORKSPACE"
+          test "$(find assets/textures-hi -name '*.webp' | wc -l)" -eq 63
+          test -f assets/textures-hi/walltile/diffuse.webp
+          test -f assets/textures-hi/linen/diffuse.webp
+          test -f assets/textures-hi/oakfloor/diffuse.webp
+          node --check design.js
+          node --check design-items.js
+          node --check tour-engine.js
+          for f in tour-scenes/*.js; do node --check "$f"; done
+          node -e 'const fs=require("fs"); for (const f of ["design.html","tour.html","tour-house.html"]) { const h=fs.readFileSync(f,"utf8"); for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) { if (m[1].trim()) new Function(m[1]); } }'
+          grep -q 'assets/textures-hi' design.js
+          grep -q 'assets/textures-hi' tour-engine.js
+          grep -q '"linen"' design.js
+          grep -q '"oakfloor"' design.js
+          grep -q 'K.pbr("linen"' design-items.js
+          grep -q 'design.js?v=20261216c' design.html
+          grep -q 'design-items.js?v=20261216c' design.html
+          grep -q 'tour-engine.js?v=20261216c' tour-house.html
+          grep -q 'tour-scenes/${id}.js?v=20261216c' tour-engine.js
+          grep -q 'walltile' tour.html
+          grep -q 'scan: "walltile"' tour-scenes/minamikyushu.js
+          sha256sum design.html design.js design-items.js tour.html tour-house.html tour-engine.js tour-scenes/kozagawa.js tour-scenes/iiyama.js tour-scenes/hokuto.js tour-scenes/minamikyushu.js tour-scenes/shimanto.js | tee /tmp/applied.sha
+          grep -q '^5ce2eeec6d7b6063efa6ea743105df722a7e8deff4f21cb17321d2618cae01e9  design.html$' /tmp/applied.sha
+          grep -q '^2a31835e5d4b1d61319a22fc41f3ff226e028b965062ba16e458f018a9481636  design.js$' /tmp/applied.sha
+          grep -q '^8649d5dc53c35f11f0ff285579e2f642e9629b674c2aa4e64b523e34eb9010e7  design-items.js$' /tmp/applied.sha
+          grep -q '^583fd4e3e0b12deb000703ffb805ed793d3f8a78527671a0c108721c01665805  tour.html$' /tmp/applied.sha
+          grep -q '^c55af8e96e428328bc7db95ba63ad515e90fcdb64a4d0b14926d3ee6ec0e293f  tour-house.html$' /tmp/applied.sha
+          grep -q '^cc2aa6c18062cecb8a666154450a5e858272dba435e3b3881d232b3a7bc22942  tour-engine.js$' /tmp/applied.sha
+          grep -q '^14da40846c9246799b9d3c31c632712eece989b58dd57ea33589d83d7cf0da68  tour-scenes/kozagawa.js$' /tmp/applied.sha
+          grep -q '^6a8c624f478d9da7d0d8d015576a5470ad814c4f1271024b28e0ceaa8cb27543  tour-scenes/iiyama.js$' /tmp/applied.sha
+          grep -q '^4b09fd3c35f24fdbe606b1f0bbdd132a1f06a5d6166ed2257c6350670a77142e  tour-scenes/hokuto.js$' /tmp/applied.sha
+          grep -q '^d9a7b8689a7c9ecc111d661c6cced927edc3cec2e544d31fa60d3d162baa09d1  tour-scenes/minamikyushu.js$' /tmp/applied.sha
+          grep -q '^6ac2f0e180bea12a05558cbf4d686f358732a1e5b5d8e7103818cf35322389ad  tour-scenes/shimanto.js$' /tmp/applied.sha
+          TX=$(find assets/textures-hi -type f | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)
+          test "$TX" = "2fcaa28d7291cf1dc8551982cda0d9567491936d773004f37021bb5b252de9ef"
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design.html design.js design-items.js tour.html tour-house.html tour-engine.js tour-scenes assets/textures-hi
+          git rm .github/workflows/hi-textures-oneshot.yml
+          git commit -m "Use 2K textures and fix camera views across the studio and tours" -m "Load a new 2K CC0 PBR texture set (diffuse, normal, roughness) for the Interior Studio and every 3D tour, with higher-resolution procedural item textures and bump maps, new linen, oak floor and wall tile scans, and retuned floor and fabric finishes. Fix camera framing at several tour stops (Kozagawa genkan, Iiyama genkan and living room, Hokuto genkan and stairs, Minamikyushu kitchen, Shimanto kitchen, hearth and paddies, Kamiyama engawa) and add cache-busting query strings for the app scripts." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
