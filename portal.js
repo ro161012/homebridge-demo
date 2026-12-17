@@ -577,7 +577,7 @@ function listingCard(h, index = 0) {
       <button class="listing-image-btn" type="button" data-open="${esc(h.id)}" aria-label="View details for ${esc(h.title)}">${imageHTML(h)}</button>
       <span class="loc-chip">${esc(h.town)}, ${esc(h.pref)}</span>
       ${saveButton(h)}
-      ${h.tour ? '<span class="tour-flag"><i aria-hidden="true"></i> 3D tour</span>' : ""}
+      ${h.tour ? `<a class="tour-flag" href="${tourHref(h)}" aria-label="Open the 3D tour of ${esc(h.title)}"><i aria-hidden="true"></i> 3D tour</a>` : ""}
     </div>
     <div class="listing-body">
       <span class="listing-kicker">${h.pending ? "Owner listing" : "True-Cost home"} <i aria-hidden="true">/</i> ${h.pending ? "Pending verification" : "Fixed renovation quote"}</span>

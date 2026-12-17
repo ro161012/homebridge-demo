@@ -156,6 +156,21 @@
     return false;
   }
 
+  /* Keep the fixed control from covering card buttons on small screens. */
+  function coversCardAction() {
+    if (!btn) return false;
+    var br = btn.getBoundingClientRect();
+    if (br.width < 2 || br.height < 2) return false;
+    var x1 = br.left - 10, x2 = br.right + 10, y1 = br.top - 10, y2 = br.bottom + 10;
+    var links = document.querySelectorAll(".listing-actions .tour-link, .listing-actions .card-more");
+    for (var i = 0; i < links.length; i++) {
+      var r = links[i].getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      if (r.right > x1 && r.left < x2 && r.bottom > y1 && r.top < y2) return true;
+    }
+    return false;
+  }
+
   function update() {
     ticking = false;
     if (!mounted) return;
@@ -174,7 +189,7 @@
       var max = maxScroll();
       var modalOpen = !!(document.body && document.body.classList.contains("modal-open"));
       var baseOn = y > TOP_AT && !modalOpen && max > 600;
-      var on = baseOn && !pinnedStageActive();
+      var on = baseOn && !pinnedStageActive() && !coversCardAction();
       if (on !== lastOn) {
         lastOn = on;
         btn.classList.toggle("is-on", on);
