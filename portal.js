@@ -2596,7 +2596,7 @@ function updateThemeButton() {
   const next = active === "dark" ? "light" : "dark";
   button.setAttribute("aria-label", `Switch to ${next} mode`);
   button.setAttribute("title", `Switch to ${next} mode`);
-  $('meta[name="theme-color"]')?.setAttribute("content", active === "dark" ? "#181815" : "#f3eee4");
+  $('meta[name="theme-color"]')?.setAttribute("content", active === "dark" ? "#0a1622" : "#f4f6f9");
 }
 function initTheme() {
   updateThemeButton();

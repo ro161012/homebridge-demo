@@ -1,6 +1,6 @@
 /*
-  HomeBridge — Field Ledger layer: browse, filters, listing plates, match result
-  Loaded after portal.css and ledger-home.css. Warm paper, ink rules, one vermilion accent.
+  HomeBridge — Blue layer: browse, filters, listing plates, match result
+  Loaded after portal.css and ledger-home.css. Cool paper, ink rules, one cobalt accent.
   No cards-on-cards, no pills, no glass, no lift or ambient motion.
 */
 
@@ -12,8 +12,8 @@
   gap:16px;
   padding:20px clamp(16px,2.2vw,26px) 18px;
   border:0;
-  border-top:2px solid var(--ink);
-  border-bottom:1px solid var(--ink);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
   border-radius:0;
   background:var(--card);
   box-shadow:none;
@@ -78,7 +78,7 @@
   min-height:48px;
   padding:10px 14px 10px 42px;
   border:1px solid var(--line-strong);
-  border-radius:2px;
+  border-radius:4px;
   background:var(--paper);
   color:var(--ink);
   font:400 15px/1.4 var(--font-body);
@@ -172,8 +172,8 @@
 .result-count b{
   margin:0;
   color:var(--ink);
-  font:650 34px/0.9 var(--font-display);
-  letter-spacing:-.035em;
+  font:700 30px/1 var(--font-display);
+  letter-spacing:-.025em;
   font-variant-numeric:tabular-nums;
 }
 .results-hint{
@@ -192,7 +192,7 @@
   min-height:40px;
   padding:0 15px;
   gap:8px;
-  border-radius:2px;
+  border-radius:4px;
   box-shadow:none;
   font:600 12.5px/1 var(--font-body);
 }
@@ -246,7 +246,7 @@
   margin:0;
   padding:16px 0 0;
   border:0;
-  border-top:2px solid var(--ink);
+  border-top:1px solid var(--line);
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
@@ -346,12 +346,12 @@
   transition:background-color .16s ease,border-color .16s ease,color .16s ease;
 }
 .save-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.save-btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fbf6ee}
-.save-btn[aria-pressed=true]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fbf6ee}
+.save-btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#ffffff}
+.save-btn[aria-pressed=true]:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#ffffff}
 .save-btn svg{width:17px;height:17px}
 .save-btn[aria-pressed=true] svg path{fill:currentColor}
 .save-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.listing-card.is-saved .save-btn{background:var(--accent);border-color:var(--accent);color:#fbf6ee}
+.listing-card.is-saved .save-btn{background:var(--accent);border-color:var(--accent);color:#ffffff}
 
 .tour-flag{
   position:static;
@@ -414,8 +414,8 @@
   border-radius:0;
   background:none;
   color:var(--ink);
-  font:650 clamp(22px,1.8vw,27px)/1.1 var(--font-display);
-  letter-spacing:-.028em;
+  font:700 clamp(20px,1.7vw,24px)/1.15 var(--font-display);
+  letter-spacing:-.022em;
   text-align:left;
   text-wrap:balance;
   cursor:pointer;
@@ -452,8 +452,8 @@
 .price-value{
   display:block;
   color:var(--ink);
-  font:400 clamp(30px,2.4vw,38px)/.95 "Instrument Serif",Georgia,serif;
-  letter-spacing:-.01em;
+  font:700 clamp(26px,2.2vw,34px)/1 var(--font-display);
+  letter-spacing:-.025em;
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
@@ -589,7 +589,7 @@
   font-size:13.5px;
   line-height:1.55;
 }
-.empty-grid .btn{min-height:42px;border-radius:2px;box-shadow:none}
+.empty-grid .btn{min-height:42px;border-radius:4px;box-shadow:none}
 
 /* ============================================================
    Match finder result — plain paper plate, no floating pill
@@ -601,7 +601,7 @@
   max-width:520px;
   overflow:hidden;
   border:1px solid var(--line-strong);
-  border-top:2px solid var(--accent);
+  border-top:1px solid var(--accent);
   border-radius:0!important;
   background:var(--card);
   color:var(--ink);
@@ -653,8 +653,8 @@
 .match-result h3{
   margin:0 0 6px;
   color:var(--ink);
-  font:650 clamp(24px,2.2vw,30px)/1.1 var(--font-display);
-  letter-spacing:-.03em;
+  font:700 clamp(22px,2vw,27px)/1.15 var(--font-display);
+  letter-spacing:-.025em;
   text-wrap:balance;
 }
 .match-meta{
@@ -693,8 +693,8 @@
 .match-price b{
   display:block;
   color:var(--ink);
-  font:400 clamp(34px,3vw,42px)/.92 "Instrument Serif",Georgia,serif;
-  letter-spacing:-.01em;
+  font:700 clamp(30px,2.8vw,36px)/1 var(--font-display);
+  letter-spacing:-.025em;
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
@@ -713,7 +713,7 @@
 .match-actions .btn{
   min-height:42px;
   padding:0 15px;
-  border-radius:2px;
+  border-radius:4px;
   box-shadow:none;
   font-size:12.5px;
 }
@@ -735,8 +735,8 @@
 .match-empty .match-kicker{justify-self:start;color:var(--accent)}
 .match-empty b{
   color:var(--ink);
-  font:650 24px/1.12 var(--font-display);
-  letter-spacing:-.03em;
+  font:700 24px/1.15 var(--font-display);
+  letter-spacing:-.025em;
 }
 .match-empty p{
   max-width:46ch;
@@ -745,7 +745,7 @@
   font-size:13.5px;
   line-height:1.55;
 }
-.match-empty .btn{justify-self:start;min-height:42px;margin-top:8px;border-radius:2px;box-shadow:none}
+.match-empty .btn{justify-self:start;min-height:42px;margin-top:8px;border-radius:4px;box-shadow:none}
 
 /* Match plate is paper in light mode too (old light-theme shadow removed) */
 :root[data-theme="light"] .match-result{border-color:var(--line-strong);box-shadow:none!important}
