@@ -1,0 +1,1261 @@
+/* Shared HomeBridge motion core: reveal states, ripple, pulse, focus polish.
+   Hidden initial states apply ONLY after JS adds .hb-motion and .hb-armed. */
+
+:root {
+  --hb-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- data-anim reveal ---------- */
+.hb-motion [data-anim].hb-armed {
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--hb-dur, 720ms);
+  transition-timing-function: var(--hb-ease);
+  transition-delay: var(--hb-delay, 0ms);
+}
+.hb-motion [data-anim].hb-armed:not(.hb-in) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: opacity, transform;
+}
+.hb-motion [data-anim="fade-in"].hb-armed:not(.hb-in) {
+  transform: none;
+}
+.hb-motion [data-anim="slide-left"].hb-armed:not(.hb-in) {
+  transform: translate3d(-34px, 0, 0);
+}
+.hb-motion [data-anim="slide-right"].hb-armed:not(.hb-in) {
+  transform: translate3d(34px, 0, 0);
+}
+.hb-motion [data-anim="zoom"].hb-armed:not(.hb-in) {
+  transform: scale(.92);
+}
+.hb-motion [data-anim="blur"].hb-armed:not(.hb-in) {
+  transform: translate3d(0, 12px, 0);
+  filter: blur(12px);
+}
+.hb-motion [data-anim="tilt"].hb-armed:not(.hb-in) {
+  transform: perspective(900px) translate3d(0, 22px, 0) rotateX(8deg) rotateY(-4deg);
+  transform-origin: 50% 100%;
+}
+.hb-motion [data-anim].hb-armed.hb-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
+/* ---------- staggered groups ---------- */
+.hb-motion .hb-stagger.hb-stagger-on > * {
+  transition: opacity 560ms var(--hb-ease), transform 560ms var(--hb-ease);
+  transition-delay: calc(var(--hb-i, 0) * 55ms + var(--hb-delay, 0ms));
+}
+.hb-motion .hb-stagger.hb-stagger-on:not(.hb-in) > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+.hb-motion .hb-stagger.hb-stagger-on.hb-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- click ripple ---------- */
+.hb-ripple-host {
+  position: relative;
+}
+.hb-ripple-clip {
+  overflow: hidden;
+}
+/* Never let a ripple span look like a hamburger bar inside the menu button. */
+.nav-toggle > .hb-ripple {
+  display: none;
+}
+.hb-ripple {
+  position: absolute;
+  left: calc(var(--hb-x, 0px) - var(--hb-r, 40px));
+  top: calc(var(--hb-y, 0px) - var(--hb-r, 40px));
+  width: calc(var(--hb-r, 40px) * 2);
+  height: calc(var(--hb-r, 40px) * 2);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .22;
+  transform: scale(0);
+  pointer-events: none;
+  animation: hbCoreRipple 620ms var(--hb-ease) forwards;
+}
+@keyframes hbCoreRipple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- small attention pulse ---------- */
+.hb-pulse {
+  animation: hbCorePulse 360ms var(--hb-ease);
+}
+@keyframes hbCorePulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+}
+
+/* ---------- reduced motion: show everything, stop all motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hb-motion [data-anim].hb-armed,
+  .hb-motion .hb-stagger.hb-stagger-on > * {
+    transition: none !important;
+  }
+  .hb-motion [data-anim].hb-armed:not(.hb-in),
+  .hb-motion .hb-stagger.hb-stagger-on:not(.hb-in) > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hb-ripple,
+  .hb-pulse {
+    animation: none !important;
+  }
+}
+
+/*
+  HomeBridge — shared ambient motion layer.
+  New overlay layer only. Does not restyle page backgrounds, existing grain or
+  vignette layers, or any existing layout element.
+*/
+.hb-ambient{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  isolation:isolate;contain:layout paint style;
+}
+.hb-ambient,.hb-ambient *{pointer-events:none!important}
+.hb-ambient--page{position:fixed;inset:0;z-index:0}
+.hb-ambient--hero{position:absolute;inset:0;z-index:0}
+.hb-ambient--stage{position:absolute;inset:0;z-index:1}
+.hb-ambient--tour{position:fixed;inset:0;z-index:2}
+.hb-ambient canvas{
+  position:absolute;inset:0;z-index:3;display:block;
+  width:100%;height:100%;opacity:.58;mix-blend-mode:normal;
+}
+.hb-ambient--hero canvas{opacity:.62}
+.hb-ambient--stage canvas{opacity:.34}
+.hb-ambient--tour canvas{opacity:.32}
+/* 3D pages: particles only. The 3D overlay owns glow, sheen and grain there. */
+.hb-ambient--particles::before,.hb-ambient--particles::after{content:none;display:none}
+.hb-ambient--particles .hb-aurora,.hb-ambient--particles .hb-light-sweep,.hb-ambient--particles .hb-grain-drift{display:none}
+
+/* slow drifting aurora blobs */
+.hb-aurora{position:absolute;inset:-14%;z-index:0;overflow:hidden}
+.hb-aurora span{
+  position:absolute;display:block;border-radius:50%;filter:blur(66px);
+  opacity:.42;will-change:transform;transform:translate3d(0,0,0);
+}
+.hb-aurora span:nth-child(1){
+  left:-10%;top:-24%;width:48vmax;height:48vmax;
+  background:radial-gradient(circle at 42% 42%,rgba(23,71,209,.5),rgba(23,71,209,0) 66%);
+  animation:hbAmbDriftA 22s ease-in-out infinite alternate;
+}
+.hb-aurora span:nth-child(2){
+  right:-12%;top:-18%;width:44vmax;height:44vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(158,200,255,.42),rgba(158,200,255,0) 68%);
+  animation:hbAmbDriftB 26s ease-in-out infinite alternate;
+}
+.hb-aurora span:nth-child(3){
+  left:24%;bottom:-32%;width:40vmax;height:40vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(255,188,126,.32),rgba(255,188,126,0) 68%);
+  animation:hbAmbDriftC 18s ease-in-out infinite alternate;
+}
+.hb-ambient--hero .hb-aurora span{opacity:.34}
+:root[data-theme="dark"] .hb-ambient--hero .hb-aurora span{opacity:.46}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hb-ambient--hero .hb-aurora span{opacity:.46}
+}
+
+/* slow moving light sweep */
+.hb-light-sweep{
+  position:absolute;z-index:1;top:-35%;left:-45%;width:62%;height:190%;
+  background:linear-gradient(100deg,transparent 12%,rgba(255,244,224,.22) 38%,rgba(158,200,255,.2) 54%,transparent 80%);
+  filter:blur(18px);opacity:.62;mix-blend-mode:soft-light;
+  will-change:transform;
+  animation:hbAmbSweep 26s cubic-bezier(.45,.05,.55,.95) infinite alternate;
+}
+.hb-ambient--hero .hb-light-sweep{opacity:.4}
+.hb-ambient--stage .hb-light-sweep{opacity:.5}
+
+/* fine film grain drift */
+.hb-grain-drift{
+  position:absolute;inset:-16%;z-index:4;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='hbg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23hbg)' opacity='.6'/%3E%3C/svg%3E");
+  background-size:180px 180px;mix-blend-mode:soft-light;
+  will-change:transform;animation:hbAmbGrain 9s steps(6,end) infinite;
+}
+.hb-ambient--hero .hb-grain-drift{opacity:.055}
+
+/* floating gradient glints */
+.hb-ambient::before,.hb-ambient::after{
+  content:"";position:absolute;z-index:2;width:36vmax;height:36vmax;border-radius:50%;
+  pointer-events:none;filter:blur(10px);will-change:transform,opacity;
+  background:radial-gradient(circle at 50% 50%,rgba(255,224,176,.2),rgba(255,224,176,.06) 36%,transparent 68%);
+  animation:hbAmbGlint 18s ease-in-out infinite alternate;
+}
+.hb-ambient::before{left:4%;top:8%}
+.hb-ambient::after{
+  right:2%;bottom:4%;
+  background:radial-gradient(circle at 50% 50%,rgba(158,200,255,.2),rgba(158,200,255,.05) 36%,transparent 68%);
+  animation-duration:24s;animation-delay:-8s;
+}
+
+@keyframes hbAmbDriftA{
+  0%{transform:translate3d(-4%,-2%,0) scale(1)}
+  50%{transform:translate3d(5%,4%,0) scale(1.08)}
+  100%{transform:translate3d(-1%,7%,0) scale(.96)}
+}
+@keyframes hbAmbDriftB{
+  0%{transform:translate3d(4%,-3%,0) scale(1.02)}
+  50%{transform:translate3d(-5%,5%,0) scale(.94)}
+  100%{transform:translate3d(2%,-6%,0) scale(1.06)}
+}
+@keyframes hbAmbDriftC{
+  0%{transform:translate3d(-3%,3%,0) scale(.98)}
+  50%{transform:translate3d(6%,-4%,0) scale(1.07)}
+  100%{transform:translate3d(-2%,-6%,0) scale(1)}
+}
+@keyframes hbAmbSweep{
+  0%{transform:rotate(14deg) translate3d(-16%,0,0)}
+  100%{transform:rotate(14deg) translate3d(170%,0,0)}
+}
+@keyframes hbAmbGrain{
+  0%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(-1.5%,1%,0)}
+  50%{transform:translate3d(1%,-1.5%,0)}
+  75%{transform:translate3d(1.5%,1%,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes hbAmbGlint{
+  0%{transform:translate3d(-3%,2%,0) scale(.92);opacity:.55}
+  50%{transform:translate3d(4%,-3%,0) scale(1.06);opacity:.85}
+  100%{transform:translate3d(-1%,4%,0) scale(.98);opacity:.62}
+}
+
+/* fewer paint-heavy layers and lighter particles on small screens */
+@media (max-width:640px){
+  .hb-ambient canvas{opacity:.42}
+  .hb-ambient--hero canvas{opacity:.48}
+  .hb-ambient--stage canvas{opacity:.3}
+  .hb-ambient--tour canvas{opacity:.28}
+  .hb-grain-drift{display:none}
+  .hb-light-sweep{opacity:.3;animation-duration:36s;filter:blur(10px)}
+  .hb-aurora span{filter:blur(42px);opacity:.3}
+  .hb-ambient--hero .hb-aurora span{opacity:.26}
+  .hb-aurora span:nth-child(3){display:none}
+  .hb-ambient::after{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hb-ambient{display:none!important}
+  .hb-ambient *,.hb-ambient::before,.hb-ambient::after{animation:none!important;transition:none!important}
+}
+@media print{.hb-ambient{display:none!important}}
+
+/* Universal HomeBridge micro-interactions: focus, press, form states, details, scrollbars.
+   Loaded on portal.html, design.html, tour.html and tour-house.html.
+   Additive only: page motion packs keep ownership of their entrance/ambient effects. */
+
+:root {
+  --hb-ui-ease: cubic-bezier(.2, .7, .2, 1);
+  --hb-ui-ring: rgba(158, 200, 255, .55);
+}
+
+/* ---------- skip link slide ---------- */
+.skip-link {
+  transition: top .28s var(--hb-ui-ease), box-shadow .2s ease, opacity .2s ease;
+}
+.skip-link:focus {
+  box-shadow: 0 10px 26px rgba(2, 10, 22, .28);
+}
+
+/* ---------- focus-visible glow ---------- */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  animation: hbUIFocusRing .42s ease-out;
+}
+@keyframes hbUIFocusRing {
+  0% { box-shadow: 0 0 0 0 var(--hb-ui-ring); }
+  70% { box-shadow: 0 0 0 5px rgba(158, 200, 255, 0); }
+  100% { box-shadow: 0 0 0 5px rgba(158, 200, 255, 0); }
+}
+
+/* ---------- links: underline sweep where no page pack owns the hover ---------- */
+.credits a,
+.footer-tools a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1.5px;
+  transition: color .18s ease, background-size .3s var(--hb-ui-ease);
+}
+.credits a:hover,
+.credits a:focus-visible,
+.footer-tools a:hover,
+.footer-tools a:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- press feedback (JS adds .hb-ui-press for ~190ms) ---------- */
+.hb-ui-press {
+  animation: hbUIPress .2s var(--hb-ui-ease);
+}
+@keyframes hbUIPress {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(.972); }
+}
+
+/* ---------- forms: field focus + change feedback ---------- */
+.field label,
+.field .field-label,
+.filter-foot .check-pill span {
+  transition: color .2s ease, transform .24s var(--hb-ui-ease);
+}
+.field label {
+  transform-origin: 0 50%;
+}
+.field.hb-field-focus > label,
+.field.hb-field-focus > .field-label,
+.field.hb-field-focus > .form-grid label {
+  color: var(--blue, #9ec8ff);
+}
+.field.hb-field-focus > label {
+  transform: translateX(2px);
+}
+.search-wrap svg {
+  transition: color .2s ease, transform .24s var(--hb-ui-ease), opacity .2s ease;
+}
+.search-wrap.hb-field-focus svg {
+  color: var(--blue, #9ec8ff);
+  transform: translateY(-50%) scale(1.12);
+}
+select {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+select:hover {
+  border-color: var(--ink-2, rgba(238, 244, 252, .55));
+}
+textarea {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input[type="checkbox"],
+input[type="range"] {
+  transition: transform .18s var(--hb-ui-ease), box-shadow .2s ease, border-color .18s ease;
+}
+input[type="checkbox"]:active {
+  transform: scale(.9);
+}
+input[type="checkbox"]:checked {
+  transform: scale(1.04);
+}
+.check-pill input:checked {
+  animation: hbUICheckPop .28s var(--hb-ui-ease);
+}
+@keyframes hbUICheckPop {
+  0% { transform: scale(.82); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+input[type="range"]:active {
+  transform: scaleY(1.15);
+}
+.hb-ui-changed {
+  animation: hbUIChanged .36s var(--hb-ui-ease);
+}
+@keyframes hbUIChanged {
+  0% { box-shadow: 0 0 0 0 var(--hb-ui-ring); }
+  55% { box-shadow: 0 0 0 4px rgba(158, 200, 255, .2); }
+  100% { box-shadow: 0 0 0 0 rgba(158, 200, 255, 0); }
+}
+.hb-ui-changed:is(input[type="checkbox"]) {
+  animation: hbUICheckPop .28s var(--hb-ui-ease);
+}
+.field-error {
+  animation: hbUIErrorIn .26s var(--hb-ui-ease) both;
+}
+@keyframes hbUIErrorIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.drop:focus-visible {
+  border-color: var(--blue, #9ec8ff);
+  box-shadow: 0 0 0 3px rgba(158, 200, 255, .24);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue, #9ec8ff) 24%, transparent);
+}
+.drop .drop-icon svg {
+  transition: transform .3s var(--hb-ui-ease);
+}
+.drop:hover .drop-icon svg,
+.drop.over .drop-icon svg {
+  transform: translateY(-2px);
+}
+
+/* ---------- details / accordion polish ---------- */
+details > summary {
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.credits > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.credits > summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
+  transition: transform .28s var(--hb-ui-ease), color .2s ease;
+}
+.credits[open] > summary::before {
+  transform: rotate(45deg) translateX(-1px);
+  color: var(--blue, #1747d1);
+}
+.credits > summary:hover::before {
+  color: var(--blue, #1747d1);
+}
+/* JS sets overflow:hidden inline only while animating, then clears it. */
+.hb-details-body {
+  display: block;
+}
+summary:focus-visible {
+  border-radius: 2px;
+}
+
+/* ---------- modal / drawer controls ---------- */
+.modal-close,
+.drawer-close {
+  transition: transform .28s var(--hb-ui-ease), background-color .18s ease, color .18s ease, box-shadow .2s ease;
+}
+.modal-close:active,
+.drawer-close:active {
+  transform: scale(.92);
+}
+
+/* ---------- scrollbar polish (scrolling itself is untouched) ---------- */
+.drawer,
+.shortlist-panel,
+.book-panel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 200, 255, .38) transparent;
+  scrollbar-color: color-mix(in srgb, var(--blue, #9ec8ff) 38%, transparent) transparent;
+}
+.drawer::-webkit-scrollbar,
+.shortlist-panel::-webkit-scrollbar,
+.book-panel::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.drawer::-webkit-scrollbar-track,
+.shortlist-panel::-webkit-scrollbar-track,
+.book-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer::-webkit-scrollbar-thumb,
+.shortlist-panel::-webkit-scrollbar-thumb,
+.book-panel::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(158, 200, 255, .36);
+  background: color-mix(in srgb, var(--blue, #9ec8ff) 36%, transparent);
+  background-clip: content-box;
+  transition: background-color .2s ease;
+}
+.drawer::-webkit-scrollbar-thumb:hover,
+.shortlist-panel::-webkit-scrollbar-thumb:hover,
+.book-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(158, 200, 255, .78);
+  background-color: color-mix(in srgb, var(--blue, #9ec8ff) 78%, transparent);
+}
+
+/* ---------- subtle reveal for filter/tool blocks (WAAPI drives the actual motion) ---------- */
+.hb-ui-in {
+  --hb-ui-seen: 1;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .credits a,
+  .footer-tools a,
+  .field label,
+  .field .field-label,
+  .search-wrap svg,
+  select,
+  textarea,
+  input[type="checkbox"],
+  input[type="range"],
+  .drop .drop-icon svg,
+  .credits > summary::before,
+  .modal-close,
+  .drawer-close {
+    transition: none !important;
+  }
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible,
+  .hb-ui-press,
+  .check-pill input:checked,
+  .hb-ui-changed,
+  .hb-ui-changed:is(input[type="checkbox"]),
+  .field-error {
+    animation: none !important;
+  }
+  .field.hb-field-focus > label {
+    transform: none !important;
+  }
+  .hb-details-body {
+    overflow: visible !important;
+  }
+}
+
+/* HomeBridge page + view transition overlay.
+   Owned by motion-transition.js. All state is class-driven; no-js pages never see it. */
+
+.hb-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+  -webkit-tap-highlight-color: transparent;
+}
+.hb-curtain.is-active { visibility: visible; }
+
+/* Only accept clicks while the navigation curtain is fully covering the page.
+   Entrance and entrance-exit states stay click-through. */
+.hb-curtain.is-active:not(.is-leaving):not(.is-entering) {
+  pointer-events: auto;
+}
+
+.hb-curtain-panel {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 102%, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.hb-curtain-panel--sky {
+  z-index: 1;
+  background: linear-gradient(168deg, #d6e8ff 0%, #9ec8ff 46%, #6eaaff 100%);
+}
+
+.hb-curtain-panel--cobalt {
+  z-index: 2;
+  background: linear-gradient(168deg, #2a5eea 0%, #1747d1 52%, #0d2f9a 100%);
+}
+
+.hb-curtain-panel--navy {
+  z-index: 3;
+  background: radial-gradient(100% 82% at 78% 12%, #183c68 0%, #0a2038 38%, #051426 72%, #030d1c 100%);
+}
+
+.hb-curtain-panel--navy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(158, 200, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(158, 200, 255, .06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 74%);
+}
+
+/* Cover: sky leads, cobalt follows, navy closes. */
+.hb-curtain.is-active .hb-curtain-panel {
+  transform: translate3d(0, 0, 0);
+  transition: transform .28s cubic-bezier(.65, 0, .35, 1);
+}
+
+.hb-curtain.is-active:not(.is-leaving) .hb-curtain-panel--cobalt {
+  transition-delay: 35ms;
+}
+
+.hb-curtain.is-active:not(.is-leaving) .hb-curtain-panel--navy {
+  transition-delay: 70ms;
+}
+
+/* Entrance starts fully covered, with no transition, then plays the reveal. */
+.hb-curtain.is-active.is-entering .hb-curtain-panel {
+  transform: translate3d(0, 0, 0);
+  transition: none;
+}
+
+/* Reveal: navy opens first, sky clears last. */
+.hb-curtain.is-active.is-leaving .hb-curtain-panel {
+  transform: translate3d(0, -102%, 0);
+  transition: transform .34s cubic-bezier(.65, 0, .35, 1);
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-panel--navy {
+  transition-delay: 0ms;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-panel--cobalt {
+  transition-delay: 45ms;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-panel--sky {
+  transition-delay: 90ms;
+}
+
+/* Centered brand mark + line. */
+.hb-curtain-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  transform: translate(-50%, -50%);
+  color: #eef4fc;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease, transform .22s cubic-bezier(.2, .7, .2, 1);
+}
+
+.hb-curtain.is-active:not(.is-leaving) .hb-curtain-center {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity .22s ease .16s, transform .26s cubic-bezier(.2, .7, .2, 1) .16s;
+}
+
+.hb-curtain.is-active.is-entering .hb-curtain-center {
+  opacity: 1;
+  transition: none;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-center {
+  opacity: 0;
+  transform: translate(-50%, -58%);
+  transition: opacity .16s ease, transform .22s ease;
+}
+
+.hb-curtain-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(160deg, #2c62ea, #1747d1 55%, #0f34a4);
+  box-shadow: 0 14px 34px rgba(2, 10, 25, .45), inset 0 1px 0 rgba(255, 255, 255, .28);
+  animation: hbTrMark 1.5s ease-in-out infinite;
+}
+
+.hb-curtain-mark svg { display: block; width: 24px; height: 24px; }
+
+.hb-curtain-word {
+  color: #fff;
+  font: 400 clamp(18px, 2.2vw, 24px)/1 "Instrument Serif", Georgia, "Times New Roman", serif;
+  letter-spacing: .02em;
+  text-shadow: 0 4px 18px rgba(2, 10, 25, .45);
+}
+
+.hb-curtain-line {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9ec8ff, transparent);
+  transform-origin: 50% 50%;
+}
+
+.hb-curtain.is-active .hb-curtain-line {
+  animation: hbTrLine 1.05s cubic-bezier(.2, .7, .2, 1) .08s both;
+}
+
+.hb-curtain.is-active.is-leaving .hb-curtain-mark {
+  animation: none;
+}
+
+/* Thin top navigation progress line. */
+.hb-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9981;
+  pointer-events: none;
+  background: linear-gradient(90deg, #1747d1 0%, #9ec8ff 55%, #fff 100%);
+  box-shadow: 0 0 14px rgba(158, 200, 255, .65);
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+
+.hb-navbar.is-on {
+  animation: hbTrNav 1s cubic-bezier(.22, .7, .2, 1) both;
+}
+
+@keyframes hbTrMark {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -2px, 0) scale(1.035); }
+}
+
+@keyframes hbTrLine {
+  0% { opacity: .2; transform: scaleX(.2); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes hbTrNav {
+  0% { opacity: 0; transform: scaleX(0); }
+  7% { opacity: 1; }
+  72% { opacity: 1; transform: scaleX(.86); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-curtain, .hb-navbar { display: none !important; }
+  .hb-curtain *, .hb-navbar { animation: none !important; transition: none !important; }
+}
+@media print { .hb-curtain, .hb-navbar { display: none !important; } }
+
+/*
+  HomeBridge — kinetic typography pack
+  All keyframes use the hbTy prefix. Ambient motion is scoped to html.hb-typo-on.
+  Word spans are only created by motion-typography.js when motion is allowed.
+*/
+
+@keyframes hbTyAccentShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes hbTyUnderlineSweep{0%,100%{transform:scaleX(.18);opacity:.32}50%{transform:scaleX(1);opacity:.82}}
+@keyframes hbTyLineDrift{from{background-position:0% 50%;opacity:.72}to{background-position:100% 50%;opacity:1}}
+@keyframes hbTyKickerBreathe{from{letter-spacing:.12em;text-shadow:0 0 0 rgba(158,200,255,0)}to{letter-spacing:.135em;text-shadow:0 0 14px rgba(158,200,255,.3)}}
+@keyframes hbTyEyebrowBreathe{from{letter-spacing:.012em}to{letter-spacing:.024em}}
+@keyframes hbTyMonoShimmer{from{text-shadow:0 0 0 rgba(158,200,255,0);opacity:.82}to{text-shadow:0 0 12px rgba(158,200,255,.42);opacity:1}}
+@keyframes hbTyTagPulse{0%,100%{opacity:.72;text-shadow:0 0 0 rgba(158,200,255,0)}50%{opacity:1;text-shadow:0 0 10px rgba(158,200,255,.45)}}
+@keyframes hbTySubFade{from{opacity:.66}to{opacity:1}}
+@keyframes hbTyEmGlow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 16px rgba(158,200,255,.3);text-shadow:0 0 18px color-mix(in srgb,currentColor 45%,transparent)}}
+
+/* Word wrappers: inline-block keeps line breaks and spacing; inner span carries WAAPI motion. */
+.hb-tword{display:inline-block;vertical-align:baseline;white-space:nowrap}
+.hb-tword-i{display:inline-block;transform-origin:50% 100%}
+
+/* ============ kickers, eyebrow lines and small tags ============ */
+html.hb-typo-on .eyebrow{animation:hbTyEyebrowBreathe 6s ease-in-out infinite alternate}
+html.hb-typo-on .eyebrow::before{background-image:linear-gradient(90deg,currentColor 0%,rgba(255,255,255,.28) 50%,currentColor 100%);background-size:220% 100%;animation:hbTyLineDrift 5.2s ease-in-out infinite alternate}
+html.hb-typo-on .st-kicker{animation:hbTyKickerBreathe 6s ease-in-out infinite alternate}
+html.hb-typo-on .hero-price small{animation:hbTyTagPulse 3.4s ease-in-out infinite}
+html.hb-typo-on .brand-word small{animation:hbTySubFade 5.8s ease-in-out infinite alternate}
+
+/* ============ design + tour: italic gradient accents (light on dark) ============ */
+html.hb-typo-on .st-ld-main h2 em,
+html.hb-typo-on .st-title h1 em,
+html.hb-typo-on .ld-main h2 em,
+html.hb-typo-on .panel h2 em{position:relative;display:inline-block;padding-bottom:.04em;color:#bedcff}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  html.hb-typo-on .st-ld-main h2 em,
+  html.hb-typo-on .st-title h1 em,
+  html.hb-typo-on .ld-main h2 em,
+  html.hb-typo-on .panel h2 em{
+    background-image:linear-gradient(100deg,#9ec8ff 0%,#bedcff 20%,#ffffff 42%,#bedcff 62%,#9ec8ff 84%,#d8e9ff 100%);
+    background-size:230% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:hbTyAccentShift 8s ease-in-out infinite alternate;
+  }
+}
+
+/* Soft underline sweep under single-line italic accents (includes portal hero em, styled by motion-portal). */
+html.hb-typo-on .hero-title em,
+html.hb-typo-on .st-ld-main h2 em,
+html.hb-typo-on .st-title h1 em,
+html.hb-typo-on .ld-main h2 em{position:relative;display:inline-block}
+html.hb-typo-on .hero-title em::after,
+html.hb-typo-on .st-ld-main h2 em::after,
+html.hb-typo-on .st-title h1 em::after,
+html.hb-typo-on .ld-main h2 em::after{
+  content:"";position:absolute;left:3%;right:3%;bottom:-.03em;height:1.5px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#9ec8ff 22%,#ffffff 50%,#9ec8ff 78%,transparent);
+  transform-origin:left center;animation:hbTyUnderlineSweep 5.8s cubic-bezier(.4,0,.2,1) infinite alternate;opacity:.5;
+}
+html.hb-typo-on .hero-title em::after{background:linear-gradient(90deg,transparent,var(--blue,#1747d1) 22%,var(--sky,#9ec8ff) 50%,var(--blue,#1747d1) 78%,transparent)}
+
+/* ============ portal dark-panel accents ============ */
+html.hb-typo-on .contact-card h3 em,
+html.hb-typo-on .matcher h2 em{position:relative;display:inline-block;color:var(--sky,#9ec8ff)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  html.hb-typo-on .contact-card h3 em,
+  html.hb-typo-on .matcher h2 em{
+    background-image:linear-gradient(100deg,var(--sky,#9ec8ff) 0%,#eef6ff 34%,#ffffff 50%,#eef6ff 66%,var(--sky,#9ec8ff) 100%);
+    background-size:240% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:hbTyAccentShift 9s ease-in-out infinite alternate;
+  }
+}
+
+/* Explicit fallback when background-clip:text is unavailable: keep solid colour. */
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  html.hb-typo-on .st-ld-main h2 em,
+  html.hb-typo-on .st-title h1 em,
+  html.hb-typo-on .ld-main h2 em,
+  html.hb-typo-on .panel h2 em{background:none;-webkit-text-fill-color:currentColor;color:#bedcff}
+  html.hb-typo-on .contact-card h3 em,
+  html.hb-typo-on .matcher h2 em{background:none;-webkit-text-fill-color:currentColor;color:var(--sky,#9ec8ff)}
+}
+
+/* Mixed light/dark slides: keep existing em colour, add a gentle glow only. */
+html.hb-typo-on .process-heading h2 em,
+html.hb-typo-on .proof-heading h2 em,
+html.hb-typo-on .slide-copy h3 em{animation:hbTyEmGlow 7s ease-in-out infinite}
+
+/* ============ mono labels shimmer on hover (fine pointers only) ============ */
+@media (hover:hover) and (pointer:fine){
+  html.hb-typo-on .mono:hover,
+  html.hb-typo-on .slide-index:hover{animation:hbTyMonoShimmer 1.1s ease-in-out infinite alternate}
+}
+
+/* ============ responsive tuning: keep letter-spacing still on narrow screens ============ */
+@media (max-width:640px){
+  html.hb-typo-on .eyebrow,
+  html.hb-typo-on .st-kicker{animation:none}
+  html.hb-typo-on .hero-title em::after,
+  html.hb-typo-on .st-ld-main h2 em::after,
+  html.hb-typo-on .st-title h1 em::after,
+  html.hb-typo-on .ld-main h2 em::after{height:1px;opacity:.38}
+}
+
+/* ============ forced colors: never leave gradient text invisible ============ */
+@media (forced-colors:active){
+  html.hb-typo-on .hero-title em,
+  html.hb-typo-on .browse-title h1 em,
+  html.hb-typo-on .list-hero h1 em,
+  html.hb-typo-on .faq-main h2 em,
+  html.hb-typo-on .contact-card h3 em,
+  html.hb-typo-on .matcher h2 em,
+  html.hb-typo-on .st-ld-main h2 em,
+  html.hb-typo-on .st-title h1 em,
+  html.hb-typo-on .ld-main h2 em,
+  html.hb-typo-on .panel h2 em{
+    background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+    -webkit-text-fill-color:currentColor!important;color:CanvasText!important;animation:none!important;text-shadow:none!important;
+  }
+  html.hb-typo-on .hero-title em::after,
+  html.hb-typo-on .st-ld-main h2 em::after,
+  html.hb-typo-on .st-title h1 em::after,
+  html.hb-typo-on .ld-main h2 em::after,
+  html.hb-typo-on .eyebrow::before{display:none!important}
+  html.hb-typo-on .process-heading h2 em,
+  html.hb-typo-on .proof-heading h2 em,
+  html.hb-typo-on .slide-copy h3 em{animation:none!important;text-shadow:none!important}
+}
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html.hb-typo-on .eyebrow,
+  html.hb-typo-on .eyebrow::before,
+  html.hb-typo-on .st-kicker,
+  html.hb-typo-on .hero-price small,
+  html.hb-typo-on .brand-word small,
+  html.hb-typo-on .contact-card h3 em,
+  html.hb-typo-on .matcher h2 em,
+  html.hb-typo-on .process-heading h2 em,
+  html.hb-typo-on .proof-heading h2 em,
+  html.hb-typo-on .slide-copy h3 em,
+  html.hb-typo-on .st-ld-main h2 em,
+  html.hb-typo-on .st-title h1 em,
+  html.hb-typo-on .ld-main h2 em,
+  html.hb-typo-on .panel h2 em,
+  html.hb-typo-on .mono:hover,
+  html.hb-typo-on .slide-index:hover{animation:none!important;transition:none!important}
+  html.hb-typo-on .st-ld-main h2 em,
+  html.hb-typo-on .st-title h1 em,
+  html.hb-typo-on .ld-main h2 em,
+  html.hb-typo-on .panel h2 em,
+  html.hb-typo-on .contact-card h3 em,
+  html.hb-typo-on .matcher h2 em,
+  html.hb-typo-on .hero-title em{
+    background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+    -webkit-text-fill-color:currentColor!important;
+    text-shadow:none!important;
+    animation:none!important;
+  }
+  html.hb-typo-on .hero-title em::after,
+  html.hb-typo-on .st-ld-main h2 em::after,
+  html.hb-typo-on .st-title h1 em::after,
+  html.hb-typo-on .ld-main h2 em::after,
+  html.hb-typo-on .eyebrow::before{display:none!important}
+  .hb-tword,.hb-tword-i{display:inline!important}
+}
+
+/* HomeBridge 3D overlay motion: cinematic sheen, grain, iris reveal, shot and shutter pulses.
+   Decorative only: every layer is pointer-events:none and sits below page HUD/controls. */
+.hb-3d-layer{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;isolation:isolate;animation:hb3DFadeIn 1.1s ease both}
+.hb-3d-layer--studio{position:absolute;inset:0;z-index:3}
+.hb-3d-layer--tour{display:none!important}
+/* The tour pages already draw their own film grain (#grain); do not stack a second one. */
+.hb-3d-layer--tour .hb-3d-grain{display:none}
+.hb-3d-layer--tour .hb-3d-glow{opacity:.42}
+.hb-3d-layer *{pointer-events:none}
+.hb-3d-glow,.hb-3d-sheen,.hb-3d-grain,.hb-3d-iris,.hb-3d-bars,.hb-3d-flash,.hb-3d-shutter{position:absolute;inset:0}
+.hb-3d-layer .hb-3d-sheen{inset:-14%;transform:translate3d(calc(var(--hb-3d-x,0) * 2.2%),calc(var(--hb-3d-y,0) * 2.2%),0);transition:transform .18s linear;will-change:transform}
+.hb-3d-sheen::before,.hb-3d-sheen::after{content:"";position:absolute;inset:0;pointer-events:none;will-change:transform,background-position}
+.hb-3d-sheen::before{background:linear-gradient(112deg,transparent 36%,rgba(158,200,255,.07) 45%,rgba(255,255,255,.14) 50%,rgba(158,200,255,.06) 55%,transparent 64%);animation:hb3DSheen 13s ease-in-out infinite;opacity:.9}
+.hb-3d-sheen::after{background:linear-gradient(100deg,transparent 30%,rgba(158,200,255,.2) 47%,rgba(255,255,255,.3) 50%,rgba(158,200,255,.15) 54%,transparent 70%);background-size:220% 100%;background-position:130% 0;background-repeat:no-repeat;opacity:0;mix-blend-mode:screen}
+.hb-3d-layer.hb-shot-pulse .hb-3d-sheen::after{animation:hb3DShotSweep .78s cubic-bezier(.2,.7,.2,1) both}
+.hb-3d-glow{inset:-18%;background:radial-gradient(ellipse at 64% 36%,rgba(158,200,255,.15),transparent 54%),radial-gradient(ellipse at 18% 86%,rgba(23,71,209,.2),transparent 58%);background-size:130% 130%;background-repeat:no-repeat;mix-blend-mode:screen;opacity:.55;transform:translate3d(calc(var(--hb-3d-x,0) * -1.7%),calc(var(--hb-3d-y,0) * -1.7%),0);animation:hb3DGlow 10s ease-in-out infinite alternate;will-change:transform,opacity}
+.hb-3d-grain{inset:-12%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:190px 190px;opacity:.05;mix-blend-mode:soft-light;animation:hb3DGrain 8s ease-in-out infinite alternate;will-change:transform}
+.hb-3d-iris{left:50%;top:47%;right:auto;bottom:auto;width:0;height:0;border-radius:50%;opacity:0;pointer-events:none;will-change:opacity}
+.hb-3d-layer.hb-cinema-in .hb-3d-iris{animation:hb3DIris 1.3s cubic-bezier(.2,.7,.2,1) both}
+.hb-3d-bars i{position:absolute;left:0;right:0;height:7vh;background:linear-gradient(to bottom,#051426,rgba(5,20,38,.82));opacity:0;transform:scaleY(0);will-change:transform,opacity}
+.hb-3d-bars i:first-child{top:0;transform-origin:top}
+.hb-3d-bars i:last-child{bottom:0;background:linear-gradient(to top,#051426,rgba(5,20,38,.82));transform-origin:bottom}
+.hb-3d-layer.hb-cinema-in .hb-3d-bars i{animation:hb3DLetter 1.25s cubic-bezier(.22,.7,.2,1) both}
+.hb-3d-layer.hb-shot-pulse .hb-3d-bars i{animation:hb3DShotBars .72s cubic-bezier(.2,.7,.2,1) both}
+.hb-3d-flash{opacity:0;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.62),rgba(158,200,255,.2) 34%,transparent 68%);mix-blend-mode:screen}
+.hb-3d-layer.hb-cam-pulse .hb-3d-flash{animation:hb3DCamPulse .52s ease-out both}
+.hb-3d-layer.hb-play-tap .hb-3d-flash{animation:hb3DPlayTap .45s ease-out both}
+.hb-3d-shutter{background:radial-gradient(circle at 50% 50%,#fff 0 18%,rgba(238,244,252,.86) 26%,rgba(5,20,38,.9) 37%,rgba(5,20,38,.97) 100%);background-size:180% 180%;background-position:center;background-repeat:no-repeat;opacity:0;will-change:opacity,background-size}
+.hb-3d-layer.hb-shutter .hb-3d-shutter{animation:hb3DShutter .6s cubic-bezier(.2,.7,.2,1) both}
+
+@keyframes hb3DFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes hb3DSheen{0%{transform:translate3d(-13%,-2%,0) rotate(-2deg)}50%{transform:translate3d(11%,2%,0) rotate(-2deg)}100%{transform:translate3d(-13%,-2%,0) rotate(-2deg)}}
+@keyframes hb3DGlow{0%{opacity:.4;background-position:0% 0%,100% 100%}100%{opacity:.72;background-position:16% 10%,84% 88%}}
+@keyframes hb3DGrain{0%{transform:translate3d(-12px,-8px,0)}100%{transform:translate3d(6px,10px,0)}}
+@keyframes hb3DIris{0%{opacity:1;box-shadow:0 0 0 100vmax rgba(5,20,38,.94)}55%{opacity:.82;box-shadow:0 0 0 32vmax rgba(5,20,38,.88)}100%{opacity:0;box-shadow:0 0 0 0 rgba(5,20,38,0)}}
+@keyframes hb3DLetter{0%{opacity:.94;transform:scaleY(1)}45%{opacity:.82;transform:scaleY(.82)}100%{opacity:0;transform:scaleY(0)}}
+@keyframes hb3DShotBars{0%{opacity:.55;transform:scaleY(0)}35%{opacity:.5;transform:scaleY(.55)}100%{opacity:0;transform:scaleY(0)}}
+@keyframes hb3DShotSweep{0%{opacity:0;background-position:130% 0}18%{opacity:.95}72%{opacity:.75}100%{opacity:0;background-position:-30% 0}}
+@keyframes hb3DCamPulse{0%{opacity:0}22%{opacity:.62}100%{opacity:0}}
+@keyframes hb3DPlayTap{0%{opacity:0}30%{opacity:.26}100%{opacity:0}}
+@keyframes hb3DShutter{0%{opacity:0;background-size:240% 240%}16%{opacity:1;background-size:125% 125%}34%{opacity:.94;background-size:44% 44%}58%{opacity:.38;background-size:12% 12%}100%{opacity:0;background-size:0% 0%}}
+
+@media (max-width:700px){
+  .hb-3d-grain{opacity:.032}
+  .hb-3d-glow{opacity:.4}
+  .hb-3d-layer--tour .hb-3d-glow{opacity:.32}
+  .hb-3d-bars i{height:4.5vh}
+  .hb-3d-sheen::before{opacity:.65}
+}
+@media (prefers-reduced-motion:reduce){
+  .hb-3d-layer{display:none !important;animation:none !important}
+  .hb-3d-layer *,.hb-3d-layer *::before,.hb-3d-layer *::after{animation:none !important;transition:none !important}
+}
+
+/* HomeBridge Interior Studio motion layer.
+   Layered on design.css: transform/opacity/color/shadow only.
+   Never changes display, visibility, pointer-events or [hidden] behavior.
+   JS hooks: .is-bump (counts), .hb-d-text (text pulse). */
+
+/* ---------- loader ---------- */
+.st-loader{transition:opacity .55s cubic-bezier(.22,.61,.36,1) .05s,transform .58s cubic-bezier(.22,.61,.36,1) .05s,filter .5s ease .05s,visibility 0s linear .66s}
+html.studio-ready .st-loader{transform:scale(1.018);filter:blur(5px)}
+.st-loader::before{animation:hbDLoaderBg 11s ease-in-out infinite alternate}
+html.studio-ready .st-loader::before,html.studio-ready .st-loader .st-ld-brand svg,html.studio-ready .st-loader .st-ld-fill,html.studio-ready .st-loader .st-ld-pct,html.studio-ready .st-loader .st-ld-track::after{animation-play-state:paused}
+.st-ld-brand svg{animation:hbDBrandPulse 3.2s ease-in-out infinite}
+.st-ld-brand{animation:hbDLoaderFade .7s ease both}
+.st-ld-tag{animation:hbDLoaderFade .7s ease .12s both}
+.st-ld-kicker::before{transform-origin:left;animation:hbDKickerGrow .7s cubic-bezier(.2,.8,.2,1) .1s both}
+.st-ld-kicker{animation:hbDLoaderFade .65s ease .15s both}
+.st-ld-main h2{animation:hbDLoaderTitle .85s cubic-bezier(.2,.8,.2,1) .18s both}
+.st-ld-sub{animation:hbDLoaderFade .7s ease .34s both}
+.st-ld-progress{animation:hbDLoaderFade .7s ease .44s both}
+.st-ld-note{animation:hbDLoaderFade .7s ease .52s both}
+.st-ld-foot{animation:hbDLoaderFade .8s ease .6s both}
+.st-ld-fill{background:linear-gradient(90deg,#9ec8ff,#fff,#9ec8ff);background-size:200% 100%;animation:hbDLoaderProg 2.4s linear infinite}
+.st-ld-track{box-shadow:inset 0 0 0 1px rgba(158,200,255,.08)}
+.st-ld-pct{animation:hbDPctPulse 2.2s ease-in-out infinite}
+
+/* ---------- top bar ---------- */
+html.studio-ready .st-back{animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .12s both}
+html.studio-ready .st-title{animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .18s both}
+html.studio-ready .st-top-actions .st-btn:nth-child(1){animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .24s both}
+html.studio-ready .st-top-actions .st-btn:nth-child(2){animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .3s both}
+html.studio-ready .st-top-actions .st-btn:nth-child(3){animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .36s both}
+html.studio-ready .st-top-actions .st-btn-accent:nth-child(3){animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .36s backwards,hbDAccentGlow 3.4s ease-in-out .95s infinite}
+html.studio-ready .st-back,html.studio-ready .st-title,html.studio-ready .st-top-actions .st-btn{animation-fill-mode:backwards}
+.st-back{transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.st-back:hover{transform:translateX(-1px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.st-back svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.st-back:hover svg{transform:translateX(-2px)}
+.st-title-mark{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;animation:hbDBrandGlow 4.5s ease-in-out infinite}
+.st-title:hover .st-title-mark{transform:rotate(-7deg) scale(1.07)}
+.st-title h1 em{text-shadow:0 0 22px rgba(190,220,255,.22)}
+.st-btn{position:relative;overflow:hidden;isolation:isolate;transition:background .18s,border-color .18s,color .18s,opacity .18s,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.st-btn>*{position:relative;z-index:1}
+.st-btn::before{content:"";position:absolute;z-index:0;top:-2px;bottom:-2px;left:-65%;width:48%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-20deg) translateX(0);opacity:0;transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.st-btn:hover:not(:disabled)::before{opacity:1;transform:skewX(-20deg) translateX(430%)}
+.st-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.26)}
+.st-btn:active:not(:disabled){transform:translateY(0) scale(.965);box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.st-btn:disabled{opacity:.38;transform:none}
+.st-btn-accent{animation:hbDAccentGlow 3.4s ease-in-out infinite}
+.st-btn:focus-visible,.st-back:focus-visible{outline-offset:3px}
+
+/* ---------- catalog panel ---------- */
+html.studio-ready .st-panel{animation:hbDPanelIn .62s cubic-bezier(.2,.8,.2,1) .14s backwards}
+.st-panel::before{content:"";position:absolute;z-index:3;left:12%;right:12%;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(158,200,255,.85),rgba(255,255,255,.9),rgba(158,200,255,.85),transparent);opacity:.35;transform:translateX(-35%);animation:hbDGlint 6.5s ease-in-out infinite}
+.st-panel-head h2{text-shadow:0 8px 30px rgba(0,0,0,.28)}
+.st-count{transition:border-color .22s,color .22s,background .22s,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.st-count.is-full{animation:hbDFullPulse 2.8s ease-in-out infinite}
+.st-count.is-full.is-bump,.st-count.is-bump{animation:hbDBump .42s cubic-bezier(.2,.8,.2,1)}
+.st-tabs button{position:relative;overflow:hidden;transition:background .18s,color .18s,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+.st-tabs button::after{content:"";position:absolute;left:22%;right:22%;bottom:4px;height:1.5px;border-radius:999px;background:currentColor;opacity:0;transform:scaleX(.3);transition:opacity .2s,transform .22s cubic-bezier(.2,.8,.2,1)}
+.st-tabs button:hover{transform:translateY(-1px)}
+.st-tabs button:hover::after,.st-tabs button[aria-selected=true]::after{opacity:.55;transform:scaleX(1)}
+.st-tabs button[aria-selected=true]{animation:hbDTabPop .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 5px 16px rgba(158,200,255,.24)}
+.st-panel-body{scroll-behavior:smooth}
+.st-panel-body::-webkit-scrollbar-thumb:hover{background:rgba(158,200,255,.52)}
+.st-panel-body{scrollbar-color:rgba(158,200,255,.42) transparent}
+.st-group{animation:hbDGroupIn .42s cubic-bezier(.2,.8,.2,1) backwards}
+.st-group-head b{position:relative;transition:color .2s,text-shadow .2s}
+.st-group-head b::before{content:"";display:inline-block;width:4px;height:4px;margin-right:5px;border-radius:50%;vertical-align:1px;background:var(--sky);box-shadow:0 0 8px rgba(158,200,255,.75);animation:hbDDotBlink 3.6s ease-in-out infinite}
+.st-group-note{animation:hbDLoaderFade .5s ease .08s both}
+.st-empty{animation:hbDEmptyPulse 2.6s ease-in-out infinite}
+
+/* item cards */
+.st-cards .st-card{--hb-di:0;animation:hbDCardIn .44s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--hb-di) * 26ms)}
+.st-cards .st-card:nth-child(1){--hb-di:0}
+.st-cards .st-card:nth-child(2){--hb-di:1}
+.st-cards .st-card:nth-child(3){--hb-di:2}
+.st-cards .st-card:nth-child(4){--hb-di:3}
+.st-cards .st-card:nth-child(5){--hb-di:4}
+.st-cards .st-card:nth-child(6){--hb-di:5}
+.st-cards .st-card:nth-child(7){--hb-di:6}
+.st-cards .st-card:nth-child(8){--hb-di:7}
+.st-cards .st-card:nth-child(9){--hb-di:8}
+.st-cards .st-card:nth-child(10){--hb-di:9}
+.st-cards .st-card:nth-child(n+11){--hb-di:10}
+.st-card{transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,background .22s,box-shadow .26s}
+.st-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(108deg,transparent 32%,rgba(255,255,255,.1) 48%,transparent 64%);transform:translateX(-125%);transition:transform .72s cubic-bezier(.2,.7,.2,1)}
+.st-card:hover::after{transform:translateX(125%)}
+.st-card:hover{transform:translateY(-3px) scale(1.008);box-shadow:0 14px 30px rgba(0,0,0,.32),0 0 0 1px rgba(158,200,255,.18)}
+.st-card:active{transform:translateY(-1px) scale(.99)}
+.st-card[aria-pressed=true]{box-shadow:0 0 0 1px var(--sky) inset,0 10px 24px rgba(23,71,209,.24)}
+.st-thumb img{filter:saturate(.96) brightness(.98);transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .35s}
+.st-card:hover .st-thumb img,.st-preset:hover .st-preset-thumb img{transform:scale(1.075);filter:saturate(1.08) brightness(1.03)}
+.st-card-plus{transition:background .2s,color .2s,transform .26s cubic-bezier(.2,.8,.2,1)}
+.st-card:hover .st-card-plus{transform:rotate(90deg) scale(1.1)}
+.st-card[aria-pressed=true] .st-card-plus{animation:hbDPlusPop .38s cubic-bezier(.2,.8,.2,1)}
+.st-thumb.is-empty::before,.st-preset-thumb.is-empty::before{animation:stShimmer 1.4s linear infinite}
+
+/* preset cards */
+.st-cards-sets .st-preset{--hb-di:0;animation:hbDPresetIn .48s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--hb-di) * 48ms + 40ms)}
+.st-cards-sets .st-preset:nth-child(1){--hb-di:0}
+.st-cards-sets .st-preset:nth-child(2){--hb-di:1}
+.st-cards-sets .st-preset:nth-child(3){--hb-di:2}
+.st-cards-sets .st-preset:nth-child(4){--hb-di:3}
+.st-cards-sets .st-preset:nth-child(5){--hb-di:4}
+.st-preset{position:relative;transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .22s,background .22s,box-shadow .26s}
+.st-preset::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(108deg,transparent 32%,rgba(255,255,255,.11) 48%,transparent 64%);transform:translateX(-130%);transition:transform .78s cubic-bezier(.2,.7,.2,1)}
+.st-preset:hover::after{transform:translateX(130%)}
+.st-preset:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.34),0 0 0 1px rgba(158,200,255,.2)}
+.st-preset:active{transform:translateY(-1px) scale(.992)}
+.st-preset[aria-pressed=true]{box-shadow:0 0 0 1px var(--sky) inset,0 12px 28px rgba(23,71,209,.24)}
+.st-preset-tag{transition:letter-spacing .25s,color .25s}
+.st-preset:hover .st-preset-tag{letter-spacing:.14em;color:#cfe4ff}
+.st-preset-dots i{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.st-preset:hover .st-preset-dots i,.st-preset[aria-pressed=true] .st-preset-dots i{animation:hbDDotBounce .55s cubic-bezier(.2,.8,.2,1) both}
+.st-preset:hover .st-preset-dots i:nth-child(2){animation-delay:.05s}
+.st-preset:hover .st-preset-dots i:nth-child(3){animation-delay:.1s}
+.st-preset:hover .st-preset-dots i:nth-child(4){animation-delay:.15s}
+.st-preset:hover .st-preset-dots i:nth-child(5){animation-delay:.2s}
+.st-preset-apply{display:inline-flex;align-items:center;gap:3px;transition:color .22s,transform .22s cubic-bezier(.2,.8,.2,1)}
+.st-preset-apply::after{content:"→";display:inline-block;transform:translateX(-2px);opacity:.65;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.st-preset:hover .st-preset-apply,.st-preset[aria-pressed=true] .st-preset-apply{color:#fff}
+.st-preset:hover .st-preset-apply::after{transform:translateX(2px);opacity:1}
+
+/* finish, light and room controls */
+.st-finish-grid .st-finish{--hb-di:0;animation:hbDFinishIn .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--hb-di) * 32ms)}
+.st-finish-grid .st-finish:nth-child(1){--hb-di:0}
+.st-finish-grid .st-finish:nth-child(2){--hb-di:1}
+.st-finish-grid .st-finish:nth-child(3){--hb-di:2}
+.st-finish-grid .st-finish:nth-child(4){--hb-di:3}
+.st-finish-grid .st-finish:nth-child(5){--hb-di:4}
+.st-finish-grid .st-finish:nth-child(6){--hb-di:5}
+.st-finish{transition:border-color .18s,background .18s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.st-finish:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.26)}
+.st-finish:active{transform:translateY(0) scale(.97)}
+.st-finish[aria-pressed=true]{box-shadow:0 0 0 1px rgba(158,200,255,.28) inset,0 8px 18px rgba(23,71,209,.2)}
+.st-finish-chip::before{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(-130%);transition:transform .6s cubic-bezier(.2,.7,.2,1);z-index:1;pointer-events:none}
+.st-finish:hover .st-finish-chip::before{transform:translateX(130%)}
+.st-finish[aria-pressed=true] .st-finish-chip{animation:hbDChipPop .34s cubic-bezier(.2,.8,.2,1)}
+.st-light-grid .st-light{--hb-di:0;animation:hbDLightIn .42s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--hb-di) * 42ms + 30ms)}
+.st-light-grid .st-light:nth-child(1){--hb-di:0}
+.st-light-grid .st-light:nth-child(2){--hb-di:1}
+.st-light-grid .st-light:nth-child(3){--hb-di:2}
+.st-light-grid .st-light:nth-child(4){--hb-di:3}
+.st-light{transition:border-color .18s,background .18s,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .24s}
+.st-light:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.st-light:active{transform:translateY(0) scale(.985)}
+.st-light[aria-pressed=true]{box-shadow:0 0 0 1px var(--sky) inset,0 10px 22px rgba(23,71,209,.22)}
+.st-light-sky::after{animation:hbDSunPulse 4.6s ease-in-out infinite}
+.st-light[aria-pressed=true] .st-light-sky::after{animation-duration:2.6s}
+.st-light-sky::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.st-light:hover .st-light-sky::before{transform:translateX(120%)}
+.st-room-actions .st-text-btn{transition:background .18s,border-color .18s,color .18s,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.st-text-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.st-text-btn:active{transform:scale(.96)}
+
+/* ---------- dock, stage overlays ---------- */
+html.studio-ready .st-dock-wrap{animation:hbDDockIn .6s cubic-bezier(.2,.8,.2,1) .42s backwards}
+.st-dock{transition:box-shadow .3s,border-color .3s}
+.st-dock:hover{border-color:rgba(158,200,255,.34);box-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 1px 0 rgba(238,244,252,.14),0 0 24px rgba(158,200,255,.1)}
+.st-hint{animation:hbDHintFade 5.5s ease-in-out infinite}
+.st-viewbar button{position:relative;transition:background .18s,color .18s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.st-viewbar button:hover{transform:translateY(-1px)}
+.st-viewbar button:active{transform:scale(.94)}
+.st-viewbar button[aria-pressed=true]{animation:hbDViewPulse .34s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 14px rgba(158,200,255,.28)}
+.st-zoom button{transition:background .16s,color .16s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.st-zoom button:hover{transform:scale(1.12)}
+.st-zoom button:active{transform:scale(.86)}
+
+html.studio-ready .st-room-chip{animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1) .36s both}
+.st-room-chip i{animation:hbDChipDot 2.8s ease-in-out infinite}
+.st-room-chip.hb-d-text,#roomChipText.hb-d-text,.hb-d-text{animation:hbDTextPulse .46s cubic-bezier(.2,.8,.2,1)}
+
+.st-placebar{animation:hbDPlaceIn .38s cubic-bezier(.2,.85,.25,1) backwards}
+.st-place-dot{position:relative}
+.st-place-dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(142,226,168,.7);pointer-events:none;animation:hbDRadar 1.7s cubic-bezier(.2,.6,.3,1) infinite}
+.st-place-dot.is-bad::after{display:none}
+.st-place-text b{display:inline-block;animation:hbDTextPulse .38s ease}
+.st-place-actions button{transition:background .16s,color .18s,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .18s}
+.st-place-actions button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.st-place-actions button:active{transform:scale(.94)}
+
+.st-toast{animation:hbDToastIn .36s cubic-bezier(.2,.9,.25,1) backwards;box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 24px rgba(158,200,255,.12)}
+
+/* ---------- inspector ---------- */
+/* Container enters via CSS; child stagger is owned by motion-design.js WAAPI. */
+.st-inspector{animation:hbDInspIn .42s cubic-bezier(.2,.85,.25,1) backwards}
+.st-insp-head h3{transition:text-shadow .25s}
+.st-inspector:hover .st-insp-head h3{text-shadow:0 0 22px rgba(190,220,255,.25)}
+.st-icon-btn{transition:background .18s,color .18s,transform .25s cubic-bezier(.2,.8,.2,1),border-color .18s}
+.st-icon-btn:hover{transform:rotate(90deg) scale(1.06);border-color:var(--sky)}
+.st-icon-btn:active{transform:rotate(90deg) scale(.92)}
+.st-color{transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .18s,box-shadow .2s}
+.st-color:hover{transform:scale(1.14) translateY(-1px)}
+.st-color:active{transform:scale(.94)}
+.st-color[aria-pressed=true]{animation:hbDColorPop .34s cubic-bezier(.2,.8,.2,1)}
+.st-mini-btn{transition:background .18s,border-color .18s,color .18s,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.st-mini-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.24)}
+.st-mini-btn:active{transform:scale(.95)}
+.st-mini-btn span{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.st-mini-btn:hover span{transform:rotate(-25deg) scale(1.15)}
+
+/* ---------- fail state ---------- */
+.st-fail{animation:hbDFailIn .35s ease backwards}
+.st-fail>div{animation:hbDFailCard .5s cubic-bezier(.2,.85,.25,1) .06s backwards;box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 50px rgba(23,71,209,.18)}
+.st-fail h2{text-shadow:0 6px 26px rgba(0,0,0,.35)}
+.st-fail-link{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .18s}
+.st-fail-link:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.3);background:#fff}
+.st-fail-link:active{transform:scale(.96)}
+
+/* focus polish */
+.st-card:focus-visible,.st-preset:focus-visible,.st-finish:focus-visible,.st-light:focus-visible,.st-text-btn:focus-visible,.st-color:focus-visible,.st-mini-btn:focus-visible,.st-icon-btn:focus-visible,.st-viewbar button:focus-visible,.st-zoom button:focus-visible,.st-tabs button:focus-visible{outline:2px solid var(--sky);outline-offset:3px;box-shadow:0 0 0 5px rgba(158,200,255,.14)}
+
+/* ---------- keyframes ---------- */
+@keyframes hbDLoaderBg{0%{transform:scale(1.06) translate3d(0,0,0);filter:blur(22px) brightness(.34) saturate(.8)}100%{transform:scale(1.14) translate3d(-1.6%,-1.2%,0);filter:blur(20px) brightness(.39) saturate(.95)}}
+@keyframes hbDBrandPulse{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 0 rgba(158,200,255,0)}50%{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 22px rgba(23,71,209,.45)}}
+@keyframes hbDLoaderTitle{0%{opacity:0;transform:translateY(26px);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes hbDLoaderFade{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes hbDKickerGrow{0%{transform:scaleX(0);opacity:0}100%{transform:scaleX(1);opacity:.75}}
+@keyframes hbDLoaderProg{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes hbDPctPulse{0%,100%{color:rgba(238,244,252,.84);text-shadow:0 0 0 rgba(158,200,255,0)}50%{color:#fff;text-shadow:0 0 12px rgba(158,200,255,.65)}}
+@keyframes hbDTopIn{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes hbDBrandGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 0 rgba(158,200,255,0)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 20px rgba(23,71,209,.42)}}
+@keyframes hbDAccentGlow{0%,100%{box-shadow:0 0 0 0 rgba(158,200,255,0)}50%{box-shadow:0 0 22px rgba(158,200,255,.28)}}
+@keyframes hbDPanelIn{0%{opacity:0;transform:translateX(-22px)}100%{opacity:1;transform:none}}
+@keyframes hbDGlint{0%,18%{transform:translateX(-35%);opacity:0}32%{opacity:.8}52%{transform:translateX(35%);opacity:.75}70%,100%{transform:translateX(35%);opacity:0}}
+@keyframes hbDBump{0%{transform:scale(1)}35%{transform:scale(1.16);box-shadow:0 0 18px rgba(158,200,255,.3)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes hbDFullPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,190,150,0)}50%{box-shadow:0 0 16px rgba(255,190,150,.24)}}
+@keyframes hbDTabPop{0%{transform:scale(.9)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes hbDGroupIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes hbDDotBlink{0%,100%{opacity:.55;box-shadow:0 0 4px rgba(158,200,255,.4)}50%{opacity:1;box-shadow:0 0 10px rgba(158,200,255,.9)}}
+@keyframes hbDEmptyPulse{0%,100%{opacity:.72;border-color:var(--line-strong)}50%{opacity:1;border-color:rgba(158,200,255,.34)}}
+@keyframes hbDCardIn{0%{opacity:0;transform:translateY(12px) scale(.965)}100%{opacity:1;transform:none}}
+@keyframes hbDPlusPop{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.28) rotate(90deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes hbDPresetIn{0%{opacity:0;transform:translateY(14px) scale(.975)}100%{opacity:1;transform:none}}
+@keyframes hbDDotBounce{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-4px) scale(1.16)}70%{transform:translateY(1px) scale(.96)}100%{transform:translateY(0) scale(1)}}
+@keyframes hbDFinishIn{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes hbDChipPop{0%{transform:scale(.94)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes hbDLightIn{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes hbDSunPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:1;box-shadow:0 0 30px rgba(255,250,230,.75)}}
+@keyframes hbDDockIn{0%{opacity:0;transform:translate(-50%,16px) scale(.95)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes hbDHintFade{0%,100%{opacity:.62}50%{opacity:.9}}
+@keyframes hbDViewPulse{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes hbDChipDot{0%,100%{box-shadow:0 0 0 3px rgba(158,200,255,.18)}50%{box-shadow:0 0 0 6px rgba(158,200,255,.06),0 0 12px rgba(158,200,255,.55)}}
+@keyframes hbDTextPulse{0%{opacity:.55;transform:translateY(3px)}100%{opacity:1;transform:none}}
+@keyframes hbDPlaceIn{0%{opacity:0;transform:translate(-50%,-10px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes hbDRadar{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+@keyframes hbDToastIn{0%{opacity:0;transform:translate(-50%,-10px) scale(.94)}65%{opacity:1;transform:translate(-50%,1px) scale(1.015)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes hbDInspIn{0%{opacity:0;transform:translateY(16px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes hbDColorPop{0%{transform:scale(.88)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes hbDFailIn{0%{opacity:0}100%{opacity:1}}
+@keyframes hbDFailCard{0%{opacity:0;transform:translateY(18px) scale(.95)}100%{opacity:1;transform:none}}
+
+/* ---------- responsive tuning ---------- */
+@media (max-width:900px){
+  html.studio-ready .st-panel{animation-name:hbDPanelInM}
+  html.studio-ready .st-dock-wrap{animation-delay:.34s}
+  .st-toast{animation-name:hbDToastInM}
+  .st-placebar{animation-name:hbDPlaceInM}
+  .st-inspector{animation-name:hbDInspInM}
+  .st-group{animation-duration:.34s}
+  .st-cards .st-card{animation-duration:.36s;animation-delay:calc(var(--hb-di) * 20ms)}
+  .st-btn:hover:not(:disabled){transform:none;box-shadow:none}
+  .st-card:hover{transform:translateY(-2px)}
+  .st-preset:hover{transform:translateY(-2px)}
+}
+@media (max-height:560px) and (orientation:landscape) and (max-width:1000px){
+  html.studio-ready .st-panel{animation-name:hbDPanelIn}
+  html.studio-ready .st-dock-wrap{animation-delay:.24s}
+  .st-inspector{animation-name:hbDInspIn}
+}
+@keyframes hbDPanelInM{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+@keyframes hbDToastInM{0%{opacity:0;transform:translate(-50%,-8px) scale(.94)}65%{opacity:1;transform:translate(-50%,1px) scale(1.015)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes hbDPlaceInM{0%{opacity:0;transform:translate(-50%,-8px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes hbDInspInM{0%{opacity:0;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:none}}
+
+/* ---------- low-power / small screens: drop heavy 3D overlay layers ---------- */
+@media (max-width:900px){
+  .hb-3d-layer--studio .hb-3d-glow,
+  .hb-3d-layer--studio .hb-3d-grain{display:none}
+  .hb-3d-layer--studio .hb-3d-sheen{opacity:.45}
+}
+
+/* ---------- touch: no sticky hover transforms (press states still work) ---------- */
+@media (hover:none){
+  .st-back:hover:not(:active),.st-back:hover:not(:active) svg,.st-title:hover .st-title-mark,
+  .st-btn:hover:not(:disabled):not(:active),.st-tabs button:hover:not(:active),.st-icon-btn:hover:not(:active),
+  .st-text-btn:hover:not(:active),.st-mini-btn:hover:not(:active),.st-mini-btn:hover:not(:active) span,
+  .st-viewbar button:hover:not(:active),.st-zoom button:hover:not(:active),.st-place-actions button:hover:not(:active),
+  .st-color:hover:not(:active),.st-fail-link:hover:not(:active){transform:none}
+  .st-back:hover:not(:active),.st-btn:hover:not(:disabled):not(:active),.st-text-btn:hover:not(:active),
+  .st-mini-btn:hover:not(:active),.st-fail-link:hover:not(:active),.st-place-actions button:hover:not(:active){box-shadow:none}
+  .st-card:hover:not(:active):not([aria-pressed=true]),.st-preset:hover:not(:active):not([aria-pressed=true]),
+  .st-finish:hover:not(:active):not([aria-pressed=true]),.st-light:hover:not(:active):not([aria-pressed=true]){transform:none;box-shadow:none}
+  .st-card[aria-pressed=true]:hover:not(:active),.st-preset[aria-pressed=true]:hover:not(:active),
+  .st-finish[aria-pressed=true]:hover:not(:active),.st-light[aria-pressed=true]:hover:not(:active){transform:none}
+  .st-card:hover:not(:active):not([aria-pressed=true]) .st-card-plus{transform:none;background:rgba(158,200,255,.15);color:var(--sky)}
+  .st-preset:hover:not(:active) .st-preset-tag{letter-spacing:.09em;color:var(--sky)}
+  .st-preset:hover:not(:active) .st-preset-apply::after{transform:translateX(-2px);opacity:.65}
+}
+
+/* ---------- small screens: no full-screen loader blur animation ---------- */
+@media (max-width:900px){
+  .st-loader::before{animation:none;filter:brightness(.34) saturate(.8)}
+  html.studio-ready .st-loader{transform:none;filter:none}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  html.studio-ready .st-loader{transform:none;filter:none}
+  .st-loader::before{animation:none;filter:brightness(.34) saturate(.8)}
+  .st-card::after,.st-preset::after,.st-finish-chip::before,.st-light-sky::before,.st-btn::before{display:none}
+}
+

@@ -146,7 +146,7 @@
     var rect = wrap.getBoundingClientRect();
     var w = Math.round(rect.width || wrap.clientWidth || window.innerWidth || 1), h = Math.round(rect.height || wrap.clientHeight || window.innerHeight || 1);
     if (w < 2 || h < 2) return;
-    var nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var nextDpr = Math.min(window.devicePixelRatio || 1, mobileMode() ? 1 : 1.5);
     if (w === W && h === H && nextDpr === DPR) return;
     W = w; H = h; DPR = nextDpr;
     canvas.width = Math.max(1, Math.round(W * DPR)); canvas.height = Math.max(1, Math.round(H * DPR));
@@ -186,6 +186,8 @@
     if (mounted || prefersReduce() || !doc.body) return;
     type = detectAmbient();
     if (!type || doc.querySelector(".hb-ambient[data-hb-ambient]")) return;
+    var page = (location.pathname.split("/").pop() || "").toLowerCase();
+    if (page.indexOf("tour") === 0 && (window.innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4)) return;
     var host = pickHost(); if (!host || !host.el) return;
     buildLayer(host); mounted = true;
     ctx = canvas.getContext ? canvas.getContext("2d") : null;

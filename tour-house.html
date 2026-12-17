@@ -17,7 +17,7 @@
   var keys=map[id]||[], imgs=window.__hbTexImg=window.__hbTexImg||{};
   keys.forEach(function(k){
     ["diffuse.webp","normal.webp","rough.webp"].forEach(function(f){
-      var url="assets/textures-hi/"+k+"/"+f;
+      var url="assets/textures-hi/"+k+"/"+f+"?v=20261217b";
       if (imgs[url]) return;
       var img=new Image(); img.decoding="async"; if ("fetchPriority" in img) img.fetchPriority="low";
       img.src=url; imgs[url]=img;
@@ -134,14 +134,9 @@ body.live .panel{opacity:1}
 #loader::before{animation:hbHouseKen 14s ease-in-out infinite alternate}
 #loader::after{animation:hbHouseGlow 5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#loader::before,#loader::after{animation:none}}
+@media (max-width:760px), (prefers-reduced-motion:reduce){#grain{display:none}.panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,20,38,.96)}#loader::before{filter:brightness(.42) saturate(.82);animation:none}#loader::after{animation:none}}
 </style>
-<link rel="stylesheet" href="motion-core.css?v=20261216g">
-<link rel="stylesheet" href="motion-ambient.css?v=20261216g">
-<link rel="stylesheet" href="motion-ui.css?v=20261216g">
-<link rel="stylesheet" href="motion-transition.css?v=20261216g">
-<link rel="stylesheet" href="motion-typography.css?v=20261216g">
-<link rel="stylesheet" href="motion-3d.css?v=20261217a">
-<link rel="stylesheet" href="motion-tour.css?v=20261217a">
+<link rel="stylesheet" href="motion-tour.bundle.css?v=20261217b">
 </head>
 <body data-motion-ambient="dust" data-motion-3d="tour">
 <div id="loader" role="status" aria-live="polite">
@@ -198,18 +193,12 @@ body.live .panel{opacity:1}
 
 <div id="fail"><div><h2>The 3D tour could not load</h2><p>Your browser blocked WebGL or the 3D library. <a href="portal.html#browse">Back to homes</a></p></div></div>
 
-<script src="data.js"></script>
-<script src="assets/vendor/three.min.js"></script>
-<script src="assets/vendor/RoundedBoxGeometry.js"></script>
-<script src="assets/vendor/BufferGeometryUtils.js"></script>
-<script src="tour-engine.js?v=20261217a"></script>
-<script>HBtour.boot();</script>
-<script src="motion-core.js?v=20261216g" defer></script>
-<script src="motion-transition.js?v=20261216g" defer></script>
-<script src="motion-ambient.js?v=20261216g" defer></script>
-<script src="motion-ui.js?v=20261216g" defer></script>
-<script src="motion-typography.js?v=20261216g" defer></script>
-<script src="motion-3d.js?v=20261217a" defer></script>
-<script src="motion-tour.js?v=20261217a" defer></script>
+<script defer src="data.js"></script>
+<script defer src="assets/vendor/three.min.js"></script>
+<script defer src="assets/vendor/RoundedBoxGeometry.js"></script>
+<script defer src="assets/vendor/BufferGeometryUtils.js"></script>
+<script defer src="tour-engine.js?v=20261217b"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){HBtour.boot();});</script>
+<script defer src="motion-tour.bundle.js?v=20261217b"></script>
 </body>
 </html>

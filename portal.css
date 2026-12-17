@@ -1823,6 +1823,15 @@ input[type=checkbox]{border-radius:6px}
   :root[data-theme="light"] .step:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)}
 }
 
+/* ---------- small screens and touch: drop costly backdrop blur ---------- */
+@media (max-width:760px), (hover:none){
+  .site-header{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-plate-play,.loc-chip,.save-btn,.drawer-close,.drawer-kind{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-header{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
 
 
 

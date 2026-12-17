@@ -1381,7 +1381,7 @@
 
   function ensureThumb() {
     if (thumb) return thumb;
-    const W = 300, H = 225;
+    const W = LOW ? 220 : 300, H = LOW ? 165 : 225;
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "low-power" });
@@ -1391,7 +1391,7 @@
     r.toneMapping = T.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.07;
     r.shadowMap.enabled = true;
-    r.shadowMap.type = T.PCFSoftShadowMap;
+    r.shadowMap.type = LOW ? T.PCFShadowMap : T.PCFSoftShadowMap;
     r.setClearColor(0x000000, 0);
     const sc = new T.Scene();
     if (ENV) sc.environment = ENV;
@@ -1488,7 +1488,7 @@
         console.warn("Thumbnail skipped for " + def.id, e);
       }
       emitThumb(def.id);
-      window.setTimeout(step, 10);
+      window.setTimeout(step, LOW ? 40 : 10);
     };
     window.setTimeout(step, 25);
   }

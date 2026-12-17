@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217a`;
+          load.src = `tour-scenes/${id}.js?v=20261217b`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -126,10 +126,10 @@
         if (photoLoads.has(key)) return photoLoads.get(key);
         const rec = { ready: false, diffuse: null, normal: null, rough: null, mean: null, dims: null };
         photoLoads.set(key, rec);
-        const base = `assets/textures-hi/${key}/`, fallbackBase = `assets/textures-opt/${key}/`;
+        const base = `assets/textures-hi/${key}/`, fallbackBase = `assets/textures-opt/${key}/`, texVersion = "?v=20261217b";
         const preImgs = window.__hbTexImg || (window.__hbTexImg = {});
         const loadOne = (file, srgb) => new Promise(resolve => {
-          const url = base + file, fallback = fallbackBase + file;
+          const url = base + file + texVersion, fallback = fallbackBase + file;
           let settled = false;
           function finish(img) {
             if (settled) return; settled = true;
@@ -167,7 +167,7 @@
           let img = preImgs[url];
           if (!img) {
             img = new Image(); img.decoding = "async";
-            if ("fetchPriority" in img) img.fetchPriority = "high";
+            if ("fetchPriority" in img) img.fetchPriority = srgb ? "high" : "auto";
             preImgs[url] = img; img.src = url;
           }
           useImage(img);

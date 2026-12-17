@@ -415,3 +415,14 @@ html.studio-ready #scene{opacity:1}
   .st-card,.st-preset,.st-finish,.st-light,.st-btn,#scene{transition:none}
   .st-panel-body{scroll-behavior:auto}
 }
+
+/* ---------- small screens and touch: drop costly blur and backdrop filters ---------- */
+@media (max-width:900px), (hover:none){
+  .st-loader::before{filter:brightness(.34) saturate(.8)}
+  .st-panel,.st-room-chip,.st-dock,.st-placebar,.st-inspector{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .st-panel{background:#071a30}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-loader::before{filter:brightness(.34) saturate(.8)}
+  .st-panel,.st-room-chip,.st-dock,.st-placebar,.st-inspector{backdrop-filter:none;-webkit-backdrop-filter:none}
+}

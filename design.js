@@ -266,7 +266,7 @@
   }
 
   function loadTexSet(hiBase, fallbackBase, key, file) {
-    return loadImg(`${hiBase}/${key}/${file}`).then(img => img || loadImg(`${fallbackBase}/${key}/${file}`));
+    return loadImg(`${hiBase}/${key}/${file}?v=20261217b`).then(img => img || loadImg(`${fallbackBase}/${key}/${file}`));
   }
 
   async function loadAllTextures() {
@@ -1209,7 +1209,8 @@
     applying = true;
     try {
       renderer.setPixelRatio(1);
-      renderer.setSize(480, 480, false);
+      const ps = LOW_POWER ? 360 : 480;
+      renderer.setSize(ps, ps, false);
       camera.aspect = 1;
       cam.theta = CAM_PRESETS.corner.theta; cam.phi = CAM_PRESETS.corner.phi; cam.zoom = CAM_PRESETS.corner.zoom;
       applyCamera();
@@ -2388,8 +2389,8 @@
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (w < 2 || h < 2 || !renderer) return;
-    const baseDpr = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1.25 : 1.8);
-    const pixelCap = Math.sqrt((LOW_POWER ? 1.25e6 : 2.7e6) / (w * h));
+    const baseDpr = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1 : 1.8);
+    const pixelCap = Math.sqrt((LOW_POWER ? 1e6 : 2.7e6) / (w * h));
     renderer.setPixelRatio(Math.max(0.6, Math.min(baseDpr, pixelCap)));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -2435,7 +2436,7 @@
       const dbg = window.__studio || (window.__studio = {});
       dbg.readyMs = Math.round(performance.now() - bootStart);
       if (CAT) window.setTimeout(() => CAT.startThumbnails(), 60);
-      window.setTimeout(maybeGeneratePresets, 14000);
+      window.setTimeout(maybeGeneratePresets, LOW_POWER ? 22000 : 14000);
     }
   }
 
@@ -2459,7 +2460,7 @@
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.shadowMap.type = LOW_POWER ? T.PCFShadowMap : T.PCFSoftShadowMap;
     MAX_ANISO = Math.min(LOW_POWER ? 8 : 16, renderer.capabilities.getMaxAnisotropy());
 
     scene = new T.Scene();

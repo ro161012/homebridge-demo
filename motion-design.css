@@ -297,9 +297,16 @@ html.studio-ready .st-room-chip{animation:hbDTopIn .55s cubic-bezier(.2,.8,.2,1)
   .st-preset:hover:not(:active) .st-preset-apply::after{transform:translateX(-2px);opacity:.65}
 }
 
+/* ---------- small screens: no full-screen loader blur animation ---------- */
+@media (max-width:900px){
+  .st-loader::before{animation:none;filter:brightness(.34) saturate(.8)}
+  html.studio-ready .st-loader{transform:none;filter:none}
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   html.studio-ready .st-loader{transform:none;filter:none}
+  .st-loader::before{animation:none;filter:brightness(.34) saturate(.8)}
   .st-card::after,.st-preset::after,.st-finish-chip::before,.st-light-sky::before,.st-btn::before{display:none}
 }

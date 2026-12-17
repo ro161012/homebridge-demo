@@ -10,41 +10,40 @@ function hbEmit(name, detail) {
   } catch (e) { /* motion hooks are optional */ }
 }
 
-/* Warm the 3D tour assets after the portal is usable, so the first tour opens fast. */
-const TOUR_TEX_KEYS = ["grass","thatch","gravel","stone","fabric","wood","plank","plaster","tile","doma","tatami","paper","raked","moss","bamboo","ash","table","lacquer"];
-let tourWarmStarted = false;
-function warmTourAssets() {
-  if (tourWarmStarted) return; tourWarmStarted = true;
-  const scripts = ["assets/vendor/three.min.js","assets/vendor/RoundedBoxGeometry.js","assets/vendor/BufferGeometryUtils.js","tour-engine.js",...["shimanto","kozagawa","iiyama","hokuto","minamikyushu"].map(id => `tour-scenes/${id}.js`)];
-  let s = 0;
-  const nextScript = () => {
-    if (s >= scripts.length) return;
-    const url = scripts[s++];
-    fetch(url, { priority: "low" }).catch(() => {}).finally(() => { if (s < scripts.length) setTimeout(nextScript, 20); });
-  };
-  nextScript();
-  const urls = [];
-  TOUR_TEX_KEYS.forEach(k => ["diffuse", "normal", "rough"].forEach(f => urls.push(`assets/textures-opt/${k}/${f}.webp`)));
-  let next = 0;
-  const worker = () => {
-    if (next >= urls.length) return;
-    const img = new Image();
-    img.decoding = "async";
-    if ("fetchPriority" in img) img.fetchPriority = "low";
-    img.src = urls[next++];
-    const done = () => worker();
-    if (img.decode) img.decode().then(done, done);
-    else if (img.complete) done();
-    else { img.onload = done; img.onerror = done; }
-  };
-  for (let w = 0; w < 3; w++) worker();
+/* Warm only the shared 3D library when the browser is idle. Scene files warm on
+   hover, focus or touch of a tour link, so the portal stays light on slow links. */
+const TOUR_SCENE_IDS = ["shimanto","kozagawa","iiyama","hokuto","minamikyushu"];
+const tourWarmed = new Set();
+function connectionSlow() {
+  const c = navigator.connection;
+  return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")));
+}
+function warmTourAssets(target, priority) {
+  if (connectionSlow()) return;
+  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217b"];
+  if (target === "kamiyama") urls.push("tour-scenes/kamiyama.js?v=20261217b");
+  else if (target && TOUR_SCENE_IDS.includes(target)) urls.push(`tour-scenes/${target}.js?v=20261217b`);
+  urls.forEach(url => {
+    if (tourWarmed.has(url)) return;
+    tourWarmed.add(url);
+    fetch(url, { priority: priority || "low" }).catch(() => {});
+  });
 }
 function initTourWarm() {
-  const trigger = e => { const a = e.target && e.target.closest && e.target.closest('a[href*="tour"]'); if (a) warmTourAssets(); };
+  const trigger = e => {
+    const a = e.target && e.target.closest && e.target.closest('a[href*="tour"]');
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const m = href.match(/[?&]home=([^&#]+)/);
+    const target = m ? decodeURIComponent(m[1]).toLowerCase() : (href.indexOf("tour.html") !== -1 ? "kamiyama" : "");
+    warmTourAssets(target, "high");
+  };
   document.addEventListener("pointerover", trigger, { passive: true });
   document.addEventListener("focusin", trigger);
-  const go = () => { if ("requestIdleCallback" in window) requestIdleCallback(() => warmTourAssets(), { timeout: 1400 }); else setTimeout(warmTourAssets, 250); };
-  if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+  document.addEventListener("touchstart", trigger, { passive: true });
+  const go = () => warmTourAssets("", "low");
+  const idle = () => { if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200); };
+  if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
 }
 
 const DATA = {
