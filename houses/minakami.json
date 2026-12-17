@@ -1,0 +1,42 @@
+{
+  "id": "minakami",
+  "ref": "HB-MI-22",
+  "short": "Minakami repair house",
+  "title": "Riverside house with a new roof frame",
+  "town": "Minakami",
+  "pref": "Gunma",
+  "price": 1400000,
+  "reno": 3200000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1948,
+  "move": 3,
+  "land": 640,
+  "structure": "Timber frame with partly repaired gabled roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Wood stove and new heat pump",
+  "access": "12 min by car to JR Minakami Station and 8 min to the town centre.",
+  "accessList": [
+    "JR Minakami Station: 12 min by car",
+    "Minakami town centre: 8 min by car",
+    "Takasaki city: about 50 min by car",
+    "River path and shop: within 6 min on foot"
+  ],
+  "photo": "assets/photos/minakami-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1425a_Japan_1971_(51400618419).jpg",
+    "title": "File:71-1425a Japan 1971 (51400618419).jpg"
+  },
+  "blurb": "A riverside timber house in Minakami with part of its gabled roof frame exposed for repair. The renovation completes the roof, adds insulation, a new kitchen and a warm bath, and keeps the old timber frame, engawa and river view.",
+  "works": [
+    "Roof frame completed and retiled",
+    "Insulation added under the roof",
+    "Kitchen and bath rebuilt",
+    "Tatami and timber floors renewed"
+  ],
+  "tour": true
+}

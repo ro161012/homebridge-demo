@@ -1,0 +1,42 @@
+{
+  "id": "okutama",
+  "ref": "HB-OK-24",
+  "short": "Okutama forest house",
+  "title": "Two-story forest house at the edge of the city",
+  "town": "Okutama",
+  "pref": "Tokyo",
+  "price": 2800000,
+  "reno": 2900000,
+  "size": 112,
+  "rooms": 4,
+  "year": 1988,
+  "move": 3,
+  "land": 480,
+  "structure": "Two-story timber frame with cedar siding",
+  "parking": "2 cars",
+  "water": "Municipal water and septic tank",
+  "heating": "Wood stove and heat pump",
+  "access": "12 min to Okutama Station; about 95 min to central Tokyo by train",
+  "accessList": [
+    "JR Okutama Station: 12 min by car",
+    "Okutama town centre: 8 min by car",
+    "Shinjuku, Tokyo: about 95 min by train",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/okutama-720.webp",
+  "photoCredit": {
+    "author": "運動会プロテインパワー",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ito%27s_House,_Higashiyukigaya.jpg",
+    "title": "File:Ito's House, Higashiyukigaya.jpg"
+  },
+  "blurb": "A two-story timber house in the Okutama forest, an easy train ride from Tokyo. The renovation adds a new kitchen, bath and windows while keeping the wood siding, open living room and deep garden balcony.",
+  "works": [
+    "Kitchen replaced with a new counter and sink",
+    "Bathroom rebuilt with a soaking tub",
+    "New windows and sliding glass doors",
+    "Insulation added to walls and roof"
+  ],
+  "tour": true
+}

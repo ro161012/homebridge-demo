@@ -1,0 +1,42 @@
+{
+  "id": "kumano",
+  "ref": "HB-KU-36",
+  "short": "Kumano forest house",
+  "title": "Forest-edge house with a moss garden",
+  "town": "Kumano",
+  "pref": "Mie",
+  "price": 1300000,
+  "reno": 3300000,
+  "size": 108,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Single-story timber frame with thatched roof",
+  "parking": "2 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Wood stove and irori hearth",
+  "access": "15 min by car to Kumano city centre; 35 min to Kii-Katsuura Station",
+  "accessList": [
+    "Kumano city centre: about 15 min by car",
+    "Kii-Katsuura Station: about 35 min by car",
+    "Shrine trail and forest path: within 10 min by car",
+    "Shop and clinic: within 12 min by car"
+  ],
+  "photo": "assets/photos/kumano-720.webp",
+  "photoCredit": {
+    "author": "大野 一将",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Houseki-An,_Gifu,_2026.jpg",
+    "title": "File:Houseki-An, Gifu, 2026.jpg"
+  },
+  "blurb": "A 1928 forest-edge house in the Kumano mountains with a moss garden and stone lantern. The renovation adds a new kitchen and bath, renews the tatami and keeps the irori hearth and dark timber frame.",
+  "works": [
+    "Kitchen and sink replaced",
+    "Bathroom rebuilt with soaking tub",
+    "Tatami renewed in the main room",
+    "Roof thatch repaired and insulation added"
+  ],
+  "tour": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "oi",
+  "ref": "HB-OI-38",
+  "short": "Oi coastal house",
+  "title": "Coastal farmhouse with a bright veranda room",
+  "town": "Oi",
+  "pref": "Fukui",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 116,
+  "rooms": 5,
+  "year": 1948,
+  "move": 3,
+  "land": 640,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "New heat pump and insulated floors",
+  "access": "About 15 min by car to Wakasa-Hongo Station; 30 min to Obama city center.",
+  "accessList": [
+    "Wakasa-Hongo Station: 15 min by car",
+    "Obama city center: about 30 min by car",
+    "Coastal road and beach: within 10 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/oi-720.webp",
+  "photoCredit": {
+    "author": "Asturio Cantabrio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kamagaki_no_Komichi_Museum_ac_(2).jpg",
+    "title": "File:Kamagaki no Komichi Museum ac (2).jpg"
+  },
+  "blurb": "A tiled coastal farmhouse in Oi with a bright veranda room facing the sea. The renovation refreshes the tatami, rebuilds the old kitchen and bath and repairs the coastal garden's stone wall and stepping-stone path.",
+  "works": [
+    "Tatami renewed throughout the living room",
+    "Kitchen and bath rebuilt",
+    "Garden stone wall and path repaired",
+    "Insulated floors and veranda glazing added"
+  ],
+  "tour": true
+}

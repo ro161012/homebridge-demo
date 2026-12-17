@@ -1,0 +1,42 @@
+{
+  "id": "hirosaki",
+  "ref": "HB-HI-11",
+  "short": "Hirosaki farmhouse",
+  "title": "Apple-country farmhouse with a long thatched roof",
+  "town": "Hirosaki",
+  "pref": "Aomori",
+  "price": 1600000,
+  "reno": 3100000,
+  "size": 132,
+  "rooms": 6,
+  "year": 1926,
+  "move": 3,
+  "land": 860,
+  "structure": "L-shaped magariya timber frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Wood stove and new heat pump",
+  "access": "About 15 minutes by car to Hirosaki Station, with orchards and shops within 10 minutes.",
+  "accessList": [
+    "JR Hirosaki Station: about 15 min by car",
+    "Hirosaki city centre: about 20 min by car",
+    "Aomori Airport: about 40 min by car",
+    "Supermarket and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/hirosaki-720.webp",
+  "photoCredit": {
+    "author": "妖精書士",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sasaki_Family_Magariya_House.jpg",
+    "title": "File:Sasaki Family Magariya House.jpg"
+  },
+  "blurb": "A long L-shaped thatched farmhouse outside Hirosaki, with apple trees around the garden and a stable bay off the earthen floor. The renovation keeps the magariya frame and irori while adding a warm kitchen, a new bath and insulated tatami rooms.",
+  "works": [
+    "Thatched roof repaired",
+    "Kitchen rebuilt with new sink and counter",
+    "Bathroom replaced",
+    "Tatami renewed and insulation added"
+  ],
+  "tour": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "uonuma",
+  "ref": "HB-UO-28",
+  "short": "Uonuma snow farmhouse",
+  "title": "Deep-snow farmhouse with a steep thatched roof",
+  "town": "Uonuma",
+  "pref": "Niigata",
+  "price": 1800000,
+  "reno": 3400000,
+  "size": 136,
+  "rooms": 5,
+  "year": 1928,
+  "move": 4,
+  "land": 890,
+  "structure": "Steep thatched gassho-zukuri timber frame",
+  "parking": "2 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Wood stove, irori hearth and new heat pump",
+  "access": "15 min to Koide Station and 30 min to Uonuma city center",
+  "accessList": [
+    "JR Koide Station: about 15 min by car",
+    "Uonuma city center: about 30 min by car",
+    "Muikamachi interchange: about 20 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/uonuma-720.webp",
+  "photoCredit": {
+    "author": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gassho-zukuri_hotel_near_Akiba_Shrine_in_Shirakawa,_Gifu.JPG",
+    "title": "File:Gassho-zukuri hotel near Akiba Shrine in Shirakawa, Gifu.JPG"
+  },
+  "blurb": "A steep-thatched gassho-zukuri farmhouse standing in the deep snow country of Uonuma, Niigata. The renovation keeps the old roof, exposed beams and sunken irori, and adds insulation, new tatami, a modern kitchen and a rebuilt bath for winter living.",
+  "works": [
+    "Roof thatch repaired and snow guards added",
+    "Kitchen rebuilt with new appliances",
+    "Bathroom replaced with a warm hinoki tub",
+    "Insulation and double glazing added"
+  ],
+  "tour": true
+}

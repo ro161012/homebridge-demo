@@ -1,0 +1,42 @@
+{
+  "id": "hamada",
+  "ref": "HB-HA-39",
+  "short": "Hamada townhouse",
+  "title": "Iwami townhouse on a silver-mine lane",
+  "town": "Hamada",
+  "pref": "Shimane",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 260,
+  "structure": "Two-story timber machiya townhouse",
+  "parking": "1 car (shared lane)",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and wood stove",
+  "access": "10 min by car to Hamada Station; 15 min to the Omori town centre.",
+  "accessList": [
+    "Hamada Station: about 10 min by car",
+    "Omori town centre and silver-mine lane: about 15 min by car",
+    "Hamada city centre: about 12 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/hamada-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:180504_Omori_of_Iwami_Ginzan_Silver_Mine_Oda_Shimane_pref_Japan02bs4.jpg",
+    "title": "File:180504 Omori of Iwami Ginzan Silver Mine Oda Shimane pref Japan02bs4.jpg"
+  },
+  "blurb": "A townhouse on an old silver-mine lane in Hamada with a timber lattice front and a small inner courtyard. The renovation adds a modern kitchen and bath and renews the tatami while keeping the dark beams and tiled roof.",
+  "works": [
+    "Kitchen rebuilt with new counter and sink",
+    "Bathroom replaced",
+    "Tatami renewed in both rooms",
+    "Roof tiles and courtyard wall repaired"
+  ],
+  "tour": true
+}

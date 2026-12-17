@@ -1,0 +1,42 @@
+{
+  "id": "otsu",
+  "ref": "HB-OT-31",
+  "short": "Otsu lake minka",
+  "title": "Lake-country minka with a long engawa",
+  "town": "Otsu",
+  "pref": "Shiga",
+  "price": 2200000,
+  "reno": 3300000,
+  "size": 132,
+  "rooms": 5,
+  "year": 1948,
+  "move": 3,
+  "land": 640,
+  "structure": "Tiled timber minka with a long engawa",
+  "parking": "3 cars",
+  "water": "Municipal water and septic tank",
+  "heating": "Heat pump and wood stove",
+  "access": "15 min by car to Otsu Station and 10 min to the lake road.",
+  "accessList": [
+    "JR Otsu Station: about 15 min by car",
+    "Lake Biwa shore: about 10 min by car",
+    "Otsu city centre: about 15 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/otsu-720.webp",
+  "photoCredit": {
+    "author": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Former_Ito_House.jpg",
+    "title": "File:Former Ito House.jpg"
+  },
+  "blurb": "A tiled minka in the lake country near Otsu with a long engawa and a quiet garden. The renovation adds a new kitchen and a full bath, and renews the tatami while keeping the old timber beams.",
+  "works": [
+    "New kitchen with a wide counter",
+    "Bathroom rebuilt with a soaking tub",
+    "Tatami renewed in the living and formal rooms",
+    "Insulation added under the roof"
+  ],
+  "tour": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "wajima",
+  "ref": "HB-WA-30",
+  "short": "Wajima peninsula house",
+  "title": "Peninsula farmhouse with a tiled veranda",
+  "town": "Wajima",
+  "pref": "Ishikawa",
+  "price": 1600000,
+  "reno": 2800000,
+  "size": 118,
+  "rooms": 4,
+  "year": 1936,
+  "move": 3,
+  "land": 640,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Wood stove and heat pump",
+  "access": "About 12 minutes by car to Wajima centre and the coastal road.",
+  "accessList": [
+    "Wajima centre: 12 min by car",
+    "Noto Satoyama Airport: about 20 min by car",
+    "Coastal market and harbour: 10 min by car",
+    "Clinic and supermarket: within 10 min by car"
+  ],
+  "photo": "assets/photos/wajima-720.webp",
+  "photoCredit": {
+    "author": "Yasu (talk)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuromaru-ke_Jutaku_in_Suzu,_Ishikawa,_Japan.jpg",
+    "title": "File:Kuromaru-ke Jutaku in Suzu, Ishikawa, Japan.jpg"
+  },
+  "blurb": "A tiled farmhouse on the Wajima peninsula with a bright veranda, a pine garden and sea breeze through the day. The renovation refreshes the tatami, kitchen and bath, adds insulation and fits a small lacquer workroom beside the living room.",
+  "works": [
+    "Tatami renewed throughout",
+    "Kitchen and bath rebuilt",
+    "Insulation and new glazing added",
+    "Lacquer workroom fitted"
+  ],
+  "tour": true
+}

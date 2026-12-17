@@ -1,0 +1,42 @@
+{
+  "id": "takeo",
+  "ref": "HB-TA-50",
+  "short": "Takeo townhouse",
+  "title": "Hot-spring townhouse with a timber front",
+  "town": "Takeo",
+  "pref": "Saga",
+  "price": 1600000,
+  "reno": 3200000,
+  "size": 116,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 310,
+  "structure": "Two-story timber machiya",
+  "parking": "1 car",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and floor heating",
+  "access": "12 min on foot to Takeo-Onsen Station; 5 min to the hot-spring street",
+  "accessList": [
+    "Takeo-Onsen Station: 12 min on foot",
+    "Takeo hot-spring street: 5 min on foot",
+    "Takeo city centre: about 10 min by car",
+    "Supermarket and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/takeo-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurayoshi_Utsubuki-Tamagawa20n4592.jpg",
+    "title": "File:Kurayoshi Utsubuki-Tamagawa20n4592.jpg"
+  },
+  "blurb": "A two-story townhouse in Takeo with a dark timber front and a small garden off the lane. The renovation adds a modern kitchen and bath, renews the tatami and keeps the tiled roof, lattice and upstairs room.",
+  "works": [
+    "Kitchen rebuilt with new counter and sink",
+    "Bathroom replaced with a hinoki tub",
+    "Tatami renewed throughout the living room",
+    "Insulation and new windows added"
+  ],
+  "tour": true
+}

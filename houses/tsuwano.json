@@ -1,0 +1,42 @@
+{
+  "id": "tsuwano",
+  "ref": "HB-TS-40",
+  "short": "Tsuwano town house",
+  "title": "Old-town house beside a carp stream",
+  "town": "Tsuwano",
+  "pref": "Shimane",
+  "price": 1600000,
+  "reno": 3100000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1948,
+  "move": 3,
+  "land": 430,
+  "structure": "Timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pumps and a wood stove",
+  "access": "12 min on foot to Tsuwano Station; 5 min to the old town centre.",
+  "accessList": [
+    "Tsuwano Station: 12 min on foot",
+    "Old town centre and carp stream: 5 min on foot",
+    "Supermarket and clinic: about 10 min by car",
+    "Masuda city: about 45 min by car"
+  ],
+  "photo": "assets/photos/tsuwano-720.webp",
+  "photoCredit": {
+    "author": "Lombroso",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Aichi_Pref_r-374_Goyu.jpg",
+    "title": "File:Aichi Pref r-374 Goyu.jpg"
+  },
+  "blurb": "An old-town house in Tsuwano, a short walk from the quiet lane beside the carp stream. The renovation renews the kitchen, bath and tatami while keeping the plaster walls, tiled roof, timber front and small garden.",
+  "works": [
+    "Kitchen and bath rebuilt",
+    "Tatami and timber floors renewed",
+    "Roof tiles repaired and plaster patched",
+    "Insulation added under the roof"
+  ],
+  "tour": true
+}

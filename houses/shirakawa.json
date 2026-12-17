@@ -1,0 +1,42 @@
+{
+  "id": "shirakawa",
+  "ref": "HB-SH-08",
+  "short": "Shirakawa gassho house",
+  "title": "Gassho-zukuri farmhouse below the ridge",
+  "town": "Shirakawa",
+  "pref": "Gifu",
+  "price": 1400000,
+  "reno": 3600000,
+  "size": 132,
+  "rooms": 5,
+  "year": 1928,
+  "move": 4,
+  "land": 680,
+  "structure": "Gassho-zukuri timber frame with a steep thatched roof",
+  "parking": "2 cars",
+  "water": "Spring-fed communal water; septic tank",
+  "heating": "Sunken irori hearth and new heat pump",
+  "access": "10 min by car to the Shirakawa-go bus terminal; about 50 min to Takayama.",
+  "accessList": [
+    "Shirakawa-go bus terminal: 10 min by car",
+    "Takayama city centre: about 50 min by car",
+    "Nearest expressway exit: about 35 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/shirakawa-720.webp",
+  "photoCredit": {
+    "author": "lumoplank",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hida_Folk_Village_-_HidaFolkVillage6446.jpg",
+    "title": "File:Hida Folk Village - HidaFolkVillage6446.jpg"
+  },
+  "blurb": "A steep thatched gassho-zukuri farmhouse on the edge of the Shirakawa valley, with mountain views from the engawa. The renovation keeps the timber frame, irori hearth and attic gallery while adding new tatami, a compact kitchen and a rebuilt bath.",
+  "works": [
+    "New tatami in the guest room",
+    "Compact kitchen rebuilt",
+    "Bathroom replaced",
+    "Insulation added under the thatch"
+  ],
+  "tour": true
+}

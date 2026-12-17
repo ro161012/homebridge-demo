@@ -1,0 +1,42 @@
+{
+  "id": "aso",
+  "ref": "HB-AS-52",
+  "short": "Aso thatched house",
+  "title": "Thatched farmhouse on the Aso plateau",
+  "town": "Aso",
+  "pref": "Kumamoto",
+  "price": 1900000,
+  "reno": 3600000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 860,
+  "structure": "Single-story timber frame with a thick thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth and new heat pump",
+  "access": "12 min by car to Aso town centre; 25 min to JR Aso Station.",
+  "accessList": [
+    "Aso town centre: 12 min by car",
+    "JR Aso Station: 25 min by car",
+    "Aso Kumamoto Airport: 40 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/aso-720.webp",
+  "photoCredit": {
+    "author": "Davide Mauro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iyashinosato_village_04.jpg",
+    "title": "File:Iyashinosato village 04.jpg"
+  },
+  "blurb": "A 1920s thatched farmhouse on the Aso plateau, with open grass fields and stone walls around the garden. The renovation repairs the roof, adds a new kitchen and bath and renews the tatami while keeping the irori hearth.",
+  "works": [
+    "Thatched roof repaired",
+    "New kitchen fitted",
+    "Bathroom rebuilt",
+    "Tatami renewed throughout"
+  ],
+  "tour": true
+}

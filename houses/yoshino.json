@@ -1,0 +1,42 @@
+{
+  "id": "yoshino",
+  "ref": "HB-YO-34",
+  "short": "Yoshino cedar house",
+  "title": "Cedar-mountain house above the valley",
+  "town": "Yoshino",
+  "pref": "Nara",
+  "price": 1600000,
+  "reno": 3200000,
+  "size": 132,
+  "rooms": 4,
+  "year": 1938,
+  "move": 3,
+  "land": 840,
+  "structure": "Cedar post-and-beam frame with deep eaves",
+  "parking": "2 cars",
+  "water": "Spring water; new septic tank",
+  "heating": "Wood stove and new heat pump",
+  "access": "15 min to Yoshino Station; about 80 min to central Nara by car and train",
+  "accessList": [
+    "Yoshino Station: 15 min by car",
+    "Yoshino town centre: 12 min by car",
+    "Nara city centre: about 80 min by car or train",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/yoshino-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1424a_Japan_1971.jpg",
+    "title": "File:71-1424a Japan 1971.jpg"
+  },
+  "blurb": "A cedar-framed house on a quiet slope above the Yoshino valley. The renovation replaces the kitchen and bath, renews the tatami and keeps the timber walls, deep eaves and long deck facing the mountain view.",
+  "works": [
+    "Kitchen rebuilt with a new sink and cooktop",
+    "Bathroom replaced with a cedar soaking tub",
+    "Tatami renewed in the living room",
+    "Insulation added under the roof"
+  ],
+  "tour": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "zao",
+  "ref": "HB-ZA-15",
+  "short": "Zao snow house",
+  "title": "Snow-belt farmhouse near the hot springs",
+  "town": "Zao",
+  "pref": "Miyagi",
+  "price": 1600000,
+  "reno": 3300000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Thatched post-and-beam farmhouse",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth, wood stove and new heat pump",
+  "access": "About 14 minutes by car to the Zao town centre and 40 minutes to Yamagata city.",
+  "accessList": [
+    "Zao town centre: about 14 min by car",
+    "JR Yamagata Station: about 40 min by car",
+    "Zao hot-spring district: about 18 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/zao-720.webp",
+  "photoCredit": {
+    "author": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shirakawa_Kaido_in_Ogimachi_Area_20150121-4.JPG",
+    "title": "File:Shirakawa Kaido in Ogimachi Area 20150121-4.JPG"
+  },
+  "blurb": "A thatched farmhouse in the snowy Zao hills, where deep winter snow and hot-spring steam shape the garden. The renovation keeps the thick roof and irori and adds insulated floors, a new kitchen and a rebuilt bath.",
+  "works": [
+    "Insulated floors and double glazing",
+    "New kitchen with storage",
+    "Hot-spring bath rebuilt",
+    "Thatched roof repaired"
+  ],
+  "tour": true
+}

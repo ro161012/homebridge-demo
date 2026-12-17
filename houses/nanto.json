@@ -1,0 +1,42 @@
+{
+  "id": "nanto",
+  "ref": "HB-NA-29",
+  "short": "Nanto gassho house",
+  "title": "Gassho village house with an attic gallery",
+  "town": "Nanto",
+  "pref": "Toyama",
+  "price": 1700000,
+  "reno": 3300000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 640,
+  "structure": "Steep thatched gassho-style timber frame",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Irori hearth and heat pump",
+  "access": "15 min to Johana Station; 30 min to Nanto city center",
+  "accessList": [
+    "JR Johana Station: about 15 min by car",
+    "Nanto city center: about 30 min by car",
+    "Toyama Station: about 45 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/nanto-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Ishibe_shukubanosato04s3200.jpg",
+    "title": "File:Ishibe shukubanosato04s3200.jpg"
+  },
+  "blurb": "A gassho-style village house in Nanto with an attic gallery under its steep thatched roof. The renovation adds new tatami, a compact kitchen and a rebuilt bath while keeping the sunken irori hearth, storehouse shed and dark timber frame.",
+  "works": [
+    "New tatami in the living and guest rooms",
+    "Compact kitchen with new sink and counter",
+    "Bathroom rebuilt with a compact tub",
+    "Insulation added under the roof and floors"
+  ],
+  "tour": true
+}

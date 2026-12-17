@@ -1,0 +1,42 @@
+{
+  "id": "takahashi",
+  "ref": "HB-TA-42",
+  "short": "Takahashi minka",
+  "title": "Tiled minka with a wide formal room",
+  "town": "Takahashi",
+  "pref": "Okayama",
+  "price": 2100000,
+  "reno": 2900000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 640,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "3 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Irori-style hearth and new heat pump",
+  "access": "12 min to Bitchu-Takahashi Station; 20 min to Takahashi town centre",
+  "accessList": [
+    "JR Bitchu-Takahashi Station: 12 min by car",
+    "Takahashi town centre: 20 min by car",
+    "Okayama city: about 55 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/takahashi-720.webp",
+  "photoCredit": {
+    "author": "Asanagi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Itabashi_Historical_Museum_traditional_Japanese_house_2025-04-29.jpg",
+    "title": "File:Itabashi Historical Museum traditional Japanese house 2025-04-29.jpg"
+  },
+  "blurb": "A tiled minka in the hills of Takahashi with a wide formal tatami room and a planted garden. The renovation adds a new kitchen and bath, renews the tatami and plaster, and keeps the fine timber frame and tiled roof.",
+  "works": [
+    "Kitchen and sink rebuilt",
+    "Bathroom replaced with a new tub",
+    "Tatami and plaster renewed",
+    "Roof tiles checked and repaired"
+  ],
+  "tour": true
+}

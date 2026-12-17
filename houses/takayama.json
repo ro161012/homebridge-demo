@@ -1,0 +1,42 @@
+{
+  "id": "takayama",
+  "ref": "HB-TA-09",
+  "short": "Takayama townhouse",
+  "title": "Merchant townhouse in the old Takayama streets",
+  "town": "Takayama",
+  "pref": "Gifu",
+  "price": 2200000,
+  "reno": 3300000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 310,
+  "structure": "Two-story timber machiya frame",
+  "parking": "1 car",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and floor heating",
+  "access": "10 min on foot to JR Takayama Station; old-town lanes and morning market nearby.",
+  "accessList": [
+    "JR Takayama Station: 10 min on foot",
+    "Old-town merchant streets: 2 min on foot",
+    "Takayama morning market: 12 min on foot",
+    "Supermarket and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/takayama-720.webp",
+  "photoCredit": {
+    "author": "Kyoww",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20130812_Takamiya,_Hikone1.JPG",
+    "title": "File:20130812 Takamiya, Hikone1.JPG"
+  },
+  "blurb": "A two-story merchant townhouse on a quiet lane in old Takayama. The dark timber front, lattice windows and long earthen passage stay; inside, the renovation adds a new kitchen, floor heating and a rebuilt bathroom for year-round comfort.",
+  "works": [
+    "New kitchen with compact counter",
+    "Bathroom rebuilt with warm tile floor",
+    "Floor heating in the kitchen and passage",
+    "Tatami renewed in the back room"
+  ],
+  "tour": true
+}

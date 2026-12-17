@@ -30,7 +30,7 @@
 
     document.title = `3D walkthrough: ${data.title} | HomeBridge demo`;
     const h1 = document.getElementById("tourTitle");
-    if (h1) h1.textContent = SHORT[id] || data.title;
+    if (h1) h1.textContent = SHORT[id] || data.short || data.title;
     const book = document.getElementById("tourBook");
     if (book) book.href = `portal.html?book=${encodeURIComponent(id)}#browse`;
     const canvasEl = document.getElementById("scene");
@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading tour files");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217r2`;
+          load.src = `tour-scenes/${id}.js?v=20261217r8`;
     load.onerror = () => fail("The tour files could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];

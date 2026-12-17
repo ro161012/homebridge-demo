@@ -1,0 +1,42 @@
+{
+  "id": "isumi",
+  "ref": "HB-IS-25",
+  "short": "Isumi coastal house",
+  "title": "Coastal tiled house with a deep veranda",
+  "town": "Isumi",
+  "pref": "Chiba",
+  "price": 1600000,
+  "reno": 3500000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1968,
+  "move": 3,
+  "land": 540,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Heat pumps and floor heating",
+  "access": "12 min by car to Isumi town centre, about 15 min to the Pacific coast.",
+  "accessList": [
+    "JR Isumi Station: about 12 min by car",
+    "Isumi town centre: about 10 min by car",
+    "Pacific coast: about 15 min by car",
+    "Supermarket and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/isumi-720.webp",
+  "photoCredit": {
+    "author": "大野 一将",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Former_Kitaokada_Family_Residence,_Ono,_2026.jpg",
+    "title": "File:Former Kitaokada Family Residence, Ono, 2026.jpg"
+  },
+  "blurb": "A tiled house near the coast in Isumi with a deep veranda and soft sea light. The renovation refreshes the tatami, kitchen and bath while keeping the old roof, garden wall and calm coastal setting.",
+  "works": [
+    "Tatami renewed throughout",
+    "Kitchen rebuilt with a new counter",
+    "Bathroom replaced",
+    "Garden wall and engawa repaired"
+  ],
+  "tour": true
+}

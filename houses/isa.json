@@ -1,0 +1,42 @@
+{
+  "id": "isa",
+  "ref": "HB-IS-55",
+  "short": "Isa farmhouse",
+  "title": "Mountain farmhouse above the Kagoshima basin",
+  "town": "Isa",
+  "pref": "Kagoshima",
+  "price": 1000000,
+  "reno": 3700000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1931,
+  "move": 3,
+  "land": 840,
+  "structure": "Post-and-beam cedar frame with a thick thatched roof",
+  "parking": "2 cars",
+  "water": "Spring water supply; septic tank",
+  "heating": "Irori hearth and new heat pump",
+  "access": "About 40 min by car to Isa city centre; 45 min to JR Isa Station.",
+  "accessList": [
+    "Isa city centre: about 40 min by car",
+    "JR Isa Station: about 45 min by car",
+    "Kagoshima city: about 75 min by car",
+    "Shop and clinic: about 15 min by car"
+  ],
+  "photo": "assets/photos/isa-720.webp",
+  "photoCredit": {
+    "author": "fitm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabuton2.jpg",
+    "title": "File:Kabuton2.jpg"
+  },
+  "blurb": "A mountain farmhouse in Isa above the Kagoshima basin, built in 1931 with a thick thatched roof and cedar frame. The renovation repairs the roof, renews the tatami and adds a new kitchen and bath while keeping the irori hearth and timber beams.",
+  "works": [
+    "Thatch roof repaired and re-laid",
+    "New kitchen with local timber counters",
+    "Bath rebuilt with a cedar soaking tub",
+    "Tatami renewed in the main rooms"
+  ],
+  "tour": true
+}

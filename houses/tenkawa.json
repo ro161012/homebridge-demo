@@ -1,0 +1,42 @@
+{
+  "id": "tenkawa",
+  "ref": "HB-TE-35",
+  "short": "Tenkawa mountain house",
+  "title": "Mountain thatched house near the shrine path",
+  "town": "Tenkawa",
+  "pref": "Nara",
+  "price": 1300000,
+  "reno": 3200000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 680,
+  "structure": "Thatched timber-frame farmhouse",
+  "parking": "2 cars",
+  "water": "Spring-fed well; septic tank",
+  "heating": "Irori hearth and wood stove",
+  "access": "20 min to Tenkawa village centre; about 80 min to Nara city",
+  "accessList": [
+    "Tenkawa village centre: 20 min by car",
+    "JR Nara Station: about 80 min by car",
+    "Nearest bus stop: 10 min by car",
+    "Shop and clinic: within 20 min by car"
+  ],
+  "photo": "assets/photos/tenkawa-720.webp",
+  "photoCredit": {
+    "author": "Ty19080914",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamamoto_House,_Kawachinagano.jpg",
+    "title": "File:Yamamoto House, Kawachinagano.jpg"
+  },
+  "blurb": "A thatched mountain house near the old shrine path in Tenkawa, with a mossy garden and a quiet forest setting. The renovation renews the kitchen, bath and tatami while keeping the thick roof, sunken irori and timber frame.",
+  "works": [
+    "Thatched roof repaired",
+    "Kitchen and bath rebuilt",
+    "Tatami renewed",
+    "Insulation added under the roof"
+  ],
+  "tour": true
+}

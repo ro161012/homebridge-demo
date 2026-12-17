@@ -1,0 +1,42 @@
+{
+  "id": "shonai",
+  "ref": "HB-SH-16",
+  "short": "Shonai tiled farmhouse",
+  "title": "Tiled farmhouse on the Shonai plain",
+  "town": "Shonai",
+  "pref": "Yamagata",
+  "price": 1700000,
+  "reno": 3000000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1936,
+  "move": 3,
+  "land": 860,
+  "structure": "Single-story timber frame with tiled roof and storehouse",
+  "parking": "3 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Heat pumps and a wood stove",
+  "access": "15 min to Shonai-Aramata Station; 25 min to Tsuruoka city center",
+  "accessList": [
+    "Shonai-Aramata Station: 15 min by car",
+    "Tsuruoka city center: 25 min by car",
+    "Shonai Airport: about 30 min by car",
+    "Rice fields and supermarket: within 10 min by car"
+  ],
+  "photo": "assets/photos/shonai-720.webp",
+  "photoCredit": {
+    "author": "Ishida623",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E8%B0%B7%E5%AE%B6%E4%BD%8F%E5%AE%85.jpg",
+    "title": "File:大谷家住宅.jpg"
+  },
+  "blurb": "A tiled farmhouse on the Shonai plain with a white storehouse and wide rice-field views on two sides. The renovation updates the kitchen, bath and floors while keeping the dark beams, tatami rooms and deep timber engawa.",
+  "works": [
+    "Kitchen rebuilt with a new counter",
+    "Bathroom replaced",
+    "Tatami and floors renewed",
+    "Insulation added under the roof"
+  ],
+  "tour": true
+}

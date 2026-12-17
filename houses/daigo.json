@@ -1,0 +1,42 @@
+{
+  "id": "daigo",
+  "ref": "HB-DA-19",
+  "short": "Daigo farmhouse",
+  "title": "Mountain farmhouse beside a plum orchard",
+  "town": "Daigo",
+  "pref": "Ibaraki",
+  "price": 1100000,
+  "reno": 3100000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1926,
+  "move": 3,
+  "land": 940,
+  "structure": "Timber frame with thick thatched roof",
+  "parking": "2 cars",
+  "water": "Private well; septic tank",
+  "heating": "Irori hearth and new heat pump",
+  "access": "15 min by car to Hitachi-Daigo Station; 45 min to the Joban expressway.",
+  "accessList": [
+    "Hitachi-Daigo Station: 15 min by car",
+    "Daigo town centre: 12 min by car",
+    "Fukuroda Falls: 20 min by car",
+    "Supermarket and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/daigo-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1423_Japan_1971.jpg",
+    "title": "File:71-1423 Japan 1971.jpg"
+  },
+  "blurb": "A traditional thatched farmhouse above a plum orchard in the Daigo hills. The renovation renews the tatami, rebuilds the kitchen and bath, and repairs the garden wall while keeping the old beams and sunken irori.",
+  "works": [
+    "Tatami renewed in three rooms",
+    "Kitchen and bath rebuilt",
+    "Roof thatch repaired and re-ridged",
+    "Garden stone wall repaired"
+  ],
+  "tour": true
+}

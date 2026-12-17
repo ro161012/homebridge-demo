@@ -1,0 +1,42 @@
+{
+  "id": "chichibu",
+  "ref": "HB-CH-23",
+  "short": "Chichibu merchant house",
+  "title": "Mountain merchant house with dark beams",
+  "town": "Chichibu",
+  "pref": "Saitama",
+  "price": 2200000,
+  "reno": 2700000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1928,
+  "move": 4,
+  "land": 365,
+  "structure": "Two-story timber merchant house with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and wood stove",
+  "access": "About 12 minutes by car to Chichibu Station and the town centre.",
+  "accessList": [
+    "Chichibu Station: about 12 min by car",
+    "Chichibu town centre: about 10 min by car",
+    "Seibu-Chichibu Station: about 15 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/chichibu-720.webp",
+  "photoCredit": {
+    "author": "妖精書士",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Aganojuku_Takayama-house.jpg",
+    "title": "File:Aganojuku Takayama-house.jpg"
+  },
+  "blurb": "A dark-beamed merchant house in the Chichibu mountains with a timber lattice shopfront and earthen passage. The renovation keeps the old front and shop floor, renews the tatami living room and adds a modern kitchen and rebuilt bath.",
+  "works": [
+    "Shopfront lattice repaired and repainted",
+    "New tatami in the living room",
+    "Kitchen rebuilt with sink and gas hob",
+    "Bathroom replaced with pale tile and a deep tub"
+  ],
+  "tour": true
+}

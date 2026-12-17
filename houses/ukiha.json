@@ -1,0 +1,42 @@
+{
+  "id": "ukiha",
+  "ref": "HB-UK-49",
+  "short": "Ukiha orchard house",
+  "title": "Orchard farmhouse in the Chikugo hills",
+  "town": "Ukiha",
+  "pref": "Fukuoka",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1948,
+  "move": 3,
+  "land": 840,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "3 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Wood stove and new heat pump",
+  "access": "12 min by car to Ukiha Station; 45 min to Hakata by limited express.",
+  "accessList": [
+    "JR Ukiha Station: 12 min by car",
+    "Hakata Station: about 45 min by limited express",
+    "Fukuoka Airport: about 60 min by car",
+    "Orchard, shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/ukiha-720.webp",
+  "photoCredit": {
+    "author": "Tomofumi Sato",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%A1%97%E9%81%93%E3%81%AE%E5%8F%A4%E6%B0%91%E5%AE%B6_An_old_farmer%27s_house_on_the_former_post_street_-_panoramio.jpg",
+    "title": "File:街道の古民家 An old farmer's house on the former post street - panoramio.jpg"
+  },
+  "blurb": "A tiled farmhouse in the orchard hills of Ukiha, with a wide doma earth floor and timber frame. The renovation adds a new kitchen and bath, renews the tatami and keeps the irori-style hearth, garden and fruit trees.",
+  "works": [
+    "Kitchen rebuilt with new sink and counter",
+    "Bathroom replaced with a cedar tub",
+    "Tatami renewed in both rooms",
+    "Roof tiles checked and repointed"
+  ],
+  "tour": true
+}

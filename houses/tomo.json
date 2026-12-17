@@ -1,0 +1,42 @@
+{
+  "id": "tomo",
+  "ref": "HB-TO-47",
+  "short": "Tomo port house",
+  "title": "Port townhouse with thick plaster walls",
+  "town": "Tomo",
+  "pref": "Hiroshima",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 260,
+  "structure": "Two-storey timber townhouse with tiled roof",
+  "parking": "None on site; lane parking nearby",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pumps and underfloor heating",
+  "access": "12 minutes on foot to Tomo-no-Ura Station; 25 minutes by car to Fukuyama city centre.",
+  "accessList": [
+    "Tomo-no-Ura Station: 12 min on foot",
+    "Tomo port and ferry: 6 min on foot",
+    "Fukuyama city centre: about 25 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/tomo-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurayoshi_Utsubuki-Tamagawa05s4592.jpg",
+    "title": "File:Kurayoshi Utsubuki-Tamagawa05s4592.jpg"
+  },
+  "blurb": "A two-storey port townhouse in Tomo with thick plaster walls and a tiled roof. The renovation adds a new kitchen and bath, renews the tatami and keeps the timber frame, lane frontage and upper room's view over the Seto Inland Sea.",
+  "works": [
+    "New kitchen with counter and sink",
+    "Bathroom rebuilt with hinoki tub",
+    "Tatami renewed in three rooms",
+    "Insulation and glazing added"
+  ],
+  "tour": true
+}

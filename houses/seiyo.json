@@ -1,0 +1,42 @@
+{
+  "id": "seiyo",
+  "ref": "HB-SE-45",
+  "short": "Seiyo farmhouse",
+  "title": "Thatched farmhouse with citrus trees",
+  "town": "Seiyo",
+  "pref": "Ehime",
+  "price": 1000000,
+  "reno": 3500000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Post-and-beam timber frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Sunken irori hearth and wood stove",
+  "access": "About 18 minutes by car from Uwa Station, in the hills of Seiyo.",
+  "accessList": [
+    "JR Uwa Station: about 18 min by car",
+    "Seiyo town centre: about 25 min by car",
+    "Matsuyama city: about 80 min by car",
+    "Shop and clinic: within 12 min by car"
+  ],
+  "photo": "assets/photos/seiyo-720.webp",
+  "photoCredit": {
+    "author": "Davide Mauro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iyashinosato_village_05.jpg",
+    "title": "File:Iyashinosato village 05.jpg"
+  },
+  "blurb": "A thatched farmhouse in the hills of Seiyo, with citrus trees around the garden and a stone wall along the lane. The renovation repairs the roof, adds a new kitchen and bath and renews the tatami.",
+  "works": [
+    "Thatch roof repaired and ridge re-laid",
+    "Kitchen rebuilt with a new sink and counter",
+    "Bathroom replaced with a compact hinoki tub",
+    "Tatami renewed in the living and guest rooms"
+  ],
+  "tour": true
+}

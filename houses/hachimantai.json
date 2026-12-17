@@ -1,0 +1,42 @@
+{
+  "id": "hachimantai",
+  "ref": "HB-HA-12",
+  "short": "Hachimantai magariya",
+  "title": "L-shaped magariya at the foot of the mountain",
+  "town": "Hachimantai",
+  "pref": "Iwate",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 132,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 760,
+  "structure": "L-shaped timber frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth, wood stove and new heat pump",
+  "access": "About 14 min to Hachimantai Station and 35 min to Morioka city center.",
+  "accessList": [
+    "JR Hachimantai Station: about 14 min by car",
+    "Morioka city center: about 35 min by car",
+    "Hachimantai mountain overlook: about 25 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/hachimantai-720.webp",
+  "photoCredit": {
+    "author": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magariya_(Shizukuishi_municipal_museum_of_history_and_folklore).jpg",
+    "title": "File:Magariya (Shizukuishi municipal museum of history and folklore).jpg"
+  },
+  "blurb": "A traditional L-shaped magariya farmhouse at the foot of the Hachimantai hills, with a long thatched roof and a stable wing under the same roofline. The renovation preserves the stable wing and earthen floor, adds new tatami and heating, and rebuilds the compact kitchen and bath.",
+  "works": [
+    "Thatched roof repaired",
+    "Stable wing and doma floor restored",
+    "New tatami and insulation added",
+    "Compact kitchen and bath rebuilt"
+  ],
+  "tour": true
+}

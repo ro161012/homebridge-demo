@@ -1,0 +1,42 @@
+{
+  "id": "nasu",
+  "ref": "HB-NA-20",
+  "short": "Nasu country house",
+  "title": "Thatched country house with a wild garden",
+  "town": "Nasu",
+  "pref": "Tochigi",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 132,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Single-story timber frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth and new heat pump",
+  "access": "About 20 min by car to Nasushiobara Station and 25 min to Nasu town centre",
+  "accessList": [
+    "Nasushiobara Station: about 20 min by car",
+    "Nasu town centre: about 25 min by car",
+    "Tohoku Expressway Nasu exit: about 20 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/nasu-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1410a_Japan_1971_(51394888899).jpg",
+    "title": "File:71-1410a Japan 1971 (51394888899).jpg"
+  },
+  "blurb": "A 1920s thatched country house outside Nasu with a wild garden and clear mountain air. The renovation adds a new kitchen, a rebuilt bath and insulation while keeping the irori hearth, deep engawa and old timber frame.",
+  "works": [
+    "Kitchen and sink replaced",
+    "Bath and washing area rebuilt",
+    "New insulation under the thatch",
+    "Tatami and engawa timber renewed"
+  ],
+  "tour": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "susaki",
+  "ref": "HB-SU-46",
+  "short": "Susaki town house",
+  "title": "Merchant house on a quiet shopping lane",
+  "town": "Susaki",
+  "pref": "Kochi",
+  "price": 1800000,
+  "reno": 3200000,
+  "size": 118,
+  "rooms": 4,
+  "year": 1934,
+  "move": 3,
+  "land": 340,
+  "structure": "Two-story tiled timber townhouse",
+  "parking": "1 car",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and floor heating",
+  "access": "8 min by car to Susaki center; 12 min on foot to JR Susaki Station",
+  "accessList": [
+    "Susaki city center: about 8 min by car",
+    "JR Susaki Station: about 12 min on foot",
+    "Kochi city: about 45 min by car",
+    "Shop and clinic: within 5 min on foot"
+  ],
+  "photo": "assets/photos/susaki-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurayoshi_Utsubuki-Tamagawa03n4592.jpg",
+    "title": "File:Kurayoshi Utsubuki-Tamagawa03n4592.jpg"
+  },
+  "blurb": "A tiled merchant house on a quiet shopping lane in Susaki, Kochi, with a small inner garden and dark timber shopfront. The renovation adds a new kitchen and bath, renews the tatami and keeps the old beams and front lattice.",
+  "works": [
+    "New kitchen and bath",
+    "Tatami renewed throughout",
+    "Lattice front and beams repaired",
+    "Inner garden drainage rebuilt"
+  ],
+  "tour": true
+}

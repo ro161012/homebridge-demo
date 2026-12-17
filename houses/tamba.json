@@ -1,0 +1,42 @@
+{
+  "id": "tamba",
+  "ref": "HB-TA-33",
+  "short": "Tamba hill house",
+  "title": "Tiled farmhouse in the Tamba hills",
+  "town": "Tamba-Sasayama",
+  "pref": "Hyogo",
+  "price": 1400000,
+  "reno": 3600000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 640,
+  "structure": "Timber frame with tiled roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Wood stove and heat pump",
+  "access": "12 min to Tamba-Sasayama station; 50 min to Kobe by train",
+  "accessList": [
+    "JR Sasayamaguchi Station: 10 min by car",
+    "Tamba-Sasayama town center: 12 min by car",
+    "Kobe city center: about 50 min by train",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/tamba-720.webp",
+  "photoCredit": {
+    "author": "大野 一将",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Hayakawa_Family_Residence_Main_house,_Kaizu,_2025.jpg",
+    "title": "File:Hayakawa Family Residence Main house, Kaizu, 2025.jpg"
+  },
+  "blurb": "A tiled farmhouse in the Tamba hills with a working pottery kiln shed and a hillside garden. The renovation adds a new kitchen, bath and insulation while keeping the dark posts, wide engawa and old beams.",
+  "works": [
+    "Kitchen rebuilt with new cabinets",
+    "Bathroom replaced with a cedar tub",
+    "Insulation added under the tiled roof",
+    "Tatami renewed and engawa repaired"
+  ],
+  "tour": true
+}

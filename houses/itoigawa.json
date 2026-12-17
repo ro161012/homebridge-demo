@@ -1,0 +1,42 @@
+{
+  "id": "itoigawa",
+  "ref": "HB-IT-27",
+  "short": "Itoigawa snow house",
+  "title": "Sea-of-Japan house on a snow-road corner",
+  "town": "Itoigawa",
+  "pref": "Niigata",
+  "price": 2400000,
+  "reno": 3200000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1938,
+  "move": 3,
+  "land": 540,
+  "structure": "Timber frame with steep gabled roof",
+  "parking": "2 cars",
+  "water": "Municipal water and sewer",
+  "heating": "Wood stove and new heat pump",
+  "access": "12 min by car to Itoigawa Station and 8 min to the Sea of Japan coast",
+  "accessList": [
+    "Itoigawa Station: 12 min by car",
+    "Sea of Japan coast: 8 min by car",
+    "Itoigawa city centre: 10 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/itoigawa-720.webp",
+  "photoCredit": {
+    "author": "誾千代",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AA%9C%E5%8E%9F%E6%9D%91%E6%95%B0%E9%A6%AC.JPG",
+    "title": "File:東京都檜原村数馬.JPG"
+  },
+  "blurb": "A timber house on a snow-road corner in Itoigawa, between the mountains and the Sea of Japan. The renovation adds insulation, a wood stove, a compact new kitchen and a warm bath, while keeping the steep roof and old beams.",
+  "works": [
+    "Wood stove and new flue installed",
+    "Kitchen rebuilt with compact sink and counter",
+    "Bath replaced with a warm tub and sea-facing window",
+    "Insulation and double glazing added"
+  ],
+  "tour": true
+}

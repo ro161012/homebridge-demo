@@ -1,0 +1,42 @@
+{
+  "id": "iga",
+  "ref": "HB-IG-37",
+  "short": "Iga farmhouse",
+  "title": "Thatched ninja-country farmhouse with a garden",
+  "town": "Iga",
+  "pref": "Mie",
+  "price": 900000,
+  "reno": 3600000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 680,
+  "structure": "Timber frame with thick thatched roof",
+  "parking": "2 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth and new heat pump",
+  "access": "15 min to Iga-Ueno Station; about 55 min to Tsu city center.",
+  "accessList": [
+    "JR Iga-Ueno Station: 15 min by car",
+    "Iga town center: within 10 min by car",
+    "Tsu city center: about 55 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/iga-720.webp",
+  "photoCredit": {
+    "author": "Ty19080914",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sakon_House,Kawachinagano.jpg",
+    "title": "File:Sakon House,Kawachinagano.jpg"
+  },
+  "blurb": "A thatched farmhouse in the hills of Iga with a hidden loft above the kitchen and a walled garden. The renovation updates the kitchen and bath, renews the tatami and keeps the roof and irori.",
+  "works": [
+    "Kitchen rebuilt with a new sink and stove",
+    "Bathroom replaced with a compact tub",
+    "Tatami renewed in the main room",
+    "Thatched roof repaired and loft stairs rebuilt"
+  ],
+  "tour": true
+}

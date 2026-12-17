@@ -1,0 +1,42 @@
+{
+  "id": "tono",
+  "ref": "HB-TO-13",
+  "short": "Tono thatched house",
+  "title": "Thatched folklore house in the Tono hills",
+  "town": "Tono",
+  "pref": "Iwate",
+  "price": 1000000,
+  "reno": 3400000,
+  "size": 132,
+  "rooms": 6,
+  "year": 1923,
+  "move": 4,
+  "land": 860,
+  "structure": "Timber frame with thick thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori and new heat pump",
+  "access": "About 15 min to Tono city centre; 40 min to Shin-Hanamaki Station",
+  "accessList": [
+    "Tono city centre: about 15 min by car",
+    "Shin-Hanamaki Station: about 40 min by car",
+    "Hanamaki Airport: about 45 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/tono-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tono-furusato-mura23s3872.jpg",
+    "title": "File:Tono-furusato-mura23s3872.jpg"
+  },
+  "blurb": "A thick-roofed thatched farmhouse in the Tono hills, with an earth-floor doma, sunken irori and garden path to a storehouse. The sample renovation repairs the roof and adds a modern kitchen, insulation and a clean bath while keeping the old beams.",
+  "works": [
+    "Thatch roof repaired and re-bound",
+    "Modern kitchen with new sink and cooktop",
+    "Bathroom rebuilt with compact tub",
+    "Insulation added under floors and roof"
+  ],
+  "tour": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "unzen",
+  "ref": "HB-UN-51",
+  "short": "Unzen village house",
+  "title": "Fishing-village house under the mountain",
+  "town": "Unzen",
+  "pref": "Nagasaki",
+  "price": 2100000,
+  "reno": 2800000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1948,
+  "move": 3,
+  "land": 430,
+  "structure": "Two-story timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pumps",
+  "access": "About 12 minutes by car to Unzen town centre and 35 minutes to Shimabara Station.",
+  "accessList": [
+    "Unzen town centre: about 12 min by car",
+    "Obama waterfront and fish market: about 6 min by car",
+    "Shimabara Station: about 35 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/unzen-720.webp",
+  "photoCredit": {
+    "author": "isoyan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Konoura_hirado_nagasaki_japan.JPG",
+    "title": "File:Konoura hirado nagasaki japan.JPG"
+  },
+  "blurb": "A tile-roofed house in a fishing village below the Unzen mountains, with a sea-facing garden and a narrow lane at the door. The renovation refreshes the kitchen, bath and tatami while keeping the roof, timber frame and sea breeze.",
+  "works": [
+    "Kitchen and sink rebuilt",
+    "Bath and hinoki tub replaced",
+    "Tatami renewed in the living room and upstairs",
+    "Roof tiles and eaves repaired"
+  ],
+  "tour": true
+}

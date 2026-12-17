@@ -1,0 +1,42 @@
+{
+  "id": "midori",
+  "ref": "HB-MI-26",
+  "short": "Midori satoyama house",
+  "title": "Satoyama farmhouse with a planted garden",
+  "town": "Midori",
+  "pref": "Kanagawa",
+  "price": 1200000,
+  "reno": 3600000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1926,
+  "move": 3,
+  "land": 640,
+  "structure": "Timber frame with thatched roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Irori, wood stove and heat pump",
+  "access": "About 20 minutes by car to Midori town centre and the nearest JR station.",
+  "accessList": [
+    "JR Hashimoto Station: about 25 min by car",
+    "Midori town office: about 20 min by car",
+    "Sagamihara city centre: about 40 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/midori-720.webp",
+  "photoCredit": {
+    "author": "Asanagi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Farmhouse_of_Shinozaki_family_2024-12-22.jpg",
+    "title": "File:Farmhouse of Shinozaki family 2024-12-22.jpg"
+  },
+  "blurb": "A thatched farmhouse in the satoyama hills of Midori, Kanagawa, with a planted garden that wraps around the old timber frame. The renovation rebuilds the kitchen and bath, renews the tatami rooms, adds insulation and keeps the sunken irori hearth and wide engawa.",
+  "works": [
+    "Kitchen and bath rebuilt",
+    "Tatami rooms renewed",
+    "Insulation added under the thatch",
+    "Garden path and engawa repaired"
+  ],
+  "tour": true
+}

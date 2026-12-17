@@ -1,0 +1,42 @@
+{
+  "id": "aizu",
+  "ref": "HB-AI-17",
+  "short": "Aizu thatched house",
+  "title": "Long thatched farmhouse with a garden stream",
+  "town": "Aizu-Wakamatsu",
+  "pref": "Fukushima",
+  "price": 1600000,
+  "reno": 3300000,
+  "size": 134,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Single-story post-and-beam timber frame with a long thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth and new heat pump",
+  "access": "12 min to Aizu-Wakamatsu Station; 15 min to the city centre",
+  "accessList": [
+    "JR Aizu-Wakamatsu Station: 12 min by car",
+    "Aizu-Wakamatsu city centre: 15 min by car",
+    "Fukushima Airport: about 55 min by car",
+    "Supermarket and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/aizu-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1425_Japan_1971.jpg",
+    "title": "File:71-1425 Japan 1971.jpg"
+  },
+  "blurb": "A long thatched farmhouse in the Aizu hills, with a clear stream running through the garden into a small pond. The renovation adds new tatami, a rebuilt kitchen and bath, and insulation under the old roof.",
+  "works": [
+    "New tatami in three rooms",
+    "Kitchen and bath rebuilt",
+    "Insulation added under the roof",
+    "Roof repaired and garden stream cleared"
+  ],
+  "tour": true
+}

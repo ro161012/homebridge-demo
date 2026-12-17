@@ -1,0 +1,42 @@
+{
+  "id": "mitoyo",
+  "ref": "HB-MI-44",
+  "short": "Mitoyo garden house",
+  "title": "Rural house with a red-maple garden",
+  "town": "Mitoyo",
+  "pref": "Kagawa",
+  "price": 1800000,
+  "reno": 3400000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1958,
+  "move": 3,
+  "land": 640,
+  "structure": "Single-storey timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Heat pump and kerosene heater",
+  "access": "20 min to Mitoyo city centre; 45 min to Takamatsu",
+  "accessList": [
+    "JR station: about 15 min by car",
+    "Mitoyo city office: about 20 min by car",
+    "Takamatsu city: about 45 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/mitoyo-720.webp",
+  "photoCredit": {
+    "author": "lumoplank",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6687.jpg",
+    "title": "File:Minoh - Minoh6687.jpg"
+  },
+  "blurb": "A tiled rural house in Mitoyo with a red-maple garden and a deep veranda facing the courtyard. The renovation adds a new kitchen, bath and tatami while keeping the tiled roof, plaster walls and garden.",
+  "works": [
+    "Kitchen rebuilt with a new sink and counter",
+    "Bathroom replaced",
+    "Tatami renewed in three rooms",
+    "Roof tiles and plaster repaired"
+  ],
+  "tour": true
+}

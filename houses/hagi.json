@@ -1,0 +1,42 @@
+{
+  "id": "hagi",
+  "ref": "HB-HA-48",
+  "short": "Hagi street house",
+  "title": "Samurai-street house with a plaster wall",
+  "town": "Hagi",
+  "pref": "Yamaguchi",
+  "price": 2300000,
+  "reno": 2900000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1936,
+  "move": 3,
+  "land": 640,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and kerosene heater",
+  "access": "10 min by car to Higashi-Hagi Station; 15 min to Hagi city centre",
+  "accessList": [
+    "Higashi-Hagi Station: 10 min by car",
+    "Hagi city centre: 15 min by car",
+    "Hagi-Iwami Airport: about 60 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/hagi-720.webp",
+  "photoCredit": {
+    "author": "ja:User:Sanjo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamasaki_Hagi_01.JPG",
+    "title": "File:Hamasaki Hagi 01.JPG"
+  },
+  "blurb": "A tiled house on a quiet samurai street in Hagi with a long plaster wall and a private walled garden. The renovation refreshes the kitchen, bath and tatami while keeping the old roof and timber frame intact.",
+  "works": [
+    "Kitchen rebuilt with new sink and counter",
+    "Bathroom replaced with a hinoki tub",
+    "Tatami renewed in the living and formal rooms",
+    "Roof tiles checked and plaster wall repaired"
+  ],
+  "tour": true
+}

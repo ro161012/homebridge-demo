@@ -1,0 +1,42 @@
+{
+  "id": "kitsuki",
+  "ref": "HB-KI-53",
+  "short": "Kitsuki castle house",
+  "title": "Castle-town house behind a timber fence",
+  "town": "Kitsuki",
+  "pref": "Oita",
+  "price": 2200000,
+  "reno": 2800000,
+  "size": 116,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 430,
+  "structure": "Single-story timber frame with tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and floor heating",
+  "access": "12 min to Kitsuki Station; 25 min to Beppu",
+  "accessList": [
+    "Kitsuki Station: 12 min by car",
+    "Kitsuki castle-town centre: 6 min by car",
+    "Beppu city centre: about 25 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/kitsuki-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurayoshi_Utsubuki-Tamagawa21nt3200.jpg",
+    "title": "File:Kurayoshi Utsubuki-Tamagawa21nt3200.jpg"
+  },
+  "blurb": "A tiled samurai house on a quiet lane in Kitsuki, set behind a long timber fence and a raked gravel garden. The renovation keeps the plaster walls and dark beams, renews the tatami, and adds a new kitchen, bath and insulation for year-round comfort.",
+  "works": [
+    "Kitchen and bath rebuilt",
+    "Tatami renewed in both rooms",
+    "Roof tiles repaired and resealed",
+    "Insulation added under the floors"
+  ],
+  "tour": true
+}

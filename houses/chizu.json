@@ -1,0 +1,42 @@
+{
+  "id": "chizu",
+  "ref": "HB-CH-41",
+  "short": "Chizu thatched house",
+  "title": "Thatched mountain house on the old highway",
+  "town": "Chizu",
+  "pref": "Tottori",
+  "price": 900000,
+  "reno": 3900000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 680,
+  "structure": "Timber frame with steep thatched roof",
+  "parking": "2 cars",
+  "water": "Spring-fed well and mountain stream; septic tank",
+  "heating": "Irori hearth and new heat pump",
+  "access": "12 min to Chizu Station; 8 min to the old post-town centre",
+  "accessList": [
+    "Chizu Station: 12 min by car",
+    "Chizu town centre: 8 min by car",
+    "Tottori city: about 50 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/chizu-720.webp",
+  "photoCredit": {
+    "author": "fitm",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabuton1.jpg",
+    "title": "File:Kabuton1.jpg"
+  },
+  "blurb": "A thatched mountain house on the old highway through Chizu. The renovation repairs the steep roof and renews the kitchen, bath and tatami while keeping the irori, dark timber frame and terraced garden below the road.",
+  "works": [
+    "Roof thatch repaired and ridge renewed",
+    "Kitchen rebuilt with new sink and counter",
+    "Bathroom replaced with a compact tub",
+    "Tatami renewed in the main rooms"
+  ],
+  "tour": true
+}

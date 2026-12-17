@@ -1,0 +1,42 @@
+{
+  "id": "nikko",
+  "ref": "HB-NI-21",
+  "short": "Nikko valley house",
+  "title": "Cedar-valley farmhouse near the old road",
+  "town": "Nikko",
+  "pref": "Tochigi",
+  "price": 1600000,
+  "reno": 3100000,
+  "size": 132,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Post-and-beam cedar frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Wood stove and new heat pump",
+  "access": "12 min to Nikko Station; 8 min to the old road shops",
+  "accessList": [
+    "Nikko Station: 12 min by car",
+    "Tobu-Nikko Station: 15 min by car",
+    "Nikko town centre: 10 min by car",
+    "Shop and clinic: within 8 min by car"
+  ],
+  "photo": "assets/photos/nikko-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1423a_Japan_1971.jpg",
+    "title": "File:71-1423a Japan 1971.jpg"
+  },
+  "blurb": "A cedar-framed farmhouse in a quiet valley outside Nikko, with the old road and a wooden gate at the front. The renovation replaces the kitchen and bath, refreshes the tatami and keeps the old thatched roof, sunken irori and forest views.",
+  "works": [
+    "Kitchen and bath replaced",
+    "Tatami renewed in three rooms",
+    "Insulation and double glazing added",
+    "Thatched roof repaired"
+  ],
+  "tour": true
+}

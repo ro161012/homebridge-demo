@@ -1,0 +1,42 @@
+{
+  "id": "motobu",
+  "ref": "HB-MO-56",
+  "short": "Motobu island house",
+  "title": "Island house with a walled coral garden",
+  "town": "Motobu",
+  "pref": "Okinawa",
+  "price": 1600000,
+  "reno": 3300000,
+  "size": 102,
+  "rooms": 4,
+  "year": 1968,
+  "move": 3,
+  "land": 520,
+  "structure": "Single-story timber frame with Ryukyu tiled roof",
+  "parking": "2 cars",
+  "water": "Municipal water; septic tank",
+  "heating": "Heat pumps and ceiling fans",
+  "access": "15 min to Motobu town centre; 25 min to the aquarium coast",
+  "accessList": [
+    "Motobu town centre: about 15 min by car",
+    "Bise and Nakijin coast: within 20 min by car",
+    "Okinawa Churaumi Aquarium: about 25 min by car",
+    "Shops and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/motobu-720.webp",
+  "photoCredit": {
+    "author": "Miyuki Meinaka",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Kanaya-machi_in_Takaoka.jpg",
+    "title": "File:Kanaya-machi in Takaoka.jpg"
+  },
+  "blurb": "An island house in Motobu with a walled coral garden and a shady veranda. The renovation replaces the kitchen and bath, renews the floors and keeps the tiled roof, timber frame and coral garden wall.",
+  "works": [
+    "Kitchen replaced with a compact island layout",
+    "Bathroom rebuilt with a tiled tub room",
+    "Floors renewed through the living and dining rooms",
+    "Roof tiles and veranda timber repaired"
+  ],
+  "tour": true
+}

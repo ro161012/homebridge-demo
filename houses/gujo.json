@@ -1,0 +1,42 @@
+{
+  "id": "gujo",
+  "ref": "HB-GU-10",
+  "short": "Gujo riverside minka",
+  "title": "Riverside minka with a clear-water channel",
+  "town": "Gujo",
+  "pref": "Gifu",
+  "price": 1100000,
+  "reno": 3400000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 680,
+  "structure": "Post-and-beam timber frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Spring-fed channel water; septic tank",
+  "heating": "Irori hearth and new heat pump",
+  "access": "12 min to Gujo Hachiman centre; 55 min to Gifu city by car.",
+  "accessList": [
+    "Gujo Hachiman town centre: 12 min by car",
+    "Gujo-Hachiman Station: 15 min by car",
+    "Gifu city centre: about 55 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/gujo-720.webp",
+  "photoCredit": {
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Ishibe_shukubanosato01s3200.jpg",
+    "title": "File:Ishibe shukubanosato01s3200.jpg"
+  },
+  "blurb": "A quiet thatched minka beside a clear-water channel in Gujo, with hills rising behind the garden. The renovation renews the tatami, kitchen and bath while keeping the dark posts, wide engawa and the sound of running water.",
+  "works": [
+    "Tatami renewed in the main rooms",
+    "Kitchen rebuilt with a new sink and counter",
+    "Bathroom replaced with a cedar tub",
+    "Roof thatch repaired and ridge re-bound"
+  ],
+  "tour": true
+}

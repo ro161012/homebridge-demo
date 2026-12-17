@@ -1,0 +1,42 @@
+{
+  "id": "otari",
+  "ref": "HB-OT-07",
+  "short": "Otari snow farmhouse",
+  "title": "Snow-country farmhouse with a sunken hearth",
+  "town": "Otari",
+  "pref": "Nagano",
+  "price": 1500000,
+  "reno": 3700000,
+  "size": 132,
+  "rooms": 6,
+  "year": 1931,
+  "move": 4,
+  "land": 860,
+  "structure": "Post-and-beam timber frame with steep thatched roof",
+  "parking": "3 cars",
+  "water": "Spring water; new septic tank",
+  "heating": "Sunken irori, wood stove and new heat pump",
+  "access": "About 20 minutes by car from Hakuba, in the Otari snow country.",
+  "accessList": [
+    "Minami-Otari Station: 12 min by car",
+    "Hakuba village center: 20 min by car",
+    "Otari hot spring: 8 min by car",
+    "Shop and clinic: within 10 min by car"
+  ],
+  "photo": "assets/photos/otari-720.webp",
+  "photoCredit": {
+    "author": "Kuroshiononeko",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%9C%AC%E6%9C%AC%E9%83%A8%E6%A2%85%E6%9D%BE%E8%8B%91_%E6%9C%A8%E3%81%AE%E8%8A%B1%E5%BA%B5.jpg",
+    "title": "File:大本本部梅松苑 木の花庵.jpg"
+  },
+  "blurb": "A 1930s thatched farmhouse deep in the Otari snow country, with thick beams and a sunken irori hearth at its centre. The renovation adds insulation, new tatami, a rebuilt kitchen and bath and modern heating, while the wide engawa stays open to the snow garden.",
+  "works": [
+    "Roof thatch repaired and snow guards added",
+    "Kitchen rebuilt with new sink and cooktop",
+    "Bathroom replaced and insulated",
+    "New tatami and double-glazed windows"
+  ],
+  "tour": true
+}

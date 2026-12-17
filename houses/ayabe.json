@@ -1,0 +1,42 @@
+{
+  "id": "ayabe",
+  "ref": "HB-AY-32",
+  "short": "Ayabe thatched house",
+  "title": "Thatched farmhouse at the foot of the hills",
+  "town": "Ayabe",
+  "pref": "Kyoto",
+  "price": 1100000,
+  "reno": 3600000,
+  "size": 124,
+  "rooms": 5,
+  "year": 1928,
+  "move": 4,
+  "land": 980,
+  "structure": "Post-and-beam timber frame with steep thatched roof",
+  "parking": "3 cars",
+  "water": "Spring water; new septic tank",
+  "heating": "Sunken irori and new heat pump",
+  "access": "About 25 minutes by car from Ayabe Station, at the foot of the hills.",
+  "accessList": [
+    "JR Ayabe Station: about 25 min by car",
+    "Ayabe town centre: about 20 min by car",
+    "Kyoto city: about 80 min by car",
+    "Shop and clinic: within 12 min by car"
+  ],
+  "photo": "assets/photos/ayabe-720.webp",
+  "photoCredit": {
+    "author": "wilford peloquin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:71-1222_Kyoto_Hamasaka,_Japan_1971_(51372255890).jpg",
+    "title": "File:71-1222 Kyoto Hamasaka, Japan 1971 (51372255890).jpg"
+  },
+  "blurb": "A thatched farmhouse below the hills of Ayabe, with a wide timber frame and a sunken irori at its centre. The renovation repairs the roof and renews the kitchen, bath and tatami, while the rice-field edge and storehouse stay part of the garden.",
+  "works": [
+    "Thatch roof repaired and ridge re-laid",
+    "Kitchen rebuilt with new sink and cooktop",
+    "Bathroom replaced with a compact tub",
+    "Tatami renewed in the back room"
+  ],
+  "tour": true
+}

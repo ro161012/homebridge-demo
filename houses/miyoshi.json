@@ -1,0 +1,42 @@
+{
+  "id": "miyoshi",
+  "ref": "HB-MI-43",
+  "short": "Miyoshi farmhouse",
+  "title": "Mountain farmhouse with a thatched roof",
+  "town": "Miyoshi",
+  "pref": "Tokushima",
+  "price": 1100000,
+  "reno": 3500000,
+  "size": 112,
+  "rooms": 5,
+  "year": 1926,
+  "move": 3,
+  "land": 920,
+  "structure": "Single-story timber frame with thatched roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth and new heat pump",
+  "access": "20 min by car to Miyoshi city centre; 45 min to Awa-Ikeda Station",
+  "accessList": [
+    "Miyoshi city centre: about 20 min by car",
+    "JR Awa-Ikeda Station: about 45 min by car",
+    "Local shop and clinic: within 12 min by car",
+    "Rice terrace and valley path: on site"
+  ],
+  "photo": "assets/photos/miyoshi-720.webp",
+  "photoCredit": {
+    "author": "Davide Mauro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iyashinosato_village_02.jpg",
+    "title": "File:Iyashinosato village 02.jpg"
+  },
+  "blurb": "A 1920s thatched farmhouse in the mountains of Miyoshi, with rice terraces and a garden below the valley. The renovation keeps the roof and irori hearth, adds insulation, renews the tatami and brings a compact kitchen and rebuilt bath.",
+  "works": [
+    "Roof thatch repaired and insulation added",
+    "Kitchen and sink rebuilt",
+    "Bathroom replaced with a new tub",
+    "Tatami renewed in the living and guest rooms"
+  ],
+  "tour": true
+}

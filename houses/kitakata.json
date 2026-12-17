@@ -1,0 +1,42 @@
+{
+  "id": "kitakata",
+  "ref": "HB-KI-18",
+  "short": "Kitakata townhouse",
+  "title": "Two-story townhouse near the storehouse streets",
+  "town": "Kitakata",
+  "pref": "Fukushima",
+  "price": 1900000,
+  "reno": 2900000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 340,
+  "structure": "Two-story timber townhouse with tiled roof",
+  "parking": "1 car",
+  "water": "Municipal water and sewer",
+  "heating": "Heat pump and floor heating",
+  "access": "A short walk west of Kitakata Station, near the old storehouse streets.",
+  "accessList": [
+    "Kitakata Station: 9 min by car",
+    "Kitakata town centre: 5 min on foot",
+    "Aizuwakamatsu: about 35 min by train",
+    "Shop and clinic: within 5 min on foot"
+  ],
+  "photo": "assets/photos/kitakata-720.webp",
+  "photoCredit": {
+    "author": "こやまひろ",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fomer_Morimura_Residence.jpg",
+    "title": "File:Fomer Morimura Residence.jpg"
+  },
+  "blurb": "A two-story townhouse on a quiet lane near Kitakata's storehouse streets, with a tiled front and dark timber lattice. The renovation keeps the timber frame and adds new flooring, a modern kitchen, a rebuilt bath and insulation for colder months.",
+  "works": [
+    "Kitchen rebuilt with new counter and sink",
+    "Bathroom replaced",
+    "New flooring in the living rooms",
+    "Insulation added under the roof"
+  ],
+  "tour": true
+}

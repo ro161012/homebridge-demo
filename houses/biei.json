@@ -1,0 +1,42 @@
+{
+  "id": "biei",
+  "ref": "HB-BI-14",
+  "short": "Biei hill farmhouse",
+  "title": "Hill farmhouse with deep snow in winter",
+  "town": "Biei",
+  "pref": "Hokkaido",
+  "price": 1600000,
+  "reno": 3500000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1934,
+  "move": 3,
+  "land": 920,
+  "structure": "Timber-frame farmhouse with a steep gabled roof",
+  "parking": "3 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Wood stove and new heat pump",
+  "access": "12 min by car to Biei Station; about 30 min to Asahikawa city.",
+  "accessList": [
+    "Biei Station: about 12 min by car",
+    "Asahikawa city centre: about 30 min by car",
+    "Asahikawa Airport: about 45 min by car",
+    "Patchwork Road and local shops: within 10 min by car"
+  ],
+  "photo": "assets/photos/biei-720.webp",
+  "photoCredit": {
+    "author": "ja:User:Masanori88",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saiko-iyashinosato-nenba1.JPG",
+    "title": "File:Saiko-iyashinosato-nenba1.JPG"
+  },
+  "blurb": "A 1930s hill farmhouse above Biei where winter snow lies deep. The steep roof and timber frame stay; the renovation adds a wood stove, double glazing, warm floors, a compact kitchen and a rebuilt bath.",
+  "works": [
+    "Insulated roof and floors",
+    "Wood stove installed",
+    "Kitchen and bath rebuilt",
+    "Double-glazed windows fitted"
+  ],
+  "tour": true
+}

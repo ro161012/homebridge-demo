@@ -1,0 +1,42 @@
+{
+  "id": "takachiho",
+  "ref": "HB-TA-54",
+  "short": "Takachiho mountain house",
+  "title": "Mountain thatched house by the gorge",
+  "town": "Takachiho",
+  "pref": "Miyazaki",
+  "price": 1800000,
+  "reno": 2900000,
+  "size": 118,
+  "rooms": 5,
+  "year": 1928,
+  "move": 3,
+  "land": 840,
+  "structure": "Thatched timber farmhouse with a sunken hearth",
+  "parking": "2 cars",
+  "water": "Private well; municipal water available",
+  "heating": "Irori hearth and new heat pump",
+  "access": "About 20 minutes by car from Takachiho town centre; 50 minutes to Nobeoka.",
+  "accessList": [
+    "Takachiho town centre: about 20 min by car",
+    "Hinokage: about 30 min by car",
+    "Nobeoka Station: about 55 min by car",
+    "Miyazaki Airport: about 2 hr by car"
+  ],
+  "photo": "assets/photos/takachiho-720.webp",
+  "photoCredit": {
+    "author": "Davide Mauro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iyashinosato_village_03.jpg",
+    "title": "File:Iyashinosato village 03.jpg"
+  },
+  "blurb": "A thatched mountain house near the Takachiho gorge in Miyazaki, built in the late 1920s. The renovation keeps the thick roof and sunken irori and adds insulation, new tatami, a compact kitchen and a rebuilt bath.",
+  "works": [
+    "Thatch roof repaired and re-ridged",
+    "New tatami in the living and guest rooms",
+    "Compact kitchen rebuilt with a new sink and counter",
+    "Bathroom rebuilt with a cedar tub and new tile"
+  ],
+  "tour": true
+}
