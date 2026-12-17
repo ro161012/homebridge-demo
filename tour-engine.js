@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217d`;
+          load.src = `tour-scenes/${id}.js?v=20261217f`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -764,8 +764,25 @@
 
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let time = 0, playing = !reduce, last = performance.now(), animClock = 0;
-      let yaw = 0, pitch = 0, instant = true;
+      let yaw = 0, pitch = 0, yawGoal = 0, pitchGoal = 0, instant = true;
       const smoothLook = new T.Vector3(), smoothPos = new T.Vector3();
+      const FWD = new T.Vector3(0, 0, -1), glideDir = new T.Vector3(), glideQ = new T.Quaternion(), glideToQ = new T.Quaternion();
+      let glide = null;
+      function beginGlide(fixedDur) {
+        const st = sample(time);
+        const fromDir = smoothLook.clone().sub(smoothPos);
+        if (fromDir.lengthSq() < 1e-8) fromDir.copy(FWD); else fromDir.normalize();
+        const toDir = st.look.clone().sub(st.pos);
+        if (toDir.lengthSq() < 1e-8) toDir.copy(FWD); else toDir.normalize();
+        const dist = smoothPos.distanceTo(st.pos);
+        glide = {
+          start: performance.now(),
+          dur: (fixedDur || Math.min(2.0, Math.max(.7, .6 + dist * .085))) * 1000,
+          fromPos: smoothPos.clone(),
+          fromQ: new T.Quaternion().setFromUnitVectors(FWD, fromDir),
+          fromYaw: yaw, fromPitch: pitch
+        };
+      }
       const capT = document.getElementById("capT"), capS = document.getElementById("capS"), stopNow = document.getElementById("stopNow");
       const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), stopsEl = document.getElementById("stops");
       stopsEl.innerHTML = shots.map((s, i) => `<button type="button" data-i="${i}"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${String(s.key).replace(/[<>&]/g, "")}</span></button>`).join("");
@@ -796,29 +813,38 @@
       }
       setPlaying(playing);
       playBtn.addEventListener("click", () => {
-        if (!playing && time >= TOTAL - .01) { time = 0; instant = true; }
+        if (!playing && time >= TOTAL - .01) {
+          time = 0;
+          if (reduce) { yaw = yawGoal = pitch = pitchGoal = 0; instant = true; }
+          else beginGlide();
+        }
         setPlaying(!playing);
       });
       stopsEl.addEventListener("click", e => {
         const b = e.target.closest("button"); if (!b) return;
         const i = +b.dataset.i;
         time = shots[i].arrive + .004;
-        yaw = pitch = 0; instant = reduce;
-        if (!reduce) setPlaying(true);
+        if (reduce) { yaw = yawGoal = pitch = pitchGoal = 0; instant = true; }
+        else { beginGlide(); setPlaying(true); }
       });
       scrub.addEventListener("input", () => {
+        glide = null;
         time = scrub.value / 1000 * TOTAL;
-        yaw = pitch = 0; instant = true; setPlaying(false);
+        yaw = yawGoal = pitch = pitchGoal = 0; instant = true; setPlaying(false);
       });
       document.addEventListener("keydown", e => {
         if (e.key === " " && e.target === document.body) { e.preventDefault(); playBtn.click(); }
       });
       let drag = null;
-      canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointerdown", e => {
+        if (glide) { glide = null; yawGoal = yaw; pitchGoal = pitch; }
+        drag = { x: e.clientX, y: e.clientY, yaw: yawGoal, pitch: pitchGoal };
+        canvas.setPointerCapture(e.pointerId);
+      });
       canvas.addEventListener("pointermove", e => {
         if (!drag) return;
-        yaw = drag.yaw - (e.clientX - drag.x) * .004;
-        pitch = Math.max(-.6, Math.min(.6, drag.pitch - (e.clientY - drag.y) * .004));
+        yawGoal = drag.yaw - (e.clientX - drag.x) * .004;
+        pitchGoal = Math.max(-.6, Math.min(.6, drag.pitch - (e.clientY - drag.y) * .004));
       });
       canvas.addEventListener("pointerup", () => drag = null);
       canvas.addEventListener("pointercancel", () => drag = null);
@@ -839,21 +865,42 @@
       /* All shadow casters and lights are static, so render shadow maps once. */
       renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
-      let live = false, lastDraw = 0, updateErr = false, rafOn = 0, scrubPct = -1;
+      let live = false, updateErr = false, rafOn = 0, scrubPct = -1;
       function frame(now) {
         rafOn = 0;
-        if (live && now - lastDraw < 1000 / 64) { if (!document.hidden) rafOn = requestAnimationFrame(frame); return; }
-        if (live) lastDraw = now; else { lastDraw = now; last = now; }
+        if (!live) last = now;
         const rawDt = Math.min(.12, Math.max(0, (now - last) / 1000));
         const dt = Math.min(.25, rawDt); last = now; animClock += rawDt;
         if (playing) {
           time += rawDt * PLAY_SPEED;
           if (time >= TOTAL) { time = TOTAL; setPlaying(false); }
-          yaw *= Math.exp(-dt * 1.8); pitch *= Math.exp(-dt * 1.8);
+          yawGoal *= Math.exp(-dt * 1.8); pitchGoal *= Math.exp(-dt * 1.8);
         }
         const st = sample(time);
-        if (instant) { smoothLook.copy(st.look); smoothPos.copy(st.pos); instant = false; }
-        else { smoothLook.lerp(st.look, 1 - Math.exp(-dt * 5.5)); smoothPos.lerp(st.pos, 1 - Math.exp(-dt * 12)); }
+        if (instant) {
+          smoothLook.copy(st.look); smoothPos.copy(st.pos);
+          yaw = yawGoal; pitch = pitchGoal;
+          instant = false; glide = null;
+        } else if (glide) {
+          const k = Math.min(1, Math.max(0, (now - glide.start) / glide.dur));
+          const e = smooth(k);
+          smoothPos.lerpVectors(glide.fromPos, st.pos, e);
+          glideDir.copy(st.look).sub(st.pos);
+          if (glideDir.lengthSq() < 1e-8) glideDir.copy(FWD); else glideDir.normalize();
+          glideToQ.setFromUnitVectors(FWD, glideDir);
+          glideQ.copy(glide.fromQ).slerp(glideToQ, e);
+          glideDir.copy(FWD).applyQuaternion(glideQ);
+          smoothLook.copy(smoothPos).add(glideDir);
+          yaw = glide.fromYaw * (1 - e); pitch = glide.fromPitch * (1 - e);
+          yawGoal = yaw; pitchGoal = pitch;
+          if (k >= 1) { glide = null; smoothPos.copy(st.pos); smoothLook.copy(st.look); yaw = yawGoal = pitch = pitchGoal = 0; }
+        } else {
+          smoothLook.lerp(st.look, 1 - Math.exp(-dt * 5.5));
+          smoothPos.lerp(st.pos, 1 - Math.exp(-dt * 12));
+          const yk = 1 - Math.exp(-dt * 22);
+          yaw += (yawGoal - yaw) * yk;
+          pitch += (pitchGoal - pitch) * yk;
+        }
         const peek = window.__tourPeekView;
         if (peek) { smoothPos.fromArray(peek.e); smoothLook.fromArray(peek.l); }
         camera.position.copy(smoothPos);

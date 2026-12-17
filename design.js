@@ -2423,7 +2423,6 @@
       if (tweenActive || popActive || ambientTick) needsRender = true;
     }
     if (ready && !needsRender && !moving) return;
-    if (ready && LOW_POWER && now - lastDraw < 1000 / 42) return;
     lastDraw = now;
     needsRender = false;
     renderer.render(scene, camera);
