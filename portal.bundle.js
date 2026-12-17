@@ -528,18 +528,19 @@ function isDefaultFilters() {
 }
 function syncFilterControls() {
   const f = state.filters;
-  const set = (selector, value) => { const el = $(selector); if (el && String(el.value) !== String(value)) el.value = String(value); };
+  const set = (selector, value) => { const el = $(selector); if (!el) return; if (String(el.value) !== String(value)) el.value = String(value); refreshCustomSelect(el); };
   set("#searchQuery", f.query);
   set("#fPref", f.pref);
   set("#fRooms", f.rooms);
   set("#fSort", f.sort);
   set("#fBudget", f.budget);
+  refreshRange($("#fBudget"));
   const tour = $("#tourOnly"); if (tour) tour.checked = Boolean(f.tourOnly);
   const out = $("#budgetOut"); if (out) out.textContent = yen(f.budget);
   set("#hsPref", f.pref);
   set("#hsRooms", [4, 5].includes(Number(f.rooms)) ? f.rooms : 0);
   const hsBudget = $("#hsBudget");
-  if (hsBudget) hsBudget.value = Number(f.budget) === 5000000 ? "5000000" : Number(f.budget) === 6000000 ? "6000000" : "7000000";
+  if (hsBudget) { hsBudget.value = Number(f.budget) === 5000000 ? "5000000" : Number(f.budget) === 6000000 ? "6000000" : "7000000"; refreshCustomSelect(hsBudget); }
   const collections = { all: isDefaultFilters(), tour: Boolean(f.tourOnly), budget: Number(f.budget) === 5000000, rooms: Number(f.rooms) >= 4 };
   $$("#collectionChips [data-collection]").forEach(button => button.setAttribute("aria-pressed", String(Boolean(collections[button.dataset.collection]))));
 }
@@ -549,6 +550,7 @@ function populatePrefs() {
   pref.innerHTML = options;
   $("#hsPref").innerHTML = options;
   $("#oPref").innerHTML = DATA.prefectures.map(p => `<option>${esc(p)}</option>`).join("");
+  ["#fPref", "#hsPref", "#oPref"].forEach(selector => refreshCustomSelect($(selector)));
 }
 function matchesFilters(h) {
   const q = state.filters.query.trim().toLowerCase();
@@ -962,7 +964,7 @@ function initDrawer() {
   });
 }
 function trapTab(event, dialog) {
-  const focusable = $$("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])", dialog).filter(el => el.offsetParent !== null);
+  const focusable = $$("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]):not(.hb-select-native), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])", dialog).filter(el => el.offsetParent !== null);
   if (!focusable.length) return;
   const first = focusable[0], last = focusable[focusable.length - 1];
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
@@ -987,6 +989,7 @@ function renderBooking({ homeId = null, intent = "call" } = {}) {
   const meta = bookMeta(safeIntent);
   const intentKeys = home ? ["call", "viewing", "question", "assessment"] : ["call", "question"];
   const body = $("#bookBody");
+  if (openSelectWrap) closeCustomSelect(openSelectWrap, false);
   body.innerHTML = `<p class="book-kicker">${home ? "About this home" : "Talk to HomeBridge"}</p>
     <h2 id="bookTitle">${esc(meta.title)}</h2>
     <p class="book-lede" id="bookLede">${esc(meta.lede)}</p>
@@ -1008,6 +1011,7 @@ function renderBooking({ homeId = null, intent = "call" } = {}) {
         <p class="book-demo-note"><b>Demo only.</b> This form checks your entries in the browser. Nothing is sent or stored on a server.</p>
       </div>
     </form>`;
+  enhanceSelects(body);
   $("#bkIntent")?.addEventListener("change", e => {
     const next = bookMeta(e.target.value);
     $("#bookTitle").textContent = next.title;
@@ -1168,6 +1172,7 @@ function submitListing() {
 }
 function resetOwnerForm() {
   $("#ownerForm").reset();
+  refreshAllCustomSelects($("#ownerForm"));
   state.photos = [];
   state.page = 0;
   $("#thumbs").innerHTML = "";
@@ -1232,12 +1237,256 @@ function showToast(message, actionLabel, action) {
   hbEmit("hb:toast", { message });
 }
 
+/* ---------- custom selects and budget range ---------- */
+const HB_SELECT_CHEVRON = '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HB_SELECT_CHECK = '<svg class="hb-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.4 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let openSelectWrap = null;
+let customControlsReady = false;
+function customSelectParts(wrap) {
+  return { select: wrap.querySelector(".hb-select-native"), trigger: wrap.querySelector(".hb-select-trigger"), menu: wrap.querySelector(".hb-select-menu"), value: wrap.querySelector(".hb-select-value") };
+}
+function closeCustomSelect(wrap, refocus) {
+  if (!wrap) return;
+  const { trigger, menu } = customSelectParts(wrap);
+  wrap.classList.remove("is-open", "is-up");
+  if (trigger) { trigger.setAttribute("aria-expanded", "false"); trigger.removeAttribute("aria-activedescendant"); }
+  if (menu) { menu.hidden = true; menu.style.maxHeight = ""; }
+  if (openSelectWrap === wrap) openSelectWrap = null;
+  if (refocus && trigger) trigger.focus();
+}
+function setCustomSelectActive(wrap, index, scroll) {
+  const { trigger, menu } = customSelectParts(wrap);
+  if (!trigger || !menu) return;
+  const opts = [...menu.querySelectorAll(".hb-select-option")];
+  if (!opts.length) return;
+  const i = Math.max(0, Math.min(opts.length - 1, index));
+  wrap._active = i;
+  opts.forEach((opt, n) => opt.classList.toggle("is-active", n === i));
+  const active = opts[i];
+  trigger.setAttribute("aria-activedescendant", active.id);
+  if (scroll) {
+    const top = active.offsetTop - menu.clientHeight / 2 + active.offsetHeight / 2;
+    menu.scrollTop = Math.max(0, Math.min(menu.scrollHeight - menu.clientHeight, top));
+  }
+}
+function refreshCustomSelect(select) {
+  if (!select || !select.dataset || !select.dataset.hbSelect) return;
+  const wrap = select.closest(".hb-select");
+  if (!wrap) return;
+  const { trigger, menu, value } = customSelectParts(wrap);
+  const options = [...select.options];
+  const current = select.selectedIndex >= 0 ? options[select.selectedIndex] : null;
+  if (value) value.textContent = current ? current.text : (options[0] ? options[0].text : "");
+  if (trigger) trigger.disabled = select.disabled;
+  if (!menu) return;
+  const baseId = (select.id || "hb-select") + "-opt-";
+  menu.innerHTML = options.map((opt, index) => `<div class="hb-select-option" role="option" id="${esc(baseId + index)}" data-value="${esc(opt.value)}" aria-selected="${index === select.selectedIndex}"><span>${esc(opt.text)}</span>${HB_SELECT_CHECK}</div>`).join("");
+  if (wrap.classList.contains("is-open")) setCustomSelectActive(wrap, select.selectedIndex >= 0 ? select.selectedIndex : (wrap._active || 0), true);
+}
+function positionCustomSelect(wrap) {
+  const { trigger, menu } = customSelectParts(wrap);
+  if (!trigger || !menu) return;
+  menu.style.maxHeight = "";
+  wrap.classList.remove("is-up");
+  const rect = trigger.getBoundingClientRect();
+  const header = document.querySelector(".site-header");
+  const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  const topLimit = Math.max(14, headerBottom + 10);
+  const below = window.innerHeight - rect.bottom - 14;
+  const above = rect.top - topLimit;
+  const isUp = below < 200 && above > below;
+  wrap.classList.toggle("is-up", isUp);
+  const space = (isUp ? above : below) - 8;
+  menu.style.maxHeight = `${Math.max(150, Math.min(320, space))}px`;
+}
+function openCustomSelect(wrap, fromEnd) {
+  const { select, trigger, menu } = customSelectParts(wrap);
+  if (!select || !trigger || !menu || select.disabled) return;
+  if (openSelectWrap && openSelectWrap !== wrap) closeCustomSelect(openSelectWrap, false);
+  refreshCustomSelect(select);
+  menu.hidden = false;
+  wrap.classList.add("is-open");
+  trigger.setAttribute("aria-expanded", "true");
+  openSelectWrap = wrap;
+  const count = menu.querySelectorAll(".hb-select-option").length;
+  let start = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+  if (fromEnd) start = Math.max(0, count - 1);
+  positionCustomSelect(wrap);
+  setCustomSelectActive(wrap, start, true);
+}
+function chooseCustomSelect(wrap, value) {
+  const { select, trigger } = customSelectParts(wrap);
+  if (!select || !trigger) return;
+  if (select.value !== value) {
+    select.value = value;
+    refreshCustomSelect(select);
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    wrap.classList.remove("hb-select-picked");
+    void wrap.offsetWidth;
+    wrap.classList.add("hb-select-picked");
+    window.setTimeout(() => wrap.classList.remove("hb-select-picked"), 520);
+  } else {
+    refreshCustomSelect(select);
+  }
+  closeCustomSelect(wrap, true);
+}
+function enhanceSelect(select) {
+  if (!select || select.dataset.hbSelect || select.multiple || Number(select.size) > 1) return;
+  select.dataset.hbSelect = "1";
+  const wrap = document.createElement("div");
+  wrap.className = "hb-select";
+  select.parentNode.insertBefore(wrap, select);
+  wrap.appendChild(select);
+  select.classList.add("hb-select-native");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "hb-select-trigger";
+  trigger.id = (select.id || `hb-select-${Math.random().toString(36).slice(2, 8)}`) + "-trigger";
+  trigger.setAttribute("role", "combobox");
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  const menuId = (select.id || trigger.id) + "-menu";
+  trigger.setAttribute("aria-controls", menuId);
+  const valueSpan = document.createElement("span");
+  valueSpan.className = "hb-select-value";
+  valueSpan.id = trigger.id + "-value";
+  const chev = document.createElement("span");
+  chev.className = "hb-select-chevron";
+  chev.setAttribute("aria-hidden", "true");
+  chev.innerHTML = HB_SELECT_CHEVRON;
+  trigger.appendChild(valueSpan);
+  trigger.appendChild(chev);
+  const menu = document.createElement("div");
+  menu.className = "hb-select-menu";
+  menu.id = menuId;
+  menu.setAttribute("role", "listbox");
+  menu.hidden = true;
+  wrap.appendChild(trigger);
+  wrap.appendChild(menu);
+  if (select.id) {
+    const label = document.querySelector(`label[for="${select.id}"]`);
+    if (label) {
+      if (!label.id) label.id = select.id + "-label";
+      trigger.setAttribute("aria-labelledby", `${label.id} ${valueSpan.id}`);
+      menu.setAttribute("aria-labelledby", label.id);
+      label.htmlFor = trigger.id;
+    }
+  }
+  trigger.addEventListener("click", () => {
+    if (wrap.classList.contains("is-open")) closeCustomSelect(wrap, false);
+    else openCustomSelect(wrap);
+  });
+  trigger.addEventListener("keydown", e => {
+    const key = e.key;
+    const isOpen = wrap.classList.contains("is-open");
+    if (!isOpen) {
+      if (key === "ArrowDown" || key === "ArrowUp" || key === "Enter" || key === " ") { e.preventDefault(); openCustomSelect(wrap, key === "ArrowUp"); }
+      else if (key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) openCustomSelect(wrap);
+      return;
+    }
+    const opts = [...menu.querySelectorAll(".hb-select-option")];
+    let active = wrap._active || 0;
+    if (key === "ArrowDown") { e.preventDefault(); setCustomSelectActive(wrap, active + 1, true); }
+    else if (key === "ArrowUp") { e.preventDefault(); setCustomSelectActive(wrap, active - 1, true); }
+    else if (key === "Home") { e.preventDefault(); setCustomSelectActive(wrap, 0, true); }
+    else if (key === "End") { e.preventDefault(); setCustomSelectActive(wrap, opts.length - 1, true); }
+    else if (key === "Enter" || key === " ") { e.preventDefault(); if (opts[active]) chooseCustomSelect(wrap, opts[active].dataset.value); }
+    else if (key === "Escape") { e.preventDefault(); closeCustomSelect(wrap, true); }
+    else if (key === "Tab") closeCustomSelect(wrap, false);
+    else if (key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const now = Date.now();
+      wrap._typeBuffer = (now - (wrap._typeAt || 0) < 600 ? (wrap._typeBuffer || "") : "") + key.toLowerCase();
+      wrap._typeAt = now;
+      let found = opts.findIndex(opt => opt.textContent.trim().toLowerCase().startsWith(wrap._typeBuffer));
+      if (found < 0) found = opts.findIndex(opt => opt.textContent.trim().toLowerCase().includes(wrap._typeBuffer));
+      if (found >= 0) { e.preventDefault(); setCustomSelectActive(wrap, found, true); }
+    }
+  });
+  menu.addEventListener("mousedown", e => { if (e.target.closest(".hb-select-option")) e.preventDefault(); });
+  menu.addEventListener("click", e => {
+    const opt = e.target.closest(".hb-select-option");
+    if (opt) chooseCustomSelect(wrap, opt.dataset.value);
+  });
+  menu.addEventListener("mousemove", e => {
+    const opt = e.target.closest(".hb-select-option");
+    if (!opt) return;
+    const i = [...menu.querySelectorAll(".hb-select-option")].indexOf(opt);
+    if (i >= 0 && wrap._active !== i) setCustomSelectActive(wrap, i, false);
+  });
+  wrap.addEventListener("focusout", e => {
+    if (wrap.contains(e.relatedTarget)) return;
+    setTimeout(() => { if (wrap.classList.contains("is-open") && !wrap.contains(document.activeElement)) closeCustomSelect(wrap, false); }, 0);
+  });
+  select.addEventListener("change", () => refreshCustomSelect(select));
+  refreshCustomSelect(select);
+}
+function enhanceSelects(root = document) {
+  const scope = root && root.querySelectorAll ? root : document;
+  const list = [];
+  if (scope.matches && scope.matches("select")) list.push(scope);
+  scope.querySelectorAll("select").forEach(s => list.push(s));
+  list.forEach(enhanceSelect);
+}
+function refreshAllCustomSelects(root = document) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll("select[data-hb-select]").forEach(refreshCustomSelect);
+}
+function refreshRange(input) {
+  if (!input || !input.dataset || !input.dataset.hbRange) return;
+  const wrap = input.closest(".hb-range");
+  if (!wrap) return;
+  const min = Number(input.min || 0), max = Number(input.max || 100);
+  const p = max > min ? (Number(input.value) - min) / (max - min) : 0;
+  wrap.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
+}
+function enhanceRange(input) {
+  if (!input || input.dataset.hbRange) return;
+  input.dataset.hbRange = "1";
+  const min = Number(input.min || 0), max = Number(input.max || 100);
+  const wrap = document.createElement("div");
+  wrap.className = "hb-range";
+  input.parentNode.insertBefore(wrap, input);
+  const rail = document.createElement("span");
+  rail.className = "hb-range-rail";
+  rail.setAttribute("aria-hidden", "true");
+  const ticks = [5000000, 6000000].filter(v => v > min && v < max).map(v => `<i class="hb-range-tick" style="left:calc(11px + (100% - 22px) * ${((v - min) / (max - min)).toFixed(4)})"></i>`).join("");
+  rail.innerHTML = `<span class="hb-range-fill"></span>${ticks}`;
+  wrap.appendChild(rail);
+  wrap.appendChild(input);
+  input.addEventListener("input", () => refreshRange(input), { passive: true });
+  input.addEventListener("change", () => refreshRange(input), { passive: true });
+  refreshRange(input);
+}
+function enhanceRanges(root = document) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('input[type="range"]').forEach(enhanceRange);
+}
+function initCustomControls() {
+  enhanceSelects(document);
+  enhanceRanges(document);
+  if (customControlsReady) return;
+  customControlsReady = true;
+  document.addEventListener("pointerdown", e => {
+    if (openSelectWrap && !openSelectWrap.contains(e.target)) closeCustomSelect(openSelectWrap, false);
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && openSelectWrap) closeCustomSelect(openSelectWrap, true);
+  });
+  window.addEventListener("resize", () => { if (openSelectWrap) closeCustomSelect(openSelectWrap, false); });
+  window.addEventListener("scroll", e => {
+    if (openSelectWrap && !(e.target && e.target.closest && e.target.closest(".hb-select-menu"))) closeCustomSelect(openSelectWrap, false);
+  }, true);
+}
+
 /* ---------- start ---------- */
 function init() {
   initTheme();
   initHeader();
   initRouting();
   initSteps();
+  initCustomControls();
   initBrowse();
   initShortlist();
   initMatcher();
