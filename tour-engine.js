@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-    load.src = `tour-scenes/${id}.js?v=20261216g`;
+          load.src = `tour-scenes/${id}.js?v=20261217a`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];

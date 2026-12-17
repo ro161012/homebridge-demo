@@ -459,13 +459,6 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   }
 
   const leafSway = [...plantLeaves, ...upstairsLeaves, ...doorstepLeaves];
-  const bulbs = [
-    { m: livingBulb, amp: .025, sp: 1.7 },
-    { m: diningBulb, amp: .03, sp: 1.9 },
-    { m: upstairsBulb, amp: .025, sp: 1.4 }
-  ];
-  bulbs.forEach(b => { b.col = b.m.material.color.clone(); });
-  const glassBase = glassMat.opacity;
   const curtainBase = curtains.map(c => c.rotation.z);
 
   ctx.onFrame(now => {
@@ -474,18 +467,7 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
       return;
     }
     const t = now * .001;
-    livingLamp.intensity = .5 + Math.sin(t * 1.9) * .025 + Math.sin(t * 4.1 + 1.3) * .007;
-    diningLamp.intensity = .34 + Math.sin(t * 1.45 + .8) * .016;
-    stairLamp.intensity = .28 + Math.sin(t * 1.65 + 2.1) * .014;
-    sun.intensity = 1.2 + Math.sin(t * .22) * .025;
-    frontWindowMat.emissiveIntensity = .12 + Math.sin(t * .55) * .022 + Math.sin(t * 1.3 + 1.1) * .006;
-    glassMat.opacity = glassBase + Math.sin(t * .4 + .6) * .012;
-    bulbs.forEach((b, i) => {
-      const k = 1 + Math.sin(t * b.sp + i * 1.4) * b.amp;
-      b.m.material.color.copy(b.col).multiplyScalar(k);
-      const s = 1 + Math.sin(t * b.sp * 1.7 + i) * .018;
-      b.m.scale.set(s, s, s);
-    });
+    /* Lamps, bulbs, glazing and sunlight stay steady; only objects move. */
     norenPanels.forEach(n => {
       n.m.rotation.x = Math.sin(t * 1.15 + n.ph) * .045 + Math.sin(t * 2.3 + n.ph * .7) * .012;
       n.m.rotation.y = n.baseRy + Math.sin(t * .85 + n.ph * 1.3) * .022;

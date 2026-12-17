@@ -246,7 +246,7 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   sphere(.045, midWood, -4.38, 1.0, -3.98);
   /* ---------- living room ---------- */
   const drawerWood = mat("#9a6f4a", { map: textures.wood({ base: "#9a6f4a", dark: "#6f4c32", light: "#b3865e", planks: 3, seed: 12, rx: 1, ry: 1 }), roughness: .7 });
-  const lampPaper = mat("#fff0d2", { emissive: "#ffd9a0", emissiveIntensity: .9, roughness: .8 });
+  const lampPaper = mat("#fff0d2", { emissive: "#ffd9a0", emissiveIntensity: .86, roughness: .8 });
   const leafMat = mat("#4f7a4a", { flat: true, roughness: .9 });
   const leafMat2 = mat("#5f8a54", { flat: true, roughness: .9 });
   /* tansu chest on the north wall */
@@ -368,9 +368,9 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   sphere(.2, leafMat, -4.4, .95, 3.5, { sx: 1.1, sy: .85, seg: 8 });
   sphere(.13, leafMat2, -4.24, 1.1, 3.44, { seg: 8 });
   /* interior point lights: living, kitchen, bath */
-  const livingLight = light.point("#ffd6a0", .95, .2, 2.15, -.55, { distance: 8.5, decay: 1.2 });
-  const kitchenLight = light.point("#ffe4bd", .36, 3.8, 2.15, -2.9, { distance: 5.5, decay: 1.2 });
-  const bathLight = light.point("#e6f2ff", .34, 3.7, 2.15, -.2, { distance: 5, decay: 1.2 });
+  const livingLight = light.point("#ffd6a0", .88, .2, 2.15, -.55, { distance: 8.5, decay: 1.2 });
+  const kitchenLight = light.point("#ffe4bd", .34, 3.8, 2.15, -2.9, { distance: 5.5, decay: 1.2 });
+  const bathLight = light.point("#e6f2ff", .32, 3.7, 2.15, -.2, { distance: 5, decay: 1.2 });
 
   /* Collect the loose foliage clusters so they can breathe and sway gently. */
   const foliage = [];
@@ -436,13 +436,7 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
       f.m.rotation.x = f.rx + Math.cos(t * .58 + f.phase * .7) * .022;
       f.m.position.y = f.y + Math.sin(t * .64 + f.phase) * .006;
     }
-    /* Warm interior lights and paper lanterns. */
-    const fl = .93 + Math.sin(now * .0021) * .05 + Math.sin(now * .0057 + 1.3) * .025;
-    livingLight.intensity = .95 * fl;
-    kitchenLight.intensity = .36 * (.94 + Math.sin(now * .0018 + .8) * .04 + Math.sin(now * .0049) * .018);
-    bathLight.intensity = .34 * (.95 + Math.sin(now * .0016 + 2.1) * .035);
-    lampPaper.emissiveIntensity = .86 + Math.sin(now * .0019) * .06;
-    shojiMat.emissiveIntensity = .22 + Math.sin(now * .0012 + .5) * .028;
+    /* Room lights, lantern and shoji glow stay steady; only objects move. */
     if (pendantLamp) {
       pendantLamp.rotation.z = Math.sin(t * .78 + .4) * .02;
       pendantLamp.rotation.x = Math.cos(t * .61) * .014;

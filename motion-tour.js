@@ -74,7 +74,6 @@
     var now = "now" in performance ? performance.now() : Date.now();
     if (now - shotPulseAt < 140) return;
     shotPulseAt = now;
-    if (document.body) restartClass(document.body, "hb-shot-change", 1050);
     pulsePanel();
   }
 
@@ -375,13 +374,7 @@
 
   function init() {
     if (!document.body) return;
-    /* Fixed overlay used by body.hb-shot-change (motion-tour.css). */
-    if (!document.querySelector(".hb-tour-sheen")) {
-      var sheen = document.createElement("div");
-      sheen.className = "hb-tour-sheen";
-      sheen.setAttribute("aria-hidden", "true");
-      document.body.appendChild(sheen);
-    }
+    /* No full-screen sheen layer: shot changes stay in the caption panel. */
     panel = document.querySelector(".panel");
     capT = document.getElementById("capT");
     capS = document.getElementById("capS");

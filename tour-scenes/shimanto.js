@@ -50,7 +50,7 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
   sky("#7fbadd", "#d3e8ee", "#e9efdc", { fog: "#e4efe3", fogNear: 24, fogFar: 92 });
   light.hemi("#dcebf5", "#7c8b5a", 0.7);
   light.dir("#fff2d0", 1.5, -9, 12, 10, { tx: 0, ty: 0.6, tz: 2, size: 16, far: 85 });
-  const fireLight = light.point("#ff9b4d", 1.2, 0.25, 1.3, 1.15, { distance: 7.5, decay: 1.35 });
+  const fireLight = light.point("#ff9b4d", 1.12, 0.25, 1.3, 1.15, { distance: 7.5, decay: 1.35 });
   const kitchenLight = light.point("#fff0d0", 0.85, -3.0, 2.72, -1.1, { distance: 7, decay: 1.2 });
   const zashikiLight = light.point("#ffe6bf", 0.5, 3.2, 2.7, 1.0, { distance: 7, decay: 1.2 });
 
@@ -394,16 +394,11 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
     waterMat.map.offset.y = time * 0.012;
     riverMat.map.offset.x = time * 0.035;
     riverMat.map.offset.y = Math.sin(time * 0.3) * 0.02;
-    fireLight.intensity = 1.12 + Math.sin(now * 0.011) * 0.16 + Math.sin(now * 0.027 + 1) * 0.07;
-    emberMat.emissiveIntensity = 1.7 + Math.sin(now * 0.008) * 0.3;
     flames.forEach((f, i) => {
-      f.scale.y = 1 + Math.sin(now * 0.009 + i * 2.1) * 0.22;
-      f.scale.x = f.scale.z = 1 + Math.sin(now * 0.011 + i) * 0.1;
-      f.material.opacity = 0.66 + Math.sin(now * 0.016 + i) * 0.12;
+      f.scale.y = 1 + Math.sin(now * 0.004 + i * 2.1) * 0.16;
+      f.scale.x = f.scale.z = 1 + Math.sin(now * 0.005 + i) * 0.07;
+      f.material.opacity = 0.62 + Math.sin(now * 0.006 + i) * 0.07;
     });
-    kitchenLight.intensity = 0.84 + Math.sin(now * 0.0017) * 0.02;
-    zashikiLight.intensity = 0.5 + Math.sin(now * 0.0013 + 2) * 0.02;
-    if (pendantShade && pendantShade.material) pendantShade.material.emissiveIntensity = .35 + Math.sin(t * 1.9 + 1) * .05;
 
     for (let i = 0; i < paddyMaps.length; i++) {
       const tex = paddyMaps[i];

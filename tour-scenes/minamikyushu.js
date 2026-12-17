@@ -12,9 +12,9 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   sky("#7fa9bd", "#c9dcd6", "#f1e2c5", { fog: "#dfe7dd", fogNear: 22, fogFar: 88 });
   light.hemi("#d8eaf0", "#667555", 0.58);
   light.dir("#ffe0aa", 1.35, 12, 10, 12, { tx: 0, ty: 0.8, tz: 4, size: 17, far: 60, map: 1024 });
-  const livingLamp = light.point("#ffd7a0", 0.62, 2.95, F + 1.95, 0.35, { distance: 7.5, decay: 1.2 });
-  const kitchenLamp = light.point("#ffd9a8", 0.58, -2.85, F + 1.92, 0.75, { distance: 7, decay: 1.2 });
-  const bathLight = light.point("#e6f0f2", 0.38, 0.15, F + 1.65, -2.85, { distance: 5.8, decay: 1.2 });
+  const livingLamp = light.point("#ffd7a0", 0.60, 2.95, F + 1.95, 0.35, { distance: 7.5, decay: 1.2 });
+  const kitchenLamp = light.point("#ffd9a8", 0.56, -2.85, F + 1.92, 0.75, { distance: 7, decay: 1.2 });
+  const bathLight = light.point("#e6f0f2", 0.36, 0.15, F + 1.65, -2.85, { distance: 5.8, decay: 1.2 });
   /* ---------- shared materials ---------- */
   const plaster = mat("#e7decd", { map: textures.plaster({ base: "#e7decd", rx: 2, ry: 2 }), roughness: .95 });
   const plasterFront = mat("#ece3d2", { map: textures.plaster({ base: "#ece3d2", rx: 3, ry: 2, seed: 27 }), roughness: .95 });
@@ -456,20 +456,15 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
     });
     lampShadeMesh.rotation.z = Math.sin(t * 0.72) * 0.018;
     lampShadeMesh.rotation.x = Math.sin(t * 0.53 + 1) * 0.012;
-    lampShade.emissiveIntensity = 0.5 + Math.sin(t * 1.3) * 0.08;
     chimeGlass.rotation.z = Math.sin(t * 1.15) * 0.035;
     chimePaper.rotation.x = Math.sin(t * 1.55) * 0.07;
     chimePaper.rotation.z = Math.sin(t * 1.1 + 1) * 0.055;
-    kitchenShadeMat.emissiveIntensity = 0.18 + Math.sin(t * 0.95 + 0.7) * 0.035;
     tubWater.scale.x = tubWater.scale.z = 1 + Math.sin(t * 0.85) * 0.006;
     tubWater.position.y = F + 0.745 + Math.sin(t * 0.6) * 0.0025;
     bucketWater.scale.x = bucketWater.scale.z = 1 + Math.sin(t * 1.1 + 1) * 0.010;
     bucketWater.position.y = F + 0.235 + Math.sin(t * 0.8 + 1) * 0.0018;
     basinWater.scale.x = basinWater.scale.z = 1 + Math.sin(t * 0.75 + 2) * 0.008;
     basinWater.position.y = 0.375 + Math.sin(t * 0.55 + 2) * 0.002;
-    livingLamp.intensity = 0.60 + Math.sin(t * 1.4) * 0.035;
-    kitchenLamp.intensity = 0.56 + Math.sin(t * 1.1 + 1) * 0.028;
-    bathLight.intensity = 0.36 + Math.sin(t * 0.9 + 2) * 0.022;
     if (motes) {
       const pos = motes.geometry.attributes.position.array;
       const count = pos.length / 3;

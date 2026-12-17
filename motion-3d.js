@@ -29,9 +29,10 @@
     }
     var tourEls = !!(doc.getElementById("scene") && doc.getElementById("loader") &&
       (doc.getElementById("stops") || doc.getElementById("tourTitle") || doc.querySelector(".panel-controls")));
-    if (hint === "tour" || (auto && !studio && tourEls)) {
-      if (tourEls || hint === "tour") return { kind: "tour", mount: body };
-    }
+    /* Tour pages keep their own lighter caption/panel motion (motion-tour.css).
+       Never mount this cinematic layer on tours: its glow, sheen and shot
+       flashes sit over the 3D rooms and read as flicker. */
+    if (hint === "tour" || (auto && !studio && tourEls)) return null;
     return null;
   }
 

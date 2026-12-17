@@ -284,12 +284,13 @@ body.live .stops button:nth-child(8) { animation-delay: .57s; }
 
 /* ---------- ambient layers + shot transition ---------- */
 #vignette {
-  animation: hbTVignette 9s ease-in-out infinite alternate;
+  animation: none;
 }
 #grain {
-  inset: -20px;
-  animation: hbTGrain 1.5s steps(4) infinite alternate;
-  will-change: transform;
+  inset: 0;
+  animation: none;
+  transform: none;
+  will-change: auto;
 }
 .hb-tour-sheen {
   position: fixed;
@@ -316,11 +317,11 @@ body.live .stops button:nth-child(8) { animation-delay: .57s; }
   background: radial-gradient(ellipse at 50% 46%, rgba(158,200,255,.16), transparent 62%);
   opacity: 0;
 }
-body.hb-shot-change .hb-tour-sheen::before {
-  animation: hbTShotSweep .95s cubic-bezier(.2,.7,.2,1) both;
-}
+/* Shot changes use only caption and panel motion; no full-screen sweep or flash. */
+body.hb-shot-change .hb-tour-sheen::before,
 body.hb-shot-change .hb-tour-sheen::after {
-  animation: hbTShotFlash .8s ease-out both;
+  animation: none;
+  opacity: 0;
 }
 
 /* ---------- fail state ---------- */

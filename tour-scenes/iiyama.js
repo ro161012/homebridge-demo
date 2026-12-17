@@ -30,7 +30,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   const rust = mat("#a4513b", { map: textures.fabric({ photo: false, base: "#a4513b", dark: "#7a3929", light: "#c26d54", rx: 3, ry: 3 }), roughness: .93 });
   const creamCloth = mat("#d9cdb7", { map: textures.fabric({ photo: false, base: "#d9cdb7", dark: "#b5a88e", light: "#ece2cf", rx: 3, ry: 3 }), roughness: .95 });
   const iron = mat("#45484c", { map: textures.stone({ photo: false, base: "#4c5054", dark: "#25282b", light: "#74787c", rx: 2, ry: 2, seed: 91 }), roughness: .62, metalness: .4 });
-  const emberMat = mat("#b83e12", { emissive: "#ff4a10", emissiveIntensity: 1.4, roughness: .7 });
+  const emberMat = mat("#b83e12", { emissive: "#ff4a10", emissiveIntensity: 1.7, roughness: .7 });
   const charcoal = mat("#2e241c", { map: textures.wood({ photo: false, base: "#2e241c", dark: "#120e0b", light: "#4f3d30", rx: 1, ry: 2 }), roughness: .96 });
   const mountainMat = mat("#5f7891", { roughness: .95 });
   const mountainMat2 = mat("#7b92a9", { roughness: .95 });
@@ -238,7 +238,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   rbox(.38, .44, .07, .03, mat("#3f6f9a", { roughness: .6 }), -5.1, .16, 3.94, { rz: .28, cast: true });
   /* small warm lantern by the door */
   cyl(.03, .03, .2, 6, beam, -2.55, 2.22, 3.82, { rz: R });
-  const genkanLanternMat = mat("#ffe0a8", { emissive: "#ffc978", emissiveIntensity: .8, roughness: .8 });
+  const genkanLanternMat = mat("#ffe0a8", { emissive: "#ffc978", emissiveIntensity: .78, roughness: .8 });
   sphere(.17, genkanLanternMat, -2.35, 2.08, 3.82, { sx: .9, sy: 1.2, sz: .9, cast: false });
   /* firewood stacked under the eave */
   const logMat = mat("#7a5a3b", { map: textures.wood({ base: "#7f5f3e", dark: "#553c27", light: "#997552", rx: 1, ry: 2, planks: 4 }), roughness: .9 });
@@ -281,7 +281,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   });
   const steamMat = basic("#ffffff", { transparent: true, opacity: .18, depthWrite: false });
   const steam = [0, 1].map(() => sphere(.07, steamMat, HX + .23, 1.45, HZ, { seg: 8, cast: false, receive: false }));
-  const hearthLight = light.point("#ff9b56", 1.25, HX, .82, HZ, { distance: 7.5, decay: 1.35 });
+  const hearthLight = light.point("#ff9b56", 1.21, HX, .82, HZ, { distance: 7.5, decay: 1.35 });
 
   /* ---------- warm living room ---------- */
   plane(2.55, 2.05, mat("#b66d50", { map: ctx.tex(64, 64, (g, w, h) => { g.fillStyle = "#b66d50"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e3c59f"; g.lineWidth = 3; g.strokeRect(7, 7, w - 14, h - 14); g.strokeStyle = "rgba(70,35,25,.25)"; g.lineWidth = 1; g.strokeRect(16, 16, w - 32, h - 32); }), roughness: .95 }), 3.05, .012, 2.32, { rx: -R, receive: true });
@@ -303,7 +303,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   /* pendant lamp over the table */
   cyl(.012, .012, .7, 6, beam, TX, 2.38, TZ - .1, { cast: false });
   cyl(.11, .27, .24, 16, mat("#f4e3c4", { emissive: "#ffd9a0", emissiveIntensity: .45, roughness: .85, side: "double" }), TX, 1.98, TZ - .1, { cast: false });
-  const roomLamp = light.point("#ffd6a2", .82, TX, 2.02, TZ - .1, { distance: 8, decay: 1.3 });
+  const roomLamp = light.point("#ffd6a2", .80, TX, 2.02, TZ - .1, { distance: 8, decay: 1.3 });
 
   /* divider shelf between living room and work nook */
   box(2.1, .92, .32, cedar, 4.12, .46, -.6, { cast: true });
@@ -323,7 +323,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   cyl(.09, .1, .025, 14, beam, 4.25, .805, -3.02, { cast: false });
   cyl(.014, .014, .42, 8, beam, 4.21, .99, -3.04, { rz: .32, cast: false });
   cyl(.045, .09, .13, 12, mat("#e8c58f", { emissive: "#ffd89c", emissiveIntensity: .35, roughness: .8, side: "double" }), 4.1, 1.2, -3.0, { rz: .45, cast: false });
-  const deskLamp = light.point("#ffe0ad", .68, 4.12, 1.16, -2.92, { distance: 5.5, decay: 1.4 });
+  const deskLamp = light.point("#ffe0ad", .67, 4.12, 1.16, -2.92, { distance: 5.5, decay: 1.4 });
   /* chair pulled slightly back from the desk */
   rbox(.5, .07, .48, .02, creamCloth, 3.42, .46, -2.36, { cast: true });
   [[-.2, -.19], [.2, -.19], [-.2, .19], [.2, .19]].forEach(([dx, dz]) => box(.055, .45, .055, timber, 3.42 + dx, .225, -2.36 + dz));
@@ -370,14 +370,11 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
     if (reduceMotion) return;
     const step = typeof dt === "number" && isFinite(dt) ? Math.min(dt, .1) : .016;
     const sec = now * .001;
-    const flick = .9 + Math.sin(now * .011) * .12 + Math.sin(now * .027 + 1) * .06;
-    hearthLight.intensity = 1.15 * flick + .18;
-    emberMat.emissiveIntensity = 1.7 + Math.sin(now * .008) * .45;
     flames.forEach((f, n) => {
-      f.scale.y = 1 + Math.sin(now * .009 + n * 2.1) * .2;
-      f.scale.x = f.scale.z = 1 + Math.sin(now * .013 + n) * .1;
-      f.material.opacity = .42 + Math.sin(now * .017 + n * 1.7) * .14;
-      f.rotation.y = now * .001 + n;
+      f.scale.y = 1 + Math.sin(now * .004 + n * 2.1) * .15;
+      f.scale.x = f.scale.z = 1 + Math.sin(now * .005 + n) * .07;
+      f.material.opacity = .42 + Math.sin(now * .006 + n * 1.7) * .08;
+      f.rotation.y = now * .0006 + n;
     });
     steam.forEach((s, n) => {
       const t = ((now * .00035 + n * .33) % 1);
@@ -386,9 +383,6 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
       s.scale.setScalar(.6 + t * 1.3);
       s.material.opacity = .2 * (1 - t);
     });
-    roomLamp.intensity = .8 + Math.sin(now * .0017) * .03;
-    deskLamp.intensity = .67 + Math.sin(now * .0023 + 2) * .02;
-    genkanLanternMat.emissiveIntensity = .78 + Math.sin(sec * 1.5) * .07 + Math.sin(sec * 3.2) * .025;
     curtainL.rotation.z = Math.sin(sec * .82) * .018 + Math.sin(sec * 1.7) * .006;
     curtainR.rotation.z = Math.sin(sec * .76 + 1.3) * .018 + Math.sin(sec * 1.6 + .7) * .006;
     plantLeaves.forEach((l, n) => {
