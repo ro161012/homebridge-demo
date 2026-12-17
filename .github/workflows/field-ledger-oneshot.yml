@@ -1,0 +1,50 @@
+name: Apply Field Ledger redesign
+on:
+  push:
+    paths:
+      - .github/workflows/field-ledger-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "https://tmpfiles.org/dl/1797491042.08cb0c1be3f93c89/wWAIGoKIeLG8/field-ledger.tar.gz" -o /tmp/field-ledger.tar.gz
+          echo "a935f071f10bed243efd5d02f12cfa6dd135b172a4c4ed98debb2935aaa56804  /tmp/field-ledger.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/field-ledger.tar.gz -C /tmp/payload
+          test "$(find /tmp/payload -type f | wc -l)" -eq 22
+      - name: Apply payload and verify
+        run: |
+          set -euo pipefail
+          cp -a /tmp/payload/. .
+          for f in portal.js portal.bundle.js design.js design-items.js tour-engine.js tour-scenes/kamiyama.js data.js; do node --check "$f"; done
+          python3 -c "import json; json.load(open('vercel.json'))"
+          grep -q 'portal.bundle.css?v=20261217r3' portal.html
+          grep -q 'portal.bundle.js?v=20261217r3' portal.html
+          grep -q 'Kamiyama 3D tour' portal.html
+          grep -q 'Field Ledger' portal.bundle.css
+          grep -q 'filter-more-toggle' portal.bundle.css
+          grep -q 'syncFilterDisclosure' portal.bundle.js
+          grep -q 'design.css?v=20261217r3' design.html
+          grep -q 'tour-chrome.css?v=20261217r2' tour.html
+          grep -q 'tour-chrome.css?v=20261217r2' tour-house.html
+          grep -q 'tour-engine.js?v=20261217r2' tour-house.html
+          grep -q 'Pause tour' tour-scenes/kamiyama.js
+          grep -q 'noindex' index.html
+          test -f ledger-base.css && test -f ledger-overlays.css && test -f tour-chrome.css
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal.html portal.js portal.bundle.js portal.bundle.css portal.css ledger-base.css ledger-home.css ledger-browse.css ledger-forms.css ledger-overlays.css design.html design.css design.js design-items.js tour.html tour-house.html tour-chrome.css tour-engine.js tour-scenes/kamiyama.js data.js vercel.json index.html
+          git rm .github/workflows/field-ledger-oneshot.yml
+          git commit -m "Rebuild the portal, studio and tours around a Field Ledger design system" -m "Replace the template-blue portfolio styling with a warm paper, sumi ink, vermilion and forest editorial identity across the buyer portal, listing browser, overlays, owner flow, interior studio and both 3D tour shells. Remove the motion bundles from active pages, rewrite interface copy in plain specific English, simplify the mobile hero and filter disclosure, warm the studio backdrop and default room, and sync tour listing data with the portal catalog." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
