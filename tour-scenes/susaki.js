@@ -506,7 +506,7 @@ window.HB_TOUR_SCENES["susaki"] = function (ctx) {
     shots: [
       {
         key: "Lane", title: "A quiet lane in Susaki",
-        text: "This sample 1934 merchant house keeps its dark timber shopfront, tiled roof and upper plaster walls on a quiet lane in Susaki.",
+        text: "This 1934 merchant house keeps its dark timber shopfront, tiled roof and upper plaster walls on a quiet lane in Susaki.",
         eye: V(-6.6, 1.78, 8.6), look: V(0.8, 2.1, 1.4), hold: 3.4
       },
       {

@@ -547,18 +547,18 @@ window.HB_TOUR_SCENES["aso"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A thatched farmhouse on the Aso plateau",
-        text: "This sample 1920s farmhouse sits behind a low stone wall, its thick thatched roof framed by open grass fields.",
+        text: "This 1920s farmhouse sits behind a low stone wall, its thick thatched roof framed by open grass fields.",
         eye: V(-1.7, 1.98, 11.3), look: V(.45, 2.35, .35), hold: 3.4
       },
       {
         key: "Irori", title: "Irori hearth at the centre of the home",
-        text: "An iron pot hangs over the sunken hearth in the sample living room, with low benches, old beams and a garden view.",
+        text: "An iron pot hangs over the sunken hearth in the living room, with low benches, old beams and a garden view.",
         eye: V(-.35, 1.88, 1.95), look: V(hx, F + .42, hz), hold: 3.1, travel: 5.0,
         via: [V(-1.3, 1.98, 8.8), V(-1.05, 1.94, 6.2), V(-1.2, 1.9, 4.1), V(-1.02, 1.88, 3.25), V(-.68, 1.88, 2.35)]
       },
       {
         key: "Tatami", title: "Tatami room with an alcove",
-        text: "New tatami mats cover the sample tatami room, where a low table and tea set sit beside the hanging scroll.",
+        text: "New tatami mats cover the tatami room, where a low table and tea set sit beside the hanging scroll.",
         eye: V(1.6, 1.88, 1.85), look: V(3.35, .85, .25), hold: 3.1, travel: 3.8,
         via: [V(.62, 1.88, 1.9)]
       },
@@ -570,13 +570,13 @@ window.HB_TOUR_SCENES["aso"] = function (ctx) {
       },
       {
         key: "Bath", title: "Rebuilt bath with a hinoki tub",
-        text: "The sample bath has a deep hinoki tub, tiled walls, a low stool and a bucket beside the frosted window.",
+        text: "The bath has a deep hinoki tub, tiled walls, a low stool and a bucket beside the frosted window.",
         eye: V(.98, 1.86, -1.75), look: V(.45, F + .5, -2.8), hold: 3.0, travel: 5.2,
         via: [V(-4.0, 1.88, -.8), V(-3.85, 1.9, .7), V(-1.2, 1.9, 1.7), V(.45, 1.88, 1.75), V(1.05, 1.86, .8), V(1.05, 1.86, -.85)]
       },
       {
         key: "Plateau", title: "The plateau beyond the engawa",
-        text: "From the sample engawa, open grass fields roll toward the stone wall and the broad volcanic ridges of the Aso plateau.",
+        text: "From the engawa, open grass fields roll toward the stone wall and the broad volcanic ridges of the Aso plateau.",
         eye: V(1.15, 1.86, 3.25), look: V(.55, 1.45, 26), hold: 3.4, travel: 5.4,
         via: [V(1.0, 1.86, -.6), V(.95, 1.9, .9), V(.15, 1.9, 2.0), V(-.85, 1.88, 2.95), V(.15, 1.86, 3.3)]
       }

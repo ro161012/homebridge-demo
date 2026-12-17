@@ -400,12 +400,12 @@ window.HB_TOUR_SCENES["chizu"] = function (ctx) {
     fov: 62,
     exposure: .94,
     shots: [
-      { key: "Road", title: "Above the old Chizu highway", text: "The sample thatched house stands above the old Chizu highway, with a repaired roof, white plaster and a terraced garden below the road.", eye: V(7.2, 1.85, 9.0), look: V(-0.4, 2.2, 1.0), hold: 3.4 },
-      { key: "Doma", title: "Earthen floor inside the front door", text: "An earthen doma runs through the front of the sample house, with sandals, timber posts and a step up to the living room and kitchen.", eye: V(-1.15, 1.62, 3.1), look: V(-0.55, 0.72, 1.15), hold: 3.0, travel: 4.2 },
+      { key: "Road", title: "Above the old Chizu highway", text: "The thatched house stands above the old Chizu highway, with a repaired roof, white plaster and a terraced garden below the road.", eye: V(7.2, 1.85, 9.0), look: V(-0.4, 2.2, 1.0), hold: 3.4 },
+      { key: "Doma", title: "Earthen floor inside the front door", text: "An earthen doma runs through the front of the house, with sandals, timber posts and a step up to the living room and kitchen.", eye: V(-1.15, 1.62, 3.1), look: V(-0.55, 0.72, 1.15), hold: 3.0, travel: 4.2 },
       { key: "Irori", title: "Hearth beneath dark timber beams", text: "A sunken irori anchors the tatami living room, where an iron kettle hangs over the hearth beneath dark timber beams and shoji screens.", eye: V(-0.55, 1.58, 1.25), look: V(-2.45, 0.55, 0.35), hold: 3.1, travel: 4.0 },
       { key: "Tatami", title: "Quiet back tatami room", text: "The quiet back tatami room keeps its old posts and plaster walls, with a low table, floor cushions and a scroll in the alcove.", eye: V(-1.35, 1.58, -1.75), look: V(-3.2, 0.85, -2.55), hold: 3.0, travel: 4.4, via: [V(-2.2, 1.6, -0.15), V(-2.2, 1.6, -1.6)] },
       { key: "Kitchen", title: "Renewed kitchen facing the garden", text: "The renewed kitchen pairs a compact sink and counter with warm wood floors, open shelves and a window looking out to the garden.", eye: V(1.2, 1.6, 0.75), look: V(3.1, 0.95, 3.1), hold: 3.0, travel: 5.0, via: [V(-2.2, 1.6, -1.5), V(-2.2, 1.6, -0.3), V(-1.0, 1.6, 0.5), V(0.3, 1.6, 0.6)] },
-      { key: "Bath", title: "Compact bath with a wooden tub", text: "A compact new bath sits at the back of the sample house, with pale tile, a wooden soaking tub and a small window for garden light.", eye: V(1.45, 1.55, -1.55), look: V(1.45, 0.65, -2.75), hold: 3.2, travel: 4.4 }
+      { key: "Bath", title: "Compact bath with a wooden tub", text: "A compact new bath sits at the back of the house, with pale tile, a wooden soaking tub and a small window for garden light.", eye: V(1.45, 1.55, -1.55), look: V(1.45, 0.65, -2.75), hold: 3.2, travel: 4.4 }
     ]
   };
 };

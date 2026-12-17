@@ -443,10 +443,10 @@ window.HB_TOUR_SCENES["ukiha"] = function (ctx) {
   return {
     fov: 60,
     shots: [
-      { key: "Arrival", title: "An orchard farmhouse in Ukiha", text: "This sample tiled farmhouse sits among fruit trees in the Chikugo hills, with a wide veranda facing the morning sun.", eye: V(-8.8, 1.85, 7.4), look: V(.2, 1.7, .4), hold: 3.4 },
+      { key: "Arrival", title: "An orchard farmhouse in Ukiha", text: "This tiled farmhouse sits among fruit trees in the Chikugo hills, with a wide veranda facing the morning sun.", eye: V(-8.8, 1.85, 7.4), look: V(.2, 1.7, .4), hold: 3.4 },
       { key: "Doma", title: "Doma: earth floor and timber", text: "A wide packed-earth doma runs along the west side, holding boots, baskets and firewood beneath the old posts and beams.", eye: V(-3.95, 1.58, 1.55), look: V(-3.5, .85, -.4), hold: 3.1, travel: 4.6 },
       { key: "Hearth", title: "Living room around the hearth", text: "Tatami softens the main room, where a sunken irori hearth hangs with an iron kettle and a low table waits nearby.", eye: V(.25, 1.62, 1.65), look: V(-.9, .45, -.9), hold: 3.1, travel: 4.2 },
-      { key: "Kitchen", title: "A kitchen rebuilt for daily use", text: "The sample kitchen pairs a new counter and sink with open shelves, a gas stove and a window looking out to the orchard.", eye: V(1.35, 1.62, -1.35), look: V(2.75, 1.15, -3.45), hold: 3.0, travel: 4.4, via: [V(.35, 1.6, .55), V(.94, 1.6, -1.55), V(1.15, 1.6, -1.45)] },
+      { key: "Kitchen", title: "A kitchen rebuilt for daily use", text: "The kitchen pairs a new counter and sink with open shelves, a gas stove and a window looking out to the orchard.", eye: V(1.35, 1.62, -1.35), look: V(2.75, 1.15, -3.45), hold: 3.0, travel: 4.4, via: [V(.35, 1.6, .55), V(.94, 1.6, -1.55), V(1.15, 1.6, -1.45)] },
       { key: "Tatami", title: "A second tatami room for guests", text: "Shoji screens open this quiet guest room to the garden, with a low table, cushions and folded bedding stored along the wall.", eye: V(1.4, 1.58, 1.45), look: V(2.85, 1.05, .15), hold: 3.1, travel: 4.0 },
       { key: "Bath", title: "Cedar bath and warm water", text: "A deep cedar soaking tub fills the tiled bath, beside a washing stool, a low shelf and a frosted window for morning light.", eye: V(4.25, 1.6, -2.78), look: V(4.55, .82, -3.45), hold: 3.1, travel: 4.8, via: [V(1.45, 1.58, -1.2), V(2.6, 1.58, -1.85), V(3.64, 1.58, -1.85), V(4.35, 1.58, -2.0), V(4.35, 1.58, -2.5)] }
     ]

@@ -492,12 +492,12 @@ window.HB_TOUR_SCENES["nanto"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A gassho farmhouse in Nanto",
-        text: "This sample farmhouse in Nanto rises under a steep thatched roof, with dark timber, a stone plinth and cedar hills behind.",
+        text: "This farmhouse in Nanto rises under a steep thatched roof, with dark timber, a stone plinth and cedar hills behind.",
         eye: V(7.8, 2.05, 11.0), look: V(-0.4, 2.8, 0.4), hold: 3.4
       },
       {
         key: "Engawa", title: "Engawa and the open shoji doors",
-        text: "The timber engawa runs along the sample house, with cushions, a tea tray and sliding shoji doors open to the hearth room.",
+        text: "The timber engawa runs along the house, with cushions, a tea tray and sliding shoji doors open to the hearth room.",
         eye: V(-1.4, 1.62, 4.15), look: V(-0.9, 1.25, 0.2), hold: 3.1, travel: 4.4,
         via: [V(4.2, 1.9, 8.6), V(1.6, 1.72, 6.2), V(0.5, 1.66, 4.95)],
         lookVia: [V(0.2, 2.4, 4.0), V(-0.4, 1.5, 2.0)]

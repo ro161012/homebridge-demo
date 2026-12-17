@@ -515,7 +515,7 @@ window.HB_TOUR_SCENES["tono"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A thatched farmhouse in the Tono hills",
-        text: "This sample farmhouse sits behind a low stone wall, with a thick thatched roof, garden path and storehouse beside the yard.",
+        text: "This farmhouse sits behind a low stone wall, with a thick thatched roof, garden path and storehouse beside the yard.",
         eye: V(-8.0, 2.0, 10.4), look: V(-0.2, 2.5, 0.4), hold: 3.4
       },
       {
@@ -532,7 +532,7 @@ window.HB_TOUR_SCENES["tono"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "Kitchen renewed behind the old frame",
-        text: "The sample renovation adds a compact counter, sink and cooktop, with a low dining table under a washi pendant lamp.",
+        text: "The renovation adds a compact counter, sink and cooktop, with a low dining table under a washi pendant lamp.",
         eye: V(0.85, 1.7, 2.62), look: V(-1.2, 0.95, 1.05), hold: 3.0, travel: 4.6,
         via: [V(-0.65, 1.72, 0.2), V(0.1, 1.72, 0.9), V(0.85, 1.7, 2.3)]
       },
@@ -544,7 +544,7 @@ window.HB_TOUR_SCENES["tono"] = function (ctx) {
       },
       {
         key: "Garden", title: "Garden path, engawa and storehouse",
-        text: "The stepping-stone path returns past the engawa to the plastered storehouse, shrubs and cedars around the sample garden.",
+        text: "The stepping-stone path returns past the engawa to the plastered storehouse, shrubs and cedars around the garden.",
         eye: V(-4.2, 1.74, 8.3), look: V(2.5, 1.45, 2.6), hold: 3.4, travel: 5.2,
         via: [V(1.85, 1.76, -1.2), V(1.65, 1.74, 1.4), V(1.55, 1.74, 3.1), V(1.0, 1.74, 4.9), V(-1.2, 1.74, 6.6)]
       }

@@ -532,40 +532,40 @@ window.HB_TOUR_SCENES["hachimantai"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "An L-shaped magariya below the hills",
-        text: "This sample L-shaped thatched magariya sits below the Hachimantai hills, its main house and stable wing joined under one roofline.",
+        text: "This L-shaped thatched magariya sits below the Hachimantai hills, its main house and stable wing joined under one roofline.",
         eye: V(1.2, 1.72, 13.2), look: V(0.2, 2.4, 0.5), hold: 3.4
       },
       {
         key: "Stable", title: "Doma and the stable wing",
-        text: "The sample tour enters the doma, an earthen stable aisle with timber stalls, feed bins, hay bales and a hanging lantern under the thatch.",
+        text: "The tour enters the doma, an earthen stable aisle with timber stalls, feed bins, hay bales and a hanging lantern under the thatch.",
         eye: V(4.55, 1.65, 2.35), look: V(4.2, 0.82, -1.35), hold: 3.2, travel: 4.8,
         via: [V(2.4, 1.72, 7.5), V(4.55, 1.67, 4.6)],
         lookVia: [V(1.2, 1.8, 2.0), V(4.4, 1.0, 0.4)]
       },
       {
         key: "Irori", title: "Kettle over the sunken hearth",
-        text: "An iron kettle hangs over the sunken irori hearth, where embers glow and smoke rises toward the dark cedar beams of the sample living room.",
+        text: "An iron kettle hangs over the sunken irori hearth, where embers glow and smoke rises toward the dark cedar beams of the living room.",
         eye: V(-2.15, 1.66, 1.45), look: V(-3.9, 0.82, -0.2), hold: 3.3, travel: 5.0,
         via: [V(3.0, 1.65, 1.4), V(1.7, 1.65, 1.3), V(0.2, 1.65, 1.25), V(-1.0, 1.65, 1.3), V(-1.72, 1.65, 1.38)],
         lookVia: [V(1.6, 1.1, 0.7), V(-2.6, 0.95, 0.1)]
       },
       {
         key: "Tatami", title: "Shoji light across the tatami",
-        text: "Shoji screens filter mountain light across new tatami mats, a low table and two zabuton cushions in this quiet sample guest room.",
+        text: "Shoji screens filter mountain light across new tatami mats, a low table and two zabuton cushions in this quiet guest room.",
         eye: V(-0.35, 1.64, 0.35), look: V(-0.35, 0.82, -3.2), hold: 3.1, travel: 3.8,
         via: [V(-1.15, 1.64, 1.2), V(-0.2, 1.64, 0.55)],
         lookVia: [V(-0.35, 0.95, -0.9)]
       },
       {
         key: "Bath", title: "Rebuilt bath with a deep tub",
-        text: "The rebuilt sample bath pairs pale tile walls with a deep wooden tub, a washing stool and bucket, and a frosted window onto the garden.",
+        text: "The rebuilt bath pairs pale tile walls with a deep wooden tub, a washing stool and bucket, and a frosted window onto the garden.",
         eye: V(2.15, 1.64, -1.0), look: V(2.15, 0.78, -2.95), hold: 3.1, travel: 4.4,
         via: [V(-0.35, 1.64, 0.6), V(0.9, 1.64, 0.7), V(1.85, 1.64, 0.1), V(2.15, 1.64, -0.35)],
         lookVia: [V(1.5, 1.15, 0.3), V(2.15, 0.95, -1.8)]
       },
       {
         key: "Garden", title: "Mountain garden from the engawa",
-        text: "From the engawa, the sample mountain garden opens past a stone lantern and maple trees toward the forested Hachimantai ridgeline.",
+        text: "From the engawa, the mountain garden opens past a stone lantern and maple trees toward the forested Hachimantai ridgeline.",
         eye: V(-2.2, 1.68, 2.82), look: V(-3.8, 1.05, 11.5), hold: 3.4, travel: 5.2,
         via: [V(2.15, 1.65, -0.4), V(1.4, 1.65, 0.35), V(0.2, 1.65, 1.1), V(-1.05, 1.65, 1.25), V(-1.85, 1.65, 1.35), V(-2.45, 1.66, 1.9), V(-2.55, 1.67, 2.35)],
         lookVia: [V(1.2, 1.2, 0.6), V(-1.8, 1.2, 1.2), V(-3.0, 1.05, 6.5)]

@@ -412,7 +412,7 @@ window.HB_TOUR_SCENES["midori"] = function (ctx) {
       },
       {
         key: "Tatami", title: "Tatami room and tokonoma alcove",
-        text: "Fresh tatami mats, a low table and a hanging scroll in the tokonoma define this calm sample room beside the shoji screen.",
+        text: "Fresh tatami mats, a low table and a hanging scroll in the tokonoma define this calm room beside the shoji screen.",
         eye: V(2.6, 1.58, -1.28), look: V(3.15, .95, -2.45), hold: 3.2, travel: 4.2,
         via: [V(0.45, 1.6, -0.45), V(1.25, 1.6, -1.28), V(2.05, 1.59, -1.3)],
         lookVia: [V(1.8, 1.05, -1.8)]

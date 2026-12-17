@@ -441,40 +441,40 @@ window.HB_TOUR_SCENES["tamba"] = function (ctx) {
     shots: [
       {
         key: "Kiln", title: "A tiled farmhouse and its kiln shed",
-        text: "A dark tiled roof and timber front mark this sample Tamba farmhouse, with the pottery kiln shed at the left edge of the garden.",
+        text: "A dark tiled roof and timber front mark this Tamba farmhouse, with the pottery kiln shed at the left edge of the garden.",
         eye: V(-2.2, 1.78, 11.0), look: V(-1.6, 1.55, .2), hold: 3.4
       },
       {
         key: "Living", title: "Tatami living room with a sunken hearth",
-        text: "Tatami mats, dark posts and a low table frame the sample living room, where a sunken hearth and iron kettle sit by the garden.",
+        text: "Tatami mats, dark posts and a low table frame the living room, where a sunken hearth and iron kettle sit by the garden.",
         eye: V(-1.5, 1.62, 2.55), look: V(-2.55, .72, .85), hold: 3.1, travel: 5.2,
         via: [V(-1.8, 1.74, 6.6), V(-1.8, 1.68, 4.05), V(-1.78, 1.62, 3.05)],
         lookVia: [V(-1.4, 1.3, 5.6), V(-1.3, 1.2, 3.0), V(-1.8, 1.0, 1.2)]
       },
       {
         key: "Pottery", title: "Pottery workroom with a kick wheel",
-        text: "Shelves of Tamba-ware pots, a kick wheel and a clay-covered worktable fill the sample workroom, where the farmhouse pottery trade continues.",
+        text: "Shelves of Tamba-ware pots, a kick wheel and a clay-covered worktable fill the workroom, where the farmhouse pottery trade continues.",
         eye: V(-1.3, 1.62, -1.05), look: V(-3.05, .82, -2.4), hold: 3.1, travel: 4.6,
         via: [V(-2.35, 1.62, 1.9), V(-2.35, 1.62, .45), V(-2.35, 1.62, -.85), V(-1.75, 1.62, -1.15)],
         lookVia: [V(-2.2, 1.1, 1.4), V(-2.5, 1.0, -.6), V(-2.9, .95, -1.8)]
       },
       {
         key: "Kitchen", title: "Renewed farmhouse kitchen",
-        text: "New cabinets, a deep sink and a tiled backsplash line the sample kitchen, with a small dining table set beside the sliding garden door.",
+        text: "New cabinets, a deep sink and a tiled backsplash line the kitchen, with a small dining table set beside the sliding garden door.",
         eye: V(1.25, 1.62, 2.6), look: V(3.85, .98, 1.0), hold: 3.1, travel: 5.0,
         via: [V(-2.35, 1.62, -.9), V(-2.35, 1.62, .42), V(-2.0, 1.62, 1.95), V(0, 1.62, 1.95), V(1.1, 1.62, 2.3)],
         lookVia: [V(-1.5, 1.0, -.2), V(-.2, 1.1, 1.7), V(1.6, 1.1, 2.0)]
       },
       {
         key: "Bath", title: "Cedar bath with a deep tub",
-        text: "A deep cedar tub, washing stool and tiled floor make up the rebuilt sample bath, with a high window bringing soft light across the room.",
+        text: "A deep cedar tub, washing stool and tiled floor make up the rebuilt bath, with a high window bringing soft light across the room.",
         eye: V(2.15, 1.62, -1.86), look: V(3.35, .72, -2.3), hold: 3.0, travel: 4.2,
         via: [V(2.6, 1.62, 2.4), V(2.6, 1.62, .3), V(2.6, 1.62, -1.0)],
         lookVia: [V(2.8, 1.05, 2.2), V(2.9, 1.0, -.5), V(3.0, .9, -1.8)]
       },
       {
         key: "Garden", title: "Engawa and the hillside kiln",
-        text: "From the wooden engawa, the sample garden rises toward maple trees and the pottery kiln shed, with the tiled roof overhead and hills behind.",
+        text: "From the wooden engawa, the garden rises toward maple trees and the pottery kiln shed, with the tiled roof overhead and hills behind.",
         eye: V(-.6, 1.72, 4.2), look: V(-6.9, 1.05, 2.35), hold: 3.4, travel: 5.2,
         via: [V(2.6, 1.62, -.95), V(2.6, 1.62, 1.2), V(2.35, 1.64, 2.55), V(1.72, 1.68, 3.05), V(1.72, 1.7, 3.95), V(.5, 1.72, 4.2)],
         lookVia: [V(3.0, .95, -1.6), V(2.9, 1.2, 1.8), V(2.0, 1.4, 3.9), V(.2, 1.3, 4.7), V(-2.5, 1.15, 4.3)]

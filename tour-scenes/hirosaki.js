@@ -527,14 +527,14 @@ window.HB_TOUR_SCENES["hirosaki"] = function (ctx) {
       {
         key: "Doma",
         title: "Stable bay and earthen floor",
-        text: "The sample stable bay keeps its packed earth floor, timber stall rails, hay bales and a loft ladder beneath the rear thatch.",
+        text: "The stable bay keeps its packed earth floor, timber stall rails, hay bales and a loft ladder beneath the rear thatch.",
         eye: V(-2.72, 1.62, -6.22), look: V(-4.75, 1.0, -4.75), hold: 3.1, travel: 4.8,
         via: [V(8.2, 1.8, 9.0), V(-8.8, 1.8, 8.8), V(-8.7, 1.8, -8.9), V(-4.1, 1.65, -8.55)]
       },
       {
         key: "Irori",
         title: "Sunken hearth in the living room",
-        text: "An iron kettle hangs over the sunken irori, ringed by cushions, dark beams and wide timber boards in this sample living room.",
+        text: "An iron kettle hangs over the sunken irori, ringed by cushions, dark beams and wide timber boards in this living room.",
         eye: V(-0.72, 1.58, 2.5), look: V(0.1, 0.85, -0.55), hold: 3.2, travel: 4.8,
         via: [V(-4.1, 1.6, -4.05), V(-4.05, 1.58, -2.6), V(-2.2, 1.58, -0.2), V(-1.4, 1.58, 0.9)]
       },
@@ -548,7 +548,7 @@ window.HB_TOUR_SCENES["hirosaki"] = function (ctx) {
       {
         key: "Kitchen",
         title: "Kitchen with a new counter and sink",
-        text: "The sample kitchen pairs a new steel sink and tiled backsplash with timber cabinets and a bowl of local apples.",
+        text: "The kitchen pairs a new steel sink and tiled backsplash with timber cabinets and a bowl of local apples.",
         eye: V(2.58, 1.58, -0.42), look: V(3.55, 1.0, -2.72), hold: 3.1, travel: 4.8,
         via: [V(-2.2, 1.58, -0.2), V(-0.5, 1.58, -0.45), V(1.25, 1.58, -1.3)]
       },

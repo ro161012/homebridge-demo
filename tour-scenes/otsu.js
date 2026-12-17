@@ -379,7 +379,7 @@ window.HB_TOUR_SCENES["otsu"] = function (ctx) {
       {
         key: "Arrival",
         title: "Tiled minka behind the garden gate",
-        text: "This sample Otsu minka sits behind a low plaster wall, with a broad tiled roof and a long engawa facing the garden.",
+        text: "This Otsu minka sits behind a low plaster wall, with a broad tiled roof and a long engawa facing the garden.",
         eye: V(7.0, 2.25, 14.2), look: V(-.4, 1.45, 1.2), hold: 3.4
       },
       {
@@ -392,7 +392,7 @@ window.HB_TOUR_SCENES["otsu"] = function (ctx) {
       {
         key: "Tatami",
         title: "Tatami living room with old beams",
-        text: "Renewed tatami mats, a low table and a dark tansu chest sit beneath exposed beams in this quiet sample living room.",
+        text: "Renewed tatami mats, a low table and a dark tansu chest sit beneath exposed beams in this quiet living room.",
         eye: V(.35, 1.66, 2.15), look: V(-2.8, .8, -.9), hold: 3.1, travel: 4.4,
         via: [V(-2.4, 1.72, 6.2), V(-1.35, 1.7, 4.1), V(-.5, 1.68, 2.9)]
       },

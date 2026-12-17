@@ -494,10 +494,10 @@ window.HB_TOUR_SCENES["shonai"] = function (ctx) {
     fov: 61,
     exposure: .95,
     shots: [
-      { key: "Arrival", title: "Tiled farmhouse on the Shonai plain", text: "This sample farmhouse near Shonai pairs a dark tiled roof with white plaster, a deep engawa and a storehouse across the garden.", eye: V(9.6, 1.82, 11.4), look: V(-0.9, 1.75, -0.2), hold: 3.4 },
+      { key: "Arrival", title: "Tiled farmhouse on the Shonai plain", text: "This farmhouse near Shonai pairs a dark tiled roof with white plaster, a deep engawa and a storehouse across the garden.", eye: V(9.6, 1.82, 11.4), look: V(-0.9, 1.75, -0.2), hold: 3.4 },
       { key: "Engawa", title: "Engawa facing the rice fields", text: "A wide timber engawa runs along the shoji screens, with cushions, a tea tray and open rice-field views to one side.", eye: V(0.5, 1.6, 3.15), look: V(-4.6, 1.2, 3.0), hold: 3.1, travel: 4.8,
         via: [V(6.6, 1.76, 8.2), V(2.8, 1.66, 5.7), V(1.35, 1.62, 4.4), V(0.72, 1.6, 3.6)], lookVia: [V(2.4, 1.4, 4.2), V(0.2, 1.25, 3.2)] },
-      { key: "Hearth", title: "Irori hearth and tatami living room", text: "A sunken irori hearth warms the sample tatami room, under dark beams with a kettle hanging over the embers.", eye: V(-0.35, 1.62, 1.45), look: V(-3.2, 0.72, 0.15), hold: 3.1, travel: 4.3,
+      { key: "Hearth", title: "Irori hearth and tatami living room", text: "A sunken irori hearth warms the tatami room, under dark beams with a kettle hanging over the embers.", eye: V(-0.35, 1.62, 1.45), look: V(-3.2, 0.72, 0.15), hold: 3.1, travel: 4.3,
         via: [V(-1.3, 1.62, 2.3), V(-0.95, 1.62, 1.9)], lookVia: [V(-2.6, 1.05, 0.9)] },
       { key: "Tatami", title: "Second tatami room and writing desk", text: "Behind paper sliding doors, a quiet tatami room holds a low writing desk, folded futon and a window to the fields.", eye: V(-1.45, 1.6, -1.65), look: V(-4.15, 0.92, -2.85), hold: 3.0, travel: 4.6,
         via: [V(-1.75, 1.62, -0.4), V(-3.25, 1.62, -0.62), V(-3.3, 1.6, -1.55), V(-1.8, 1.6, -1.68)], lookVia: [V(-3.5, 1.1, -2.4)] },

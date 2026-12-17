@@ -1147,7 +1147,7 @@ const PUSH = .16;
 const shots = [
   {
     key: "Garden", title: "Arriving from the garden",
-    text: "A 1958 farmhouse in Kamiyama, Tokushima. This walkthrough shows the house after its fixed-price renovation.",
+    text: "A 1958 farmhouse in Kamiyama, Tokushima, after its fixed-price renovation.",
     eye: V(-1.5, 2.1, 15.2), look: V(0.8, 2.55, 2.2), hold: 3.6
   },
   {
@@ -1179,7 +1179,7 @@ const shots = [
   },
   {
     key: "Engawa", title: "Engawa veranda",
-    text: "The veranda opens onto the garden through new double-glazed doors set outside the shoji. All-in total for this sample home: ¥6,000,000.",
+    text: "The veranda opens onto the garden through new double-glazed doors set outside the shoji. All-in total for this home: ¥6,000,000.",
     eye: V(5.0, 1.72, 3.58), look: V(-0.4, 1.42, 3.62), hold: 4.2, travel: 7.2,
     via: [V(4.35, 1.92, 2.55), V(4.85, 1.8, 3.25)],
     lookVia: [V(4.3, 1.45, 3.5)]

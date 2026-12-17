@@ -579,40 +579,40 @@ window.HB_TOUR_SCENES["otari"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A snow-country farmhouse in Otari",
-        text: "A steep thatched roof and deep snowy yard mark this sample Otari farmhouse, with the storehouse beside the cedar hills.",
+        text: "A steep thatched roof and deep snowy yard mark this Otari farmhouse, with the storehouse beside the cedar hills.",
         eye: V(-9.4, 1.8, 9.0), look: V(-0.4, 2.1, 0.2), hold: 3.4
       },
       {
         key: "Irori", title: "The sunken irori and iron kettle",
-        text: "The sunken irori sits at the centre of this sample living room, its iron kettle hanging above glowing embers and smoke-stained beams.",
+        text: "The sunken irori sits at the centre of this living room, its iron kettle hanging above glowing embers and smoke-stained beams.",
         eye: V(-3.6, 1.72, 1.25), look: V(-1.15, 1.0, 0.75), hold: 3.2, travel: 5.2,
         via: [V(-5.8, 1.78, 6.9), V(-2.8, 1.74, 5.8), V(-1.0, 1.7, 4.4), V(-1.0, 1.68, 3.2), V(-1.35, 1.68, 2.25)],
         lookVia: [V(-1.2, 1.4, 4.2), V(-1.2, 1.1, 1.5)]
       },
       {
         key: "Kitchen", title: "A rebuilt kitchen for winter cooking",
-        text: "The sample renovation rebuilds the kitchen with warm wood cabinets, a compact sink, a new cooktop and a bright window over the counter.",
+        text: "The renovation rebuilds the kitchen with warm wood cabinets, a compact sink, a new cooktop and a bright window over the counter.",
         eye: V(2.55, 1.72, 0.65), look: V(4.1, 1.05, -2.8), hold: 3.1, travel: 4.8,
         via: [V(-1.6, 1.7, 1.0), V(-0.2, 1.7, -0.6), V(0.3, 1.7, -2.25), V(1.62, 1.7, -2.25), V(2.3, 1.7, -1.6)],
         lookVia: [V(2.4, 1.3, -1.4), V(3.6, 1.1, -2.4)]
       },
       {
         key: "Tatami", title: "Tatami room facing the engawa",
-        text: "New tatami mats cover the south room of the sample home, where a low table and tea set sit beside shoji screens facing the engawa.",
+        text: "New tatami mats cover the south room of the home, where a low table and tea set sit beside shoji screens facing the engawa.",
         eye: V(0.2, 1.66, 2.95), look: V(-2.4, 0.95, 2.85), hold: 3.1, travel: 4.6,
         via: [V(2.15, 1.68, 1.3), V(2.13, 1.68, 2.55), V(1.62, 1.68, 2.7)],
         lookVia: [V(2.0, 1.3, 2.6), V(-.8, 1.05, 2.85)]
       },
       {
         key: "Bath", title: "A warm bath after the snow",
-        text: "The sample bath pairs pale tiles with a deep wooden soaking tub, a washing stool and a frosted window against the snow.",
+        text: "The bath pairs pale tiles with a deep wooden soaking tub, a washing stool and a frosted window against the snow.",
         eye: V(2.15, 1.62, 2.95), look: V(4.15, 0.9, 3.0), hold: 3.0, travel: 4.0,
         via: [V(1.0, 1.64, 2.9), V(1.62, 1.64, 2.72)],
         lookVia: [V(1.9, 1.1, 2.95), V(3.4, 0.95, 3.0)]
       },
       {
         key: "Engawa", title: "Engawa overlooking the snow garden",
-        text: "The wide engawa of this sample home looks over the snowy garden, stone lantern and cedars, a sheltered place for tea even in winter.",
+        text: "The wide engawa of this home looks over the snowy garden, stone lantern and cedars, a sheltered place for tea even in winter.",
         eye: V(-0.6, 1.68, 4.42), look: V(-2.4, 1.05, 12.5), hold: 3.4, travel: 4.8,
         via: [V(2.1, 1.64, 2.8), V(1.62, 1.64, 2.72), V(0.9, 1.66, 3.0), V(-0.4, 1.68, 3.3)],
         lookVia: [V(0.2, 1.2, 4.8), V(-1.2, 1.1, 8.0)]

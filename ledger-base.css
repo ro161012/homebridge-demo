@@ -8,10 +8,10 @@
 /* ============ tokens ============ */
 :root{
   color-scheme:light;
-  --font-display:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-serif:"Source Sans 3",system-ui,sans-serif;
-  --font-body:"Source Sans 3",system-ui,-apple-system,sans-serif;
-  --font-mono:"Source Sans 3",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-body:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --header-h:72px;
 
   --paper:#f4f6f9;--paper-deep:#e8eef5;--card:#ffffff;

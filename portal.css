@@ -3,14 +3,16 @@
   Cool paper, navy ink, cobalt accent and deep blue grounds.
   Base styles live here; the final look is layered in ledger-*.css.
 */
-@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/source-sans-3-latin.woff2") format("woff2")}
-@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400 700;font-display:swap;src:url("assets/fonts/source-sans-3-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/open-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-style:italic;font-weight:400 700;font-display:swap;src:url("assets/fonts/open-sans-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/source-serif-4-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400 700;font-display:swap;src:url("assets/fonts/source-serif-4-italic-latin.woff2") format("woff2")}
 
 :root{
   color-scheme:light;
-  --font-display:"Source Sans 3",system-ui,-apple-system,sans-serif;
-  --font-body:"Source Sans 3",system-ui,-apple-system,sans-serif;
-  --font-mono:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  --font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-body:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --header-h:72px;
   --paper:#f4f6f9;--paper-deep:#e8eef5;--card:#ffffff;
   --ink:#0c1b2a;--ink-2:#24374b;--muted:#596b7e;

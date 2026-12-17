@@ -535,26 +535,26 @@ window.HB_TOUR_SCENES["zao"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A snow-belt farmhouse in Zao",
-        text: "This sample farmhouse sits in the snowy Zao hills, with a heavy thatched roof, a storehouse and a lane cleared through winter snow.",
+        text: "This farmhouse sits in the snowy Zao hills, with a heavy thatched roof, a storehouse and a lane cleared through winter snow.",
         eye: V(-8.8, 1.78, 9.3), look: V(0.2, 2.55, 0.6), hold: 3.4
       },
       {
         key: "Genkan", title: "Genkan: stone floor and timber step",
-        text: "A stone genkan, bench and indigo noren mark the entrance of this sample home, with the new kitchen just beyond the step.",
+        text: "A stone genkan, bench and indigo noren mark the entrance of this home, with the new kitchen just beyond the step.",
         eye: V(2.7, 1.66, 2.55), look: V(1.6, 0.86, -0.5), hold: 3.0, travel: 5.2,
         via: [V(-8.0, 1.78, 10.3), V(-4.8, 1.77, 9.1), V(-1.6, 1.75, 8.0), V(0.8, 1.72, 7.6), V(2.7, 1.68, 6.2), V(2.7, 1.66, 4.2)],
         lookVia: [V(0.8, 2.2, 1.2), V(2.7, 1.5, 3.0), V(2.3, 1.0, 1.2)]
       },
       {
         key: "Irori", title: "Tatami room around the sunken hearth",
-        text: "Tatami mats, dark beams and a sunken irori define the living room; an iron kettle hangs above the glowing coals in this sample room.",
+        text: "Tatami mats, dark beams and a sunken irori define the living room; an iron kettle hangs above the glowing coals in this room.",
         eye: V(0.2, 1.6, 1.65), look: V(-2.35, 0.62, -0.75), hold: 3.2, travel: 4.6,
         via: [V(2.05, 1.64, 2.08), V(1.25, 1.62, 1.9)],
         lookVia: [V(0.6, 1.1, -0.2)]
       },
       {
         key: "Kitchen", title: "A compact new kitchen at the back",
-        text: "The sample renovation adds a bright kitchen with a grey worktop, steel sink, two burners and open shelves beside a window facing the snow.",
+        text: "The renovation adds a bright kitchen with a grey worktop, steel sink, two burners and open shelves beside a window facing the snow.",
         eye: V(0.42, 1.58, 0.45), look: V(1.45, 0.98, -2.8), hold: 3.0, travel: 4.0,
         via: [V(0.9, 1.6, 1.42), V(0.74, 1.58, 0.95)],
         lookVia: [V(1.2, 1.1, -1.6)]
@@ -568,7 +568,7 @@ window.HB_TOUR_SCENES["zao"] = function (ctx) {
       },
       {
         key: "Storehouse", title: "Snowy lane and the old storehouse",
-        text: "Outside, a plaster storehouse and snow-capped lantern stand beside the lane, where the sample home's hot-spring steam drifts across the garden.",
+        text: "Outside, a plaster storehouse and snow-capped lantern stand beside the lane, where the home's hot-spring steam drifts across the garden.",
         eye: V(4.7, 1.7, 4.9), look: V(7.6, 1.5, -1.1), hold: 3.3, travel: 5.0,
         via: [V(1.5, 1.62, 1.2), V(2.1, 1.66, 2.2), V(2.7, 1.68, 3.2), V(2.75, 1.7, 4.9), V(3.9, 1.72, 5.4)],
         lookVia: [V(1.8, 1.2, 0.0), V(3.0, 1.4, 3.4), V(6.2, 1.5, 1.4)]

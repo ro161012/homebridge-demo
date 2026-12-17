@@ -446,7 +446,7 @@ window.HB_TOUR_SCENES["hamada"] = function (ctx) {
     shots: [
       {
         key: "Lane", title: "Silver-mine lane in Hamada",
-        text: "A dark timber lattice front and tiled roof face the old lane in this sample Iwami townhouse in Hamada.",
+        text: "A dark timber lattice front and tiled roof face the old lane in this Iwami townhouse in Hamada.",
         eye: V(1.7, 1.75, 10.6), look: V(.3, 1.95, 3.4), hold: 3.4
       },
       {
@@ -457,7 +457,7 @@ window.HB_TOUR_SCENES["hamada"] = function (ctx) {
       },
       {
         key: "Garden", title: "A small courtyard garden inside the block",
-        text: "A maple, moss and a stone basin fill the narrow courtyard, bringing green light into the middle of this sample townhouse.",
+        text: "A maple, moss and a stone basin fill the narrow courtyard, bringing green light into the middle of this townhouse.",
         eye: V(-2.92, 1.62, 1.95), look: V(-2.95, .82, -2.3), hold: 3.2, travel: 4.6,
         via: [V(-1.45, 1.62, 1.75), V(-2.12, 1.62, 1.25), V(-2.65, 1.62, 1.25), V(-2.9, 1.62, 1.55)]
       },

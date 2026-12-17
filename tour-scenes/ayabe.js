@@ -457,19 +457,19 @@ window.HB_TOUR_SCENES["ayabe"] = function (ctx) {
     shots: [
       {
         key: "Hills", title: "Thatched farmhouse at the foot of the hills",
-        text: "This sample farmhouse sits below the Ayabe hills, with a rice paddy on the left and a plaster storehouse beside the garden.",
+        text: "This farmhouse sits below the Ayabe hills, with a rice paddy on the left and a plaster storehouse beside the garden.",
         eye: V(-10.8, 1.92, 12.2), look: V(.4, 2.35, .2), hold: 3.4
       },
       {
         key: "Doma", title: "Earthen entry and sliding timber door",
-        text: "The sample doma keeps its packed earth floor, timber step and sliding lattice door, with firewood stacked beside the inner wall.",
+        text: "The doma keeps its packed earth floor, timber step and sliding lattice door, with firewood stacked beside the inner wall.",
         eye: V(3.35, 1.68, 2.45), look: V(-.9, 1.05, -.1), hold: 3.1, travel: 4.8,
         via: [V(-8.2, 1.86, 8.4), V(-3.5, 1.8, 6.2), V(1.2, 1.72, 4.6), V(2.55, 1.68, 3.65)],
         lookVia: [V(0, 2, 2.2), V(2.2, 1.45, .8)]
       },
       {
         key: "Irori", title: "Sunken irori and iron kettle",
-        text: "A sunken irori hearth warms the sample living room, where an iron kettle hangs over the ash and zabuton cushions face the glowing embers.",
+        text: "A sunken irori hearth warms the living room, where an iron kettle hangs over the ash and zabuton cushions face the glowing embers.",
         eye: V(.15, 1.55, 2.35), look: V(-1.65, .72, .56), hold: 3.2, travel: 4.0,
         via: [V(1.6, 1.62, 2.1), V(.8, 1.58, 2.2)]
       },
@@ -481,7 +481,7 @@ window.HB_TOUR_SCENES["ayabe"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "Renewed kitchen facing the back garden",
-        text: "The sample kitchen pairs a rebuilt steel sink and cooktop with open timber shelves, a tiled backsplash and a window over the worktop.",
+        text: "The kitchen pairs a rebuilt steel sink and cooktop with open timber shelves, a tiled backsplash and a window over the worktop.",
         eye: V(1.05, 1.6, -1.45), look: V(-.5, 1.08, -2.95), hold: 3.1, travel: 4.4,
         via: [V(-2.3, 1.56, -1.1), V(-2.5, 1.56, -.5), V(-1.7, 1.55, .2), V(-.8, 1.55, .5), V(0, 1.56, -.2), V(.05, 1.58, -.95), V(.5, 1.6, -1.25)]
       },

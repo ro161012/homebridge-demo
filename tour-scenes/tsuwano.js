@@ -403,12 +403,12 @@ window.HB_TOUR_SCENES["tsuwano"] = function (ctx) {
     shots: [
       {
         key: "Stream", title: "A tiled townhouse beside the carp stream",
-        text: "This sample Tsuwano townhouse sits behind a low plaster wall, with a carp stream and quiet lane at its front.",
+        text: "This Tsuwano townhouse sits behind a low plaster wall, with a carp stream and quiet lane at its front.",
         eye: V(-5.6, 1.82, 8.15), look: V(.2, 1.35, 1.3), hold: 3.4
       },
       {
         key: "Genkan", title: "Genkan with tile and a sliding door",
-        text: "The sample genkan keeps its tiled floor, timber step and sliding front door, with a shoe cabinet beside the entry.",
+        text: "The genkan keeps its tiled floor, timber step and sliding front door, with a shoe cabinet beside the entry.",
         eye: V(-2.4, 1.58, 2.25), look: V(-4.25, 1.0, 2.7), hold: 3.1, travel: 4.9,
         via: [V(-5.55, 1.72, 6.2), V(-4.85, 1.68, 4.55), V(-3.55, 1.62, 3.35)]
       },
@@ -425,13 +425,13 @@ window.HB_TOUR_SCENES["tsuwano"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "Kitchen with renewed counter and sink",
-        text: "The renewed sample kitchen keeps a simple galley layout, with a stainless sink, two-burner stove, pale cabinets and a window over the counter.",
+        text: "The renewed kitchen keeps a simple galley layout, with a stainless sink, two-burner stove, pale cabinets and a window over the counter.",
         eye: V(-1.1, 1.58, -1.6), look: V(-3.0, .95, -3.05), hold: 3.1, travel: 5.0,
         via: [V(1.7, 1.56, 1.45), V(.8, 1.56, .95), V(-.2, 1.56, .3), V(-1.0, 1.56, -.35), V(-1.1, 1.56, -.9)]
       },
       {
         key: "Bath", title: "Rebuilt bath with a deep tub",
-        text: "Pale tile, a deep soaking tub and a wooden stool and bucket make up the rebuilt sample bath, lit by a frosted window.",
+        text: "Pale tile, a deep soaking tub and a wooden stool and bucket make up the rebuilt bath, lit by a frosted window.",
         eye: V(2.1, 1.56, -1.5), look: V(4.55, .62, -2.85), hold: 3.1, travel: 5.2,
         via: [V(-1.0, 1.56, -.65), V(-.3, 1.56, .25), V(1.0, 1.56, .9), V(2.1, 1.56, .5), V(3.2, 1.56, .1), V(3.2, 1.56, -.65), V(2.9, 1.56, -1.25)]
       }

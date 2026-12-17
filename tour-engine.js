@@ -26,7 +26,7 @@
 
   function boot() {
     const data = ((window.HB && window.HB.listings) || []).find(h => h.id === id);
-    if (!id || !data) { fail("This sample home could not be found."); return; }
+    if (!id || !data) { fail("This home could not be found."); return; }
 
     document.title = `3D walkthrough: ${data.title} | HomeBridge demo`;
     const h1 = document.getElementById("tourTitle");
@@ -39,13 +39,13 @@
       studio.textContent = "Customize";
     }
     const canvasEl = document.getElementById("scene");
-    if (canvasEl) canvasEl.setAttribute("aria-label", `Sample 3D walkthrough of ${data.title} in ${data.town}, ${data.pref}.`);
+    if (canvasEl) canvasEl.setAttribute("aria-label", `3D walkthrough of ${data.title} in ${data.town}, ${data.pref}.`);
 
     if (!window.THREE) { fail(); return; }
     if (window.__hbLoad) window.__hbLoad(22, "Loading");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217r8`;
+          load.src = `tour-scenes/${id}.js?v=20261217r9`;
     load.onerror = () => fail("The tour files could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -732,7 +732,7 @@
       const vec = p => p && p.isVector3 ? p.clone() : new T.Vector3(p[0], p[1], p[2]);
       const shots = rawShots.map(s => ({
         key: s.key || "Stop",
-        title: s.title || s.key || "Sample stop",
+        title: s.title || s.key || "Stop",
         text: s.text || "",
         eye: vec(s.eye || [0, 1.6, 5]),
         look: vec(s.look || [0, 1.2, 0]),

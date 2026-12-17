@@ -570,13 +570,13 @@ window.HB_TOUR_SCENES["nikko"] = function (ctx) {
       {
         key: "Arrival",
         title: "A farmhouse behind its garden gate",
-        text: "This sample farmhouse sits behind its wooden gate in a Nikko valley, with the old road just outside.",
+        text: "This farmhouse sits behind its wooden gate in a Nikko valley, with the old road just outside.",
         eye: V(-6.6, 1.82, 10.9), look: V(-1.6, 1.9, 2.4), hold: 3.3
       },
       {
         key: "Entry",
         title: "A working entry with an earthen floor",
-        text: "Inside the sample entry, a stone step, geta sandals and an indigo curtain separate the old road from the timber house.",
+        text: "Inside the entry, a stone step, geta sandals and an indigo curtain separate the old road from the timber house.",
         eye: V(-3.55, 1.6, 0.9), look: V(-3.25, 1.08, 3.2), hold: 3.0, travel: 4.8,
         via: [V(-3.5, 1.7, 5.4), V(-3.6, 1.68, 4.1), V(-3.6, 1.62, 2.9), V(-3.57, 1.6, 1.7)],
         lookVia: [V(-2.6, 1.7, 3.0), V(-3.1, 1.35, 3.2)]
@@ -584,7 +584,7 @@ window.HB_TOUR_SCENES["nikko"] = function (ctx) {
       {
         key: "Irori",
         title: "The sunken hearth and hanging kettle",
-        text: "A sunken irori hearth anchors the sample living room, where an iron kettle hangs above charcoal under dark cedar beams.",
+        text: "A sunken irori hearth anchors the living room, where an iron kettle hangs above charcoal under dark cedar beams.",
         eye: V(-1.35, 1.62, 2.85), look: V(-0.35, 0.72, 1.3), hold: 3.2, travel: 4.2,
         via: [V(-3.45, 1.62, 1.55), V(-2.8, 1.62, 1.4), V(-2.2, 1.62, 1.6), V(-1.75, 1.62, 2.25)],
         lookVia: [V(-1.3, 1.0, 1.6), V(-0.7, .85, 1.3)]
@@ -592,7 +592,7 @@ window.HB_TOUR_SCENES["nikko"] = function (ctx) {
       {
         key: "Kitchen",
         title: "A new kitchen at the back",
-        text: "The sample kitchen pairs new wood cabinets and a steel sink with a wide window facing the cedar forest.",
+        text: "The kitchen pairs new wood cabinets and a steel sink with a wide window facing the cedar forest.",
         eye: V(-0.92, 1.62, -1.42), look: V(-3.0, 1.02, -3.35), hold: 3.1, travel: 4.0,
         via: [V(-1.25, 1.64, 2.15), V(-1.05, 1.66, 1.0), V(-0.8, 1.66, -0.1), V(-0.78, 1.64, -0.85)],
         lookVia: [V(-1.5, 1.1, 0.4), V(-2.4, 1.05, -2.4)]
@@ -600,7 +600,7 @@ window.HB_TOUR_SCENES["nikko"] = function (ctx) {
       {
         key: "Tatami",
         title: "Tatami, tea table and scroll alcove",
-        text: "Soft tatami, a low table and a scroll alcove make the sample tatami room a quiet place to sit and look out.",
+        text: "Soft tatami, a low table and a scroll alcove make the tatami room a quiet place to sit and look out.",
         eye: V(2.25, 1.62, 2.9), look: V(3.45, 0.82, 1.05), hold: 3.2, travel: 4.6,
         via: [V(-0.65, 1.64, -1.25), V(-0.7, 1.66, -0.3), V(-0.45, 1.68, 0.7), V(0.25, 1.68, 1.3), V(1.15, 1.66, 1.45), V(1.85, 1.64, 2.05)],
         lookVia: [V(0.2, 1.1, 1.0), V(2.0, .95, 1.2)]
@@ -608,7 +608,7 @@ window.HB_TOUR_SCENES["nikko"] = function (ctx) {
       {
         key: "Bath",
         title: "A cedar tub behind the sliding door",
-        text: "The sample bath has a deep cedar tub, tiled walls and a small window that opens toward the garden and cedars.",
+        text: "The bath has a deep cedar tub, tiled walls and a small window that opens toward the garden and cedars.",
         eye: V(2.05, 1.6, -1.02), look: V(3.86, 0.82, -2.62), hold: 3.2, travel: 4.9,
         via: [V(2.55, 1.62, 2.25), V(2.05, 1.63, 1.1), V(2.12, 1.62, 0.15), V(2.2, 1.62, -0.35), V(2.14, 1.6, -0.82)],
         lookVia: [V(2.4, 1.0, 0.3), V(3.2, .9, -1.8)]

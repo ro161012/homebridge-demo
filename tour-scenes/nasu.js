@@ -530,7 +530,7 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A thatched country house outside Nasu",
-        text: "This sample 1920s house sits behind a wild garden, with a deep thatched roof and forested ridges rising in the distance.",
+        text: "This 1920s house sits behind a wild garden, with a deep thatched roof and forested ridges rising in the distance.",
         eye: V(-6.8, 1.74, 10.4), look: V(0, 1.72, 0.6), hold: 3.4
       },
       {
@@ -542,21 +542,21 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
       },
       {
         key: "Hearth", title: "Irori hearth at the centre of the room",
-        text: "A sunken irori with an iron kettle warms the sample living room, surrounded by cushions and old timber posts.",
+        text: "A sunken irori with an iron kettle warms the living room, surrounded by cushions and old timber posts.",
         eye: V(-0.35, 1.58, 2.45), look: V(-1.6, 0.62, 0.82), hold: 3.2, travel: 5.2,
         via: [V(2.4, 1.62, 4.1), V(0.2, 1.62, 4.12), V(-2.15, 1.62, 4.02), V(-2.2, 1.6, 3.4), V(-2.1, 1.58, 2.75)],
         lookVia: [V(-2.6, 1.2, 3.0), V(-1.8, 0.9, 1.4)]
       },
       {
         key: "Tatami", title: "Tatami guest room and tokonoma alcove",
-        text: "Three renewed tatami mats, a low tea table and a scroll alcove make this the quiet guest room of the sample home.",
+        text: "Three renewed tatami mats, a low tea table and a scroll alcove make this the quiet guest room of the home.",
         eye: V(-0.45, 1.55, -2.35), look: V(-2.35, 0.95, -1.78), hold: 3.1, travel: 5.0,
         via: [V(-0.55, 1.58, 1.3), V(-0.55, 1.56, 0.1), V(-0.55, 1.55, -0.48), V(-0.5, 1.55, -1.35)],
         lookVia: [V(-1.3, 1.2, -1.2), V(-2.2, 1.0, -1.7)]
       },
       {
         key: "Kitchen", title: "Renewed kitchen open to the garden",
-        text: "The sample renovation brings pale cabinets, a steel sink and a stone worktop beside a window looking into the trees.",
+        text: "The renovation brings pale cabinets, a steel sink and a stone worktop beside a window looking into the trees.",
         eye: V(0.8, 1.6, 2.35), look: V(2.55, 1.05, 1.2), hold: 3.1, travel: 5.2,
         via: [V(-0.5, 1.55, -1.25), V(-0.55, 1.56, -0.45), V(-0.55, 1.58, 0.75), V(-0.35, 1.6, 1.65), V(0.45, 1.6, 1.65), V(0.72, 1.6, 2.02)],
         lookVia: [V(1.4, 1.35, 1.4), V(2.5, 1.1, 1.2)]

@@ -454,28 +454,28 @@ window.HB_TOUR_SCENES["gujo"] = function (ctx) {
       },
       {
         key: "Engawa", title: "The wide engawa faces the water",
-        text: "Sample wide engawa in cedar boards runs the full front of the house, with dark posts and open views over the garden channel.",
+        text: "Wide engawa in cedar boards runs the full front of the house, with dark posts and open views over the garden channel.",
         eye: V(3.8, 1.7, 3.15), look: V(-3.5, 1.1, 3.05), hold: 3.1, travel: 5.0,
         via: [V(1.2, 1.85, 8.4), V(.6, 1.75, 6.8), V(.6, 1.68, 3.1), V(2.2, 1.7, 3.15)],
         lookVia: [V(1.2, 1.5, 4.2), V(.8, 1.4, 1.6)]
       },
       {
         key: "Irori", title: "Irori hearth at the centre of the room",
-        text: "The sunken irori stays in the sample living room, with an iron kettle over the ash and cushions around the hearth.",
+        text: "The sunken irori stays in the living room, with an iron kettle over the ash and cushions around the hearth.",
         eye: V(0.35, 1.68, 0.55), look: V(-2.1, 0.55, 0.5), hold: 3.1, travel: 4.6,
         via: [V(2.4, 1.7, 3.0), V(0.2, 1.7, 2.75), V(0.35, 1.68, 1.4)],
         lookVia: [V(-.4, 1.2, 1.0)]
       },
       {
         key: "Kitchen", title: "A compact kitchen with a new sink",
-        text: "The renovated sample kitchen has a new stainless sink, pale counters and a window over the worktop, with open shelves and original timber beams above.",
+        text: "The renovated kitchen has a new stainless sink, pale counters and a window over the worktop, with open shelves and original timber beams above.",
         eye: V(1.8, 1.68, -0.65), look: V(4.2, 0.98, -3.0), hold: 3.1, travel: 4.6,
         via: [V(.55, 1.66, -.6), V(.7, 1.66, -2.3), V(1.3, 1.66, -2.35), V(1.65, 1.67, -1.5)],
         lookVia: [V(1.6, 1.15, -2.7)]
       },
       {
         key: "Tatami", title: "Tatami room open to the water",
-        text: "Fresh tatami, a low table and tea set fill the sample room; shoji screens slide open to the channel and garden below.",
+        text: "Fresh tatami, a low table and tea set fill the room; shoji screens slide open to the channel and garden below.",
         eye: V(1.9, 1.61, 0.9), look: V(4.25, 0.95, 2.6), hold: 3.1, travel: 4.4,
         via: [V(2.55, 1.66, -.4), V(2.55, 1.66, .35)],
         lookVia: [V(2.8, 1.15, -.2)]

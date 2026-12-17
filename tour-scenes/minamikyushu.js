@@ -484,12 +484,12 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
     shots: [
       {
         key: "Tea rows", title: "Tea rows in the morning mist",
-        text: "Sample tour: this invented 1968 house sits among Minamikyushu tea rows, with mist drifting across the hills and a low stone wall.",
+        text: "This 1968 house sits among Minamikyushu tea rows, with mist drifting across the hills and a low stone wall.",
         eye: V(-0.35, 1.85, 18.6), look: V(0.25, 1.46, 8.8), hold: 3.4
       },
       {
         key: "Garden", title: "Walled garden and stone lantern",
-        text: "Inside the repaired stone wall, clipped hedges frame a small sample garden with moss, stepping stones and a stone lantern.",
+        text: "Inside the repaired stone wall, clipped hedges frame a small garden with moss, stepping stones and a stone lantern.",
         eye: V(0.48, 1.68, 9.9), look: V(-1.65, 1.05, 6.35), hold: 3.2, travel: 4.7,
         via: [V(0.2, 1.72, 12.1)], lookVia: [V(0.0, 1.25, 10.2)]
       },
@@ -502,7 +502,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
       },
       {
         key: "Living room", title: "Tatami living room and tea set",
-        text: "Tatami mats, a low chabudai table and a black teapot set the scene for tea in this sample living room.",
+        text: "Tatami mats, a low chabudai table and a black teapot set the scene for tea in this living room.",
         eye: V(0.50, 1.92, 2.15), look: V(2.58, 1.02, 0.22), hold: 3.3, travel: 4.1,
         via: [V(2.02, 1.94, 2.98), V(1.98, 1.93, 2.34)],
         lookVia: [V(1.75, 1.08, 1.95), V(2.3, 1.0, 1.05)]

@@ -563,7 +563,7 @@ window.HB_TOUR_SCENES["minakami"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A riverside house with its roof frame open",
-        text: "This sample Minakami house stands by the river, with scaffolding and part of the front roof slope open for new timbers.",
+        text: "This Minakami house stands by the river, with scaffolding and part of the front roof slope open for new timbers.",
         eye: V(-9.6, 1.92, 10.2), look: V(.2, 1.72, -.2), hold: 3.4
       },
       {

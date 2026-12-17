@@ -520,7 +520,7 @@ window.HB_TOUR_SCENES["isumi"] = function (ctx) {
   return {
     fov: 61,
     shots: [
-      { key: "Arrival", title: "Tiled house by the Isumi coast", text: "A low tiled roof and deep timber engawa face a gravel garden in this sample coastal house in Isumi.", eye: V(6.8, 1.75, 7.6), look: V(0.2, 1.85, 0.8), hold: 3.4 },
+      { key: "Arrival", title: "Tiled house by the Isumi coast", text: "A low tiled roof and deep timber engawa face a gravel garden in this coastal house in Isumi.", eye: V(6.8, 1.75, 7.6), look: V(0.2, 1.85, 0.8), hold: 3.4 },
       { key: "Engawa", title: "Deep engawa facing the sea light", text: "The long engawa runs along the sunny south front, with a low plaster wall and open gate framing the sea beyond.", eye: V(-2.6, 1.72, 3.12), look: V(1.6, 1.05, 9.6), hold: 3.1, travel: 5.0,
         via: [V(5.2, 1.75, 6.8), V(3.0, 1.74, 6.1), V(1.6, 1.73, 4.9), V(1.1, 1.72, 4.05), V(0.0, 1.72, 3.3), V(-1.3, 1.72, 3.08)],
         lookVia: [V(2.4, 1.6, 6.5), V(0.8, 1.3, 9.2)] },

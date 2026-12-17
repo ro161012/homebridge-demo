@@ -436,12 +436,12 @@ window.HB_TOUR_SCENES["takahashi"] = function (ctx) {
     shots: [
       {
         key: "Garden", title: "A tiled minka in the hills of Takahashi",
-        text: "This sample tiled minka sits in the hills of Takahashi, with a deep tiled roof, plaster walls and a planted garden.",
+        text: "This tiled minka sits in the hills of Takahashi, with a deep tiled roof, plaster walls and a planted garden.",
         eye: V(9.2, 1.82, 11.0), look: V(.2, 1.75, 1.8), hold: 3.4
       },
       {
         key: "Engawa", title: "Engawa and the open garden",
-        text: "Wide shoji panels slide back from this sample engawa, framing the garden and the maple tree beyond the deck.",
+        text: "Wide shoji panels slide back from this engawa, framing the garden and the maple tree beyond the deck.",
         eye: V(2.4, 1.72, 7.2), look: V(2.0, 1.3, 3.6), hold: 3.0, travel: 4.6,
         via: [V(5.2, 1.76, 9.2), V(3.4, 1.73, 8.0)]
       },
@@ -459,7 +459,7 @@ window.HB_TOUR_SCENES["takahashi"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "A rebuilt kitchen in the old frame",
-        text: "The sample kitchen pairs a rebuilt sink and cooktop with timber cabinets and a bright window over the counter.",
+        text: "The kitchen pairs a rebuilt sink and cooktop with timber cabinets and a bright window over the counter.",
         eye: V(-2.55, 1.62, -.95), look: V(-4.15, 1.05, -3.2), hold: 3.0, travel: 4.6,
         via: [V(.1, 1.62, 2.2), V(-.9, 1.62, 1.7), V(-1.75, 1.62, .8), V(-2.15, 1.62, -.1)]
       },

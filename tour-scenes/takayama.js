@@ -555,12 +555,12 @@ window.HB_TOUR_SCENES["takayama"] = function (ctx) {
     shots: [
       {
         key: "Lane", title: "A merchant lane in old Takayama",
-        text: "This sample two-story machiya stands on a quiet lane, with dark timber, white plaster and a tiled roof among neighbouring townhouses.",
+        text: "This two-story machiya stands on a quiet lane, with dark timber, white plaster and a tiled roof among neighbouring townhouses.",
         eye: V(-6.2, 1.78, -10.4), look: V(-.2, 2.1, -5.6), hold: 3.3
       },
       {
         key: "Lattice", title: "Lattice and noren at the shopfront",
-        text: "Vertical timber lattice, indigo noren panels and a paper lantern mark the sample shopfront, where the sliding entrance opens to the passage.",
+        text: "Vertical timber lattice, indigo noren panels and a paper lantern mark the shopfront, where the sliding entrance opens to the passage.",
         eye: V(-2.8, 1.62, -8.0), look: V(-1.6, 1.55, -6.2), hold: 3.0, travel: 4.0,
         via: [V(-4.8, 1.7, -9.4), V(-3.6, 1.66, -8.5)]
       },

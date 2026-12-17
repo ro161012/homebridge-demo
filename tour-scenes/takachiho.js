@@ -479,7 +479,7 @@ window.HB_TOUR_SCENES["takachiho"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A thatched house above the gorge",
-        text: "This sample 1920s farmhouse sits among cedars and autumn maples, with a deep thatched roof and open engawa facing the garden.",
+        text: "This 1920s farmhouse sits among cedars and autumn maples, with a deep thatched roof and open engawa facing the garden.",
         eye: V(9.2, 2.45, 10.6), look: V(0, 1.7, .2), hold: 3.4, travel: 5.0,
         via: [V(7.6, 2.3, 7.2), V(3.0, 1.95, 4.6), V(.7, 1.74, 3.25), V(-.5, 1.74, 2.1)],
         lookVia: [V(4.2, 1.55, 3.0), V(0, 1.35, 1.0)]

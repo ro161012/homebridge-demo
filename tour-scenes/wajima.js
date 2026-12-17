@@ -466,7 +466,7 @@ window.HB_TOUR_SCENES["wajima"] = function (ctx) {
       {
         key: "Veranda",
         title: "Engawa, garden and sea breeze",
-        text: "The timber veranda runs the width of the sample house, with a low bench, tea tray and open views over the sea.",
+        text: "The timber veranda runs the width of the house, with a low bench, tea tray and open views over the sea.",
         eye: V(0.9, 1.62, 3.78), look: V(0.2, 1.22, 18.0), hold: 3.2, travel: 4.8,
         via: [V(-6.2, 1.82, 8.4), V(-2.8, 1.68, 6.1), V(-1.25, 1.62, 4.85), V(0.2, 1.62, 4.05)],
         lookVia: [V(-1.2, 1.12, 5.0), V(0.0, 1.2, 12.0)]
@@ -474,21 +474,21 @@ window.HB_TOUR_SCENES["wajima"] = function (ctx) {
       {
         key: "Living",
         title: "Tatami room and tokonoma alcove",
-        text: "Tatami mats, a low table and indigo cushions fill the sample living room, with a scroll alcove and old tansu chest.",
+        text: "Tatami mats, a low table and indigo cushions fill the living room, with a scroll alcove and old tansu chest.",
         eye: V(-4.25, 1.65, 2.35), look: V(-1.6, .95, .1), hold: 3.1, travel: 4.2,
         via: [V(-1.0, 1.62, 3.78), V(-1.25, 1.62, 3.16), V(-1.35, 1.65, 2.62), V(-2.9, 1.65, 2.5)]
       },
       {
         key: "Bath",
         title: "Tiled bath with a wooden soaking tub",
-        text: "A deep wooden tub, tiled walls, a low stool and a bucket make this sample bath simple, bright and easy to warm.",
+        text: "A deep wooden tub, tiled walls, a low stool and a bucket make this bath simple, bright and easy to warm.",
         eye: V(-3.85, 1.65, -1.65), look: V(-4.3, .78, -2.82), hold: 3.0, travel: 4.6,
         via: [V(-3.85, 1.65, 1.2), V(-3.85, 1.65, -.35), V(-3.85, 1.65, -1.05)]
       },
       {
         key: "Lacquer",
         title: "A small Wajima lacquer workroom",
-        text: "The sample workroom holds a timber bench, rows of black, red and gold bowls, brushes and a rack of drying trays.",
+        text: "The workroom holds a timber bench, rows of black, red and gold bowls, brushes and a rack of drying trays.",
         eye: V(1.2, 1.65, 2.35), look: V(4.2, 1.05, 1.3), hold: 3.1, travel: 5.0,
         via: [V(-3.85, 1.65, -.35), V(-2.2, 1.65, 1.1), V(-.5, 1.65, 1.35), V(.75, 1.65, 1.35), V(1.0, 1.65, 1.78)]
       },

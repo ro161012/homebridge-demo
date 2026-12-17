@@ -435,40 +435,40 @@ window.HB_TOUR_SCENES["mitoyo"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A tiled house behind a red-maple garden",
-        text: "This sample tiled farmhouse in Mitoyo sits behind a red-maple garden, with plaster walls and a deep engawa facing the autumn sun.",
+        text: "This tiled farmhouse in Mitoyo sits behind a red-maple garden, with plaster walls and a deep engawa facing the autumn sun.",
         eye: V(8.6, 1.85, 10.2), look: V(0.2, 1.75, 1.1), hold: 3.4
       },
       {
         key: "Engawa", title: "The engawa opens onto the maple garden",
-        text: "A deep timber veranda runs along the sample house, framing the tatami rooms, the maple leaves and the garden pond.",
+        text: "A deep timber veranda runs along the house, framing the tatami rooms, the maple leaves and the garden pond.",
         eye: V(-3.6, 1.7, 5.45), look: V(-2.0, 1.15, 1.7), hold: 3.1, travel: 4.4,
         via: [V(5.6, 1.8, 8.2), V(0.8, 1.8, 6.2), V(-1.6, 1.76, 5.8)],
         lookVia: [V(2.4, 1.3, 5.0), V(-1.2, 1.2, 3.0)]
       },
       {
         key: "Hearth", title: "Irori hearth in the tatami living room",
-        text: "The sample living room keeps a sunken irori hearth, tatami mats and low beams, with shoji screens open to the garden.",
+        text: "The living room keeps a sunken irori hearth, tatami mats and low beams, with shoji screens open to the garden.",
         eye: V(-4.05, 1.62, 2.05), look: V(-2.4, 0.75, 1.25), hold: 3.2, travel: 5.0,
         via: [V(-2.6, 1.68, 3.95), V(-2.55, 1.65, 3.05), V(-1.4, 1.63, 2.7), V(-1.75, 1.64, 2.25), V(-3.3, 1.63, 2.15), V(-4.0, 1.62, 2.08)],
         lookVia: [V(-2.3, 1.05, 1.8), V(-2.45, 0.85, 1.3)]
       },
       {
         key: "Kitchen", title: "A rebuilt kitchen facing the garden",
-        text: "The renewed sample kitchen has pale counters, a sink under the garden window and open shelves, keeping the old timber posts.",
+        text: "The renewed kitchen has pale counters, a sink under the garden window and open shelves, keeping the old timber posts.",
         eye: V(1.35, 1.65, 2.05), look: V(3.85, 1.05, 1.15), hold: 3.1, travel: 4.2,
         via: [V(-3.5, 1.64, 1.9), V(-2.0, 1.65, 1.65), V(-0.5, 1.65, 1.6), V(0.55, 1.65, 1.6), V(1.1, 1.65, 1.85)],
         lookVia: [V(-2.4, 0.8, 1.3), V(0.2, 0.9, 1.5), V(2.6, 1.1, 1.2)]
       },
       {
         key: "Bath", title: "Cedar tub in the rebuilt bath",
-        text: "The sample bath has a deep cedar tub, pale tile, a wooden stool and a bucket, with a small high window for daylight.",
+        text: "The bath has a deep cedar tub, pale tile, a wooden stool and a bucket, with a small high window for daylight.",
         eye: V(1.55, 1.7, -1.85), look: V(3.65, 0.85, -2.05), hold: 3.1, travel: 4.8,
         via: [V(1.2, 1.65, 1.85), V(1.7, 1.66, 1.25), V(2.25, 1.66, 0.6), V(2.25, 1.68, -0.3), V(1.95, 1.7, -1.3)],
         lookVia: [V(3.0, 1.05, 1.2), V(2.3, 1.0, 0.2), V(3.5, 0.9, -1.8)]
       },
       {
         key: "Garden", title: "Red maples around the garden pond",
-        text: "The sample garden ends at a small pond, stone lantern and clipped shrubs, with red maples framing the path back to the house.",
+        text: "The garden ends at a small pond, stone lantern and clipped shrubs, with red maples framing the path back to the house.",
         eye: V(0.25, 1.75, 4.65), look: V(2.35, 0.85, 8.8), hold: 3.4, travel: 5.2,
         via: [V(1.7, 1.7, -1.3), V(2.2, 1.68, -0.4), V(2.25, 1.66, 0.6), V(1.1, 1.65, 1.85), V(0.55, 1.65, 1.6), V(-0.25, 1.66, 1.7), V(-1.2, 1.68, 2.2), V(-1.4, 1.7, 2.85), V(-0.7, 1.73, 3.65), V(0.0, 1.75, 4.2)],
         lookVia: [V(3.5, 0.9, -1.8), V(2.3, 1.0, 0.3), V(1.5, 1.1, 1.6), V(0.2, 0.9, 2.8), V(1.2, 0.9, 5.2)]

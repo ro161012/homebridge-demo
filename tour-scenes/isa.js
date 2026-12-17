@@ -435,7 +435,7 @@ window.HB_TOUR_SCENES["isa"] = function (ctx) {
     fov: 62,
     exposure: .94,
     shots: [
-      { key: "Garden", title: "A thatched farmhouse above the basin", text: "This sample farmhouse in Isa rests above the Kagoshima basin, with a thick thatched roof, cedar trees and a stone garden path.", eye: V(7.4, 1.86, 11.0), look: V(-1.0, 2.15, 0.2), hold: 3.4 },
+      { key: "Garden", title: "A thatched farmhouse above the basin", text: "This farmhouse in Isa rests above the Kagoshima basin, with a thick thatched roof, cedar trees and a stone garden path.", eye: V(7.4, 1.86, 11.0), look: V(-1.0, 2.15, 0.2), hold: 3.4 },
       { key: "Engawa", title: "Engawa and sliding paper screens", text: "A timber engawa runs along the garden face, where sliding paper screens open onto the irori room and afternoon light.", eye: V(-1.85, 1.62, 4.05), look: V(-2.45, 1.12, 0.25), hold: 3.1, travel: 5.0,
         via: [V(6.2, 1.72, 8.6), V(2.6, 1.68, 7.3), V(-.3, 1.64, 6.4), V(-1.55, 1.62, 4.95)], lookVia: [V(1.2, 2.0, 6.0), V(-1.2, 1.5, 3.0)] },
       { key: "Irori", title: "Sunken irori and hanging kettle", text: "The living room keeps its sunken irori hearth, iron kettle and cedar posts, with two floor cushions set for tea.", eye: V(-3.95, 1.62, 2.15), look: V(-2.45, 0.68, 0.55), hold: 3.2, travel: 4.2,

@@ -437,7 +437,7 @@ window.HB_TOUR_SCENES["aizu"] = function (ctx) {
     fov: 61,
     exposure: 0.96,
     shots: [
-      { key: "Arrival", title: "A long thatched farmhouse in Aizu", text: "The sample farmhouse stretches beside its garden stream, with a long thatched roof, deep engawa and the Aizu hills behind.", eye: V(10.8, 1.95, 8.8), look: V(-1.0, 2.6, -1.6), hold: 3.4, travel: 7.2,
+      { key: "Arrival", title: "A long thatched farmhouse in Aizu", text: "The farmhouse stretches beside its garden stream, with a long thatched roof, deep engawa and the Aizu hills behind.", eye: V(10.8, 1.95, 8.8), look: V(-1.0, 2.6, -1.6), hold: 3.4, travel: 7.2,
         via: [V(6.6, 1.9, 9.0), V(3.15, 1.78, 7.6), V(2.8, 1.7, 5.8), V(2.9, 1.62, 4.0), V(3.6, 1.58, 2.4)], lookVia: [V(1.5, 1.8, 4.0), V(-0.8, 2.0, 0.5)] },
       { key: "Engawa", title: "Engawa and the garden stream", text: "From the wide timber veranda, the garden stream runs past a small pond, stone lantern and maples turning red in autumn.", eye: V(4.15, 1.56, 1.55), look: V(-3.4, 1.05, 3.2), hold: 3.2, travel: 4.6,
         via: [V(3.0, 1.58, 1.55), V(1.6, 1.6, 1.45), V(0.55, 1.62, 1.25)], lookVia: [V(-0.5, 1.3, 2.4)] },
@@ -445,7 +445,7 @@ window.HB_TOUR_SCENES["aizu"] = function (ctx) {
         via: [V(-0.6, 1.62, 0.6), V(-1.15, 1.62, 0.1), V(-1.75, 1.62, -0.55), V(-2.25, 1.62, -0.62)], lookVia: [V(-1.3, 1.15, -0.9), V(-2.4, 1.05, -1.8)] },
       { key: "Tatami", title: "Tatami room with a quiet alcove", text: "New tatami mats cover the west room, where a low table and cushions sit beside a scroll alcove and soft shoji screens.", eye: V(-2.45, 1.62, -0.55), look: V(-4.9, 1.05, -2.75), hold: 3.2, travel: 5.4,
         via: [V(-1.75, 1.62, -0.9), V(-0.95, 1.62, -0.6), V(-0.15, 1.62, -0.55), V(0.85, 1.62, -0.7), V(1.65, 1.62, -0.75), V(2.2, 1.62, 0.05)], lookVia: [V(-1.1, 1.1, -1.2), V(0.9, 1.15, -1.4), V(2.8, 1.1, -1.9)] },
-      { key: "Kitchen", title: "Rebuilt kitchen with garden light", text: "The sample kitchen has new counters, a tiled backsplash and shelves, with a small dining table beside the sliding garden doors.", eye: V(2.45, 1.62, 0.35), look: V(4.15, 1.02, -3.35), hold: 3.1, travel: 5.0,
+      { key: "Kitchen", title: "Rebuilt kitchen with garden light", text: "The kitchen has new counters, a tiled backsplash and shelves, with a small dining table beside the sliding garden doors.", eye: V(2.45, 1.62, 0.35), look: V(4.15, 1.02, -3.35), hold: 3.1, travel: 5.0,
         via: [V(3.1, 1.62, -0.2), V(3.8, 1.62, -1.35), V(4.35, 1.62, -2.45), V(4.85, 1.6, -2.5), V(5.3, 1.6, -2.42)], lookVia: [V(3.9, 1.1, -1.6), V(4.9, 1.05, -2.2)] },
       { key: "Bath", title: "Compact bath with a wooden tub", text: "A rebuilt bath sits off the kitchen, with a cedar tub, tiled floor and a small window facing the garden stream.", eye: V(5.62, 1.58, -2.28), look: V(6.35, 0.72, -3.32), hold: 3.2 }
     ]

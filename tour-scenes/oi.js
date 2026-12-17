@@ -435,19 +435,19 @@ window.HB_TOUR_SCENES["oi"] = function (ctx) {
     shots: [
       {
         key: "Garden", title: "A tiled coastal farmhouse in Oi",
-        text: "This sample tiled farmhouse in Oi faces the sea, with a deep engawa, a stone garden wall and a stepping-stone path.",
+        text: "This tiled farmhouse in Oi faces the sea, with a deep engawa, a stone garden wall and a stepping-stone path.",
         eye: V(5.8, 1.78, 11.2), look: V(-.4, 1.45, 1.6), hold: 3.4
       },
       {
         key: "Veranda", title: "A bright veranda room facing the sea",
-        text: "Low chairs and a small table sit beside sliding glass doors, where the sample veranda room catches sea light across the garden.",
+        text: "Low chairs and a small table sit beside sliding glass doors, where the veranda room catches sea light across the garden.",
         eye: V(2.55, 1.68, 1.6), look: V(2.75, .95, 8.8), hold: 3.2, travel: 5.0,
         via: [V(4.6, 1.76, 8.8), V(3.0, 1.72, 5.4), V(2.55, 1.7, 3.7), V(2.55, 1.68, 2.5)],
         lookVia: [V(1.2, 1.3, 2.5), V(2.6, 1.1, 4.8)]
       },
       {
         key: "Living", title: "Tatami living room with a low table",
-        text: "Tatami mats, a low dark table and floor cushions shape this sample living room, with a tansu chest and paper screens nearby.",
+        text: "Tatami mats, a low dark table and floor cushions shape this living room, with a tansu chest and paper screens nearby.",
         eye: V(-1.05, 1.68, .55), look: V(-2.8, .72, 1.75), hold: 3.1, travel: 4.4,
         via: [V(1.3, 1.68, 2.1), V(.32, 1.68, 2.1), V(-.42, 1.68, 1.35)],
         lookVia: [V(-.4, 1.1, 2.6), V(-2.5, .95, 2.4)]
@@ -460,7 +460,7 @@ window.HB_TOUR_SCENES["oi"] = function (ctx) {
       },
       {
         key: "Bath", title: "Hinoki tub in the rebuilt bath",
-        text: "A hinoki soaking tub, pale tile walls and a wooden stool make this sample bath practical and calm after a day by the sea.",
+        text: "A hinoki soaking tub, pale tile walls and a wooden stool make this bath practical and calm after a day by the sea.",
         eye: V(-3.55, 1.66, -1.15), look: V(-3.68, .78, -2.36), hold: 3.1, travel: 5.0,
         via: [V(.1, 1.68, .02), V(-.55, 1.68, -.35), V(-.95, 1.68, -1.35), V(-1.66, 1.68, -1.66), V(-2.5, 1.68, -1.45), V(-3.2, 1.66, -1.05)],
         lookVia: [V(-3.0, .9, -1.7), V(-3.6, .8, -2.2)]

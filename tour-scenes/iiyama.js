@@ -411,7 +411,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
     shots: [
       {
         key: "Snow lane", title: "A cleared lane in deep snow",
-        text: "Sample tour: a plowed lane, deep snow banks and a steep roof made for Iiyama's heavy winter snow.",
+        text: "A plowed lane, deep snow banks and a steep roof made for Iiyama's heavy winter snow.",
         eye: V(-8.8, 1.62, 6.9), look: V(-2.6, 2.35, 1.6), hold: 3.4, travel: 3.8
       },
       {
@@ -430,7 +430,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
       },
       {
         key: "Warm room", title: "New windows and warm wood floors",
-        text: "New heating, replacement windows and fresh paint warm this sample living room, with a low table beside the front window.",
+        text: "New heating, replacement windows and fresh paint warm this living room, with a low table beside the front window.",
         eye: V(1.5, 1.72, -.1), look: V(3.25, 1.0, 2.5), hold: 3.2, travel: 4.6,
         via: [V(-.45, 1.82, -.45), V(.45, 1.76, -.65), V(1.0, 1.74, -.35)],
         lookVia: [V(-2.6, .9, -1.2), V(.8, 1.2, .9), V(2.7, 1.05, .9)]
@@ -444,7 +444,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
       },
       {
         key: "Slopes", title: "Ski slopes beyond the window",
-        text: "The wide north window frames snow-covered slopes, about fifteen minutes from two ski areas in this sample listing.",
+        text: "The wide north window frames snow-covered slopes, about fifteen minutes from two ski areas in this listing.",
         eye: V(3.45, 1.72, -2.55), look: V(3.55, 2.12, -30), hold: 3.6, travel: 4.2,
         via: [V(2.4, 1.68, -1.2), V(2.9, 1.7, -1.85), V(3.25, 1.72, -2.3)],
         lookVia: [V(3.3, 1.45, -4), V(3.5, 1.95, -16)]

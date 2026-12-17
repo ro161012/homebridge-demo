@@ -472,22 +472,22 @@ window.HB_TOUR_SCENES["uonuma"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A steep thatched roof in deep snow",
-        text: "This sample farmhouse in Uonuma stands under a steep gassho-zukuri roof, with a cleared stone path and a snow-covered storehouse beside it.",
+        text: "This farmhouse in Uonuma stands under a steep gassho-zukuri roof, with a cleared stone path and a snow-covered storehouse beside it.",
         eye: V(-6.2, 1.85, 10.8), look: V(0.2, 2.55, 0.4), hold: 3.3, travel: 4.8
       },
       {
         key: "Irori", title: "The sunken hearth at the centre",
-        text: "Inside the sample home, a sunken irori hearth warms the timber living room, and an iron kettle hangs from the old ceiling beam.",
+        text: "Inside the home, a sunken irori hearth warms the timber living room, and an iron kettle hangs from the old ceiling beam.",
         eye: V(-.35, 1.68, 2.25), look: V(-1.55, .72, 1.0), hold: 3.1, travel: 4.4
       },
       {
         key: "Tatami", title: "Tatami room open to the garden",
-        text: "New tatami mats, a low table and floor cushions furnish this sample living room, where sliding shoji open toward the snowy engawa and garden.",
+        text: "New tatami mats, a low table and floor cushions furnish this living room, where sliding shoji open toward the snowy engawa and garden.",
         eye: V(1.3, 1.68, 2.35), look: V(2.9, .78, 1.25), hold: 3.1, travel: 4.4
       },
       {
         key: "Kitchen", title: "A compact rebuilt kitchen",
-        text: "The renovation adds a modern sink, timber cabinets and a bright tiled backsplash to this sample kitchen, with a small window looking onto snow.",
+        text: "The renovation adds a modern sink, timber cabinets and a bright tiled backsplash to this kitchen, with a small window looking onto snow.",
         eye: V(1.3, 1.68, -.95), look: V(3.25, .97, -2.55), hold: 3.0, travel: 4.0
       },
       {
@@ -497,7 +497,7 @@ window.HB_TOUR_SCENES["uonuma"] = function (ctx) {
       },
       {
         key: "Garden", title: "The snow garden and valley view",
-        text: "From the engawa, a stone lantern, snow-covered pines and the plowed lane frame the garden of this sample Uonuma farmhouse.",
+        text: "From the engawa, a stone lantern, snow-covered pines and the plowed lane frame the garden of this Uonuma farmhouse.",
         eye: V(3.5, 1.68, 3.58), look: V(-1.0, 1.0, 7.0), hold: 3.3, travel: 5.0
       }
     ]

@@ -526,7 +526,7 @@ window.HB_TOUR_SCENES["chichibu"] = function (ctx) {
     shots: [
       {
         key: "Lane", title: "A dark timber merchant house in Chichibu",
-        text: "This sample merchant house sits on a quiet Chichibu lane, its dark lattice front and tiled eave set against cedar mountains.",
+        text: "This merchant house sits on a quiet Chichibu lane, its dark lattice front and tiled eave set against cedar mountains.",
         eye: V(-6.6, 1.78, 8.7), look: V(.6, 2.45, 1.4), hold: 3.4
       },
       {
@@ -550,7 +550,7 @@ window.HB_TOUR_SCENES["chichibu"] = function (ctx) {
       },
       {
         key: "Bath", title: "A rebuilt bathroom in pale tile",
-        text: "The sample renovation replaces the old bath with pale tile, a deep tub, a wooden stool and a frosted window for morning light.",
+        text: "The renovation replaces the old bath with pale tile, a deep tub, a wooden stool and a frosted window for morning light.",
         eye: V(3.8, 1.62, -1.95), look: V(4.35, .78, -3.85), hold: 3.1, travel: 5.2,
         via: [V(-.65, 1.62, -.95), V(-.65, 1.62, -.1), V(-.15, 1.62, .55), V(.45, 1.62, .85), V(1.35, 1.62, .85), V(2.2, 1.64, .2), V(3.0, 1.64, -.7), V(3.72, 1.63, -1.25)]
       },

@@ -490,7 +490,7 @@ window.HB_TOUR_SCENES["daigo"] = function (ctx) {
       {
         key: "Kitchen",
         title: "Renewed kitchen with a north window",
-        text: "The sample kitchen pairs new timber counters and a compact sink with open shelves, a rice cooker and plums from the orchard outside.",
+        text: "The kitchen pairs new timber counters and a compact sink with open shelves, a rice cooker and plums from the orchard outside.",
         eye: V(.78, 1.62, -1.18), look: V(2.45, 1.02, -3.3), hold: 3.1, travel: 4.8,
         via: [V(-1.95, 1.62, 1.1), V(-.85, 1.62, .15), V(-.35, 1.62, -1.12), V(.35, 1.62, -1.2)],
         lookVia: [V(-.4, 1.2, -.4), V(.9, 1.1, -2.2), V(2.0, 1.0, -3.1)]

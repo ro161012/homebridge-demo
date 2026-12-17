@@ -481,7 +481,7 @@ window.HB_TOUR_SCENES["seiyo"] = function (ctx) {
       },
       {
         key: "Engawa", title: "Engawa facing the citrus garden",
-        text: "From the timber veranda, the sample garden opens onto citrus trees, stepping stones and a lane wall warmed by afternoon sun.",
+        text: "From the timber veranda, the garden opens onto citrus trees, stepping stones and a lane wall warmed by afternoon sun.",
         eye: V(-2.12, 1.68, 4.02), look: V(2.5, 1.0, 6.6), hold: 3.1, travel: 4.8,
         via: [V(-0.42, 1.72, 8.2), V(-0.8, 1.7, 5.4), V(-1.6, 1.68, 4.35)],
         lookVia: [V(0.2, 1.7, 4.0), V(0.6, 1.2, 5.8)]

@@ -351,12 +351,12 @@ window.HB_TOUR_SCENES["tenkawa"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "Thatched house by the shrine path",
-        text: "This sample Tenkawa house sits beside an old shrine path, under a thick thatched roof with cedar forest behind.",
+        text: "This Tenkawa house sits beside an old shrine path, under a thick thatched roof with cedar forest behind.",
         eye: V(-6.6, 1.85, 10.4), look: V(0.2, 2.25, 1.0), hold: 3.4
       },
       {
         key: "Hearth", title: "Sunken irori at the centre",
-        text: "A sunken irori hearth warms the sample living room, with an iron kettle hanging over the ash and a soft amber glow.",
+        text: "A sunken irori hearth warms the living room, with an iron kettle hanging over the ash and a soft amber glow.",
         eye: V(-3.95, 1.62, 2.05), look: V(-2.2, 0.62, -.35), hold: 3.2, travel: 5.4,
         via: [V(-3.6, 1.82, 9.0), V(0.2, 1.78, 7.6), V(0.5, 1.73, 6.2), V(0.05, 1.69, 4.6), V(0.0, 1.66, 3.3), V(0.0, 1.64, 2.4), V(-0.95, 1.63, 2.1), V(-2.6, 1.63, 1.35)],
         lookVia: [V(0.2, 2.0, 3.0), V(-1.6, 1.1, 0.2)]
@@ -370,7 +370,7 @@ window.HB_TOUR_SCENES["tenkawa"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "A compact rebuilt kitchen",
-        text: "The sample kitchen pairs a timber counter and deep sink with pale tile, open shelves and a warm pendant light over the worktop.",
+        text: "The kitchen pairs a timber counter and deep sink with pale tile, open shelves and a warm pendant light over the worktop.",
         eye: V(0.45, 1.62, 2.55), look: V(1.95, 0.95, 0.85), hold: 3.0, travel: 4.8,
         via: [V(0.75, 1.62, -1.6), V(1.45, 1.62, -0.8), V(1.95, 1.62, 0.45), V(1.4, 1.62, 1.85), V(0.55, 1.62, 2.45)]
       },

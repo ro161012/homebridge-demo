@@ -433,36 +433,36 @@ window.HB_TOUR_SCENES["kumano"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A thatched house at the forest edge",
-        text: "A long thatched roof sits low against the Kumano forest, with a moss garden and open engawa at the sample home's front.",
+        text: "A long thatched roof sits low against the Kumano forest, with a moss garden and open engawa at the home's front.",
         eye: V(0.2, 1.78, 13.2), look: V(0, 1.82, 3.0), hold: 3.4
       },
       {
         key: "Garden", title: "Moss garden and stepping stones",
-        text: "Moss mounds and curved stepping stones cross the quiet front garden of the sample home, beside a stone lantern and clipped shrubs under the trees.",
+        text: "Moss mounds and curved stepping stones cross the quiet front garden of the home, beside a stone lantern and clipped shrubs under the trees.",
         eye: V(-4.4, 1.68, 9.2), look: V(1.2, 1.05, 5.8), hold: 3.1, travel: 4.8,
         via: [V(-4.0, 1.72, 11.8)]
       },
       {
         key: "Hearth", title: "Irori room with a sunken hearth",
-        text: "A sunken irori fills the centre of the sample living room, where an iron kettle hangs above the embers.",
+        text: "A sunken irori fills the centre of the living room, where an iron kettle hangs above the embers.",
         eye: V(-2.9, 1.56, 3.35), look: V(-1.1, 0.62, 1.85), hold: 3.1, travel: 5.0,
         via: [V(-3.5, 1.66, 6.2), V(-1.2, 1.62, 5.5), V(-1.2, 1.58, 4.3)]
       },
       {
         key: "Kitchen", title: "Renewed kitchen facing the forest",
-        text: "New cabinets, a deep sink and open shelves run along the back wall of the sample kitchen, with a window to the cedars.",
+        text: "New cabinets, a deep sink and open shelves run along the back wall of the kitchen, with a window to the cedars.",
         eye: V(-2.6, 1.56, -0.55), look: V(0.1, 1.05, -3.45), hold: 3.1, travel: 4.5,
         via: [V(-1.3, 1.58, 2.4), V(-0.8, 1.58, 0.2), V(-1.6, 1.56, -0.4)]
       },
       {
         key: "Tatami", title: "Tatami room and a quiet alcove",
-        text: "Six tatami mats frame a low table and floor cushions in the sample room, while a hanging scroll and vase sit in the alcove.",
+        text: "Six tatami mats frame a low table and floor cushions in the room, while a hanging scroll and vase sit in the alcove.",
         eye: V(4.4, 1.58, 3.25), look: V(1.5, 0.82, 1.55), hold: 3.2, travel: 4.8,
         via: [V(-0.8, 1.58, 0.2), V(-0.7, 1.6, 1.6), V(0.8, 1.6, 2.15), V(2.0, 1.6, 2.3)]
       },
       {
         key: "Bath", title: "Compact bath with hinoki warmth",
-        text: "A deep soaking tub, pale tile and a wooden stool make the sample bath feel warm, clean and ready to use.",
+        text: "A deep soaking tub, pale tile and a wooden stool make the bath feel warm, clean and ready to use.",
         eye: V(1.35, 1.55, -0.85), look: V(2.15, 0.78, -3.25), hold: 3.1, travel: 5.2,
         via: [V(0.8, 1.6, 2.15), V(-0.7, 1.6, 1.6), V(-0.8, 1.58, 0.2), V(-0.5, 1.57, -1.1), V(0.8, 1.56, -1.5)]
       }

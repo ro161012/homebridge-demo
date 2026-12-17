@@ -505,7 +505,7 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
     fov: 60,
     exposure: .91,
     shots: [
-      { key: "Street", title: "Quiet lane, Fuji framed", text: "The sample townhouse sits on a quiet back street in Hokuto, where a snow-capped Mount Fuji closes the view.", eye: V(8.5, 1.72, 9.6), look: V(0.9, 3.8, -7), hold: 3.4 },
+      { key: "Street", title: "Quiet lane, Fuji framed", text: "The townhouse sits on a quiet back street in Hokuto, where a snow-capped Mount Fuji closes the view.", eye: V(8.5, 1.72, 9.6), look: V(0.9, 3.8, -7), hold: 3.4 },
       { key: "Genkan", title: "Genkan with a tile step", text: "A grey tile step and a slim shoe cabinet keep this compact entry tidy, with new flooring running through the home.", eye: V(2.1, 1.6, .7), look: V(2.5, .8, 3.05), hold: 3.0, travel: 4.8,
         via: [V(6.6, 1.7, 7.3), V(4.2, 1.68, 5.5), V(2.9, 1.66, 4.65), V(2.38, 1.62, 3.8), V(2.26, 1.6, 2.5), V(2.18, 1.6, 1.5)], lookVia: [V(2.9, 1.8, 2.4), V(2.7, 1.0, 2.2)] },
       { key: "Kitchen", title: "Updated kitchen and dining", text: "White tiled counters, a steel sink and a pale wood dining table sit in the refreshed kitchen at the centre of the plan.", eye: V(.55, 1.62, 1.9), look: V(2.9, 1.02, .95), hold: 3.2, travel: 4.0,

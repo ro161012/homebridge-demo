@@ -522,36 +522,36 @@ window.HB_TOUR_SCENES["shirakawa"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "Gassho-zukuri below the ridge",
-        text: "A steep thatched gassho-zukuri farmhouse below the Shirakawa ridge, with a stone path, garden and mountain walls around the sample home.",
+        text: "A steep thatched gassho-zukuri farmhouse below the Shirakawa ridge, with a stone path, garden and mountain walls around the home.",
         eye: V(.6, 1.72, 10.6), look: V(0, 3.5, .4), hold: 3.4
       },
       {
         key: "Irori", title: "A sunken hearth under dark beams",
-        text: "Inside the sample main room, a sunken irori hearth hangs beneath dark beams, with an iron kettle, cushions and an attic gallery above.",
+        text: "Inside the main room, a sunken irori hearth hangs beneath dark beams, with an iron kettle, cushions and an attic gallery above.",
         eye: V(1.02, 1.62, 1.85), look: V(-.15, 1.05, -.95), hold: 3.2, travel: 5.2,
         via: [V(.55, 1.68, 6.2), V(.25, 1.64, 4.15), V(.15, 1.62, 2.65)]
       },
       {
         key: "Tatami", title: "Tatami guest room and tansu chest",
-        text: "The tatami guest room in this sample home pairs a low table, tea set and old tansu chest with soft paper screens and timber posts.",
+        text: "The tatami guest room in this home pairs a low table, tea set and old tansu chest with soft paper screens and timber posts.",
         eye: V(-2.25, 1.58, .85), look: V(-3.55, .75, -1.75), hold: 3.2, travel: 4.4,
         via: [V(.2, 1.62, .2), V(-.8, 1.62, -.4), V(-1.6, 1.6, -.45)]
       },
       {
         key: "Kitchen", title: "Compact kitchen with a garden window",
-        text: "A compact renovated kitchen in the sample house has a steel sink, two-burner stove, wooden cabinets and a window looking to the garden.",
+        text: "A compact renovated kitchen in the house has a steel sink, two-burner stove, wooden cabinets and a window looking to the garden.",
         eye: V(2.55, 1.6, -.8), look: V(3.25, .95, -2.75), hold: 3.1, travel: 4.8,
         via: [V(-1.72, 1.6, -.45), V(-.8, 1.62, -.2), V(.2, 1.62, -.8), V(1.1, 1.62, -1.45), V(1.72, 1.6, -1.45)]
       },
       {
         key: "Bath", title: "Rebuilt bath with a wooden soaking tub",
-        text: "The rebuilt bath in this sample home holds a deep wooden soaking tub, a tiled washing corner and a frosted window for privacy.",
+        text: "The rebuilt bath in this home holds a deep wooden soaking tub, a tiled washing corner and a frosted window for privacy.",
         eye: V(2.45, 1.58, 1.35), look: V(3.15, .68, 2.42), hold: 3.1, travel: 5.0,
         via: [V(1.72, 1.6, -1.45), V(.9, 1.62, -.4), V(.75, 1.62, .7), V(1.1, 1.6, 1.05), V(1.72, 1.6, 1.05)]
       },
       {
         key: "Engawa", title: "Mountain view from the wide engawa",
-        text: "From the wide engawa, the sample farmhouse looks past a small garden and lane toward green hills and the Shirakawa valley.",
+        text: "From the wide engawa, the farmhouse looks past a small garden and lane toward green hills and the Shirakawa valley.",
         eye: V(.15, 1.6, 3.95), look: V(.2, 1.25, 16), hold: 3.4, travel: 4.8,
         via: [V(1.72, 1.6, 1.05), V(1.0, 1.62, 1.7), V(.35, 1.62, 2.55), V(.2, 1.62, 3.28), V(.15, 1.6, 3.7)]
       }

@@ -511,7 +511,7 @@ window.HB_TOUR_SCENES["biei"] = function (ctx) {
     fov: 61,
     exposure: .92,
     shots: [
-      { key: "Arrival", title: "Hill farmhouse under deep snow", text: "The sample farmhouse stands on a hill above Biei, its steep roof buried under snow and the chimney sending up smoke.", eye: V(8.4, 1.78, 6.8), look: V(-0.4, 2.9, 0.2), hold: 3.4 },
+      { key: "Arrival", title: "Hill farmhouse under deep snow", text: "The farmhouse stands on a hill above Biei, its steep roof buried under snow and the chimney sending up smoke.", eye: V(8.4, 1.78, 6.8), look: V(-0.4, 2.9, 0.2), hold: 3.4 },
       { key: "Stove", title: "Timber room and wood stove", text: "A cast-iron wood stove warms the timber living room, with split logs stacked beside it and a kettle on top.", eye: V(-2.95, 1.66, 1.75), look: V(-3.5, 0.95, 0.35), hold: 3.2, travel: 5.2,
         via: [V(6.2, 1.78, 6.4), V(3.4, 1.72, 5.6), V(1.3, 1.66, 5.0), V(0.2, 1.62, 4.5), V(0.1, 1.6, 3.6), V(0.1, 1.6, 2.8), V(-0.7, 1.62, 2.1), V(-1.8, 1.64, 1.85), V(-2.5, 1.65, 1.78)],
         lookVia: [V(2.0, 2.4, 4.0), V(0.2, 1.5, 2.2), V(-1.5, 1.2, 1.2), V(-3.0, 1.1, 0.6)] },
@@ -521,7 +521,7 @@ window.HB_TOUR_SCENES["biei"] = function (ctx) {
       { key: "Bath", title: "Warm hinoki bath", text: "A deep wooden bath sits in the tiled bathroom, with a low stool, bucket and a frosted window letting in winter light.", eye: V(-1.55, 1.62, -1.6), look: V(-3.55, 0.88, -2.3), hold: 3.1, travel: 5.0,
         via: [V(1.05, 1.64, 1.75), V(0.3, 1.64, 1.7), V(-0.6, 1.64, 1.2), V(-1.35, 1.63, 0.4), V(-1.45, 1.62, -0.25), V(-1.45, 1.62, -0.75), V(-1.5, 1.62, -1.15), V(-1.55, 1.62, -1.5)],
         lookVia: [V(1.0, 1.2, 1.0), V(-1.0, 1.1, 0.3), V(-1.45, 1.2, -0.9), V(-2.2, 1.0, -1.9)] },
-      { key: "Tatami", title: "Tatami room and alcove", text: "The sample tatami room keeps a low table, floor cushions and a scroll alcove, with sliding shoji screens and a warm ceiling light.", eye: V(1.55, 1.58, 0.2), look: V(2.95, 0.72, -1.45), hold: 3.2, travel: 5.2,
+      { key: "Tatami", title: "Tatami room and alcove", text: "The tatami room keeps a low table, floor cushions and a scroll alcove, with sliding shoji screens and a warm ceiling light.", eye: V(1.55, 1.58, 0.2), look: V(2.95, 0.72, -1.45), hold: 3.2, travel: 5.2,
         via: [V(-1.55, 1.62, -1.4), V(-1.5, 1.62, -0.8), V(-1.45, 1.63, -0.2), V(-1.0, 1.64, 0.7), V(-0.2, 1.64, 1.25), V(0.55, 1.64, 1.3), V(1.15, 1.62, 1.2), V(1.35, 1.6, 0.7), V(1.5, 1.58, 0.3)],
         lookVia: [V(-1.4, 1.1, -0.9), V(0.2, 1.0, 0.4), V(1.4, 1.0, 0.6), V(2.2, 0.85, -0.7)] },
       { key: "Shed", title: "Snowy garden and shed", text: "Outside, drifts bank against the timber shed and stacked firewood while bare trees and white hills frame the snowy garden.", eye: V(-4.8, 1.68, 7.4), look: V(-7.2, 1.25, 2.9), hold: 3.4, travel: 5.2,

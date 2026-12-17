@@ -639,7 +639,7 @@ window.HB_TOUR_SCENES["miyoshi"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A thatched farmhouse above the rice terraces",
-        text: "This sample farmhouse sits in a Miyoshi mountain valley, its broad thatched roof above flooded rice terraces and a mossy garden.",
+        text: "This farmhouse sits in a Miyoshi mountain valley, its broad thatched roof above flooded rice terraces and a mossy garden.",
         eye: V(9.4, 1.95, 10.2), look: V(0, 1.8, -0.2), hold: 3.2
       },
       {
@@ -665,7 +665,7 @@ window.HB_TOUR_SCENES["miyoshi"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "A compact kitchen with a garden window",
-        text: "New cabinets and a tiled splashback line the sample kitchen, with a sink, gas hob, hanging utensils and a window over the counter.",
+        text: "New cabinets and a tiled splashback line the kitchen, with a sink, gas hob, hanging utensils and a window over the counter.",
         eye: V(1.2, 1.68, -1.85), look: V(3.85, 1.08, -3.2), hold: 3.0, travel: 4.3,
         via: [V(1.3, 1.66, 2.25), V(1.45, 1.66, 0.7), V(1.45, 1.66, -0.75), V(1.25, 1.68, -1.7)],
         lookVia: [V(1.6, 1.1, 0.6), V(2.2, 1.1, -2.6)]

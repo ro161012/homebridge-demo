@@ -413,12 +413,12 @@ window.HB_TOUR_SCENES["hagi"] = function (ctx) {
     shots: [
       {
         key: "Street", title: "Samurai street and plaster wall",
-        text: "A long white plaster wall and tiled gate mark this sample Hagi house, set on a quiet lane among old samurai residences.",
+        text: "A long white plaster wall and tiled gate mark this Hagi house, set on a quiet lane among old samurai residences.",
         eye: V(-6.6, 1.9, 9.0), look: V(-0.4, 1.65, 2.0), hold: 3.4
       },
       {
         key: "Living", title: "Tatami living room",
-        text: "The sample living room keeps its tatami, dark timber and low table, with shoji screens opening toward the green rear garden.",
+        text: "The living room keeps its tatami, dark timber and low table, with shoji screens opening toward the green rear garden.",
         eye: V(-4.0, 1.64, 0.2), look: V(-1.2, 0.82, -2.2), hold: 3.1, travel: 5.2,
         via: [V(-4.8, 1.72, 7.8), V(-1.8, 1.7, 6.6), V(-1.42, 1.7, 5.2), V(-1.4, 1.68, 4.2), V(-1.4, 1.66, 3.05), V(-1.4, 1.64, 2.35), V(-1.4, 1.62, 1.65), V(-1.4, 1.63, 0.6), V(-1.95, 1.64, 0.22), V(-3.15, 1.64, 0.15)],
         lookVia: [V(-0.5, 1.5, 3.4), V(-1.4, 1.15, 1.7), V(-2.8, 0.95, 0.1), V(-2.1, 0.85, -1.5)]
@@ -432,7 +432,7 @@ window.HB_TOUR_SCENES["hagi"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "Renewed kitchen",
-        text: "The sample renewal brings pale counters, a steel sink and a tiled backsplash into the old timber frame, ready for daily cooking.",
+        text: "The renewal brings pale counters, a steel sink and a tiled backsplash into the old timber frame, ready for daily cooking.",
         eye: V(0.55, 1.62, 0.55), look: V(2.65, 0.98, 1.72), hold: 3.1, travel: 4.0,
         via: [V(0.8, 1.62, -1.25), V(0.95, 1.62, -0.55), V(0.95, 1.62, -0.05), V(0.62, 1.62, 0.35)],
         lookVia: [V(1.2, 1.0, -0.8), V(1.7, 1.0, 0.95)]
@@ -446,7 +446,7 @@ window.HB_TOUR_SCENES["hagi"] = function (ctx) {
       },
       {
         key: "Garden", title: "Walled garden",
-        text: "Inside the plaster wall, a maple tree, stone lantern and mossy stepping-stone path make a private garden for this sample house.",
+        text: "Inside the plaster wall, a maple tree, stone lantern and mossy stepping-stone path make a private garden for this house.",
         eye: V(-2.95, 1.68, 2.55), look: V(1.55, 1.32, 3.7), hold: 3.2, travel: 4.8,
         via: [V(2.75, 1.58, -0.7), V(2.35, 1.6, -0.08), V(1.55, 1.62, -0.02), V(0.7, 1.62, 0.1), V(0.15, 1.62, 0.6), V(0.05, 1.62, 1.15), V(-0.45, 1.62, 1.45), V(-1.1, 1.63, 1.65), V(-1.4, 1.65, 2.05), V(-1.4, 1.67, 2.7), V(-1.85, 1.68, 2.62), V(-2.5, 1.68, 2.57)],
         lookVia: [V(1.6, 1.1, -0.2), V(0.4, 1.2, 0.9), V(-1.35, 1.2, 2.3), V(0.3, 1.3, 3.4)]

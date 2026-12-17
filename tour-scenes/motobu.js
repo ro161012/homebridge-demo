@@ -441,7 +441,7 @@ window.HB_TOUR_SCENES["motobu"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A walled island house in Motobu",
-        text: "Red Ryukyu tiles and pale coral walls sit behind a low garden wall in this sample Motobu house near the sea.",
+        text: "Red Ryukyu tiles and pale coral walls sit behind a low garden wall in this Motobu house near the sea.",
         eye: V(2.3, 1.85, 11.2), look: V(-0.4, 2.0, 1.6), hold: 3.2
       },
       {

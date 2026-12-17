@@ -804,13 +804,13 @@
 }
 
 /* ============================================================
-   8. CALM TYPE PASS — one family, fewer labels
+   8. CALM TYPE PASS — fewer labels
    ============================================================ */
 :root{
-  --font-display:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-serif:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-mono:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-body:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-mono:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 :root body{font-family:var(--font-body);font-size:16px;line-height:1.55;letter-spacing:0}
 :root :is(h1,h2,h3,h4){font-family:var(--font-display);font-weight:650;letter-spacing:-.02em;line-height:1.1}
@@ -822,7 +822,7 @@
 :root[data-theme] .mono{font-size:12px!important;font-weight:600!important;line-height:1.4!important}
 :root[data-theme] .eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
 
-/* Headline scale: Source Sans 3 is wider, so headings sit a step smaller. */
+/* Headline scale: serif headings sit a step smaller. */
 :root[data-theme] .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(30px,4.4vw,64px);padding-block:clamp(34px,4.4vw,64px) clamp(30px,3.8vw,52px)}
 :root[data-theme] .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,4.7vw,62px);line-height:1.05;letter-spacing:-.028em}
 :root[data-theme] .hero-lede{max-width:44ch;margin-bottom:clamp(22px,2.6vw,30px);font-size:clamp(16px,1.25vw,18px);line-height:1.6}
@@ -890,4 +890,43 @@
 :root[data-theme] .site-footer .footer-bottom{padding-top:18px;line-height:1.55}
 :root[data-theme] .site-footer .footer-tools{padding-top:12px}
 :root[data-theme] .demo-inner{min-height:32px;font-size:12px}
+
+/* ============================================================
+   9. NATURAL TYPE PASS — Source Serif 4 headings, Open Sans body
+   ============================================================ */
+:root body{font-family:var(--font-body);letter-spacing:0}
+:root :is(h1,h2,h3,h4){font-family:var(--font-display);font-weight:600;letter-spacing:-.012em;line-height:1.12}
+:root .brand-word{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em}
+
+:root[data-theme] .hero-title{font-weight:600;letter-spacing:-.015em;line-height:1.06}
+:root[data-theme] .hero-caption-main strong{font-weight:600;letter-spacing:-.008em;text-wrap:balance}
+:root[data-theme] .hero-price{font-weight:600;letter-spacing:-.008em}
+:root[data-theme] .process-heading h2{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .detail h3{margin:0 0 14px;font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .fee{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .proof-heading h2{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .slide-copy h3{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .schedule-head b{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .ledger-total b{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .faq-main h2{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .contact-card h3{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .browse-title h1,:root[data-theme] .list-hero h1{font-weight:600;letter-spacing:-.015em}
+:root[data-theme] .listing-title-btn{font-weight:600;letter-spacing:-.008em}
+:root[data-theme] .matcher h2{margin-bottom:26px;font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .match-result h3{font-weight:600;letter-spacing:-.008em}
+:root[data-theme] .match-empty b{font-weight:600;letter-spacing:-.008em}
+:root[data-theme] .match-price b{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .aside-card h2{font-weight:600;letter-spacing:-.012em}
+:root[data-theme] .form-top h2{font-weight:600;letter-spacing:-.012em}
+
+/* Owner aside: plain list, no step numbers. */
+:root[data-theme] .check-list li{padding-left:0!important}
+:root[data-theme] .check-list li::before{content:none!important;display:none!important}
+
+/* Filter labels: sentence case, same family as body. */
+:root[data-theme] .filter-grid .field label,
+:root[data-theme] .filter-grid .field>label,
+:root[data-theme] .budget-field label,
+:root[data-theme] .budget-field output.price{text-transform:none!important;letter-spacing:0!important;font-family:var(--font-body)!important}
+:root[data-theme] .filter-grid .field label{font-size:12px;font-weight:600;color:var(--ink-2)}
 

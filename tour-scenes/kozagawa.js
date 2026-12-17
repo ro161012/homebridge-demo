@@ -460,12 +460,12 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
     shots: [
       {
         key: "Road", title: "A riverside lane in Kozagawa",
-        text: "Along Kozagawa's clear river, homes line the narrow lane; this sample 1974 house has repainted walls and a dark tiled roof.",
+        text: "Along Kozagawa's clear river, homes line the narrow lane; this 1974 house has repainted walls and a dark tiled roof.",
         eye: V(-10.8, 1.86, 6.1), look: V(.6, 1.55, 3.4), hold: 3.4
       },
       {
         key: "Genkan", title: "Genkan: tile, timber and a step up",
-        text: "A sunken tile floor and raised step mark the sample genkan, with geta sandals and a slim umbrella stand beside the sliding door.",
+        text: "A sunken tile floor and raised step mark the genkan, with geta sandals and a slim umbrella stand beside the sliding door.",
         eye: V(-3.1, 1.6, -1.6), look: V(-4.05, .72, -3.7), hold: 3.0, travel: 5.4,
         via: [V(-8.9, 1.8, 4.6), V(-8.3, 1.74, .5), V(-8.0, 1.7, -4.4), V(-6.6, 1.68, -5.5), V(-5.0, 1.66, -5.45), V(-4.0, 1.62, -5.0), V(-3.72, 1.6, -4.35), V(-3.5, 1.6, -3.1)],
         lookVia: [V(-5.0, 1.5, 1.5), V(-4.3, 1.2, -2.6), V(-4.0, .9, -3.4)]
@@ -479,13 +479,13 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
       },
       {
         key: "Kitchen", title: "Kitchen: practical, simple and bright",
-        text: "This sample kitchen keeps a simple older layout, with a compact sink, counter space and a window over the worktop beside the refinished floor.",
+        text: "This kitchen keeps a simple older layout, with a compact sink, counter space and a window over the worktop beside the refinished floor.",
         eye: V(2.85, 1.78, -2.55), look: V(4.35, 1.12, -3.55), hold: 3.0, travel: 4.2,
         via: [V(1.1, 1.8, .7), V(1.45, 1.8, -1.2), V(1.9, 1.8, -2.55)]
       },
       {
         key: "Bath", title: "A fresh, rebuilt bathroom",
-        text: "The bathroom has been replaced in the sample renovation, with a compact tub, pale tile, and a wooden stool and bucket for daily washing.",
+        text: "The bathroom has been replaced in the renovation, with a compact tub, pale tile, and a wooden stool and bucket for daily washing.",
         eye: V(2.95, 1.78, -.45), look: V(4.7, .86, .1), hold: 3.1, travel: 5.4,
         via: [V(2.05, 1.8, -2.55), V(1.6, 1.8, -1.7), V(1.65, 1.8, -.1), V(2.35, 1.76, 0)],
         lookVia: [V(3.0, 1.35, -2.0), V(4.2, 1.0, -.2)]

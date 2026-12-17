@@ -492,7 +492,7 @@ window.HB_TOUR_SCENES["itoigawa"] = function (ctx) {
     shots: [
       {
         key: "Arrival", title: "A snow-road corner in Itoigawa",
-        text: "This sample timber house stands on a snow-road corner in Itoigawa, between the mountains and the Sea of Japan.",
+        text: "This timber house stands on a snow-road corner in Itoigawa, between the mountains and the Sea of Japan.",
         eye: V(-6.6, 1.85, 6.6), look: V(0.0, 2.1, 0.5), hold: 3.4
       },
       {

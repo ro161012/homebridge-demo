@@ -531,12 +531,12 @@ window.HB_TOUR_SCENES["kitakata"] = function (ctx) {
     shots: [
       {
         key: "Lane", title: "A tiled townhouse on a Kitakata lane",
-        text: "This sample two-story townhouse shows its tiled roof, plaster walls and dark lattice front on a quiet Kitakata lane.",
+        text: "This two-story townhouse shows its tiled roof, plaster walls and dark lattice front on a quiet Kitakata lane.",
         eye: V(-0.6, 1.78, 9.4), look: V(0.3, 2.5, 0.5), hold: 3.4
       },
       {
         key: "Passage", title: "Earth floor and timber passage",
-        text: "The sample earthen passage runs in from the street door, past timber posts and geta sandals, toward the stairs.",
+        text: "The earthen passage runs in from the street door, past timber posts and geta sandals, toward the stairs.",
         eye: V(3.5, 1.78, 1.55), look: V(3.25, 1.22, -2.7), hold: 3.1, travel: 4.8
       },
       {
@@ -551,7 +551,7 @@ window.HB_TOUR_SCENES["kitakata"] = function (ctx) {
       },
       {
         key: "Garden", title: "Courtyard, maple and storehouse",
-        text: "Outside, a mossy sample garden holds a stone lantern and maple, with a white-plaster storehouse across the stepping stones.",
+        text: "Outside, a mossy garden holds a stone lantern and maple, with a white-plaster storehouse across the stepping stones.",
         eye: V(-1.4, 1.68, -5.45), look: V(1.6, 2.0, -7.9), hold: 3.2, travel: 4.4,
         via: [V(0.15, 1.68, -2.9), V(-0.35, 1.68, -3.7), V(-0.9, 1.68, -4.65)]
       },

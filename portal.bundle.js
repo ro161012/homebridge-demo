@@ -2711,7 +2711,6 @@ function renderSteps(animate = false) {
     detailEl.setAttribute("aria-labelledby", `step-tab-${state.step}`);
     detailEl.innerHTML = `<div class="detail-main">
       <h3>${esc(s.t)}</h3>
-      <p class="detail-sub">${esc(s.s)}</p>
       <ul>${s.what.map(item => `<li>${esc(item)}</li>`).join("")}</ul>
     </div>
     <aside class="detail-ledger">
@@ -3192,7 +3191,7 @@ function renderShortlistBody() {
     }
   } else {
     html += list.map(h => `<div class="mini-listing">${thumbHTML(h)}<div class="mini-listing-info"><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}${h.pending ? " · Pending verification" : ` · ${yen(totalOf(h))} all-in`}</span></div><div class="mini-listing-actions"><button class="card-more" type="button" data-shortlist-view="${esc(h.id)}">View</button><button class="remove-link" type="button" data-shortlist-remove="${esc(h.id)}">Remove</button></div></div>`).join("");
-    html += `<div class="shortlist-empty" style="margin-top:12px"><b>${comparable.length ? "Add one more home to compare." : "Pending verification."}</b><p>${comparable.length ? "Save a second verified home to see the comparison table." : "This home joins the comparison once verification is complete."}</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
+    html += `<div class="shortlist-empty" style="margin-top:12px"><b>${comparable.length ? "Add one more home to compare." : "Pending verification."}</b><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
   }
   body.innerHTML = html;
 }
@@ -3230,8 +3229,7 @@ function renderMatcher() {
     result.innerHTML = `<div class="match-empty"><b>No home fits these choices.</b><p>Raise the budget, pick fewer rooms or reset.</p><button class="btn btn-primary btn-small" type="button" data-match-reset>Reset</button></div>`;
     return;
   }
-  const reason = state.match.priority === "move" ? `About ${home.move} months to move in` : state.match.priority === "tour" ? "Includes a 3D tour" : "Lowest all-in total here";
-  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}</div><div class="match-result-body"><span class="match-kicker">${esc(home.town)}, ${esc(home.pref)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · Built ${esc(home.year)} · Move-in ~${esc(home.move)} mo</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in</span><b>${yen(totalOf(home))}</b></div></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">View costs ${arrowIcon}</button>${home.tour ? `<a class="btn btn-ghost btn-small" href="${tourHref(home)}">3D tour</a>` : ""}</div></div>`;
+  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}</div><div class="match-result-body"><span class="match-kicker">${esc(home.town)}, ${esc(home.pref)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · Built ${esc(home.year)} · Move-in ~${esc(home.move)} mo</p><div class="match-price"><div><span>All-in</span><b>${yen(totalOf(home))}</b></div></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">View costs ${arrowIcon}</button>${home.tour ? `<a class="btn btn-ghost btn-small" href="${tourHref(home)}">3D tour</a>` : ""}</div></div>`;
 }
 function resetMatch() {
   state.match = { budget:"0", rooms:"0", priority:"total" };
@@ -3314,7 +3312,7 @@ function renderDrawer(h, fromShortlist = false) {
       </div>
       ${Array.isArray(h.accessList) && h.accessList.length ? `<div class="detail-section"><h3>Getting around</h3><ul class="access-list">${h.accessList.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
       ${similarMarkup}
-      <p class="drawer-provenance">${pending ? `Sample owner listing${h.ref ? ` · Ref ${esc(h.ref)}` : ""} · Pending verification.` : `Sample listing · Ref ${esc(h.ref || "HB")} · Photos are illustrative.`}</p>
+      <p class="drawer-provenance">${pending ? `Owner listing${h.ref ? ` · Ref ${esc(h.ref)}` : ""} · Pending verification.` : `Ref ${esc(h.ref || "HB")}.`}</p>
     </div>`;
 }
 function openDrawer(id) {
@@ -3525,7 +3523,6 @@ function saveOwnerListings() {
 function showFormPage() {
   $$("#ownerForm .form-page").forEach(page => { page.hidden = Number(page.dataset.page) !== state.page; });
   $("#formProgressBar").style.width = `${((state.page + 1) / 4) * 100}%`;
-  $("#formCount").textContent = `Step ${state.page + 1} of 4`;
   $("#formTitle").textContent = formTitles[state.page];
   $$("#formSteps li").forEach((item, index) => { item.classList.toggle("is-on", index <= state.page); item.classList.toggle("is-current", index === state.page); });
   $("#formBack").style.visibility = state.page ? "visible" : "hidden";
