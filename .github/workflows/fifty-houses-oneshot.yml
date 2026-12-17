@@ -37,17 +37,7 @@ jobs:
           test "$(ls houses/*.json | wc -l)" -eq 50
           test "$(ls assets/photos/*-720.webp | wc -l)" -eq 56
           test "$(ls tour-scenes/*.js | wc -l)" -eq 57
-          python3 - <<'PY'
-import glob, json, os
-n = 0
-for p in sorted(glob.glob('houses/*.json')):
-    h = json.load(open(p))
-    assert h['tour'] is True and h['photo'] == f"assets/photos/{h['id']}-720.webp"
-    assert os.path.isfile(h['photo'])
-    n += 1
-assert n == 50, n
-print('houses verified', n)
-PY
+          python3 -c 'import glob, json, os; hs = [json.load(open(p)) for p in sorted(glob.glob("houses/*.json"))]; assert len(hs) == 50; assert all(h["tour"] is True and h["photo"] == "assets/photos/" + h["id"] + "-720.webp" and os.path.isfile(h["photo"]) for h in hs); print("houses verified", len(hs))'
       - name: Commit and remove workflow
         run: |
           set -euo pipefail
