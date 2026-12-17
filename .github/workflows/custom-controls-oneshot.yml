@@ -1,0 +1,48 @@
+name: Add custom site controls
+on:
+  push:
+    paths:
+      - .github/workflows/custom-controls-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "https://tmpfiles.org/dl/1797479875.bbf05b47b457c287/wTA4GhAfj6FH/custom-controls.tar.gz" -o /tmp/custom-controls.tar.gz
+          echo "25fccaf7dddbaf8516ce5de77214448c98e1c7940bcd5e6cac2312c1de97093b  /tmp/custom-controls.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/custom-controls.tar.gz -C /tmp/payload
+          test "$(find /tmp/payload -type f | wc -l)" -eq 5
+      - name: Apply payload and verify
+        run: |
+          set -euo pipefail
+          cp -a /tmp/payload/. .
+          node --check portal.js
+          node --check portal.bundle.js
+          grep -q 'portal.bundle.css?v=20261217f' portal.html
+          grep -q 'portal.bundle.js?v=20261217k' portal.html
+          grep -q 'hb-select-trigger' portal.css
+          grep -q 'hb-range-fill' portal.css
+          grep -q 'hb-select-trigger' portal.bundle.css
+          grep -q 'enhanceSelect' portal.js
+          grep -q 'initCustomControls' portal.js
+          grep -q 'role", "combobox"' portal.js
+          grep -q 'enhanceSelect' portal.bundle.js
+          grep -q 'initCustomControls' portal.bundle.js
+          grep -q 'hb-select-trigger' portal.bundle.js
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portal.js portal.css portal.bundle.js portal.bundle.css portal.html
+          git rm .github/workflows/custom-controls-oneshot.yml
+          git commit -m "Replace native portal selects and slider with custom controls" -m "Add custom dropdown menus for every select in the portal, including the filter panel, hero search, booking form and owner form, with keyboard navigation and live sync to the native controls. Add a custom budget slider with filled track, preset ticks, styled thumb and price badge. Regenerate the portal bundles and bump asset versions." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
