@@ -802,3 +802,92 @@
   :root .book-panel *,
   :root .toast *{transition:none!important;animation:none!important}
 }
+
+/* ============================================================
+   8. CALM TYPE PASS — one family, fewer labels
+   ============================================================ */
+:root{
+  --font-display:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root body{font-family:var(--font-body);font-size:16px;line-height:1.55;letter-spacing:0}
+:root :is(h1,h2,h3,h4){font-family:var(--font-display);font-weight:650;letter-spacing:-.02em;line-height:1.1}
+:root[data-theme] :is(h1,h2,h3,h4) em{font-style:normal!important;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+:root .brand-word{font-weight:700;letter-spacing:-.02em}
+
+/* Labels: sentence case, no wide tracking, same family as body. */
+:root[data-theme] :is(.mono,.eyebrow,.loc-chip,.tour-flag,.price-label,.listing-kicker,.move-chip,.best-tag,.match-label,.match-kicker,.match-result-media>span,.match-price span,.owner-steps li>span,.aside-note b,.form-kicker,.form-count,.form-steps li,.step .n,.detail-who,.detail-ledger>.mono,.ledger-who .mono,.schedule-head .mono,.schedule-head b small,.gantt-row>.mono,.cta-index .mono,.ledger-head,.ledger-total span,.contact-card .eyebrow,.hero-price small,.compare-hint,.shortlist-note,.drawer-specs span,.cost-total span,.cost-table .cost-group td,.cost-sub td,.facts-grid dt,.similar-info small,.drawer-provenance,.book-summary dt,.book-demo-note,.footer-bottom,.detail-top span,.review-meta,.drawer-back,.match-price small,.results-hint){text-transform:none!important;letter-spacing:0!important;font-family:var(--font-body)!important}
+:root[data-theme] .mono{font-size:12px!important;font-weight:600!important;line-height:1.4!important}
+:root[data-theme] .eyebrow{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+
+/* Headline scale: Source Sans 3 is wider, so headings sit a step smaller. */
+:root[data-theme] .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(30px,4.4vw,64px);padding-block:clamp(34px,4.4vw,64px) clamp(30px,3.8vw,52px)}
+:root[data-theme] .hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,4.7vw,62px);line-height:1.05;letter-spacing:-.028em}
+:root[data-theme] .hero-lede{max-width:44ch;margin-bottom:clamp(22px,2.6vw,30px);font-size:clamp(16px,1.25vw,18px);line-height:1.6}
+:root[data-theme] .hero-caption{padding:16px 20px 18px;border-radius:0 0 4px 4px}
+:root[data-theme] .hero-caption-main strong{font-family:var(--font-display);font-weight:650;font-size:clamp(21px,1.8vw,25px);letter-spacing:-.018em}
+:root[data-theme] .hero-price{font-family:var(--font-display);font-weight:650;font-size:clamp(23px,2vw,28px);letter-spacing:-.018em}
+:root[data-theme] .hero-caption p{margin:0 0 13px;font-size:13px;line-height:1.5;color:var(--muted)}
+:root[data-theme] .hero-plate-play{font:600 12px/1 var(--font-body);letter-spacing:0}
+
+:root[data-theme] .process-head{align-items:flex-end}
+:root[data-theme] .process-side{justify-self:end}
+:root[data-theme] .step{grid-template-columns:1fr!important;grid-template-rows:auto!important;row-gap:0!important}
+:root[data-theme] .step small{display:none!important}
+@media (max-width:860px){
+  :root[data-theme] .process-head{align-items:flex-start}
+  :root[data-theme] .process-heading{width:100%;text-align:left}
+  :root[data-theme] .process-heading h2{text-align:left}
+}
+:root[data-theme] .process-heading h2{font-family:var(--font-display);font-weight:650;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em}
+:root[data-theme] .detail h3{margin-top:0;font-family:var(--font-display);font-weight:650;font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.02em}
+:root[data-theme] .fee{font-family:var(--font-display);font-weight:650;font-size:clamp(34px,3.8vw,52px);letter-spacing:-.02em}
+:root[data-theme] .ledger-who .mono,.detail-ledger>.mono{font-size:12px}
+
+:root[data-theme] .proof-heading h2{max-width:24ch;font-family:var(--font-display);font-weight:650;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em}
+:root[data-theme] .slide-copy h3{font-family:var(--font-display);font-weight:650;font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.02em}
+:root[data-theme] .coord-list li{grid-template-columns:1fr;padding:clamp(13px,2.1vh,19px) 0;align-items:center}
+:root[data-theme] .coord-list b{font-size:16px;font-weight:600}
+:root[data-theme] .schedule-head{justify-content:flex-start;align-items:baseline}
+:root[data-theme] .schedule-head b{font-family:var(--font-display);font-weight:650;font-size:clamp(34px,3.4vw,44px);letter-spacing:-.02em}
+:root[data-theme] .schedule-head b small{font:500 14px/1.2 var(--font-body)!important;color:var(--muted)!important;margin-left:6px}
+:root[data-theme] .gantt-row{grid-template-columns:1fr}
+:root[data-theme] .ledger-head{justify-content:flex-start}
+:root[data-theme] .ledger-total b{font-family:var(--font-display);font-weight:650;font-size:clamp(28px,2.8vw,38px);letter-spacing:-.02em}
+:root[data-theme] .proof-slide--cta .cta-index a{grid-template-columns:1fr auto!important;grid-template-rows:auto!important;column-gap:14px!important;padding:16px 2px!important}
+:root[data-theme] .proof-slide--cta .cta-index a:hover{padding-left:10px!important}
+:root[data-theme] .cta-index b{grid-column:1!important;grid-row:1!important;font:600 17px/1.3 var(--font-body)!important}
+:root[data-theme] .cta-index svg{grid-column:2!important;grid-row:1!important}
+
+:root[data-theme] .faq-main h2{max-width:none;margin-bottom:22px;font-family:var(--font-display);font-weight:650;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em}
+:root[data-theme] .contact-card h3{font-family:var(--font-display);font-weight:650;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em}
+:root[data-theme] .contact-card .contact-meta{margin:0 0 22px;font-size:12.5px;line-height:1.5;color:var(--on-dark-muted)}
+
+:root[data-theme] .browse-hero{padding:clamp(34px,4.2vw,58px) 0 clamp(26px,3vw,40px)}
+:root[data-theme] .browse-title h1,.list-hero h1{font-family:var(--font-display);font-weight:650;font-size:clamp(38px,4.4vw,58px);line-height:1.04;letter-spacing:-.025em}
+:root[data-theme] .browse-title .lede,.list-hero .lede{max-width:54ch;font-size:clamp(16px,1.2vw,17.5px);line-height:1.55}
+:root[data-theme] .filter-search{display:flex;flex-direction:column;justify-content:flex-end;gap:0}
+:root[data-theme] .listing-body{padding-top:14px}
+:root[data-theme] .listing-title-btn{font-family:var(--font-display);font-weight:650;font-size:clamp(23px,2vw,28px);line-height:1.14;letter-spacing:-.015em}
+:root[data-theme] .price-label,.price-break,.move-chip{font-size:12px}
+:root[data-theme] .matcher h2{font-family:var(--font-display);font-weight:650;font-size:clamp(28px,3.1vw,42px);line-height:1.08;letter-spacing:-.02em}
+:root[data-theme] .match-result h3{font-family:var(--font-display);font-weight:650;font-size:clamp(21px,1.9vw,25px);letter-spacing:-.015em}
+:root[data-theme] .match-empty b{font-family:var(--font-display);font-weight:650;font-size:23px;letter-spacing:-.015em}
+:root[data-theme] .match-price b{font-family:var(--font-display);font-weight:650;font-size:clamp(28px,2.6vw,34px);letter-spacing:-.02em}
+:root[data-theme] .match-reason{font-size:13px}
+:root[data-theme] .aside-card h2{font-family:var(--font-display);font-weight:650;font-size:clamp(26px,2.5vw,34px);letter-spacing:-.02em;margin-bottom:18px}
+:root[data-theme] .owner-steps b{font-size:14.5px}
+:root[data-theme] .owner-steps li{grid-template-columns:1fr!important;padding:13px 0}
+:root[data-theme] .form-steps li::before{content:none!important;display:none!important}
+:root[data-theme] .form-steps li{padding-left:0!important}
+:root[data-theme] .form-top h2{font-family:var(--font-display);font-weight:650;font-size:26px;letter-spacing:-.02em}
+
+:root[data-theme] .site-footer .footer-col h3{font:600 13px/1.3 var(--font-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--on-dark)!important;margin:2px 0 4px!important}
+:root[data-theme] .site-footer .footer-grid{gap:32px}
+:root[data-theme] .site-footer .footer-brand .footer-cta{margin-top:4px}
+:root[data-theme] .site-footer .footer-bottom{padding-top:18px;line-height:1.55}
+:root[data-theme] .site-footer .footer-tools{padding-top:12px}
+:root[data-theme] .demo-inner{min-height:32px;font-size:12px}
+

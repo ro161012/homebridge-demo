@@ -3,17 +3,14 @@
   Cool paper, navy ink, cobalt accent and deep blue grounds.
   Base styles live here; the final look is layered in ledger-*.css.
 */
-@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-serif-400-latin.woff2") format("woff2")}
-@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-serif-italic-400-latin.woff2") format("woff2")}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:100%;font-display:swap;src:url("assets/fonts/instrument-sans-latin.woff2") format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/source-sans-3-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400 700;font-display:swap;src:url("assets/fonts/source-sans-3-italic-latin.woff2") format("woff2")}
 
 :root{
   color-scheme:light;
-  --font-display:"Instrument Serif","Iowan Old Style",Georgia,serif;
-  --font-body:"Instrument Sans",system-ui,-apple-system,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-display:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  --font-mono:"Source Sans 3",system-ui,-apple-system,sans-serif;
   --header-h:72px;
   --paper:#f4f6f9;--paper-deep:#e8eef5;--card:#ffffff;
   --ink:#0c1b2a;--ink-2:#24374b;--muted:#596b7e;

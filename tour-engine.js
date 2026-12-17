@@ -36,13 +36,13 @@
     const studio = document.getElementById("tourStudio") || document.querySelector(".tour-studio");
     if (studio) {
       studio.href = `design.html?home=${encodeURIComponent(id)}`;
-      studio.textContent = "Customize this house";
+      studio.textContent = "Customize";
     }
     const canvasEl = document.getElementById("scene");
     if (canvasEl) canvasEl.setAttribute("aria-label", `Sample 3D walkthrough of ${data.title} in ${data.town}, ${data.pref}.`);
 
     if (!window.THREE) { fail(); return; }
-    if (window.__hbLoad) window.__hbLoad(22, "Loading tour files");
+    if (window.__hbLoad) window.__hbLoad(22, "Loading");
 
     const load = document.createElement("script");
           load.src = `tour-scenes/${id}.js?v=20261217r8`;
@@ -50,7 +50,7 @@
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
       if (typeof build !== "function") { fail("This walkthrough is not ready yet."); return; }
-      if (window.__hbLoad) window.__hbLoad(52, "Building the home");
+      if (window.__hbLoad) window.__hbLoad(52, "Building");
       start(build, data);
     };
     document.head.appendChild(load);
@@ -807,7 +807,7 @@
       }
       const capT = document.getElementById("capT"), capS = document.getElementById("capS"), stopNow = document.getElementById("stopNow");
       const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), stopsEl = document.getElementById("stops");
-      stopsEl.innerHTML = shots.map((s, i) => `<button type="button" data-i="${i}" aria-current="false"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${String(s.key).replace(/[<>&]/g, "")}</span></button>`).join("");
+      stopsEl.innerHTML = shots.map((s, i) => `<button type="button" data-i="${i}" aria-current="false"><span>${String(s.key).replace(/[<>&]/g, "")}</span></button>`).join("");
       const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.25 19 12 7.5 18.75V5.25Z" fill="currentColor"/></svg>';
       const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.75v14H6.5zM13.75 5h3.75v14h-3.75z" fill="currentColor"/></svg>';
       let shownIdx = -1;

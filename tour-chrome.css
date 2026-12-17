@@ -15,9 +15,9 @@
   --hair-soft:rgba(238,244,252,.1);
   --accent:#8fbcff;
   --accent-hover:#e07a5d;
-  --ui:"Instrument Sans",system-ui,-apple-system,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ui:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  --mono:"Source Sans 3",ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:dark;
 }
 
@@ -738,3 +738,44 @@ body.live .panel{opacity:1;animation:none!important}
   }
   .ld-track::after{animation:none!important}
 }
+
+/* ============================================================
+   CALM TYPE PASS — Source Sans 3, flat chrome, fewer labels
+   ============================================================ */
+:root{
+  --ui:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{font-family:var(--body);letter-spacing:0}
+
+/* Loader */
+.ld-brand{font:700 12px/1 var(--ui);letter-spacing:.08em}
+.ld-brand svg{border-radius:4px}
+.ld-tag,.ld-kicker,.ld-sub,.ld-foot{display:none!important}
+.ld-main{padding-bottom:clamp(48px,12vh,110px)}
+.ld-main h2{font:650 clamp(38px,5.4vw,66px)/1.04 var(--ui);letter-spacing:-.024em}
+.ld-main h2 em{font-style:normal;color:inherit}
+.ld-progress{margin-top:clamp(22px,3.6vh,34px)}
+.ld-track{border-radius:2px}
+.ld-fill{border-radius:0;background:var(--sky);box-shadow:none}
+.ld-pct{font:600 12px/1 var(--body);letter-spacing:0}
+.ld-note{font:500 12px/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+
+/* Top bar */
+.top-title small,.tour-stamp{display:none!important}
+.top-title h1{font:650 clamp(18px,1.8vw,22px)/1.15 var(--ui);letter-spacing:-.015em}
+.tour-back,.tour-studio,.tour-book{border-radius:4px;font-family:var(--body);letter-spacing:0}
+.tour-book{font-weight:600}
+
+/* Stop panel */
+.panel{border-radius:6px;background:rgba(8,23,40,.96);backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 18px 40px rgba(0,0,0,.36);padding:18px 20px 14px}
+.panel-eyebrow,.panel-keys{display:none!important}
+.panel h2{font:650 clamp(23px,2.3vw,31px)/1.12 var(--ui);letter-spacing:-.018em;margin-bottom:6px}
+.panel p{font:400 13px/1.55 var(--body);color:rgba(238,244,252,.72)}
+.stops button{font:600 12px/1 var(--body);letter-spacing:0;padding:0 11px;gap:0}
+.stops button i{display:none}
+.play-btn{box-shadow:none}
+#fail h2{font:650 26px/1.15 var(--ui);letter-spacing:-.018em}
+#fail p{font:400 14px/1.55 var(--body)}
+

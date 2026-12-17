@@ -175,8 +175,8 @@
     sets: { title: "Room sets" },
     furniture: { title: "Furniture" },
     decor: { title: "Decor" },
-    walls: { title: "Wall decor" },
-    room: { title: "House brief" }
+    walls: { title: "Walls" },
+    room: { title: "House" }
   };
 
   const TEX_KEYS = ["ash", "bamboo", "doma", "grass", "gravel", "lacquer", "linen", "moss", "oakfloor", "paper", "plank", "plaster", "raked", "stone", "table", "tatami", "wood"];
@@ -489,7 +489,7 @@
             rawTex[key].sizes[field] = [img.naturalWidth, img.naturalHeight];
           }
           done++;
-          setLoad(8 + (done / total) * 62, "Loading materials");
+          setLoad(8 + (done / total) * 62, "Loading");
         }));
       });
     });
@@ -1125,7 +1125,7 @@
     const l = LIGHTS.find(x => x.id === state.light) || LIGHTS[0];
     const chip = $("#roomChipText");
     if (chip) {
-      chip.innerHTML = `<span class="st-chip-part"><span class="st-chip-label">Walls:</span> <span class="st-chip-value">${esc(w.name)}</span></span> <span class="st-chip-sep" aria-hidden="true">·</span> <span class="st-chip-part"><span class="st-chip-label">Floor:</span> <span class="st-chip-value">${esc(f.name)}</span></span> <span class="st-chip-sep" aria-hidden="true">·</span> <span class="st-chip-part"><span class="st-chip-label">Light:</span> <span class="st-chip-value">${esc(l.name)}</span></span>`;
+      chip.innerHTML = `<span class="st-chip-value">${esc(w.name)}</span> <span class="st-chip-sep" aria-hidden="true">·</span> <span class="st-chip-value">${esc(f.name)}</span> <span class="st-chip-sep" aria-hidden="true">·</span> <span class="st-chip-value">${esc(l.name)}</span>`;
     }
     stage.dataset.activeWall = state.wall; stage.dataset.activeFloor = state.floor; stage.dataset.activeLight = state.light;
   }
@@ -1358,7 +1358,7 @@
     if (!panelBody) return;
     if (!CAT) { panelBody.innerHTML = `<div class="st-empty">The catalog could not load. Reload the studio to try again.</div>`; return; }
     const groups = CAT.groups[state.tab] || [];
-    panelBody.innerHTML = groups.map(g => `<div class="st-group"><div class="st-group-head"><span>${esc(g.label)}</span><b>${g.items.length} pieces</b></div><div class="st-cards">${g.items.map(itemCardHTML).join("")}</div></div>`).join("");
+    panelBody.innerHTML = groups.map(g => `<div class="st-group"><div class="st-group-head"><span>${esc(g.label)}</span></div><div class="st-cards">${g.items.map(itemCardHTML).join("")}</div></div>`).join("");
     fillThumbs();
   }
 
@@ -1396,7 +1396,6 @@
       <span class="st-preset-info">
         <span class="st-preset-tag">${esc(set.tag)}</span>
         <b>${esc(set.name)}</b>
-        <p>${esc(set.blurb)}</p>
         <span class="st-preset-dots-wrap"><span class="st-preset-dots">${set.dots.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span><span class="st-preset-apply">${picked ? "Selected" : ""}</span></span>
       </span>
     </button>`;
@@ -1407,8 +1406,7 @@
     const h = getHouse(state.house);
     const starterSet = h ? (SETS.find(s => s.id === houseStarter(h).setId) || SETS[0]) : null;
     panelBody.innerHTML = `<div class="st-group">
-      <p class="st-group-note">${h ? `Starting points for <b>${esc(h.short || h.title)}</b>. Pick a set, then move, recolor, remove or add pieces.` : "Pick a starting room, then move, recolor, remove or add pieces."} Six sets, 11 to 13 pieces each.</p>
-      ${h ? `<div class="st-house-mini"><span>House starting style: <b>${esc(starterSet.name)}</b></span><button type="button" class="st-text-btn st-text-btn-sm" data-apply-house>Apply</button></div>` : ""}
+      ${h ? `<div class="st-house-mini"><span>House style: <b>${esc(starterSet.name)}</b></span><button type="button" class="st-text-btn st-text-btn-sm" data-apply-house>Apply</button></div>` : ""}
       <div class="st-cards-sets">${SETS.map(presetCardHTML).join("")}</div>
     </div>`;
     syncSetThumbs();
@@ -1540,7 +1538,7 @@
       if (h) link.href = "portal.html#browse";
     }
     const small = $("#titleSmall"), main = $("#titleMain");
-    if (small) small.textContent = h ? `Designing for · ${h.town}, ${h.pref}` : "Interior studio · 56 houses to style";
+    if (small) small.textContent = h ? `${h.town}, ${h.pref}` : "Interior studio";
     if (main) main.textContent = h ? (h.short || h.title) : "Customize a house";
     document.title = h ? `${h.short || h.title} — Interior studio | HomeBridge demo` : "Interior studio — customize a house in 3D | HomeBridge demo";
   }
@@ -1828,7 +1826,7 @@
   function updateCount() {
     const el = $("#pieceCount");
     if (!el) return;
-    el.textContent = state.items.length + " of " + MAX_ITEMS + " pieces";
+    el.textContent = state.items.length + " / " + MAX_ITEMS;
     el.classList.toggle("is-full", state.items.length >= MAX_ITEMS);
   }
 
@@ -1867,10 +1865,10 @@
     else if (state.selected != null) {
       const sel = selectedItem();
       const rot = sel && (sel.def.layer === "floor" || sel.def.layer === "rug");
-      stageHint.textContent = rot ? "Drag the piece to move · R rotates · Delete removes" : "Remove the piece to free the spot · Esc closes the editor";
+      stageHint.textContent = rot ? "Drag to move · R rotates · Delete removes" : "Esc closes the editor";
     }
-    else if (!state.items.length) stageHint.textContent = "Pick a room set or add a piece from the catalog.";
-    else stageHint.textContent = "Drag to look · Scroll to zoom · Click a piece to edit.";
+    else if (!state.items.length) stageHint.textContent = "Pick a room set or add a piece.";
+    else stageHint.textContent = "Drag to look · Scroll to zoom";
   }
 
   function ensureRing() {
@@ -2153,10 +2151,10 @@
     if (rotR) rotR.hidden = !rotatable;
     if (acts) acts.classList.toggle("is-single", !rotatable);
     const hint = $("#inspHint");
-    if (hint) hint.textContent = L === "wall" ? "Mounted on the wall. Remove it to free the spot."
-      : L === "rug" ? "Sits under furniture. Drag to move it; pick a pattern above."
-      : L === "ceiling" ? "Hangs from the ceiling. Drag it to move it over a table."
-      : "Drag the piece on the floor to move it. Rotate with the buttons or R.";
+    if (hint) hint.textContent = L === "wall" ? "Mounted on the wall."
+      : L === "rug" ? "Sits under furniture."
+      : L === "ceiling" ? "Hangs from the ceiling."
+      : "Drag to move · R rotates.";
     insp.hidden = false;
     app.classList.add("has-inspector");
     syncCardPressed();
@@ -2240,24 +2238,20 @@
     const garden = GARDENS.find(x => x.id === state.garden) || GARDENS[0];
     const starterSet = h ? (SETS.find(s => s.id === houseStarter(h).setId) || SETS[0]) : null;
     const houseCard = h ? `<div class="st-group st-house-card">
-        <figure class="st-house-photo"><img src="${esc(h.photo || "")}" alt="${esc(h.title)}" loading="lazy" decoding="async"><figcaption>${esc(h.ref || "Sample home")} · ${esc(h.town)}, ${esc(h.pref)}</figcaption></figure>
+        <figure class="st-house-photo"><img src="${esc(h.photo || "")}" alt="${esc(h.title)}" loading="lazy" decoding="async"></figure>
         <div class="st-house-info">
-          <div class="st-group-head"><span>Selected house</span><b>${esc(h.size)} m² · ${esc(h.rooms)} rooms</b></div>
+          <div class="st-group-head"><span>${esc(h.town)}, ${esc(h.pref)}</span><b>${esc(h.size)} m² · ${esc(h.rooms)} rooms · ${esc(h.year)}</b></div>
           <h3>${esc(h.short || h.title)}</h3>
-          <p class="st-house-sub">${esc(h.title)} · Built ${esc(h.year)}</p>
-          ${h.structure ? `<p class="st-house-line"><span>Structure</span>${esc(h.structure)}</p>` : ""}
-          ${h.heating ? `<p class="st-house-line"><span>Heating</span>${esc(h.heating)}</p>` : ""}
-          ${Array.isArray(h.works) && h.works.length ? `<div class="st-house-works"><span>Renovation includes</span><ul>${h.works.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
-          <p class="st-house-note">Starting style: <b>${esc(starterSet.name)}</b>. This house keeps its own saved design in this browser.</p>
+          ${Array.isArray(h.works) && h.works.length ? `<div class="st-house-works"><span>Renovation</span><ul>${h.works.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
           <div class="st-room-actions">
-            <button type="button" class="st-text-btn" data-apply-house>Apply starting style</button>
-            ${h.tour ? `<a class="st-text-btn" href="${esc(tourHrefFor(h))}">Open 3D tour</a>` : ""}
-            <a class="st-text-btn" href="portal.html#browse">Back to catalog</a>
+            <button type="button" class="st-text-btn" data-apply-house>Apply house style</button>
+            ${h.tour ? `<a class="st-text-btn" href="${esc(tourHrefFor(h))}">3D tour</a>` : ""}
+            <a class="st-text-btn" href="portal.html#browse">Catalog</a>
           </div>
         </div>
       </div>` : `<div class="st-group st-house-empty">
-        <div class="st-group-head"><span>Selected house</span><b>None yet</b></div>
-        <p class="st-group-note">Pick any of the 56 catalog houses in the menu above. The studio loads that house's starting style, shows its facts and renovation list, and keeps a separate saved design for it.</p>
+        <div class="st-group-head"><span>House</span><b>None</b></div>
+        <p class="st-group-note">Pick a house from the menu above.</p>
         <div class="st-room-actions"><a class="st-text-btn" href="portal.html#browse">Browse houses</a></div>
       </div>`;
     panelBody.innerHTML = `
@@ -2272,7 +2266,6 @@
         <div class="st-group-head"><span>Accent wall</span><b id="accentValue">${state.accentWall === "none" ? "No accent wall" : esc(aw.name + " · " + ac.name)}</b></div>
         <div class="st-chip-row">${ACCENT_WALLS.map(a => `<button type="button" class="st-chip-btn" data-accent-wall="${a.id}" aria-pressed="${a.id === state.accentWall}">${a.name}</button>`).join("")}</div>
         <div class="st-accent-row">${ACCENTS.map(a => `<button type="button" class="st-accent-btn" data-accent="${a.hex}" aria-pressed="${a.hex === state.accent}" title="${a.name}" aria-label="Accent color: ${a.name}" style="background:${a.hex}"></button>`).join("")}</div>
-        <p class="st-room-note">Paint one wall or both walls in a second color. Pick a color to turn an accent wall on.</p>
       </div>
       <div class="st-group">
         <div class="st-group-head"><span>Floor finish</span><b id="floorValue">${floor.name}</b></div>
@@ -2285,21 +2278,18 @@
         <div class="st-finish-grid">
           ${TRIMS.map(t => `<button type="button" class="st-finish" data-trim="${t.id}" aria-pressed="${t.id === state.trim}"><span class="st-finish-chip" data-kind="wall" style="background:${t.chip}"></span><span class="st-finish-name">${t.name}</span></button>`).join("")}
         </div>
-        <p class="st-room-note">Posts, beams, window frame and skirting in this room.</p>
       </div>
       <div class="st-group">
         <div class="st-group-head"><span>Lighting</span><b id="lightValue">${light.name}</b></div>
         <div class="st-light-grid">
           ${LIGHTS.map(l => `<button type="button" class="st-light" data-light="${l.id}" aria-pressed="${l.id === state.light}"><span class="st-light-sky" style="background:${l.chipSky}"></span><span class="st-light-body"><b>${l.name}</b><small>${l.sub}</small></span></button>`).join("")}
         </div>
-        <p class="st-room-note">Lighting changes the sun, shadows, sky and warm lamps together. Lamps you add later glow brighter at dusk.</p>
       </div>
       <div class="st-group">
         <div class="st-group-head"><span>Garden view</span><b id="gardenValue">${garden.name}</b></div>
         <div class="st-light-grid">
           ${GARDENS.map(g => `<button type="button" class="st-light" data-garden="${g.id}" aria-pressed="${g.id === state.garden}"><span class="st-light-sky st-garden-sky" style="background:${g.chip}"></span><span class="st-light-body"><b>${g.name}</b><small>${g.sub}</small></span></button>`).join("")}
         </div>
-        <p class="st-room-note">Changes the trees, lawn and moss outside the window.</p>
       </div>
       <div class="st-group">
         <div class="st-group-head"><span>Studio</span></div>
@@ -2307,7 +2297,6 @@
           <button type="button" class="st-text-btn" data-reset-camera>Reset camera</button>
           <button type="button" class="st-text-btn" data-reset-room>${h ? "Reset to house style" : "Reset room"}</button>
         </div>
-        <p class="st-room-note">Sample interior for the HomeBridge demo. Changes stay in this browser and nothing is sent to a server.</p>
       </div>`;
   }
 
@@ -3035,7 +3024,7 @@
   /* ---------- boot ---------- */
   async function boot() {
     bootStart = performance.now();
-    setLoad(5, "Setting up the studio");
+    setLoad(5, "Starting");
     if (!window.THREE) { showFail("The 3D library could not load. Check your connection and reload."); return; }
 
     T = window.THREE;
@@ -3090,9 +3079,9 @@
 
     await loadAllTextures();
     if (ready) return;
-    setLoad(74, "Building the room");
+    setLoad(74, "Building room");
     buildKit();
-    setLoad(84, "Setting the light");
+    setLoad(84, "Lighting");
     buildLightsEnv();
     buildWorld();
     initAmbientFx();
@@ -3135,7 +3124,7 @@
     if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
     window.addEventListener("resize", resize);
 
-    setLoad(94, "Finishing touches");
+    setLoad(94, "Finishing");
     /* first frame is drawn in frame(); mark UI ready before the reveal */
     ready = false;
     rafId = requestAnimationFrame(frame);
