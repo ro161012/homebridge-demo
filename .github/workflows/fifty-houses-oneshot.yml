@@ -15,7 +15,7 @@ jobs:
           set -euo pipefail
           curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
             -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
-            "https://tmpfiles.org/dl/1797531236.5adeeaeee4a28aea/wKAlGEusfJMA/fifty-houses.tar.gz" -o /tmp/fifty-houses.tar.gz
+            "https://tmpfiles.org/dl/1797531649.20a2ed489dd3c525/wJAWGxuHJJc2/fifty-houses.tar.gz" -o /tmp/fifty-houses.tar.gz
           echo "fc56ef6d03da99c60511c9237c48ca01aae8986dc340f85980b8e1296816dd9d  /tmp/fifty-houses.tar.gz" | sha256sum -c -
           rm -rf /tmp/payload && mkdir -p /tmp/payload
           tar -xzf /tmp/fifty-houses.tar.gz -C /tmp/payload
