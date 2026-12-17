@@ -22,7 +22,7 @@ let renderer;
 try { renderer = new T.WebGLRenderer({ canvas, antialias: !LOW_POWER, powerPreference: LOW_POWER ? "default" : "high-performance" }); }
 catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
 renderer.shadowMap.enabled = !LOW_POWER;
-renderer.shadowMap.type = T.PCFShadowMap;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .95;
@@ -701,7 +701,7 @@ const handle = new T.Mesh(new T.TorusGeometry(.14, .013, 6, 16, Math.PI), tetsub
 const lidSeam = new T.Mesh(new T.TorusGeometry(.092, .007, 6, 20), tetsubin); lidSeam.rotation.x = Math.PI / 2; lidSeam.position.set(IX, 1.268, IZ); scene.add(lidSeam);
 const spout = new T.Mesh(new T.ConeGeometry(.045, .18, 8), tetsubin); spout.rotation.z = -1.15; spout.position.set(IX + .21, 1.14, IZ); scene.add(spout);
 [[0, -1.15], [0, 1.15], [-1.15, 0], [1.15, 0]].forEach(([dx, dz]) => { rbox(.62, .1, .62, M.cushion, IX + dx, FL + .08, IZ + dz, { r: .035, seg: 4 }); contact(.7, .7, IX + dx, IZ + dz, .3); });
-const fire = new T.PointLight("#ff7a2d", 1.8, 5, 2); fire.position.set(IX, FL + .35, IZ); scene.add(fire);
+const fire = new T.PointLight("#ff8a3c", 2.15, 5.6, 2); fire.position.set(IX, FL + .35, IZ); scene.add(fire);
 
 /* ---------- ambient steam and sunbeam dust ---------- */
 const steamTex = canvasTex(cvs(64, 64, (g) => {
@@ -788,7 +788,7 @@ box(.08, .03, .08, M.dark, 6.0, 2.31, -1.3, { cast: false });
 const cord = new T.Mesh(new T.CylinderGeometry(.009, .009, CEIL - 2.78, 4), M.iron); cord.position.set(6.0, (CEIL + 2.78) / 2, -1.3); scene.add(cord);
 const lanternGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xffd9a0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .12 }));
 lanternGlow.scale.set(.65, .65, 1); lanternGlow.position.set(6.0, 2.5, -1.3); scene.add(lanternGlow);
-const lamp = new T.PointLight("#ffd28a", .15, 5, 2); lamp.position.set(6.0, 2.2, -1.3); scene.add(lamp);
+const lamp = new T.PointLight("#ffd08a", .22, 5.2, 2); lamp.position.set(6.0, 2.2, -1.3); scene.add(lamp);
 /* andon floor lamp by the alcove */
 {
   const g = new T.Group();
@@ -870,7 +870,7 @@ box(1.0, .04, .22, M.woodLight, -4.55, 1.55, Z0 + .12, { cast: false });
   const pShade = new T.Mesh(new T.ConeGeometry(.17, .2, 18, 1, true), M.ceramic); pShade.position.set(-5.6, 2.48, -3.3); pShade.castShadow = true; scene.add(pShade);
   const bulb = new T.Mesh(new T.SphereGeometry(.05, 12, 8), new T.MeshStandardMaterial({ color: 0xfff3d8, emissive: 0xffd9a0, emissiveIntensity: 2.2 })); bulb.position.set(-5.6, 2.4, -3.3); scene.add(bulb);
 }
-const kitLight = new T.PointLight("#fff1d6", .45, 7, 2); kitLight.position.set(-6, 2.5, -1.9); scene.add(kitLight);
+const kitLight = new T.PointLight("#fff0d8", .62, 7, 2); kitLight.position.set(-6, 2.5, -1.9); scene.add(kitLight);
 
 /* low tansu chest on the back wall of the ima */
 rbox(1.2, .52, .42, M.cabinet, -2.7, FL + .26, Z0 + .32, { r: .01 });
@@ -1048,18 +1048,37 @@ for (let i = 0; i < 9; i++) {
   f.position.set(x, 3.6 * s, z); f.scale.set(1, .9, 1); scene.add(f);
 }
 
-/* lights: sky fill, one exterior sun and a low window sun (no PMREM pass) */
-scene.add(new T.HemisphereLight("#e4edf5", "#5a4a36", .62));
-const sun = new T.DirectionalLight("#ffe9c9", 1.32);
-sun.position.set(-10, 8.5, 14); sun.target.position.set(1, 0, 0); scene.add(sun.target);
-sun.color.set("#ffe3b6"); sun.intensity = 1.45;
-sun.castShadow = !LOW_POWER; sun.shadow.mapSize.set(1024, 1024);
+/* lights: cool sky fill, warm low sun, window bounce and image-based ambient */
+scene.add(new T.HemisphereLight("#dfeaf6", "#5e4c36", .42));
+const sun = new T.DirectionalLight("#ffdca8", LOW_POWER ? 1.38 : 1.72);
+sun.position.set(-10, 7.4, 14); sun.target.position.set(1, 0, 0); scene.add(sun.target);
+sun.castShadow = !LOW_POWER; const sunMs = LOW_POWER ? 512 : 2048; sun.shadow.mapSize.set(sunMs, sunMs);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 15, bottom: -12, near: 1, far: 55 });
 sun.shadow.camera.updateProjectionMatrix();
-sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun);
-const windowSun = new T.DirectionalLight("#ffddb0", .75);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.024; scene.add(sun);
+const windowSun = new T.DirectionalLight("#ffddb0", .52);
 windowSun.position.set(1.5, 3.2, 8); windowSun.target.position.set(2, .5, -1); scene.add(windowSun.target);
 windowSun.castShadow = false; scene.add(windowSun);
+(function buildEnvMap() {
+  if (!T.PMREMGenerator) return;
+  try {
+    const c = cvs(256, 128, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, "#6f9cc2"); gr.addColorStop(.3, "#a3c0d4"); gr.addColorStop(.46, "#e3e2d8");
+      gr.addColorStop(.5, "#dcceb4"); gr.addColorStop(.55, "#6c6452"); gr.addColorStop(1, "#322d26");
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const rg = g.createRadialGradient(w * .19, h * .45, 2, w * .19, h * .45, w * .23);
+      rg.addColorStop(0, "rgba(255,238,202,.95)"); rg.addColorStop(.35, "rgba(255,232,190,.45)"); rg.addColorStop(1, "rgba(255,230,186,0)");
+      g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    });
+    const envTex = canvasTex(c, { wrap: false });
+    envTex.mapping = T.EquirectangularReflectionMapping;
+    const pm = new T.PMREMGenerator(renderer);
+    const rt = pm.fromEquirectangular(envTex);
+    scene.environment = rt.texture; scene.userData.envRT = rt;
+    pm.dispose(); envTex.dispose();
+  } catch (err) { /* environment map is optional */ }
+})();
 
 /* merge static meshes by material, zone and shadow flags; this turns hundreds of garden and interior draws into a few batches */
 function batchStaticMeshes() {

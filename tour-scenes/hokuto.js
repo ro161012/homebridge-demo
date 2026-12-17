@@ -5,8 +5,8 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
 
   /* ---------- sky, distant Fuji and soft ridges ---------- */
   sky("#8fb4d6", "#c8dce8", "#e6e7df", { fog: "#dfe6e8", fogNear: 95, fogFar: 320 });
-  light.hemi("#d8e8f5", "#8b7c68", 0.55);
-  const sun = light.dir("#ffdcae", 1.2, 14, 18, 12, { tx: 0, ty: 2, tz: -2, size: 20, map: 1024 });
+  light.hemi("#d1e4f4", "#847260", 0.36);
+  const sun = light.dir("#ffd9a8", 1.68, 14, 14.5, 12, { tx: 0, ty: 2, tz: -2, size: 20, map: 1024 });
   const ridgeMat = mat("#8199b0", { roughness: .95 });
   cyl(5, 44, 9, 20, ridgeMat, -62, 4.5, -118, { cast: false, receive: false });
   cyl(7, 50, 11, 20, ridgeMat, 62, 5.5, -122, { cast: false, receive: false });
@@ -407,9 +407,9 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
   box(.18, .04, .01, dark, 3.22, 1.62, 3.67, { cast: false });
 
   /* ---------- interior lights ---------- */
-  const livingLamp = light.point("#ffe2b8", .5, -.6, 2.3, 1.3, { distance: 12, decay: 1.2 });
-  const diningLamp = light.point("#ffe6c2", .34, .6, 4.8, -1.4, { distance: 9, decay: 1.2 });
-  const stairLamp = light.point("#ffe8cc", .28, 1.2, 2.25, -1.5, { distance: 7, decay: 1.2 });
+  const livingLamp = light.point("#ffdcae", .68, -.6, 2.3, 1.3, { distance: 12, decay: 1.35 });
+  const diningLamp = light.point("#ffe0b8", .50, .6, 4.8, -1.4, { distance: 9, decay: 1.4 });
+  const stairLamp = light.point("#ffe2c0", .42, 1.2, 2.25, -1.5, { distance: 7, decay: 1.4 });
 
   /* ---------- ambient life: steam, dust motes, light, fabric and foliage ---------- */
   const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -503,7 +503,7 @@ window.HB_TOUR_SCENES["hokuto"] = function (ctx) {
 
   return {
     fov: 60,
-    exposure: .9,
+    exposure: .91,
     shots: [
       { key: "Street", title: "Quiet lane, Fuji framed", text: "The sample townhouse sits on a quiet back street in Hokuto, where a snow-capped Mount Fuji closes the view.", eye: V(8.5, 1.72, 9.6), look: V(0.9, 3.8, -7), hold: 3.4 },
       { key: "Genkan", title: "Genkan with a tile step", text: "A grey tile step and a slim shoe cabinet keep this compact entry tidy, with new flooring running through the home.", eye: V(2.1, 1.6, .7), look: V(2.5, .8, 3.05), hold: 3.0, travel: 4.8,

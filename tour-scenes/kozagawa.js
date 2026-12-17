@@ -7,8 +7,8 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   let ambClock = 0;
   /* Sky and light: bright, humid late spring on the Koza River */
   sky("#8fbfda", "#d5e5e3", "#eef0dd", { fog: "#d8e5e1", fogNear: 22, fogFar: 104 });
-  light.hemi("#dceef8", "#647052", 0.78);
-  light.dir("#fff1d5", 2.05, -9, 12, 11, { tx: 0, ty: .6, tz: 0, size: 15, map: 1024 });
+  light.hemi("#d4e9f6", "#627056", 0.50);
+  light.dir("#fff0d0", 2.20, -9, 10.2, 11, { tx: 0, ty: .6, tz: 0, size: 15, map: 1024 });
   /* Palette and surfaces */
   const extPlaster = mat("#f2ece0", { map: textures.plaster({ base: "#f2ece0", seed: 5, rx: 3, ry: 1 }) });
   const inPlaster = mat("#ede6d6", { map: textures.plaster({ base: "#ede6d6", seed: 7, rx: 2, ry: 1 }) });
@@ -368,9 +368,9 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   sphere(.2, leafMat, -4.4, .95, 3.5, { sx: 1.1, sy: .85, seg: 8 });
   sphere(.13, leafMat2, -4.24, 1.1, 3.44, { seg: 8 });
   /* interior point lights: living, kitchen, bath */
-  const livingLight = light.point("#ffd6a0", .88, .2, 2.15, -.55, { distance: 8.5, decay: 1.2 });
-  const kitchenLight = light.point("#ffe4bd", .34, 3.8, 2.15, -2.9, { distance: 5.5, decay: 1.2 });
-  const bathLight = light.point("#e6f2ff", .32, 3.7, 2.15, -.2, { distance: 5, decay: 1.2 });
+  const livingLight = light.point("#ffd09a", 1.05, .2, 2.15, -.55, { distance: 8.5, decay: 1.35 });
+  const kitchenLight = light.point("#ffe0b8", .46, 3.8, 2.15, -2.9, { distance: 5.5, decay: 1.35 });
+  const bathLight = light.point("#e6f2ff", .44, 3.7, 2.15, -.2, { distance: 5, decay: 1.3 });
 
   /* Collect the loose foliage clusters so they can breathe and sway gently. */
   const foliage = [];
@@ -456,7 +456,7 @@ window.HB_TOUR_SCENES["kozagawa"] = function (ctx) {
   });
   return {
     fov: 62,
-    exposure: .93,
+    exposure: .92,
     shots: [
       {
         key: "Road", title: "A riverside lane in Kozagawa",

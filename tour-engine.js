@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217b`;
+          load.src = `tour-scenes/${id}.js?v=20261217d`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -72,7 +72,7 @@
         renderer = new T.WebGLRenderer({ canvas, antialias: !LOW_POWER, powerPreference: LOW_POWER ? "default" : "high-performance" });
       } catch (e) { fail(); throw e; }
       renderer.shadowMap.enabled = !LOW_POWER;
-      renderer.shadowMap.type = T.PCFShadowMap;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
       renderer.outputEncoding = T.sRGBEncoding;
       renderer.toneMapping = T.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.0;
@@ -534,10 +534,11 @@
         V: (x, y, z) => new T.Vector3(x, y, z),
         tex: (w, h, draw, opts) => canvasTex(cvs(w, h, draw), opts),
         mat(color, o = {}) {
+          const rough = o.roughness ?? .86, metal = o.metalness ?? 0;
           const m = new T.MeshStandardMaterial({
             color: color || "#cccccc",
-            roughness: o.roughness ?? .86,
-            metalness: o.metalness ?? 0,
+            roughness: rough,
+            metalness: metal,
             map: o.map || null,
             emissive: o.emissive || "#000000",
             emissiveIntensity: o.emissiveIntensity ?? 1,
@@ -547,6 +548,7 @@
             side: o.side === "double" ? T.DoubleSide : (o.side === "back" ? T.BackSide : T.FrontSide),
             depthWrite: o.depthWrite !== false
           });
+          m.envMapIntensity = o.envMapIntensity ?? (metal > .25 ? .9 : Math.max(.14, Math.min(.58, .48 - (rough - .25) * .48)));
           if (o.emissiveMap && o.map) m.emissiveMap = o.map;
           if (!o.map && (o.flat || (o.roughness ?? .86) >= .9)) applyFoliage(m);
           registerPhotoMat(m, m.map);
@@ -628,6 +630,7 @@
           const t = canvasTex(c, { wrap: false });
           if (T.EquirectangularReflectionMapping) { t.mapping = T.EquirectangularReflectionMapping; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true; }
           scene.background = t;
+          scene.userData.skyColors = { top, mid: mid || top, bottom: bottom || mid || top };
           if (o.fog) scene.fog = new T.Fog(o.fog, o.fogNear ?? 28, o.fogFar ?? 150);
         },
         light: {
@@ -640,7 +643,8 @@
             scene.add(l); return l;
           },
           dir(color, intensity, x = 8, y = 12, z = 6, o = {}) {
-            const l = new T.DirectionalLight(color || "#fff1d8", intensity);
+            const unshadowed = o.shadow !== false && LOW_POWER;
+            const l = new T.DirectionalLight(color || "#fff1d8", unshadowed ? intensity * .8 : intensity);
             l.position.set(x, y, z);
             l.target.position.set(o.tx ?? 0, o.ty ?? 0, o.tz ?? 0);
             scene.add(l.target);
@@ -648,11 +652,15 @@
             l.castShadow = on;
             if (on) {
               const s = o.size || 14;
-              l.shadow.mapSize.set(o.map || 1024, o.map || 1024);
+              const ms = LOW_POWER ? 512 : 2048;
+              l.shadow.mapSize.set(ms, ms);
               l.shadow.camera.left = -s; l.shadow.camera.right = s;
               l.shadow.camera.top = s; l.shadow.camera.bottom = -s;
               l.shadow.camera.near = o.near ?? .5; l.shadow.camera.far = o.far ?? 70;
-              l.shadow.bias = -0.0006;
+              l.shadow.camera.updateProjectionMatrix();
+              l.shadow.bias = -0.0004;
+              l.shadow.normalBias = 0.022;
+              l.shadow.radius = 2;
             }
             scene.add(l); return l;
           },
@@ -665,11 +673,36 @@
         onFrame(fn) { if (typeof fn === "function") updates.push(fn); }
       };
 
+      /* Soft image-based ambient: sky above, warm horizon, dark earth bounce. */
+      function buildEnvironment() {
+        if (!T.PMREMGenerator) return;
+        try {
+          const C = scene.userData.skyColors || { top: "#9cc0dd", mid: "#d3e2e8", bottom: "#ece7d8" };
+          const c = cvs(256, 128, (g, w, h) => {
+            const gr = g.createLinearGradient(0, 0, 0, h);
+            gr.addColorStop(0, C.top); gr.addColorStop(.3, C.mid); gr.addColorStop(.46, C.bottom);
+            gr.addColorStop(.5, "#d8ccb6"); gr.addColorStop(.55, "#746c5b"); gr.addColorStop(1, "#34302a");
+            g.fillStyle = gr; g.fillRect(0, 0, w, h);
+            const rg = g.createRadialGradient(w * .24, h * .45, 2, w * .24, h * .45, w * .23);
+            rg.addColorStop(0, "rgba(255,240,208,.95)"); rg.addColorStop(.35, "rgba(255,236,198,.45)"); rg.addColorStop(1, "rgba(255,232,190,0)");
+            g.fillStyle = rg; g.fillRect(0, 0, w, h);
+          });
+          const envTex = canvasTex(c, { wrap: false });
+          envTex.mapping = T.EquirectangularReflectionMapping;
+          const pm = new T.PMREMGenerator(renderer);
+          const rt = pm.fromEquirectangular(envTex);
+          scene.environment = rt.texture;
+          scene.userData.envRT = rt;
+          pm.dispose(); envTex.dispose();
+        } catch (err) { /* environment map is optional */ }
+      }
+
       let built = null;
       try { built = build(ctx) || {}; }
       catch (e) { console.error("Tour scene build failed", e); fail("The 3D tour scene could not be built."); return; }
       if (!scene.background) ctx.sky("#a9c7de", "#d7e5ec", "#e9e3d2", { fog: "#dce7ea", fogNear: 26, fogFar: 140 });
       if (built.exposure) renderer.toneMappingExposure = built.exposure;
+      buildEnvironment();
       if (location.search.includes("debug")) window.__tourPhotos = { loaded: 0, applied: 0, total: photoMats.size };
       for (const key of photoMats.keys()) requestPhoto(key);
 

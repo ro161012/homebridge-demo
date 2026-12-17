@@ -48,11 +48,11 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
 
   /* ---------- sky, fog, lights ---------- */
   sky("#7fbadd", "#d3e8ee", "#e9efdc", { fog: "#e4efe3", fogNear: 24, fogFar: 92 });
-  light.hemi("#dcebf5", "#7c8b5a", 0.7);
-  light.dir("#fff2d0", 1.5, -9, 12, 10, { tx: 0, ty: 0.6, tz: 2, size: 16, far: 85 });
-  const fireLight = light.point("#ff9b4d", 1.12, 0.25, 1.3, 1.15, { distance: 7.5, decay: 1.35 });
-  const kitchenLight = light.point("#fff0d0", 0.85, -3.0, 2.72, -1.1, { distance: 7, decay: 1.2 });
-  const zashikiLight = light.point("#ffe6bf", 0.5, 3.2, 2.7, 1.0, { distance: 7, decay: 1.2 });
+  light.hemi("#d4e8f5", "#74845a", 0.45);
+  light.dir("#fff0cc", 1.85, -9, 10.2, 10, { tx: 0, ty: 0.6, tz: 2, size: 16, far: 85 });
+  const fireLight = light.point("#ff9548", 1.45, 0.25, 1.3, 1.15, { distance: 7.5, decay: 1.45 });
+  const kitchenLight = light.point("#ffedc8", 1.02, -3.0, 2.72, -1.1, { distance: 7, decay: 1.35 });
+  const zashikiLight = light.point("#ffe2b8", 0.68, 3.2, 2.7, 1.0, { distance: 7, decay: 1.35 });
 
   /* ---------- exterior: satoyama, paddies, river, hills ---------- */
   plane(74, 74, gardenMat, 0, -0.32, 8, { rx: -Math.PI / 2 });
@@ -442,7 +442,7 @@ window.HB_TOUR_SCENES["shimanto"] = function (ctx) {
 
   return {
     fov: 60,
-    exposure: .94,
+    exposure: .93,
     shots: [
       { key: "Fields", title: "A farmhouse above its own rice field",
         text: "This sample 1962 farmhouse sits on a raised stone base above vivid paddies near the Shimanto River in Kochi.",

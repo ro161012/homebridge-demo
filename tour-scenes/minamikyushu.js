@@ -10,11 +10,11 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   /* ---------- sky, fog and lights ---------- */
   sky("#7fa9bd", "#c9dcd6", "#f1e2c5", { fog: "#dfe7dd", fogNear: 22, fogFar: 88 });
-  light.hemi("#d8eaf0", "#667555", 0.58);
-  light.dir("#ffe0aa", 1.35, 12, 10, 12, { tx: 0, ty: 0.8, tz: 4, size: 17, far: 60, map: 1024 });
-  const livingLamp = light.point("#ffd7a0", 0.60, 2.95, F + 1.95, 0.35, { distance: 7.5, decay: 1.2 });
-  const kitchenLamp = light.point("#ffd9a8", 0.56, -2.85, F + 1.92, 0.75, { distance: 7, decay: 1.2 });
-  const bathLight = light.point("#e6f0f2", 0.36, 0.15, F + 1.65, -2.85, { distance: 5.8, decay: 1.2 });
+  light.hemi("#d3e6f2", "#5d6852", 0.40);
+  light.dir("#ffdba9", 1.72, 12, 8.6, 12, { tx: 0, ty: 0.8, tz: 4, size: 17, far: 60, map: 1024 });
+  const livingLamp = light.point("#ffc98f", 0.80, 2.95, F + 1.95, 0.35, { distance: 7.5, decay: 1.35 });
+  const kitchenLamp = light.point("#ffcd97", 0.80, -2.85, F + 1.92, 0.75, { distance: 7, decay: 1.35 });
+  const bathLight = light.point("#e4f0f4", 0.44, 0.15, F + 1.65, -2.85, { distance: 5.8, decay: 1.3 });
   /* ---------- shared materials ---------- */
   const plaster = mat("#e7decd", { map: textures.plaster({ base: "#e7decd", rx: 2, ry: 2 }), roughness: .95 });
   const plasterFront = mat("#ece3d2", { map: textures.plaster({ base: "#ece3d2", rx: 3, ry: 2, seed: 27 }), roughness: .95 });
@@ -480,7 +480,7 @@ window.HB_TOUR_SCENES["minamikyushu"] = function (ctx) {
   /* ---------- six-stop camera tour ---------- */
   return {
     fov: 60,
-    exposure: .92,
+    exposure: .95,
     shots: [
       {
         key: "Tea rows", title: "Tea rows in the morning mist",

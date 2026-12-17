@@ -41,8 +41,8 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
 
   /* ---------- sky and exterior setting ---------- */
   sky("#7ea5cf", "#c8dceb", "#edf2f4", { fog: "#e1eaf1", fogNear: 26, fogFar: 135 });
-  light.hemi("#dceaf8", "#8b8b93", 0.6);
-  light.dir("#ffe3bf", 1.25, -9, 12, 10, { tx: 0, ty: 1.2, tz: 0, size: 16, map: 1024 });
+  light.hemi("#d4e6f8", "#888a92", 0.42);
+  light.dir("#ffdfb8", 1.68, -10, 8.6, 11, { tx: 0, ty: 1.2, tz: 0, size: 16, map: 1024 });
   plane(140, 140, snow, 0, -0.24, 0, { rx: -R, receive: true });
   plane(24, 2.2, lane, -4.2, -0.228, 6.05, { rx: -R, receive: true });
 
@@ -281,7 +281,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   });
   const steamMat = basic("#ffffff", { transparent: true, opacity: .18, depthWrite: false });
   const steam = [0, 1].map(() => sphere(.07, steamMat, HX + .23, 1.45, HZ, { seg: 8, cast: false, receive: false }));
-  const hearthLight = light.point("#ff9b56", 1.21, HX, .82, HZ, { distance: 7.5, decay: 1.35 });
+  const hearthLight = light.point("#ff9550", 1.55, HX, .82, HZ, { distance: 7.5, decay: 1.45 });
 
   /* ---------- warm living room ---------- */
   plane(2.55, 2.05, mat("#b66d50", { map: ctx.tex(64, 64, (g, w, h) => { g.fillStyle = "#b66d50"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e3c59f"; g.lineWidth = 3; g.strokeRect(7, 7, w - 14, h - 14); g.strokeStyle = "rgba(70,35,25,.25)"; g.lineWidth = 1; g.strokeRect(16, 16, w - 32, h - 32); }), roughness: .95 }), 3.05, .012, 2.32, { rx: -R, receive: true });
@@ -303,7 +303,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   /* pendant lamp over the table */
   cyl(.012, .012, .7, 6, beam, TX, 2.38, TZ - .1, { cast: false });
   cyl(.11, .27, .24, 16, mat("#f4e3c4", { emissive: "#ffd9a0", emissiveIntensity: .45, roughness: .85, side: "double" }), TX, 1.98, TZ - .1, { cast: false });
-  const roomLamp = light.point("#ffd6a2", .80, TX, 2.02, TZ - .1, { distance: 8, decay: 1.3 });
+  const roomLamp = light.point("#ffd09a", .94, TX, 2.02, TZ - .1, { distance: 8, decay: 1.4 });
 
   /* divider shelf between living room and work nook */
   box(2.1, .92, .32, cedar, 4.12, .46, -.6, { cast: true });
@@ -323,7 +323,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
   cyl(.09, .1, .025, 14, beam, 4.25, .805, -3.02, { cast: false });
   cyl(.014, .014, .42, 8, beam, 4.21, .99, -3.04, { rz: .32, cast: false });
   cyl(.045, .09, .13, 12, mat("#e8c58f", { emissive: "#ffd89c", emissiveIntensity: .35, roughness: .8, side: "double" }), 4.1, 1.2, -3.0, { rz: .45, cast: false });
-  const deskLamp = light.point("#ffe0ad", .67, 4.12, 1.16, -2.92, { distance: 5.5, decay: 1.4 });
+  const deskLamp = light.point("#ffdcaa", .80, 4.12, 1.16, -2.92, { distance: 5.5, decay: 1.5 });
   /* chair pulled slightly back from the desk */
   rbox(.5, .07, .48, .02, creamCloth, 3.42, .46, -2.36, { cast: true });
   [[-.2, -.19], [.2, -.19], [-.2, .19], [.2, .19]].forEach(([dx, dz]) => box(.055, .45, .055, timber, 3.42 + dx, .225, -2.36 + dz));
@@ -407,7 +407,7 @@ window.HB_TOUR_SCENES["iiyama"] = function (ctx) {
 
   return {
     fov: 60,
-    exposure: .88,
+    exposure: .90,
     shots: [
       {
         key: "Snow lane", title: "A cleared lane in deep snow",
