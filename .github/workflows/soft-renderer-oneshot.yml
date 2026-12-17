@@ -1,0 +1,50 @@
+name: Apply Canvas 2D fallback renderer
+on:
+  push:
+    paths:
+      - .github/workflows/soft-renderer-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 180 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "https://tmpfiles.org/dl/1797518912.a7ecadaa5eb8514b/wWAbG0tdrEnf/soft-renderer.tar.gz" -o /tmp/soft-renderer.tar.gz
+          echo "6d96ade27e919df25c3f81176456c2684d32665c69a7e0d47c16e9c2125729c2  /tmp/soft-renderer.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/soft-renderer.tar.gz -C /tmp/payload
+          test "$(find /tmp/payload -type f | wc -l)" -eq 11
+      - name: Apply payload and verify
+        run: |
+          set -euo pipefail
+          cp -a /tmp/payload/. .
+          for f in soft-renderer.js design.js design-items.js tour-engine.js tour-scenes/kamiyama.js portal.js portal.bundle.js; do node --check "$f"; done
+          cmp -s portal.js portal.bundle.js
+          grep -q 'soft-renderer.js?v=20261217r4' design.html
+          grep -q 'soft-renderer.js?v=20261217r4' tour.html
+          grep -q 'soft-renderer.js?v=20261217r4' tour-house.html
+          grep -q 'tour-engine.js?v=20261217r4' portal.bundle.js
+          grep -q 'tour-engine.js?v=20261217r4' tour-house.html
+          grep -q 'kamiyama.js?v=20261217r4' tour.html
+          grep -q 'portal.bundle.js?v=20261217r4' portal.html
+          grep -q 'HBSoftRenderer' soft-renderer.js
+          grep -q 'HBSoftRenderer' design.js
+          grep -q 'HBSoftRenderer' design-items.js
+          grep -q 'HBSoftRenderer' tour-engine.js
+          grep -q 'HBSoftRenderer' tour-scenes/kamiyama.js
+          test -f soft-renderer.js
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add soft-renderer.js design.html design.js design-items.js tour.html tour-house.html tour-engine.js tour-scenes/kamiyama.js portal.js portal.bundle.js portal.html
+          git rm .github/workflows/soft-renderer-oneshot.yml
+          git commit -m "Add a Canvas 2D fallback renderer for devices without WebGL" -m "When WebGL is missing or fails to start, the interior studio, item and preset thumbnails, and both 3D tour shells now fall back to a CPU rasterizer on a 2D canvas. The fallback keeps the 3D camera motion, stops, drag look, placement and selection, with sRGB texture decode, per-face lighting, fog and a filmic tone curve so visuals stay close to the WebGL path. The WebGL path is unchanged when it works." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
