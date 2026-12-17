@@ -2413,6 +2413,7 @@
   }
 
   function buildEnvironment() {
+    if (renderer && renderer.isSoftRenderer) return;
     try {
       const pm = new T.PMREMGenerator(renderer);
       const envScene = new T.Scene();
@@ -2501,14 +2502,32 @@
     if (!window.THREE) { showFail("The 3D library could not load. Check your connection and reload."); return; }
 
     T = window.THREE;
-    LOW_POWER = matchMedia("(max-width: 900px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || softwareGL();
+    const glOK = window.HBSoftRenderer ? window.HBSoftRenderer.canUseWebGL() : true;
+    const softwareProbe = softwareGL();
+    LOW_POWER = matchMedia("(max-width: 900px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || softwareProbe || !glOK;
 
-    try {
-      renderer = new T.WebGLRenderer({ canvas, antialias: !LOW_POWER, powerPreference: "high-performance" });
-    } catch (e) {
-      console.error("Studio WebGL unavailable", e);
-      showFail("Your browser could not start WebGL, which the 3D studio needs. Try a newer browser or enable hardware acceleration.");
-      return;
+    renderer = null;
+    if (glOK) {
+      try {
+        renderer = new T.WebGLRenderer({ canvas, antialias: !LOW_POWER, powerPreference: "high-performance" });
+      } catch (e) {
+        console.warn("Studio WebGL unavailable, using the Canvas 2D fallback", e);
+        renderer = null;
+      }
+    }
+    if (!renderer) {
+      if (!window.HBSoftRenderer) {
+        showFail("Your browser could not start the room view. Try a newer browser.");
+        return;
+      }
+      try {
+        renderer = window.HBSoftRenderer.create(T, canvas, { label: "studio" });
+      } catch (e2) {
+        console.error("Studio fallback renderer unavailable", e2);
+        showFail("Your browser could not start the room view. Try a newer browser.");
+        return;
+      }
+      LOW_POWER = true;
     }
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -2567,7 +2586,7 @@
     rafId = requestAnimationFrame(frame);
 
     const dbg = window.__studio = {
-      get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get textures() { return rawTex; },
+      get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get soft() { return !!(renderer && renderer.isSoftRenderer); }, get textures() { return rawTex; },
       get world() { return world; }, get catalog() { return CAT; }, state, history, SETS, WALLS, FLOORS, LIGHTS, applyWall, applyFloor, applyLight, setCamera, setTab, resetRoom,
       applyPreset: applyPresetById, surpriseMe, exportImage,
       get presetThumbs() { return presetThumbs; },

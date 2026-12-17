@@ -66,12 +66,28 @@
           return /swiftshader|llvmpipe|software|swangle|basic render/i.test(String(name));
         } catch { return false; }
       }
-      const SOFTWARE = softwareGL();
-      const LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || SOFTWARE;
-      let renderer;
-      try {
-        renderer = new T.WebGLRenderer({ canvas, antialias: !SOFTWARE, powerPreference: LOW_POWER ? "default" : "high-performance" });
-      } catch (e) { fail(); throw e; }
+      const SOFTWARE_GL = softwareGL();
+      const glOK = window.HBSoftRenderer ? window.HBSoftRenderer.canUseWebGL() : true;
+      let LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || SOFTWARE_GL || !glOK;
+      let renderer = null;
+      if (glOK) {
+        try {
+          renderer = new T.WebGLRenderer({ canvas, antialias: !SOFTWARE_GL, powerPreference: LOW_POWER ? "default" : "high-performance" });
+        } catch (e) {
+          console.warn("Tour WebGL unavailable, using the Canvas 2D fallback", e);
+          renderer = null;
+        }
+      }
+      if (!renderer) {
+        if (!window.HBSoftRenderer) { fail(); return; }
+        try {
+          renderer = window.HBSoftRenderer.create(T, canvas, { label: "tour" });
+        } catch (e2) {
+          console.error("Tour fallback renderer unavailable", e2); fail(); return;
+        }
+        LOW_POWER = true;
+      }
+      const SOFTWARE = SOFTWARE_GL || !!renderer.isSoftRenderer;
       renderer.shadowMap.enabled = !SOFTWARE;
       renderer.shadowMap.type = LOW_POWER ? T.PCFShadowMap : T.PCFSoftShadowMap;
       renderer.outputEncoding = T.sRGBEncoding;
@@ -676,7 +692,7 @@
 
       /* Soft image-based ambient: sky above, warm horizon, dark earth bounce. */
       function buildEnvironment() {
-        if (!T.PMREMGenerator) return;
+        if (!T.PMREMGenerator || (renderer && renderer.isSoftRenderer)) return;
         try {
           const C = scene.userData.skyColors || { top: "#9cc0dd", mid: "#d3e2e8", bottom: "#ece7d8" };
           const c = cvs(256, 128, (g, w, h) => {

@@ -20,8 +20,8 @@ function connectionSlow() {
 }
 function warmTourAssets(target, priority) {
   if (connectionSlow()) return;
-  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217r2"];
-  if (target === "kamiyama") urls.push("tour-scenes/kamiyama.js?v=20261217r2");
+  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217r4"];
+  if (target === "kamiyama") urls.push("tour-scenes/kamiyama.js?v=20261217r4");
   else if (target && TOUR_SCENE_IDS.includes(target)) urls.push(`tour-scenes/${target}.js?v=20261217r2`);
   urls.forEach(url => {
     if (tourWarmed.has(url)) return;

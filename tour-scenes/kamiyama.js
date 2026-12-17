@@ -15,13 +15,24 @@ function softwareGL() {
     return /swiftshader|llvmpipe|software|swangle|basic render/i.test(String(name));
   } catch { return false; }
 }
-const SOFTWARE = softwareGL();
-const LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || SOFTWARE;
+const GL_OK = window.HBSoftRenderer ? window.HBSoftRenderer.canUseWebGL() : true;
+const SOFTWARE_GL = softwareGL();
+let SOFTWARE = SOFTWARE_GL || !GL_OK;
+let LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || SOFTWARE;
 const tBuildStart = performance.now();
 if (window.__hbLoad) window.__hbLoad(30, "Building the room");
-let renderer;
-try { renderer = new T.WebGLRenderer({ canvas, antialias: !SOFTWARE, powerPreference: LOW_POWER ? "default" : "high-performance" }); }
-catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
+let renderer = null;
+if (GL_OK) {
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: !SOFTWARE_GL, powerPreference: LOW_POWER ? "default" : "high-performance" }); }
+  catch (e) { console.warn("Tour WebGL unavailable, using the Canvas 2D fallback", e); renderer = null; }
+}
+if (!renderer) {
+  if (!window.HBSoftRenderer) { document.getElementById("fail").style.display = "grid"; throw new Error("WebGL unavailable"); }
+  try { renderer = window.HBSoftRenderer.create(T, canvas, { label: "tour-kamiyama" }); }
+  catch (e) { console.error("Tour fallback renderer unavailable", e); document.getElementById("fail").style.display = "grid"; throw e; }
+  LOW_POWER = true;
+  SOFTWARE = true;
+}
 renderer.shadowMap.enabled = !SOFTWARE;
 renderer.shadowMap.type = LOW_POWER ? T.PCFShadowMap : T.PCFSoftShadowMap;
 renderer.outputEncoding = T.sRGBEncoding;
@@ -1061,7 +1072,7 @@ const windowSun = new T.DirectionalLight("#ffddb0", .52);
 windowSun.position.set(1.5, 3.2, 8); windowSun.target.position.set(2, .5, -1); scene.add(windowSun.target);
 windowSun.castShadow = false; scene.add(windowSun);
 (function buildEnvMap() {
-  if (!T.PMREMGenerator) return;
+  if (!T.PMREMGenerator || renderer.isSoftRenderer) return;
   try {
     const c = cvs(256, 128, (g, w, h) => {
       const gr = g.createLinearGradient(0, 0, 0, h);

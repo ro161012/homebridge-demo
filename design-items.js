@@ -1384,7 +1384,17 @@
     const W = LOW ? 220 : 300, H = LOW ? 165 : 225;
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
-    const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "low-power" });
+    let r = null;
+    const canGL = !window.HBSoftRenderer || window.HBSoftRenderer.canUseWebGL();
+    if (canGL) {
+      try {
+        r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "low-power" });
+      } catch (e) { r = null; }
+    }
+    if (!r) {
+      if (!window.HBSoftRenderer) throw new Error("No renderer available for thumbnails");
+      r = window.HBSoftRenderer.create(T, cv, { alpha: true, label: "thumb", lightGain: 1.0, envFill: 0.2 });
+    }
     r.setPixelRatio(1);
     r.setSize(W, H, false);
     r.outputEncoding = T.sRGBEncoding;
