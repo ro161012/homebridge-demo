@@ -20,9 +20,9 @@ function connectionSlow() {
 }
 function warmTourAssets(target, priority) {
   if (connectionSlow()) return;
-  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217h"];
-  if (target === "kamiyama") urls.push("tour-scenes/kamiyama.js?v=20261217h");
-  else if (target && TOUR_SCENE_IDS.includes(target)) urls.push(`tour-scenes/${target}.js?v=20261217h`);
+  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217r2"];
+  if (target === "kamiyama") urls.push("tour-scenes/kamiyama.js?v=20261217r2");
+  else if (target && TOUR_SCENE_IDS.includes(target)) urls.push(`tour-scenes/${target}.js?v=20261217r2`);
   urls.forEach(url => {
     if (tourWarmed.has(url)) return;
     tourWarmed.add(url);
@@ -51,80 +51,80 @@ const DATA = {
   prefectures: ["Tokushima","Wakayama","Kochi","Nagano","Yamanashi","Kagoshima","Ehime","Oita","Yamaguchi","Kagawa","Shimane","Akita"],
   listings: [
     {
-      id:"kamiyama", title:"Hillside kominka with irori hearth", town:"Kamiyama", pref:"Tokushima",
+      id:"kamiyama", title:"Cedar farmhouse above the Akui River", town:"Kamiyama", pref:"Tokushima",
       price:1800000, reno:3200000, size:128, rooms:5, year:1958, move:3, tour:true,
       land:620, structure:"Post-and-beam cedar frame", parking:"2 cars", water:"Municipal water; septic tank",
-      heating:"Irori hearth and new heat pump", access:"10 min to Kamiyama town centre; 50 min to Tokushima city", ref:"HB-KM-01",
-      accessList:["Kamiyama town centre: 10 min by car","JR Tokushima Station: 50 min by car","Tokushima Airport: 55 min by car","Supermarket and clinic: within 10 min by car"],
+      heating:"Irori hearth and new heat pump", access:"10 min to Kamiyama town center; 50 min to Tokushima city", ref:"HB-KM-01",
+      accessList:["Kamiyama town center: 10 min by car","JR Tokushima Station: 50 min by car","Tokushima Airport: 55 min by car","Supermarket and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Gassho-zukuri_farmhouse-01.jpg/1280px-Gassho-zukuri_farmhouse-01.jpg",
-      blurb:"A 1950s farmhouse above the Akui River valley, with original cedar beams and a sunken irori hearth in the main room. The renovation covers new tatami, a rebuilt kitchen and bath, insulation and roof work.",
+      blurb:"A 1950s farmhouse above the Akui River valley. The original cedar frame and sunken irori stay; the renovation adds new tatami, a rebuilt kitchen and bath, insulation and roof repairs.",
       works:["New tatami in three rooms","Kitchen and bath rebuilt","Insulation and double glazing","Thatch roof repaired"]
     },
     {
-      id:"kozagawa", title:"River-view house near the coast", town:"Kozagawa", pref:"Wakayama",
+      id:"kozagawa", title:"Tiled-roof house on the Koza River", town:"Kozagawa", pref:"Wakayama",
       price:1200000, reno:2600000, size:96, rooms:4, year:1974, move:3, tour:true,
       land:380, structure:"Timber frame with tiled roof", parking:"3 cars", water:"Municipal water; septic tank",
       heating:"Heat pumps", access:"12 min to Koza Station; 20 min to the Pacific coast", ref:"HB-KZ-02",
-      accessList:["Koza Station: 12 min by car","Pacific coast: 20 min by car","Tanabe city centre: 35 min by car","Shop and clinic: within 10 min by car"],
+      accessList:["Koza Station: 12 min by car","Pacific coast: 20 min by car","Tanabe city center: 35 min by car","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Old_Main_House_of_the_Ando_Family_%28%E6%97%A7%E5%AE%89%E8%97%A4%E5%AE%B6%E4%BD%8F%E5%AE%85%E4%B8%BB%E5%B1%8B%29_in_Jidayubori_Park%27s_Old_Farmhouse_Garden_%28%E6%AC%A1%E5%A4%A7%E5%A4%AB%E5%A0%80%E5%85%AC%E5%9C%92%E6%B0%91%E5%AE%B6%E5%9C%92%29_-_panoramio.jpg/1280px-Old_Main_House_of_the_Ando_Family_%28%E6%97%A7%E5%AE%89%E8%97%A4%E5%AE%B6%E4%BD%8F%E5%AE%85%E4%B8%BB%E5%B1%8B%29_in_Jidayubori_Park%27s_Old_Farmhouse_Garden_%28%E6%AC%A1%E5%A4%A7%E5%A4%AB%E5%A0%80%E5%85%AC%E5%9C%92%E6%B0%91%E5%AE%B6%E5%9C%92%29_-_panoramio.jpg",
-      blurb:"A tiled-roof family home on the Koza River, about 20 minutes from the Pacific coast. Solid structure with dated interiors and a straightforward renovation.",
+      blurb:"A solid timber house on the Koza River, about 20 minutes from the Pacific. The interior is dated, so the renovation is mostly cosmetic: bathroom, floors and exterior paint.",
       works:["Bathroom replaced","Floors refinished","Exterior walls repainted"]
     },
     {
-      id:"shimanto", title:"Farmhouse with its own rice field", town:"Shimanto", pref:"Kochi",
+      id:"shimanto", title:"Shimanto farmhouse with 600 m² of rice field", town:"Shimanto", pref:"Kochi",
       price:900000, reno:3800000, size:142, rooms:6, year:1962, move:4, tour:true,
       land:1260, structure:"Traditional timber frame", parking:"4 cars", water:"Private well; municipal water available",
       heating:"Wood stove and heat pump", access:"18 min to Ekawasaki Station; 35 min to Shimanto city", ref:"HB-SM-03",
-      accessList:["Ekawasaki Station: 18 min by car","Shimanto city centre: 35 min by car","Kochi Airport: about 100 min by car","Rice field and river: on site"],
+      accessList:["Ekawasaki Station: 18 min by car","Shimanto city center: 35 min by car","Kochi Airport: about 100 min by car","Rice field and river: on site"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/71-1221a_Kyoto_Hamasaka%2C_Japan_1971_%2851371250636%29.jpg/1280px-71-1221a_Kyoto_Hamasaka%2C_Japan_1971_%2851371250636%29.jpg",
-      blurb:"A large farmhouse on the Shimanto River with a 600 m² rice field included. The biggest renovation in the sample set, and the lowest asking price.",
+      blurb:"A large timber farmhouse on the Shimanto River with 600 m² of rice field. It needs the most work of the six homes and has the lowest asking price.",
       works:["Foundation reinforced","Kitchen and bath rebuilt","Septic system installed","Roof repaired"]
     },
     {
-      id:"iiyama", title:"Snow-country house near the slopes", town:"Iiyama", pref:"Nagano",
+      id:"iiyama", title:"Thatched snow-country house near the slopes", town:"Iiyama", pref:"Nagano",
       price:2500000, reno:2900000, size:115, rooms:5, year:1980, move:3, tour:true,
       land:510, structure:"Timber frame with steep thatched roof", parking:"2 cars", water:"Municipal water; septic tank",
       heating:"New heat pump and floor heating", access:"15 min to Iiyama Station; 25 min to two ski areas", ref:"HB-IY-04",
       accessList:["Iiyama Station: 15 min by car","Two ski areas: within 25 min by car","Nagano city: about 45 min by car","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Chiiori_House_Winter.jpg/1280px-Chiiori_House_Winter.jpg",
-      blurb:"A traditional snow-country house with a steep thatched roof built for heavy snow, 15 minutes from two ski areas. Popular with buyers who work remotely and want a base for winter.",
+      blurb:"A steep thatched roof built for heavy snow, 15 minutes from two ski areas. The renovation replaces the heating, windows and interior paint.",
       works:["Heating system replaced","Windows replaced","Interior repainted"]
     },
     {
-      id:"hokuto", title:"Fuji-view townhouse near the station", town:"Hokuto", pref:"Yamanashi",
+      id:"hokuto", title:"Two-story townhouse, 8 minutes from the station", town:"Hokuto", pref:"Yamanashi",
       price:3800000, reno:1900000, size:88, rooms:3, year:1991, move:2, tour:true,
-      land:290, structure:"Two-storey timber frame", parking:"1 car", water:"Municipal water and sewer",
+      land:290, structure:"Two-story timber frame", parking:"1 car", water:"Municipal water and sewer",
       heating:"Heat pump", access:"8 min on foot to the JR station; 90 min to Tokyo by train", ref:"HB-HK-05",
-      accessList:["JR station: 8 min on foot","Kofu city centre: about 35 min by train","Tokyo: about 90 min by train","Shop and clinic: within 10 min by car"],
+      accessList:["JR station: 8 min on foot","Kofu city center: about 35 min by train","Tokyo: about 90 min by train","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Fujiyoshida_-_Fujiyoshida6763.jpg/1280px-Fujiyoshida_-_Fujiyoshida6763.jpg",
-      blurb:"A compact two-storey town house on a quiet back street, with Mount Fuji closing the view at the end of the road. The light renovation covers the kitchen, flooring and front windows, so it has the fastest move-in in the sample set.",
+      blurb:"A compact two-story townhouse on a quiet back street, with Mount Fuji at the end of the road. The renovation is the lightest of the six: kitchen, flooring and front windows. It has the fastest move-in here.",
       works:["Kitchen updated","New flooring","Front windows replaced"]
     },
     {
-      id:"minamikyushu", title:"Tea-field house with a garden", town:"Minamikyushu", pref:"Kagoshima",
+      id:"minamikyushu", title:"Single-story house among the tea fields", town:"Minamikyushu", pref:"Kagoshima",
       price:600000, reno:3100000, size:104, rooms:4, year:1968, move:3, tour:true,
-      land:760, structure:"Single-storey timber frame", parking:"2 cars", water:"Municipal water; septic tank",
-      heating:"Heat pump", access:"15 min to the JR station; 20 min to Chiran town centre", ref:"HB-MK-06",
-      accessList:["JR station: 15 min by car","Chiran town centre: about 20 min by car","Kagoshima city: about 45 min by car","Shop and clinic: within 10 min by car"],
+      land:760, structure:"Single-story timber frame", parking:"2 cars", water:"Municipal water; septic tank",
+      heating:"Heat pump", access:"15 min to the JR station; 20 min to Chiran town center", ref:"HB-MK-06",
+      accessList:["JR station: 15 min by car","Chiran town center: about 20 min by car","Kagoshima city: about 45 min by car","Shop and clinic: within 10 min by car"],
       photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Shinden_Rest_House_in_tea_fields_-_Korakuen_%28Okayama%29_-_DSC01549.JPG/1280px-Shinden_Rest_House_in_tea_fields_-_Korakuen_%28Okayama%29_-_DSC01549.JPG",
-      blurb:"A single-story house among green tea fields, with a walled garden and stone lantern. Warm winters and the lowest all-in total in the sample.",
+      blurb:"A single-story house among tea fields, with a walled garden and a stone lantern. It has the lowest all-in total of the six, in a part of Kagoshima with mild winters.",
       works:["Roof tiles replaced","Bath rebuilt","Garden wall repaired"]
     }
   ],
   steps: {
     buyer: [
       { t:"Consultation", s:"Free, online", fee:"Free", what:["Video call about your budget, location and plans","We explain how buying a home in Japan works for foreigners"], who:"HomeBridge coordinator" },
-      { t:"Property match", s:"Translated listings", fee:"Included", what:["We shortlist vacant homes that fit your needs","Translated listings, photos and a live video walkthrough"], who:"HomeBridge coordinator" },
-      { t:"True-Cost Report", s:"Know the total first", fee:"¥50,000", what:["Architect inspection of the home you choose","Fixed renovation quote, ownership check, hazard and rebuilding limits"], who:"Licensed inspector and architect" },
-      { t:"Purchase", s:"One coordinator", fee:"¥350,000", what:["Contract papers translated and explained in English","We schedule the licensed agent, judicial scrivener and tax professional"], who:"Licensed agent and judicial scrivener" },
-      { t:"Move-in", s:"About 3 months", fee:"¥600,000", what:["We manage the renovation to the fixed quote","Final architect inspection, then utilities and local services set up"], who:"Licensed contractors and architect" }
+      { t:"Home shortlist", s:"Listings and video viewing", fee:"Included", what:["We shortlist vacant homes within your budget and region","You get English listings, photos and a live video walkthrough"], who:"HomeBridge coordinator" },
+      { t:"True-Cost Report", s:"Fixed quote before you commit", fee:"¥50,000", what:["An architect inspects your chosen home","You get a fixed renovation quote, plus checks on ownership, hazards and rebuilding limits"], who:"Licensed inspector and architect" },
+      { t:"Purchase", s:"Contract and payment", fee:"¥350,000", what:["Your coordinator translates and explains the contract papers","We bring in the licensed agent, judicial scrivener and tax professional"], who:"Licensed agent and judicial scrivener" },
+      { t:"Move-in", s:"About 3 months", fee:"¥600,000", what:["We manage the build to the fixed quote","The architect signs off, then we help set up utilities and local services"], who:"Licensed contractors and architect" }
     ],
     owner: [
-      { t:"List for free", s:"5 minutes online", fee:"Free", what:["Tell us where the home is and its condition","Upload a few photos from your phone"], who:"You" },
-      { t:"Verification", s:"Local check", fee:"Free", what:["A coordinator and licensed local agent confirm ownership","We note repairs the home will need"], who:"HomeBridge and a licensed agent" },
-      { t:"Go live", s:"Seen worldwide", fee:"Free", what:["Your home appears to foreign buyers in English","Photos and a video walkthrough are added"], who:"HomeBridge coordinator" },
-      { t:"Buyer found", s:"True-Cost Report", fee:"Free", what:["A buyer pays for an inspection and fixed quote","You get a clear offer, explained in Japanese"], who:"Buyer, inspector, licensed agent" },
-      { t:"Sale closes", s:"Home in use again", fee:"Free", what:["The licensed agent and scrivener handle the sale","Your home has a new family, and the town a new resident"], who:"Licensed agent and judicial scrivener" }
+      { t:"List for free", s:"About five minutes", fee:"Free", what:["Tell us where the home is and its condition","Upload a few photos from your phone"], who:"You" },
+      { t:"Verification", s:"Ownership and condition", fee:"Free", what:["A coordinator and licensed local agent confirm ownership","We list the repairs the home will need"], who:"HomeBridge and a licensed agent" },
+      { t:"Go live", s:"English listing", fee:"Free", what:["Your home goes live to foreign buyers in English","We add photos and a short video walkthrough"], who:"HomeBridge coordinator" },
+      { t:"Buyer found", s:"Inspection and quote", fee:"Free", what:["A buyer pays for an inspection and a fixed quote","Your coordinator explains the offer in Japanese"], who:"Buyer, inspector, licensed agent" },
+      { t:"Sale closes", s:"Home sold", fee:"Free", what:["The licensed agent and scrivener complete the sale","The keys pass to the new owner and the house is off your hands"], who:"Licensed agent and judicial scrivener" }
     ]
   }
 };
@@ -183,7 +183,9 @@ const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduce
 const scrollMode = () => REDUCE_MOTION ? "auto" : "smooth";
 
 const houseIcon = `<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 16 5l13 11M7 15v12h18V15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 27v-8h6v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
-const heartIcon = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const heartIcon = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.75h11v16.5L12 16.2l-5.5 4.05V3.75Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter"/></svg>`;
+const arrowIcon = `<svg class="ui-arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+const closeIcon = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg>`;
 
 function imageHTML(h) {
   const src = h.photo || (h.photos && h.photos[0]);
@@ -197,7 +199,7 @@ function thumbHTML(h) {
 }
 function saveButton(h, extraClass="") {
   const on = saved.has(h.id);
-  const action = on ? "Remove from shortlist" : "Save to shortlist";
+  const action = on ? "Remove saved home" : "Save home";
   return `<button class="${extraClass} save-btn" type="button" data-save="${esc(h.id)}" aria-pressed="${on}" aria-label="${action}: ${esc(h.title)}" title="${action}">${heartIcon}</button>`;
 }
 
@@ -212,7 +214,7 @@ function updateThemeButton() {
   const next = active === "dark" ? "light" : "dark";
   button.setAttribute("aria-label", `Switch to ${next} mode`);
   button.setAttribute("title", `Switch to ${next} mode`);
-  $('meta[name="theme-color"]')?.setAttribute("content", active === "dark" ? "#061423" : "#f1f5f9");
+  $('meta[name="theme-color"]')?.setAttribute("content", active === "dark" ? "#181815" : "#f3eee4");
 }
 function initTheme() {
   updateThemeButton();
@@ -311,7 +313,7 @@ function renderSteps(animate = false) {
   state.step = Math.max(0, Math.min(state.step, steps.length - 1));
   const routeEl = $("#route");
   if (!routeEl) return;
-  routeEl.innerHTML = steps.map((s, index) => `<button type="button" class="step" role="tab" aria-selected="${index === state.step}" aria-controls="stepDetail" tabindex="${index === state.step ? "0" : "-1"}" data-i="${index}"><span class="n">${String(index + 1).padStart(2, "0")}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`).join("");
+  routeEl.innerHTML = steps.map((s, index) => `<button type="button" class="step" role="tab" id="step-tab-${index}" aria-selected="${index === state.step}" aria-controls="stepDetail" tabindex="${index === state.step ? "0" : "-1"}" data-i="${index}"><span class="n">${String(index + 1).padStart(2, "0")}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`).join("");
   const activeStep = routeEl.querySelector('.step[aria-selected="true"]');
   if (activeStep && routeEl.scrollWidth > routeEl.clientWidth + 1) {
     const rail = routeEl.getBoundingClientRect(), tab = activeStep.getBoundingClientRect();
@@ -323,6 +325,8 @@ function renderSteps(animate = false) {
   const sideLabel = state.side === "buyer" ? "Your cost at this step" : "Cost to you";
   const detailEl = $("#stepDetail");
   if (detailEl) {
+    detailEl.setAttribute("role", "tabpanel");
+    detailEl.setAttribute("aria-labelledby", `step-tab-${state.step}`);
     detailEl.innerHTML = `<div class="detail-main">
       <div class="detail-top"><span class="mono">Step ${String(state.step + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}</span><span class="detail-who">${state.side === "buyer" ? "Buyer route" : "Owner route"}</span></div>
       <h3>${esc(s.t)}</h3>
@@ -333,7 +337,7 @@ function renderSteps(animate = false) {
       <span class="mono">${sideLabel}</span>
       <div class="fee price">${esc(s.fee)}</div>
       <div class="ledger-who"><span class="mono">Handled by</span><b class="who">${esc(s.who)}</b></div>
-      <div class="detail-actions">${state.step > 0 ? '<button type="button" class="btn btn-ghost btn-small" data-go="-1">← Previous</button>' : ""}${state.step < steps.length - 1 ? '<button type="button" class="btn btn-primary btn-small" data-go="1">Next step <span aria-hidden="true">→</span></button>' : `<a class="btn btn-primary btn-small" href="${state.side === "buyer" ? "#browse" : "#list"}">${state.side === "buyer" ? "Browse homes" : "List your home"} <span aria-hidden="true">→</span></a>`}</div>
+      <div class="detail-actions">${state.step > 0 ? '<button type="button" class="btn btn-ghost btn-small" data-go="-1">Back</button>' : ""}${state.step < steps.length - 1 ? `<button type="button" class="btn btn-primary btn-small" data-go="1">Next step ${arrowIcon}</button>` : `<a class="btn btn-primary btn-small" href="${state.side === "buyer" ? "#browse" : "#list"}">${state.side === "buyer" ? "Browse homes" : "List your home"} ${arrowIcon}</a>`}</div>
     </aside>`;
     detailEl.classList.remove("is-swap");
     if (animate && !REDUCE_MOTION) { void detailEl.offsetWidth; detailEl.classList.add("is-swap"); }
@@ -468,9 +472,16 @@ function updateProofScene() {
   const total = jack.offsetHeight - window.innerHeight;
   const raw = total > 0 ? Math.min(1, Math.max(0, -jack.getBoundingClientRect().top / total)) : 0;
   const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-  track.style.transform = `translate3d(${(-raw * maxShift).toFixed(2)}px,0,0)`;
-  stage.style.setProperty("--proof-p", raw.toFixed(4));
-  const idx = Math.min(slides.length - 1, Math.round(raw * (slides.length - 1)));
+  const n = slides.length;
+  const pos = raw * (n - 1);
+  const seg = Math.min(Math.max(0, n - 2), Math.floor(pos));
+  const frac = Math.min(1, Math.max(0, pos - seg));
+  const u = frac <= 0.24 ? 0 : frac >= 0.76 ? 1 : (frac - 0.24) / 0.52;
+  const eased = u * u * (3 - 2 * u);
+  const moved = n > 1 ? (seg + eased) / (n - 1) : 0;
+  track.style.transform = `translate3d(${(-moved * maxShift).toFixed(2)}px,0,0)`;
+  stage.style.setProperty("--proof-p", moved.toFixed(4));
+  const idx = Math.min(n - 1, Math.round(moved * (n - 1)));
   if (idx !== state.proofIndex) {
     state.proofIndex = idx;
     const counter = $("#proofCounter");
@@ -544,6 +555,21 @@ function syncFilterControls() {
   const collections = { all: isDefaultFilters(), tour: Boolean(f.tourOnly), budget: Number(f.budget) === 5000000, rooms: Number(f.rooms) >= 4 };
   $$("#collectionChips [data-collection]").forEach(button => button.setAttribute("aria-pressed", String(Boolean(collections[button.dataset.collection]))));
 }
+function syncFilterDisclosure() {
+  const f = state.filters;
+  const count = (f.pref ? 1 : 0) + (Number(f.budget) < 7000000 ? 1 : 0) + (Number(f.rooms) > 0 ? 1 : 0) + (f.tourOnly ? 1 : 0);
+  const label = $("#filterActiveCount");
+  if (label) label.textContent = count ? `${count} applied` : "";
+  const panel = $("#filterMore");
+  if (!panel) return;
+  if (count > 0) {
+    panel.open = true;
+    panel.dataset.auto = "1";
+  } else if (panel.dataset.auto === "1") {
+    panel.open = false;
+    delete panel.dataset.auto;
+  }
+}
 function populatePrefs() {
   const pref = $("#fPref");
   const options = `<option value="">All prefectures</option>` + [...new Set(DATA.listings.map(h => h.pref))].sort().map(p => `<option>${esc(p)}</option>`).join("");
@@ -582,12 +608,12 @@ function listingCard(h, index = 0) {
       ${h.tour ? `<a class="tour-flag" href="${tourHref(h)}" aria-label="Open the 3D tour of ${esc(h.title)}"><i aria-hidden="true"></i> 3D tour</a>` : ""}
     </div>
     <div class="listing-body">
-      <span class="listing-kicker">${h.pending ? "Owner listing" : "True-Cost home"} <i aria-hidden="true">/</i> ${h.pending ? "Pending verification" : "Fixed renovation quote"}</span>
+      <span class="listing-kicker listing-ref">${h.pending ? "Owner submission" : esc(h.ref || "HB")} <i aria-hidden="true">/</i> ${h.pending ? "Awaiting verification" : "Illustrative photo"}</span>
       <button class="listing-title-btn" type="button" data-open="${esc(h.id)}">${esc(h.title)}</button>
       <p class="listing-specs">${specs}</p>
-      <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Move-in: tbc" : h.move === 2 ? "~2 months" : `~${esc(h.move)} months`}</span></div>
+      <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Move-in after verification" : `About ${esc(h.move)} months`}</span></div>
       <p class="price-break">${priceNote}</p>
-      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">View full ${h.pending ? "listing" : "costs"} <span aria-hidden="true">→</span></button>${h.tour ? `<a class="tour-link" href="${tourHref(h)}"><i aria-hidden="true"></i> Play 3D tour</a>` : ""}</div>
+      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">See full ${h.pending ? "listing" : "costs"} ${arrowIcon}</button>${h.tour ? `<a class="tour-link" href="${tourHref(h)}"><i aria-hidden="true"></i> Open 3D tour</a>` : ""}</div>
     </div>
   </article>`;
 }
@@ -605,6 +631,7 @@ function renderGrid() {
   if (!grid) return;
   const list = sortListings(allListings().filter(matchesFilters));
   syncFilterControls();
+  syncFilterDisclosure();
   $$(".budget-presets button").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.budget) === Number(state.filters.budget))));
   $("#resultCount").innerHTML = isDefaultFilters()
     ? `<b>${list.length}</b> home${list.length === 1 ? "" : "s"} for sale`
@@ -704,7 +731,7 @@ function syncSaveControls() {
   $$("[data-save]").forEach(button => {
     const home = allListings().find(h => h.id === button.dataset.save);
     const on = saved.has(button.dataset.save);
-    const action = on ? "Remove from shortlist" : "Save to shortlist";
+    const action = on ? "Remove saved home" : "Save home";
     button.setAttribute("aria-pressed", String(on));
     button.setAttribute("aria-label", `${action}: ${home?.title || "home"}`);
     button.title = action;
@@ -713,7 +740,7 @@ function syncSaveControls() {
   $$("[data-drawer-save]").forEach(button => {
     const on = saved.has(button.dataset.drawerSave);
     button.setAttribute("aria-pressed", String(on));
-    button.innerHTML = `${heartIcon}<span>${on ? "Saved" : "Save home"}</span>`;
+    button.innerHTML = `${heartIcon}<span>${on ? "Saved" : "Save"}</span>`;
   });
   renderSavedCount();
 }
@@ -721,7 +748,7 @@ function renderSavedCount() {
   const count = $("#savedCount");
   if (count) count.textContent = String(saved.size);
   const savedBtn = $("#savedBtn");
-  if (savedBtn) savedBtn.setAttribute("aria-label", `Open shortlist, ${saved.size} saved home${saved.size === 1 ? "" : "s"}`);
+  if (savedBtn) savedBtn.setAttribute("aria-label", `Open saved homes, ${saved.size} saved`);
   updateCompareButton();
 }
 function toggleSaved(id) {
@@ -732,10 +759,10 @@ function toggleSaved(id) {
   syncSaveControls();
   if (!$("#shortlistModal").hidden) renderShortlistBody();
   const comparable = shortlistData().filter(isComparable).length;
-  if (comparable >= 2) showToast(`${comparable} homes saved. Ready to compare.`, "Compare", openShortlist);
-  else if (saved.size === 1) showToast("Saved. Add one more home to compare.", "Open shortlist", openShortlist);
-  else if (saved.size > 1) showToast(`${saved.size} homes saved. Add one verified home to compare.`, "Open shortlist", openShortlist);
-  else showToast("Removed from your shortlist.");
+  if (comparable >= 2) showToast(`${comparable} homes saved. Compare them side by side.`, "Compare", openShortlist);
+  else if (saved.size === 1) showToast("Saved. Add one more home to compare.", "Open saved homes", openShortlist);
+  else if (saved.size > 1) showToast(`${saved.size} homes saved. Add a verified home to compare.`, "Open saved homes", openShortlist);
+  else showToast("Removed from saved homes.");
 }
 function shortlistData() { return [...saved].map(id => allListings().find(h => h.id === id)).filter(Boolean); }
 function openShortlist() {
@@ -757,21 +784,21 @@ function closeShortlist(restore = true) {
   hbEmit("hb:modalclose", { modal: "shortlist" });
 }
 function shortlistEmpty() {
-  return `<div class="shortlist-empty"><b>Your shortlist is empty.</b><p>Tap the heart on any home to keep it here. Save two homes to compare the purchase price, renovation quote and fees side by side.</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
+  return `<div class="shortlist-empty"><b>No saved homes yet.</b><p>Use Save on any home to keep it here. Save two verified homes to compare their totals side by side.</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
 }
 function renderShortlistBody() {
   const body = $("#shortlistBody");
   if (!body) return;
   const list = shortlistData();
   const comparable = list.filter(isComparable);
-  let html = `<h2 id="shortlistTitle">Your shortlist</h2><p class="shortlist-lede">${list.length ? "Keep the homes you like, then compare the real totals." : "A simple place to keep the homes you want to revisit."}</p>`;
+  let html = `<h2 id="shortlistTitle">Saved homes</h2><p class="shortlist-lede">${list.length ? "Homes you saved in this browser." : "Homes you save are kept in this browser."}</p>`;
   if (!list.length) {
     html += shortlistEmpty();
   } else if (comparable.length >= 2) {
     const lowest = Math.min(...comparable.map(totalOf));
-    html += `<p class="compare-hint">Swipe the table sideways to see every home.</p><div class="compare-wrap"><table class="compare-table"><thead><tr><th>Home</th>${comparable.map(h => `<th><div class="compare-head">${thumbHTML(h)}<div><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}</span></div></div></th>`).join("")}</tr></thead><tbody>
+    html += `<p class="compare-hint">Scroll the table sideways to see every home.</p><div class="compare-wrap"><table class="compare-table"><thead><tr><th>Home</th>${comparable.map(h => `<th><div class="compare-head">${thumbHTML(h)}<div><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}</span></div></div></th>`).join("")}</tr></thead><tbody>
       <tr><th>All-in total</th>${comparable.map(h => `<td class="compare-total ${totalOf(h) === lowest ? "is-best" : ""}"><b>${yen(totalOf(h))}</b>${totalOf(h) === lowest ? '<span class="best-tag">Lowest</span>' : ""}</td>`).join("")}</tr>
-      <tr><th>Difference</th>${comparable.map(h => `<td>${totalOf(h) === lowest ? "Lowest total" : `+${yen(totalOf(h) - lowest)}`}</td>`).join("")}</tr>
+      <tr><th>Extra over lowest</th>${comparable.map(h => `<td>${totalOf(h) === lowest ? "Lowest" : `+${yen(totalOf(h) - lowest)}`}</td>`).join("")}</tr>
       <tr><th>Purchase price</th>${comparable.map(h => `<td>${yen(h.price)}</td>`).join("")}</tr>
       <tr><th>Renovation quote</th>${comparable.map(h => `<td>${yen(h.reno)}</td>`).join("")}</tr>
       <tr><th>HomeBridge fees</th>${comparable.map(h => `<td>${yen(F.assessment + F.coordination + F.renovation)}</td>`).join("")}</tr>
@@ -783,11 +810,11 @@ function renderShortlistBody() {
     <p class="shortlist-note">Taxes, registration fees and the licensed agent's commission are confirmed in the True-Cost Report. Sample figures.</p>`;
     const pendingList = list.filter(h => h.pending);
     if (pendingList.length) {
-      html += `<p class="shortlist-note">Still in verification:</p>` + pendingList.map(h => `<div class="mini-listing" style="margin-top:8px">${thumbHTML(h)}<div class="mini-listing-info"><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)} · Pending verification</span></div><div class="mini-listing-actions"><button class="card-more" type="button" data-shortlist-view="${esc(h.id)}">View details</button><button class="remove-link" type="button" data-shortlist-remove="${esc(h.id)}">Remove</button></div></div>`).join("");
+      html += `<p class="shortlist-note">Still being verified</p>` + pendingList.map(h => `<div class="mini-listing" style="margin-top:8px">${thumbHTML(h)}<div class="mini-listing-info"><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)} · Pending verification</span></div><div class="mini-listing-actions"><button class="card-more" type="button" data-shortlist-view="${esc(h.id)}">View details</button><button class="remove-link" type="button" data-shortlist-remove="${esc(h.id)}">Remove</button></div></div>`).join("");
     }
   } else {
     html += list.map(h => `<div class="mini-listing">${thumbHTML(h)}<div class="mini-listing-info"><b>${esc(h.title)}</b><span>${esc(h.town)}, ${esc(h.pref)}${h.pending ? " · Pending verification" : ` · ${yen(totalOf(h))} all-in`}</span></div><div class="mini-listing-actions"><button class="card-more" type="button" data-shortlist-view="${esc(h.id)}">View details</button><button class="remove-link" type="button" data-shortlist-remove="${esc(h.id)}">Remove</button></div></div>`).join("");
-    html += `<div class="shortlist-empty" style="margin-top:12px"><b>${comparable.length ? "Add one more home to compare." : "This home is still being verified."}</b><p>${comparable.length ? "Save another home and the cost comparison will appear here automatically." : "Owner listings become comparable after verification."}</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
+    html += `<div class="shortlist-empty" style="margin-top:12px"><b>${comparable.length ? "Add one more home to compare." : "This home is still being verified."}</b><p>${comparable.length ? "Save one more verified home and the comparison table will appear here." : "It joins the comparison table once verification is complete."}</p><button class="btn btn-primary btn-small" type="button" data-shortlist-browse>Browse homes</button></div>`;
   }
   body.innerHTML = html;
 }
@@ -822,11 +849,11 @@ function renderMatcher() {
   const result = $("#matchResult");
   if (!result) return;
   if (!home) {
-    result.innerHTML = `<div class="match-empty"><span class="match-kicker">No exact match</span><b>Try a little more room.</b><p>No home in this sample fits those choices. Raise the budget or choose fewer rooms.</p><button class="btn btn-primary btn-small" type="button" data-match-reset>Reset choices</button></div>`;
+    result.innerHTML = `<div class="match-empty"><span class="match-kicker">No match yet</span><b>No home fits all three choices.</b><p>Raise the budget, choose fewer rooms or reset the choices.</p><button class="btn btn-primary btn-small" type="button" data-match-reset>Reset choices</button></div>`;
     return;
   }
-  const reason = state.match.priority === "move" ? `Fastest move-in in this sample · about ${home.move} months` : state.match.priority === "tour" ? "This home has a full 3D walkthrough" : `Lowest all-in total in this sample at ${yen(totalOf(home))}`;
-  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}<span>Best fit</span></div><div class="match-result-body"><span class="match-kicker">${esc(home.pref)} · ${esc(home.town)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · built ${esc(home.year)}</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in total</span><b>${yen(totalOf(home))}</b></div><small>${esc(home.rooms)} rooms · ${home.move === 2 ? "~2 months" : `~${home.move} months`} to move in</small></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">View full cost <span aria-hidden="true">→</span></button>${home.tour ? `<a class="btn btn-ghost btn-small" href="${tourHref(home)}">3D tour</a>` : ""}</div></div>`;
+  const reason = state.match.priority === "move" ? `Fastest move-in here: about ${home.move} months after closing` : state.match.priority === "tour" ? "Includes a 3D walkthrough" : `Lowest all-in total here: ${yen(totalOf(home))}`;
+  result.innerHTML = `<div class="match-result-media">${imageHTML(home)}<span>Closest match</span></div><div class="match-result-body"><span class="match-kicker">${esc(home.pref)} · ${esc(home.town)}</span><h3>${esc(home.title)}</h3><p class="match-meta">${esc(home.size)} m² · ${esc(home.rooms)} rooms · built ${esc(home.year)}</p><p class="match-reason">${reason}</p><div class="match-price"><div><span>All-in total</span><b>${yen(totalOf(home))}</b></div><small>Move-in in about ${esc(home.move)} months</small></div><div class="match-actions"><button class="btn btn-primary btn-small" type="button" data-match-view="${esc(home.id)}">See full costs ${arrowIcon}</button>${home.tour ? `<a class="btn btn-ghost btn-small" href="${tourHref(home)}">Open 3D tour</a>` : ""}</div></div>`;
 }
 function resetMatch() {
   state.match = { budget:"0", rooms:"0", priority:"total" };
@@ -852,20 +879,29 @@ function initMatcher() {
 }
 
 /* ---------- detail drawer ---------- */
-function renderDrawer(h) {
+function renderDrawer(h, fromShortlist = false) {
   const pending = Boolean(h.pending);
   const total = pending ? 0 : totalOf(h);
   const fees = F.assessment + F.coordination + F.renovation;
-  const pct = value => total ? Math.max(0, Math.min(100, value / total * 100)).toFixed(2) : 0;
   const fact = (value, fallback = "To be confirmed") => esc(value || fallback);
-  const ref = pending ? "Assigned after verification" : `${h.ref || "HB"} · Checked December 2026`;
+  const ref = pending ? (h.ref ? `Ref ${esc(h.ref)}` : "Reference assigned after review") : `${esc(h.ref || "HB")} · Checked December 2026`;
+  const ownerNotes = pending ? `<div class="detail-section owner-notes">
+      <h3>Owner notes</h3>
+      <dl class="facts-grid">
+        <div><dt>Submission reference</dt><dd>${esc(h.ref || "Assigned after review")}</dd></div>
+        <div><dt>Empty since</dt><dd>${esc(h.empty || "Not provided")}</dd></div>
+        <div><dt>Reported condition</dt><dd>${Array.isArray(h.conditions) && h.conditions.length ? esc(h.conditions.join(", ")) : "None reported"}</dd></div>
+        <div><dt>Verification</dt><dd>Ownership and condition check pending</dd></div>
+      </dl>
+      ${h.photos && h.photos[0] ? `<figure class="owner-photo"><img src="${esc(h.photos[0])}" alt="Photo supplied by owner" loading="lazy" decoding="async"><figcaption>Photo supplied by owner</figcaption></figure>` : `<p class="muted small owner-no-photo">No owner photos supplied.</p>`}
+    </div>` : "";
   const costMarkup = pending
-    ? `<div class="detail-section cost-pending"><h3>Verification in progress</h3><p class="muted small">This owner listing is waiting for ownership and condition checks. It will get a True-Cost Report before a buyer can proceed.</p></div>`
-    : `<div class="detail-section cost-card"><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><div class="cost-bar" aria-hidden="true"><span class="b-price" style="width:${pct(h.price)}%"></span><span class="b-reno" style="width:${pct(h.reno)}%"></span><span class="b-fees" style="width:${pct(fees)}%"></span></div><div class="cost-legend"><span><i class="l-price"></i>Purchase ${yen(h.price)}</span><span><i class="l-reno"></i>Renovation ${yen(h.reno)}</span><span><i class="l-fees"></i>Fees ${yen(fees)}</span></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><p class="drawer-note">Taxes, registration fees and the licensed agent's commission are not included. They are confirmed in the True-Cost Report before you sign the purchase contract. Sample figures.</p><button class="cost-report-link" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="assessment">Reserve the True-Cost Report · ¥50,000</button></div>`;
+    ? `<div class="detail-section cost-pending"><h3>Awaiting verification</h3><p class="muted small">This owner listing is waiting for ownership and condition checks. It will get a True-Cost Report before a buyer can proceed.</p></div>`
+    : `<div class="detail-section cost-card"><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr class="cost-group"><td>HomeBridge fees</td><td>${yen(fees)}</td></tr><tr class="cost-sub"><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr class="cost-sub"><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr class="cost-sub"><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><button class="cost-report-link" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="assessment">Request the True-Cost Report · ¥50,000</button></div>`;
   const actions = `<div class="drawer-actions">
       ${pending ? "" : `<button class="btn btn-primary" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="viewing">Book a video viewing</button><button class="btn btn-ghost" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="question">Ask about this home</button>`}
-      <button class="${pending ? "btn btn-primary" : "btn btn-ghost"} drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save home"}</span></button>
-    </div>${pending ? "" : '<p class="drawer-response">Free and no obligation. A bilingual coordinator replies within 1 business day (Mon–Fri, JST).</p>'}`;
+      <button class="${pending ? "btn btn-primary" : "btn btn-ghost"} drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save"}</span></button>
+    </div>${pending ? "" : '<p class="drawer-response">No obligation. In the live service, a bilingual coordinator replies within one business day (Mon–Fri, JST).</p>'}`;
   const target = pending ? 5000000 : total;
   const similar = DATA.listings
     .filter(item => item.id !== h.id)
@@ -875,59 +911,64 @@ function renderDrawer(h) {
   return `<div class="drawer-hero">
       ${imageHTML(h)}
       <div class="drawer-hero-top">
-        <span class="drawer-kind">${pending ? "Owner listing" : "True-Cost home"}</span>
-        <button class="drawer-close" type="button" data-close-detail aria-label="Close details">×</button>
+        <span class="drawer-kind">${pending ? "Owner listing" : "Verified sample"}</span>
+        <button class="drawer-close" type="button" data-close-detail aria-label="Close details">${closeIcon}</button>
       </div>
-      ${h.tour ? `<a class="drawer-tour-link" href="${tourHref(h)}"><span class="play-dot" aria-hidden="true">▶</span> Take the 3D tour <span aria-hidden="true">↗</span></a>` : ""}
+      ${h.tour ? `<a class="drawer-tour-link" href="${tourHref(h)}">Take the 3D tour ${arrowIcon}</a>` : ""}
     </div>
     <div class="drawer-content">
-      <div class="detail-kicker">${pending ? "Awaiting verification" : h.tour ? "Walkthrough included" : "Fixed price, fixed scope"}</div>
+      ${fromShortlist ? `<button class="text-btn drawer-back" type="button" data-back-shortlist>Back to shortlist</button>` : ""}
+      <div class="detail-kicker">${pending ? "Awaiting verification" : h.tour ? "3D walkthrough · Fixed renovation quote" : "Fixed renovation quote"}</div>
       <h2 id="drawerTitle">${esc(h.title)}</h2>
-      <p class="drawer-location">${esc(h.town)}, ${esc(h.pref)} Prefecture</p>
-      <div class="drawer-specs"><div><b>${esc(h.size)}</b><span>m² floor area</span></div><div><b>${esc(h.rooms)}</b><span>rooms</span></div><div><b>${esc(h.year)}</b><span>year built</span></div><div><b>${pending ? "—" : `~${esc(h.move)}`}</b><span>${pending ? "move-in tbc" : "months to move in"}</span></div></div>
-      <p class="drawer-blurb">${esc(h.blurb || "Submitted by the owner. A HomeBridge coordinator will verify this listing before it goes live.")}</p>
+      <p class="drawer-location">${esc(h.town)}, ${esc(h.pref)}</p>
+      <div class="drawer-specs"><div><b>${esc(h.size)}</b><span>m² floor area</span></div><div><b>${esc(h.rooms)}</b><span>rooms</span></div><div><b>${esc(h.year)}</b><span>year built</span></div><div><b>${pending ? "Not set" : `~${esc(h.move)}`}</b><span>${pending ? "move-in after verification" : "months to move in"}</span></div></div>
+      <p class="drawer-blurb">${esc(h.blurb || "Sent by the owner. A coordinator checks ownership and condition before this listing goes live.")}</p>
       ${actions}
-      ${h.works ? `<div class="detail-section"><h3>Included in the renovation</h3><ul class="works-list">${h.works.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
+      ${ownerNotes}
+      ${h.works ? `<div class="detail-section"><h3>What the renovation covers</h3><ul class="works-list">${h.works.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
       ${costMarkup}
       <div class="detail-section">
-        <h3>Home facts</h3>
+        <h3>Home details</h3>
         <dl class="facts-grid">
-          <div><dt>Land area</dt><dd>${h.land ? `${num(h.land)} m²` : "To be confirmed"}</dd></div>
+          <div><dt>Land area</dt><dd>${h.land ? `${num(h.land)} m²` : (pending ? "Not provided" : "To be confirmed")}</dd></div>
           <div><dt>Structure</dt><dd>${fact(h.structure)}</dd></div>
           <div><dt>Parking</dt><dd>${fact(h.parking)}</dd></div>
           <div><dt>Water &amp; waste</dt><dd>${fact(h.water)}</dd></div>
           <div><dt>Heating</dt><dd>${fact(h.heating)}</dd></div>
           <div><dt>Access</dt><dd>${fact(h.access)}</dd></div>
-          <div><dt>Furniture</dt><dd>${pending ? "To be confirmed" : fact(h.furniture, "Not included; can be quoted separately")}</dd></div>
+          <div><dt>Furniture</dt><dd>${pending ? "Not provided" : fact(h.furniture, "Not included; can be quoted separately")}</dd></div>
           <div><dt>Listing reference</dt><dd>${esc(ref)}</dd></div>
         </dl>
       </div>
-      ${Array.isArray(h.accessList) && h.accessList.length ? `<div class="detail-section"><h3>Getting there &amp; local life</h3><ul class="access-list">${h.accessList.map(item => `<li>${esc(item)}</li>`).join("")}</ul><p class="drawer-note">Sample travel times for this demonstration listing.</p></div>` : ""}
-      ${pending ? "" : `<div class="coordinator-card"><span class="coordinator-mark" aria-hidden="true">HB</span><div><h3>One coordinator, from first call to keys</h3><p>Your bilingual coordinator knows this home. They answer questions, arrange the video viewing and explain every document in English before you commit.</p></div></div>`}
+      ${Array.isArray(h.accessList) && h.accessList.length ? `<div class="detail-section"><h3>Getting around</h3><ul class="access-list">${h.accessList.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : ""}
+      ${pending ? "" : `<div class="coordinator-card"><span class="coordinator-mark" aria-hidden="true">HB</span><div><h3>Your coordinator</h3><p>Your coordinator knows this home and answers questions in English. They arrange the video viewing and explain each document before you commit.</p></div></div>`}
       <div class="detail-section">
-        <h3>Questions buyers ask</h3>
+        <h3>Common questions</h3>
         <div class="drawer-faq">
-          <details><summary>Can I buy this home from outside Japan?</summary><div class="faq-answer"><p>Yes. Start with a free video call. Your coordinator arranges the inspection, quote and contract through licensed local professionals, and explains every document in English. Remote signing needs a notarised power of attorney; your coordinator confirms what your country requires before you commit.</p></div></details>
+          <details><summary>Can I buy this home from outside Japan?</summary><div class="faq-answer"><p>Yes. Start with a free video call. Your coordinator arranges the inspection, quote and contract through licensed local professionals, and explains every document in English. Remote signing needs a notarized power of attorney; your coordinator confirms what your country requires before you commit.</p></div></details>
           <details><summary>What is not included in the all-in total?</summary><div class="faq-answer"><p>Taxes, registration and the licensed agent's commission are not in the figure above, and furniture is not included. These costs are confirmed in the True-Cost Report before you sign the purchase contract.</p></div></details>
           <details><summary>How long does the renovation take?</summary><div class="faq-answer"><p>${pending ? "The schedule is set after verification." : `About ${esc(h.move)} months after closing is the typical schedule for this home. The scope is fixed before contract, and any change after work starts is quoted and agreed in writing first.`}</p></div></details>
         </div>
       </div>
       ${similarMarkup}
-      <p class="drawer-provenance">Sample listing${pending ? "" : ` · Ref ${esc(h.ref || "HB")}`} · Details checked December 2026. Photographs are illustrative and costs are sample figures, not an offer.</p>
+      <p class="drawer-provenance">${pending ? `Owner listing${h.ref ? ` · Sample reference ${esc(h.ref)}` : ""} · Awaiting verification. ${h.photos && h.photos.length ? "Photo supplied by the owner." : "No owner photos supplied."} Figures are sample data, not an offer.` : `Sample listing · Ref ${esc(h.ref || "HB")} · Checked December 2026. Photos are illustrative and costs are sample figures, not an offer. Taxes, registration and the licensed agent's commission are confirmed in the True-Cost Report. Travel times are sample details.`}</p>
     </div>`;
 }
 function openDrawer(id) {
   const home = allListings().find(h => h.id === id);
   if (!home) return;
-  const fromShortlist = !$("#shortlistModal").hidden;
-  const keepFocus = !$("#detailModal").hidden && !fromShortlist;
-  const returnFocus = fromShortlist ? $("#savedBtn") : document.activeElement;
-  if (fromShortlist) closeShortlist(false);
+  const modal = $("#detailModal");
+  const drawer = $("#drawer");
+  const shortlistOpen = !$("#shortlistModal").hidden;
+  const keepFocus = !modal.hidden && !shortlistOpen;
+  const fromShortlist = shortlistOpen || (keepFocus && drawer.dataset.fromShortlist === "1");
+  const returnFocus = shortlistOpen ? $("#savedBtn") : document.activeElement;
+  if (shortlistOpen) closeShortlist(false);
   hideToast();
   if (!keepFocus) state.lastFocus = returnFocus;
-  const drawer = $("#drawer");
-  drawer.innerHTML = renderDrawer(home);
-  $("#detailModal").hidden = false;
+  drawer.dataset.fromShortlist = fromShortlist ? "1" : "";
+  drawer.innerHTML = renderDrawer(home, fromShortlist);
+  modal.hidden = false;
   document.body.classList.add("modal-open");
   drawer.scrollTop = 0;
   $(".drawer-close", drawer)?.focus();
@@ -947,6 +988,7 @@ function initDrawer() {
     if (e.target.closest("[data-close-detail]")) closeDrawer();
   });
   $("#drawer").addEventListener("click", e => {
+    if (e.target.closest("[data-back-shortlist]")) { closeDrawer(); openShortlist(); return; }
     const save = e.target.closest("[data-drawer-save]");
     if (save) toggleSaved(save.dataset.drawerSave);
   });
@@ -973,15 +1015,15 @@ function trapTab(event, dialog) {
 
 /* ---------- booking and inquiry modal ---------- */
 const BOOK_INTENTS = {
-  call: { label: "Free 30-minute call", title: "Book a free call", lede: "Tell us a little about your plans. We will suggest a time for a 30-minute video call in English or Japanese.", submit: "Request a call" },
-  viewing: { label: "Video viewing of this home", title: "Book a video viewing", lede: "See this home live with your coordinator. They walk through every room, answer questions and point out what the renovation covers.", submit: "Request a viewing" },
-  question: { label: "Question about a home", title: "Ask about this home", lede: "Send your question and a coordinator will reply by email, or offer a call if that is easier.", submit: "Send question" },
-  assessment: { label: "Reserve the True-Cost Report (¥50,000)", title: "Reserve the True-Cost Report", lede: "An architect inspects the home and returns a fixed renovation quote, an ownership check and a list of known costs. The assessment fee is ¥50,000.", submit: "Request the assessment" }
+  call: { label: "Free 30-minute call", title: "Book a free call", lede: "Pick a time for a 30-minute video call in English or Japanese. We will confirm by email.", submit: "Request a call" },
+  viewing: { label: "Video viewing of this home", title: "Book a video viewing", lede: "A live video walkthrough of this home. Ask questions as we go.", submit: "Request a viewing" },
+  question: { label: "Question about a home", title: "Ask about this home", lede: "Write your question below. In the live service, a coordinator replies by email.", submit: "Send question" },
+  assessment: { label: "Request the True-Cost Report (¥50,000)", title: "Request the True-Cost Report", lede: "An architect inspects the home and sends a fixed renovation quote, an ownership check and a list of known costs. Fee: ¥50,000.", submit: "Request the assessment" }
 };
 function bookMeta(intent) { return BOOK_INTENTS[intent] || BOOK_INTENTS.call; }
 function bookHomeCard(home) {
   if (!home) return "";
-  return `<div class="book-home">${thumbHTML(home)}<div><small>${home.pending ? "Owner listing" : "True-Cost home"}</small><b>${esc(home.title)}</b><span>${esc(home.town)}, ${esc(home.pref)}${home.pending ? " · Pending verification" : ` · ${yen(totalOf(home))} all-in`}</span></div></div>`;
+  return `<div class="book-home">${thumbHTML(home)}<div><small>${home.pending ? "Owner listing" : "Verified sample"}</small><b>${esc(home.title)}</b><span>${esc(home.town)}, ${esc(home.pref)}${home.pending ? " · Pending verification" : ` · ${yen(totalOf(home))} all-in`}</span></div></div>`;
 }
 function renderBooking({ homeId = null, intent = "call" } = {}) {
   const home = homeId ? allListings().find(h => h.id === homeId) : null;
@@ -995,16 +1037,16 @@ function renderBooking({ homeId = null, intent = "call" } = {}) {
     <p class="book-lede" id="bookLede">${esc(meta.lede)}</p>
     ${bookHomeCard(home)}
     <form id="bookForm" novalidate>
-      <div class="field"><label for="bkIntent">What do you need?</label><select id="bkIntent" name="intent">${intentKeys.map(key => `<option value="${key}" ${key === safeIntent ? "selected" : ""}>${esc(BOOK_INTENTS[key].label)}</option>`).join("")}</select></div>
+      <div class="field"><label for="bkIntent">Reason for getting in touch</label><select id="bkIntent" name="intent">${intentKeys.map(key => `<option value="${key}" ${key === safeIntent ? "selected" : ""}>${esc(BOOK_INTENTS[key].label)}</option>`).join("")}</select></div>
       <div class="book-grid">
-        <div class="field"><label for="bkName">Your name</label><input id="bkName" name="name" autocomplete="name" placeholder="Michelle Carter" aria-describedby="bkNameErr"><span class="field-error" id="bkNameErr"></span></div>
+        <div class="field"><label for="bkName">Your name</label><input id="bkName" name="name" autocomplete="name" placeholder="Jordan Lee" aria-describedby="bkNameErr"><span class="field-error" id="bkNameErr"></span></div>
         <div class="field"><label for="bkEmail">Email</label><input id="bkEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" aria-describedby="bkEmailErr"><span class="field-error" id="bkEmailErr"></span></div>
       </div>
       <div class="book-grid">
         <div class="field"><label for="bkCountry">Country or time zone <span class="optional">(optional)</span></label><input id="bkCountry" name="country" autocomplete="country-name" placeholder="United Kingdom · GMT"></div>
-        <div class="field"><label for="bkTime">Best time to talk</label><select id="bkTime" name="time"><option>Any weekday (JST)</option><option>Weekday morning (JST)</option><option>Weekday afternoon (JST)</option><option>Weekday evening (JST)</option><option>Weekend (JST)</option><option>Flexible — suggest a time</option></select></div>
+        <div class="field"><label for="bkTime">Best time to talk</label><select id="bkTime" name="time"><option>Any weekday (JST)</option><option>Weekday morning (JST)</option><option>Weekday afternoon (JST)</option><option>Weekday evening (JST)</option><option>Weekend (JST)</option><option>I'm flexible</option></select></div>
       </div>
-      <div class="field"><label for="bkMsg">Anything we should know? <span class="optional">(optional)</span></label><textarea id="bkMsg" name="message" rows="3" placeholder="Your budget, timeline or questions…"></textarea></div>
+      <div class="field"><label for="bkMsg">Anything else we should know? <span class="optional">(optional)</span></label><textarea id="bkMsg" name="message" rows="3" placeholder="Your budget, timing or questions"></textarea></div>
       <p class="book-error" id="bookError" role="alert"></p>
       <div class="book-submit-row">
         <button class="btn btn-primary" id="bookSubmit" type="submit"><span id="bookSubmitLabel">${esc(meta.submit)}</span></button>
@@ -1026,31 +1068,31 @@ function renderBooking({ homeId = null, intent = "call" } = {}) {
     nameErr.textContent = ""; emailErr.textContent = ""; $("#bookError").textContent = "";
     nameEl.removeAttribute("aria-invalid"); emailEl.removeAttribute("aria-invalid");
     let firstBad = null;
-    if (!name) { nameErr.textContent = "Enter your name so we know who to ask for."; nameEl.setAttribute("aria-invalid", "true"); firstBad = nameEl; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailErr.textContent = "Enter a valid email address, such as you@example.com."; emailEl.setAttribute("aria-invalid", "true"); firstBad = firstBad || emailEl; }
+    if (!name) { nameErr.textContent = "Enter your name."; nameEl.setAttribute("aria-invalid", "true"); firstBad = nameEl; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailErr.textContent = "Enter an email address, like you@example.com."; emailEl.setAttribute("aria-invalid", "true"); firstBad = firstBad || emailEl; }
     if (firstBad) { firstBad.focus(); return; }
     const metaNow = bookMeta($("#bkIntent").value);
     const time = $("#bkTime").value;
     const country = $("#bkCountry").value.trim();
     const message = $("#bkMsg").value.trim();
     $("#bookBody").innerHTML = `<div class="book-success" role="status">
-      <span class="success-mark" aria-hidden="true">✓</span>
-      <p class="book-kicker">Demo request ready</p>
-      <h2 id="bookTitle">Thank you, ${esc(name)}.</h2>
-      <p class="book-success-lede" id="bookLede">In the live service, your coordinator would reply within 1 business day (Mon–Fri, JST) to confirm a time.</p>
+      <p class="book-kicker">Demo only. Nothing was sent.</p>
+      <h2 id="bookTitle">This is what your request would look like.</h2>
+      <p class="book-success-lede" id="bookLede">In the live service, a coordinator would reply within one business day (Mon–Fri, JST) to confirm a time.</p>
       <dl class="book-summary">
         <div><dt>Request</dt><dd>${esc(metaNow.label)}</dd></div>
         ${home ? `<div><dt>Home</dt><dd>${esc(home.title)} · ${esc(home.town)}, ${esc(home.pref)}</dd></div>` : ""}
+        <div><dt>Name</dt><dd>${esc(name)}</dd></div>
         <div><dt>Email</dt><dd>${esc(email)}</dd></div>
         <div><dt>Best time</dt><dd>${esc(time)}</dd></div>
         ${country ? `<div><dt>Country / time zone</dt><dd>${esc(country)}</dd></div>` : ""}
         ${message ? `<div><dt>Message</dt><dd>${esc(message)}</dd></div>` : ""}
       </dl>
       <div class="book-success-actions">
-        <button class="btn btn-primary" type="button" data-close-book>${home ? "Back to the home" : "Close"}</button>
-        ${home ? `<button class="text-btn" type="button" data-book data-book-home="${esc(home.id)}" data-book-intent="question">Ask another question</button>` : ""}
+        <button class="btn btn-primary" type="button" data-close-book>Close</button>
+        ${home ? `<button class="text-btn" type="button" data-book data-book-home="${esc(home.id)}" data-book-intent="question">Ask about this home</button>` : ""}
       </div>
-      <p class="book-demo-note"><b>Demo only.</b> Nothing was sent or stored. This summary disappears when you close this window.</p>
+      <p class="book-demo-note"><b>Demo only.</b> This summary is on screen only. It disappears when you close the window.</p>
     </div>`;
     $(".book-success .btn")?.focus();
   });
@@ -1113,7 +1155,7 @@ function openBookingFromQuery() {
 }
 
 /* ---------- owner listing form ---------- */
-const formTitles = ["Start with the location","Tell us about the home","Add a few photos","Review your listing"];
+const formTitles = ["Where is the home?","About the home","Add photos","Check your listing"];
 function loadOwnerListings() {
   saveOwnerListings();
 }
@@ -1123,11 +1165,11 @@ function saveOwnerListings() {
 function showFormPage() {
   $$("#ownerForm .form-page").forEach(page => { page.hidden = Number(page.dataset.page) !== state.page; });
   $("#formProgressBar").style.width = `${((state.page + 1) / 4) * 100}%`;
-  $("#formCount").textContent = `${state.page + 1} / 4`;
+  $("#formCount").textContent = `Step ${state.page + 1} of 4`;
   $("#formTitle").textContent = formTitles[state.page];
   $$("#formSteps li").forEach((item, index) => { item.classList.toggle("is-on", index <= state.page); item.classList.toggle("is-current", index === state.page); });
   $("#formBack").style.visibility = state.page ? "visible" : "hidden";
-  $("#formNext").textContent = state.page === 3 ? "Submit listing" : "Next";
+  $("#formNext").textContent = state.page === 3 ? "Save listing for review" : "Continue";
   $("#formError").textContent = "";
   if (state.page === 3) renderReview();
   hbEmit("hb:formpage", { page: state.page });
@@ -1135,7 +1177,8 @@ function showFormPage() {
 function renderReview() {
   const conditions = $$("#oCond input:checked").map(input => input.value);
   const price = $("#oPrice").value;
-  $("#review").innerHTML = `<div class="review-card"><span class="form-kicker">Ready for verification</span><h3>${esc($("#oTitle").value || "Untitled home")}</h3><p class="review-meta">${esc($("#oTown").value)}, ${esc($("#oPref").value)} · ${esc($("#oSize").value || "?")} m² · ${esc($("#oRooms").value || "?")} rooms · built ${esc($("#oYear").value || "?")}</p><p class="review-price">${price ? yen(Number(price)) : "Price not set"}</p><p class="review-list">Condition: ${conditions.length ? esc(conditions.join(", ")) : "None given"}<br>${state.photos.length} photo${state.photos.length === 1 ? "" : "s"} attached.</p></div><p class="drawer-note">Listing is free. A coordinator and a licensed local agent verify ownership before buyers can see your home.</p>`;
+  const empty = $("#oEmpty").value.trim();
+  $("#review").innerHTML = `<div class="review-card"><span class="form-kicker">Check before saving</span><h3>${esc($("#oTitle").value || "Title not provided")}</h3><p class="review-meta">${esc($("#oTown").value)}, ${esc($("#oPref").value)} · ${esc($("#oSize").value || "Not provided")} m² · ${esc($("#oRooms").value || "Not provided")} rooms · built ${esc($("#oYear").value || "Not provided")}</p><p class="review-price">${price ? yen(Number(price)) : "Price not provided"}</p><p class="review-list">Owner-reported condition: ${conditions.length ? esc(conditions.join(", ")) : "None reported"}<br>Empty since: ${esc(empty || "Not provided")}<br>${state.photos.length} photo${state.photos.length === 1 ? "" : "s"} added (not saved after reload).</p></div><p class="drawer-note">Listing is free. Before buyers see it, a coordinator and a licensed local agent would confirm ownership and condition.</p>`;
 }
 function validateForm() {
   if (state.page === 0 && (!$("#oName").value.trim() || !$("#oTown").value.trim())) return "Enter your name and the town or village.";
@@ -1144,16 +1187,19 @@ function validateForm() {
 }
 function submitListing() {
   const conditions = $$("#oCond input:checked").map(input => input.value);
+  const ref = "OWN-" + Date.now().toString(36).toUpperCase().slice(-5);
   const home = {
     id: "owner-" + Date.now(),
-    title: $("#oTitle").value.trim() || "Untitled home",
+    ref,
+    title: $("#oTitle").value.trim() || "Title not provided",
     town: $("#oTown").value.trim(),
     pref: $("#oPref").value,
     price: Number($("#oPrice").value) || 0,
     reno: 0,
     size: Number($("#oSize").value) || 0,
     rooms: Number($("#oRooms").value) || 0,
-    year: $("#oYear").value || "?",
+    year: $("#oYear").value.trim() || "Not provided",
+    empty: $("#oEmpty").value.trim() || "",
     move: 0,
     pending: true,
     photos: state.photos.slice(),
@@ -1166,8 +1212,8 @@ function submitListing() {
   $("#formSuccess").hidden = false;
   $("#formSuccess").classList.add("form-success");
   $("#formProgressBar").style.width = "100%";
-  $("#formTitle").textContent = "Listing submitted";
-  $("#formSuccess").innerHTML = `<div class="success-mark">✓</div><h2>Your home is on the board.</h2><p>It is listed as <b>“Pending verification.”</b> A coordinator would now confirm ownership and note the repairs before buyers can see it.</p><p class="drawer-note">Demo only: nothing was sent. This listing is saved in this browser.</p><a class="btn btn-primary" href="#browse">See it in Browse homes <span aria-hidden="true">→</span></a><button class="text-btn" type="button" data-reset-owner>List another home</button>`;
+  $("#formTitle").textContent = "Listing saved for review";
+  $("#formSuccess").innerHTML = `<div class="form-success-head"><span class="form-kicker">Saved in this browser</span><h2>Listing saved for review.</h2></div><p>Reference <b>${esc(ref)}</b>. It appears in Homes for sale as “Pending verification.” Before buyers could see it, a coordinator would confirm ownership and check the home's condition.</p><p class="drawer-note">Demo only. Nothing was sent. The listing text is saved in this browser; photos stay only until you reload.</p><a class="btn btn-primary" href="#browse">View it in Homes for sale ${arrowIcon}</a><button class="text-btn" type="button" data-reset-owner>List another home</button>`;
   $(".form-shell")?.scrollIntoView({ behavior: scrollMode(), block: "start" });
 }
 function resetOwnerForm() {
@@ -1182,7 +1228,7 @@ function resetOwnerForm() {
 }
 function addFiles(files) {
   [...files].filter(file => file.type.startsWith("image/")).slice(0, 8 - state.photos.length).forEach(file => state.photos.push(URL.createObjectURL(file)));
-  $("#thumbs").innerHTML = state.photos.map((url, index) => `<div class="thumb"><img src="${url}" alt="Uploaded photo ${index + 1}"><button type="button" data-remove-photo="${index}" aria-label="Remove photo ${index + 1}">×</button></div>`).join("");
+  $("#thumbs").innerHTML = state.photos.map((url, index) => `<div class="thumb"><img src="${url}" alt="Uploaded photo ${index + 1}"><button type="button" data-remove-photo="${index}" aria-label="Remove photo ${index + 1}">${closeIcon}</button></div>`).join("");
 }
 function initOwnerForm() {
   $("#ownerForm").addEventListener("submit", e => e.preventDefault());
@@ -1208,7 +1254,7 @@ function initOwnerForm() {
     const button = e.target.closest("[data-remove-photo]");
     if (!button) return;
     state.photos.splice(Number(button.dataset.removePhoto), 1);
-    $("#thumbs").innerHTML = state.photos.map((url, index) => `<div class="thumb"><img src="${url}" alt="Uploaded photo ${index + 1}"><button type="button" data-remove-photo="${index}" aria-label="Remove photo ${index + 1}">×</button></div>`).join("");
+    $("#thumbs").innerHTML = state.photos.map((url, index) => `<div class="thumb"><img src="${url}" alt="Uploaded photo ${index + 1}"><button type="button" data-remove-photo="${index}" aria-label="Remove photo ${index + 1}">${closeIcon}</button></div>`).join("");
   });
 }
 function initReset() {
@@ -1238,8 +1284,8 @@ function showToast(message, actionLabel, action) {
 }
 
 /* ---------- custom selects and budget range ---------- */
-const HB_SELECT_CHEVRON = '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const HB_SELECT_CHECK = '<svg class="hb-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.4 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HB_SELECT_CHEVRON = '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
+const HB_SELECT_CHECK = '<svg class="hb-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.2 11.7 13 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
 let openSelectWrap = null;
 let customControlsReady = false;
 function customSelectParts(wrap) {
@@ -1393,7 +1439,7 @@ function enhanceSelect(select) {
     else if (key === "Home") { e.preventDefault(); setCustomSelectActive(wrap, 0, true); }
     else if (key === "End") { e.preventDefault(); setCustomSelectActive(wrap, opts.length - 1, true); }
     else if (key === "Enter" || key === " ") { e.preventDefault(); if (opts[active]) chooseCustomSelect(wrap, opts[active].dataset.value); }
-    else if (key === "Escape") { e.preventDefault(); closeCustomSelect(wrap, true); }
+    else if (key === "Escape") { e.preventDefault(); e.stopPropagation(); closeCustomSelect(wrap, true); }
     else if (key === "Tab") closeCustomSelect(wrap, false);
     else if (key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const now = Date.now();
@@ -1472,7 +1518,11 @@ function initCustomControls() {
     if (openSelectWrap && !openSelectWrap.contains(e.target)) closeCustomSelect(openSelectWrap, false);
   }, true);
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && openSelectWrap) closeCustomSelect(openSelectWrap, true);
+    if (e.key === "Escape" && openSelectWrap) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeCustomSelect(openSelectWrap, true);
+    }
   });
   window.addEventListener("resize", () => { if (openSelectWrap) closeCustomSelect(openSelectWrap, false); });
   window.addEventListener("scroll", e => {

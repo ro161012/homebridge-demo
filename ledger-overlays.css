@@ -1,0 +1,804 @@
+/* ============================================================
+   HomeBridge — Field Ledger overlays layer
+   Loaded last in portal.bundle.css after ledger-forms.css.
+   Owns: home dossier drawer, saved-homes / compare modal,
+   booking dialog and test-ready summary, toast refinements.
+   Flat paper sheets, ink rules, one vermilion accent. No blur,
+   no glass, no pills, no glow. Motion is a short sheet entrance.
+   ============================================================ */
+
+/* ---------- shared modal scrim and close control ---------- */
+:root .modal .modal-backdrop{
+  background:rgba(12,11,9,.74);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+:root .modal :is(button,a,summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--focus);
+  outline-offset:3px;
+}
+:root .modal .shortlist-panel > .modal-close,
+:root .modal .book-panel > .modal-close{
+  position:sticky;top:0;z-index:6;float:right;
+  width:40px;height:40px;margin:0 0 2px 12px;
+  border:1px solid var(--line-strong);border-radius:2px;
+  background:var(--card);color:var(--ink);
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+:root .modal .shortlist-panel > .modal-close:hover,
+:root .modal .book-panel > .modal-close:hover{
+  background:var(--paper-deep);border-color:var(--ink);color:var(--ink);transform:none;
+}
+
+/* ============================================================
+   1. HOME DOSSIER DRAWER
+   ============================================================ */
+:root .modal .drawer{
+  width:min(700px,100%);
+  margin:0 0 0 auto;
+  height:100%;
+  background:var(--paper);
+  color:var(--ink);
+  border:0;
+  border-left:1px solid var(--line-strong);
+  border-radius:0;
+  box-shadow:-18px 0 36px -22px rgba(0,0,0,.38);
+  scrollbar-color:var(--line-strong) transparent;
+}
+
+/* Hero photo: plain frame, no gradient veil, caption tags sit on solid chips. */
+:root .drawer .drawer-hero{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  min-height:250px;
+  margin:0;
+  background:var(--paper-deep);
+  border-bottom:1px solid var(--ink);
+}
+:root .drawer .drawer-hero::after{display:none;content:none;background:none}
+:root .drawer .drawer-hero img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.94) contrast(1.02);
+}
+:root .drawer .drawer-hero .img-placeholder{
+  width:100%;height:100%;min-height:250px;
+  background:var(--paper-deep);color:var(--muted);
+}
+:root .drawer .drawer-hero-top{
+  position:absolute;z-index:2;left:16px;right:16px;top:16px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  pointer-events:none;
+}
+:root .drawer .drawer-hero-top > *{pointer-events:auto}
+:root .drawer .drawer-kind{
+  display:inline-flex;align-items:center;
+  padding:8px 10px;
+  border:0;border-radius:2px;
+  background:var(--ink);color:var(--paper);
+  font:600 10px/1.1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none;
+}
+:root .drawer .drawer-close{
+  display:grid;place-items:center;
+  width:44px;height:44px;padding:0;
+  border:1px solid var(--ink);border-radius:2px;
+  background:var(--card);color:var(--ink);
+  box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+:root .drawer .drawer-close:hover{background:var(--paper-deep);border-color:var(--ink);color:var(--ink);transform:none}
+:root .drawer .drawer-tour-link{
+  position:absolute;z-index:2;left:16px;bottom:16px;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:40px;padding:0 12px;
+  border:1px solid var(--ink);border-radius:2px;
+  background:var(--ink);color:var(--paper);
+  font:700 12px/1 var(--font-body);text-decoration:none;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+:root .drawer .drawer-tour-link:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:root .drawer .drawer-tour-link svg{width:14px;height:14px}
+
+/* Drawer body */
+:root .drawer .drawer-content{
+  padding:clamp(22px,3vw,34px) clamp(20px,3.4vw,38px) clamp(30px,4vw,44px);
+}
+:root .drawer .drawer-back{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:0 0 18px;padding:0 0 3px;
+  border:0;border-bottom:1px solid var(--accent);border-radius:0;
+  background:none;color:var(--accent);
+  font:700 12px/1.3 var(--font-body);text-decoration:none;
+  box-shadow:none;
+}
+:root .drawer .drawer-back::before{content:"←";font-weight:500;line-height:1}
+:root .drawer .drawer-back:hover{color:var(--ink);border-bottom-color:var(--ink)}
+:root .drawer .detail-kicker{
+  margin:0 0 10px;color:var(--accent);
+  font:600 10.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+:root .drawer h2{
+  margin:0 0 8px;color:var(--ink);
+  font:700 clamp(30px,4vw,42px)/1.02 var(--font-display);letter-spacing:-.04em;
+  text-wrap:balance;
+}
+:root .drawer .drawer-location{
+  margin:0 0 20px;
+  font:500 13.5px/1.5 var(--font-body);color:var(--muted);
+}
+:root .drawer .drawer-specs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0 0 22px;padding:0;
+  border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  border-radius:0;overflow:visible;background:none;
+}
+:root .drawer .drawer-specs div{
+  padding:13px 12px 13px 14px;
+  border:0;border-left:1px solid var(--line);
+  background:none;border-radius:0;
+}
+:root .drawer .drawer-specs div:first-child{padding-left:0;border-left:0}
+:root .drawer .drawer-specs b{
+  display:block;margin:0 0 5px;
+  font:400 27px/1 var(--font-serif);letter-spacing:-.01em;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+:root .drawer .drawer-specs span{
+  display:block;color:var(--muted);
+  font:500 9.5px/1.4 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;
+}
+:root .drawer .drawer-blurb{
+  max-width:66ch;margin:0;
+  font:400 15px/1.65 var(--font-body);color:var(--ink-2);
+}
+:root .drawer .drawer-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:22px 0 0;padding:0;
+}
+:root .drawer .drawer-actions .btn{
+  min-height:44px;padding:0 16px;border-radius:2px;font-size:12.5px;
+}
+:root .drawer .drawer-actions .btn svg{width:14px;height:14px}
+:root .drawer .drawer-save[aria-pressed=true]:not(.btn-primary){
+  border-color:var(--accent);background:var(--sky-soft);color:var(--accent);
+}
+:root .drawer .drawer-response{
+  max-width:62ch;margin:10px 0 0;
+  font:400 12px/1.55 var(--font-body);color:var(--muted);
+}
+
+/* Sections */
+:root .drawer .detail-section{
+  margin-top:26px;padding-top:22px;
+  border-top:1px solid var(--line);
+}
+:root .drawer .detail-section > h3,
+:root .drawer .coordinator-card h3{
+  margin:0 0 12px;color:var(--ink);
+  font:650 22px/1.1 var(--font-display);letter-spacing:-.028em;
+}
+:root .drawer .works-list,
+:root .drawer .access-list{
+  display:grid;gap:8px;margin:0;padding:0;list-style:none;
+  font:400 13.5px/1.5 var(--font-body);color:var(--ink-2);
+}
+:root .drawer .works-list li,
+:root .drawer .access-list li{
+  position:relative;padding-left:18px;
+}
+:root .drawer .works-list li::before,
+:root .drawer .access-list li::before{
+  content:"";position:absolute;left:0;top:.72em;
+  width:8px;height:1px;background:var(--accent);
+}
+
+/* Owner notes (pending home dossier) */
+:root .drawer .owner-notes .facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root .drawer .owner-photo{
+  margin:16px 0 0;padding:0;
+  border:1px solid var(--line);border-radius:0;background:var(--card);
+}
+:root .drawer .owner-photo img{
+  display:block;width:100%;max-height:280px;object-fit:cover;
+  border-bottom:1px solid var(--line);
+}
+:root .drawer .owner-photo figcaption{
+  padding:9px 12px;
+  font:500 10px/1.4 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+}
+:root .drawer .owner-no-photo{
+  margin:12px 0 0;color:var(--muted);
+}
+
+/* Quote slip */
+:root .drawer .cost-card{
+  margin-top:26px;padding:0;
+  border:1px solid var(--ink);border-top:3px solid var(--accent);border-radius:0;
+  background:var(--card);color:var(--ink);
+  box-shadow:none;overflow:hidden;
+}
+:root .drawer .cost-total{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  margin:0;padding:18px 20px 15px;
+  border-bottom:1px solid var(--line-strong);
+  background:transparent;
+}
+:root .drawer .cost-total span{
+  color:var(--accent);
+  font:600 10px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+:root .drawer .cost-total b{
+  color:var(--ink);
+  font:700 clamp(36px,4vw,48px)/.95 var(--font-display);letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+:root .drawer .cost-bar,
+:root .drawer .cost-legend{display:none}
+:root .drawer .cost-table{
+  width:100%;margin:0;border-collapse:collapse;table-layout:auto;
+  font:400 13px/1.45 var(--font-body);
+}
+:root .drawer .cost-table td{
+  padding:10px 20px;
+  border:0;border-bottom:1px solid var(--line);
+  background:transparent;color:var(--ink-2);
+  vertical-align:baseline;
+}
+:root .drawer .cost-table td:first-child{text-align:left}
+:root .drawer .cost-table td:last-child{
+  text-align:right;color:var(--ink);font-weight:600;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+:root .drawer .cost-table tr.cost-group td{
+  padding-top:14px;color:var(--ink);font-weight:700;
+}
+:root .drawer .cost-table tr.cost-sub td{
+  padding-top:5px;padding-bottom:5px;
+  border-bottom:0;color:var(--muted);font-size:12px;font-weight:400;
+}
+:root .drawer .cost-table tr.cost-sub td:first-child{padding-left:34px}
+:root .drawer .cost-table tr.cost-sub td:last-child{color:var(--muted);font-weight:500}
+/* The headline total is already shown once above the table. Keep one total. */
+:root .drawer .cost-table tr.total{display:none}
+:root .drawer .cost-card .drawer-note{
+  margin:0;padding:0 20px 16px;color:var(--muted);font-size:11.5px;line-height:1.55;
+}
+:root .drawer .cost-report-link{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:12px 20px 18px;padding:0 0 3px;
+  border:0;border-bottom:1px solid var(--accent);border-radius:0;
+  background:none;color:var(--accent);
+  font:700 12px/1.3 var(--font-body);text-align:left;text-decoration:none;
+  box-shadow:none;
+}
+:root .drawer .cost-report-link::after{content:"→";font-weight:500}
+:root .drawer .cost-report-link:hover{color:var(--accent-hover);border-bottom-color:var(--accent-hover);background:none}
+:root .drawer .cost-pending{
+  margin-top:26px;padding:18px 20px;
+  border:0;border-left:3px solid var(--accent);border-radius:0;
+  background:var(--paper-deep);color:var(--ink);
+}
+:root .drawer .cost-pending h3{
+  margin:0 0 7px;font:650 21px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--ink);
+}
+:root .drawer .cost-pending p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+
+/* Facts, coordinator, FAQ, similar homes, provenance */
+:root .drawer .facts-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;
+  margin:0;border:0;border-top:1px solid var(--ink);border-radius:0;
+}
+:root .drawer .facts-grid div{
+  display:grid;gap:3px;align-items:start;
+  padding:11px 0;
+  border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;
+}
+:root .drawer .facts-grid dt{
+  color:var(--muted);
+  font:500 9.5px/1.4 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;
+}
+:root .drawer .facts-grid dd{
+  margin:0;color:var(--ink);overflow-wrap:anywhere;
+  font:500 13px/1.5 var(--font-body);
+}
+:root .drawer .coordinator-card{
+  display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;
+  margin-top:26px;padding:16px 0 16px 16px;
+  border:0;border-left:2px solid var(--accent);border-radius:0;
+  background:none;
+}
+:root .drawer .coordinator-mark{
+  display:grid;place-items:center;width:42px;height:42px;
+  border-radius:2px;background:var(--ink);color:var(--paper);
+  font:500 11px/1 var(--font-mono);letter-spacing:.04em;
+}
+:root .drawer .coordinator-card h3{margin:0 0 5px;font-size:20px}
+:root .drawer .coordinator-card p{margin:0;color:var(--muted);font:400 13px/1.6 var(--font-body)}
+
+:root .drawer .drawer-faq{border-top:1px solid var(--line);border-radius:0;background:none}
+:root .drawer .drawer-faq details{border-bottom:1px solid var(--line)}
+:root .drawer .drawer-faq summary{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:13px 30px 13px 0;list-style:none;
+  color:var(--ink);font:600 13.5px/1.4 var(--font-body);cursor:pointer;
+}
+:root .drawer .drawer-faq summary::-webkit-details-marker{display:none}
+:root .drawer .drawer-faq summary::after{
+  content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  display:block;width:auto;height:auto;padding:0;
+  border:0;border-radius:0;background:none;
+  color:var(--accent);font:500 18px/1 var(--font-body);text-align:left;
+}
+:root .drawer .drawer-faq details[open] summary::after{transform:translateY(-50%);content:"−"}
+:root .drawer .drawer-faq summary:hover{color:var(--accent)}
+:root .drawer .drawer-faq .faq-answer{padding:0 0 14px;max-width:66ch}
+:root .drawer .drawer-faq .faq-answer p{margin:0;color:var(--muted);font:400 12.5px/1.62 var(--font-body)}
+
+:root .drawer .similar-list{display:grid;gap:0;border-top:1px solid var(--ink)}
+:root .drawer .similar-card{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:13px;align-items:center;
+  width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:none;color:var(--ink);text-align:left;
+  transition:background-color .16s ease;
+}
+:root .drawer .similar-card:hover{background:var(--paper-deep);border-color:var(--line);box-shadow:none}
+:root .drawer .similar-card img,
+:root .drawer .similar-card .img-placeholder{
+  display:grid;place-items:center;width:96px;height:70px;object-fit:cover;
+  border:1px solid var(--line);border-radius:0;background:var(--paper-deep);
+}
+:root .drawer .similar-info{display:grid;gap:3px;min-width:0}
+:root .drawer .similar-info small{
+  color:var(--muted);font:500 9.5px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+}
+:root .drawer .similar-info b{
+  color:var(--ink);font:650 18px/1.15 var(--font-display);letter-spacing:-.022em;
+}
+:root .drawer .similar-info em{
+  color:var(--accent);font:700 12px/1.35 var(--font-body);font-style:normal;
+  font-variant-numeric:tabular-nums;
+}
+:root .drawer .drawer-provenance{
+  margin:26px 0 0;padding-top:16px;
+  border-top:1px solid var(--line);
+  color:var(--muted);font:400 11.5px/1.58 var(--font-body);
+}
+
+/* ============================================================
+   2. SAVED HOMES / COMPARISON MODAL
+   ============================================================ */
+:root .modal .shortlist-panel{
+  width:min(1120px,calc(100% - 32px));
+  padding:clamp(24px,3.2vw,38px);
+  border:1px solid var(--line-strong);
+  border-top:3px solid var(--ink);
+  border-radius:2px;
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.34);
+}
+:root .shortlist-panel h2{
+  margin:0 0 8px;padding-right:56px;
+  color:var(--ink);font:700 clamp(30px,3.6vw,44px)/1 var(--font-display);letter-spacing:-.04em;
+}
+:root .shortlist-panel .shortlist-lede{
+  max-width:64ch;margin:0 0 22px;
+  color:var(--muted);font:400 14px/1.6 var(--font-body);
+}
+:root .shortlist-panel .shortlist-empty{
+  display:grid;justify-items:start;gap:10px;
+  padding:22px 0;
+  border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-radius:0;background:none;
+}
+:root .shortlist-panel .shortlist-empty b{
+  color:var(--ink);font:700 24px/1.08 var(--font-display);letter-spacing:-.03em;
+}
+:root .shortlist-panel .shortlist-empty p{
+  max-width:56ch;margin:0;
+  color:var(--muted);font:400 13.5px/1.58 var(--font-body);
+}
+:root .shortlist-panel .shortlist-empty .btn{margin-top:4px}
+:root .shortlist-panel .compare-hint{
+  display:none;margin:0 0 8px;
+  color:var(--muted);font:500 10px/1.4 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;
+}
+:root .shortlist-panel .compare-wrap{
+  overflow:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--ink);border-radius:0;
+  background:var(--card);box-shadow:none;
+  scrollbar-color:var(--line-strong) transparent;
+}
+:root .shortlist-panel .compare-table{
+  width:100%;min-width:700px;margin:0;
+  border-collapse:separate;border-spacing:0;
+  font:400 13px/1.45 var(--font-body);
+}
+:root .shortlist-panel .compare-table th,
+:root .shortlist-panel .compare-table td{
+  padding:12px 14px;
+  border:0;border-bottom:1px solid var(--line);
+  background:transparent;text-align:left;vertical-align:middle;
+}
+:root .shortlist-panel .compare-table thead th{
+  padding-top:14px;padding-bottom:14px;
+  background:var(--paper-deep);
+  border-bottom:1px solid var(--ink);
+  vertical-align:top;
+}
+:root .shortlist-panel .compare-table thead th:first-child{
+  width:150px;padding-left:16px;vertical-align:bottom;
+  color:var(--muted);font:500 9.5px/1.4 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;
+}
+:root .shortlist-panel .compare-table tbody th{
+  width:150px;padding-left:16px;
+  background:var(--paper-deep);color:var(--muted);
+  font:600 12.5px/1.4 var(--font-body);white-space:nowrap;
+}
+:root .shortlist-panel .compare-table td{
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+:root .shortlist-panel .compare-table tr:last-child th,
+:root .shortlist-panel .compare-table tr:last-child td{border-bottom:0}
+:root .shortlist-panel .compare-table td.is-best{
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));
+}
+:root .shortlist-panel .compare-total b{
+  display:block;color:var(--ink);
+  font:700 24px/1 var(--font-display);letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+}
+:root .shortlist-panel .best-tag{
+  display:block;margin:5px 0 0;padding:0;
+  border:0;border-radius:0;background:none;
+  color:var(--accent);font:600 9.5px/1.3 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;
+}
+:root .shortlist-panel .compare-head{
+  display:flex;align-items:center;gap:10px;min-width:170px;
+}
+:root .shortlist-panel .compare-head img,
+:root .shortlist-panel .compare-head .img-placeholder{
+  display:grid;place-items:center;flex:none;width:58px;height:46px;object-fit:cover;
+  border:1px solid var(--line);border-radius:0;background:var(--paper-deep);
+}
+:root .shortlist-panel .compare-head b{
+  display:block;color:var(--ink);font:600 13px/1.25 var(--font-body);
+}
+:root .shortlist-panel .compare-head span{
+  display:block;margin-top:3px;color:var(--muted);font:400 11.5px/1.35 var(--font-body);
+}
+:root .shortlist-panel .compare-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+:root .shortlist-panel .compare-actions .btn{
+  min-height:38px;padding:0 12px;font-size:12px;
+}
+:root .shortlist-panel .remove-link{
+  padding:0;border:0;background:none;color:var(--accent);cursor:pointer;
+  font:600 12px/1.2 var(--font-body);text-decoration:underline;text-underline-offset:3px;
+}
+:root .shortlist-panel .remove-link:hover{color:var(--ink)}
+:root .shortlist-panel .shortlist-note{
+  margin:12px 0 0;color:var(--muted);font:400 12px/1.55 var(--font-body);
+}
+:root .shortlist-panel .mini-listing{
+  display:flex;align-items:center;gap:12px;
+  margin:10px 0 0;padding:12px 0;
+  border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-radius:0;background:none;
+}
+:root .shortlist-panel .mini-listing + .mini-listing{border-top:0}
+:root .shortlist-panel .mini-listing img,
+:root .shortlist-panel .mini-listing .img-placeholder{
+  display:grid;place-items:center;flex:none;width:82px;height:62px;object-fit:cover;
+  border:1px solid var(--line);border-radius:0;background:var(--paper-deep);
+}
+:root .shortlist-panel .mini-listing-info{flex:1;min-width:0}
+:root .shortlist-panel .mini-listing-info b{
+  display:block;color:var(--ink);font:600 14px/1.3 var(--font-body);
+}
+:root .shortlist-panel .mini-listing-info span{
+  display:block;margin-top:3px;color:var(--muted);font:400 12px/1.4 var(--font-body);
+}
+:root .shortlist-panel .mini-listing-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:none;
+}
+:root .shortlist-panel .mini-listing .card-more{
+  padding:0;border:0;background:none;color:var(--accent);
+  font:700 12px/1.2 var(--font-body);text-decoration:underline;text-underline-offset:3px;
+}
+:root .shortlist-panel .mini-listing .card-more:hover{color:var(--ink)}
+
+/* Three or more homes: keep the row-label column visible while scrolling. */
+@supports selector(:has(*)){
+  :root .shortlist-panel .compare-table:has(thead th:nth-child(4)) thead th:first-child,
+  :root .shortlist-panel .compare-table:has(thead th:nth-child(4)) tbody th{
+    position:sticky;left:0;z-index:3;
+    box-shadow:1px 0 0 var(--line-strong);
+  }
+  :root .shortlist-panel .compare-table:has(thead th:nth-child(4)) thead th:first-child{
+    background:var(--paper-deep);
+  }
+}
+
+/* ============================================================
+   3. BOOKING / QUESTION DIALOG
+   ============================================================ */
+:root .modal .book-panel{
+  width:min(680px,calc(100% - 32px));
+  padding:clamp(24px,3.2vw,38px);
+  border:1px solid var(--line-strong);
+  border-top:3px solid var(--ink);
+  border-radius:2px;
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.34);
+}
+:root .book-panel .book-kicker{
+  margin:0 0 8px;color:var(--accent);
+  font:600 10.5px/1.35 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+:root .book-panel h2{
+  margin:0 0 10px;padding-right:52px;
+  color:var(--ink);font:700 clamp(30px,3.5vw,42px)/1.02 var(--font-display);letter-spacing:-.04em;
+  text-wrap:balance;
+}
+:root .book-panel .book-lede{
+  max-width:60ch;margin:0 0 18px;
+  color:var(--muted);font:400 14.5px/1.62 var(--font-body);
+}
+:root .book-panel .book-home{
+  display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;
+  margin:0 0 20px;padding:12px 0;
+  border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  border-radius:0;background:none;
+}
+:root .book-panel .book-home img,
+:root .book-panel .book-home .img-placeholder{
+  display:grid;place-items:center;width:84px;height:62px;object-fit:cover;
+  border:1px solid var(--line);border-radius:0;background:var(--paper-deep);
+}
+:root .book-panel .book-home small{
+  display:block;margin:0 0 3px;color:var(--accent);
+  font:600 9.5px/1.35 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+}
+:root .book-panel .book-home b{
+  display:block;color:var(--ink);font:650 19px/1.2 var(--font-display);letter-spacing:-.025em;
+}
+:root .book-panel .book-home span{
+  display:block;margin-top:2px;color:var(--muted);font:400 12px/1.45 var(--font-body);
+}
+:root .book-panel .book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:root .book-panel .field{margin-bottom:16px}
+:root .book-panel .book-grid .field{margin-bottom:0}
+:root .book-panel > #bookBody > form > .field:last-of-type{margin-top:14px}
+:root .book-panel label{
+  display:block;margin:0 0 6px;color:var(--ink-2);
+  font:600 12.5px/1.4 var(--font-body);
+}
+:root .book-panel .optional{margin-left:3px;color:var(--muted);font-weight:400}
+:root .book-panel textarea{min-height:96px;resize:vertical}
+:root .book-panel input[aria-invalid="true"],
+:root .book-panel select[aria-invalid="true"]{
+  border-color:var(--danger);box-shadow:none;
+}
+:root .book-panel .field-error{
+  display:block;margin-top:6px;color:var(--danger);font:600 12px/1.4 var(--font-body);
+}
+:root .book-panel .field-error:empty{display:none}
+:root .book-panel .book-error{
+  margin:0 0 10px;color:var(--danger);font:600 12.5px/1.45 var(--font-body);
+}
+:root .book-panel .book-error:empty{margin:0}
+:root .book-panel .book-submit-row{
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;
+  margin:4px 0 0;padding-top:16px;
+  border-top:1px solid var(--line-strong);
+}
+:root .book-panel .book-demo-note{
+  flex:1;min-width:220px;margin:0;
+  color:var(--muted);font:400 12px/1.55 var(--font-body);
+}
+:root .book-panel .book-demo-note b{color:var(--ink-2);font-weight:700}
+
+/* Test-ready summary (nothing is sent). */
+:root .book-panel .book-success{padding:0}
+:root .book-panel .book-success .success-mark{display:none}
+:root .book-panel .book-success h2{padding-right:0}
+:root .book-panel .book-success-lede{
+  max-width:58ch;margin:0 0 18px;
+  color:var(--muted);font:400 14px/1.62 var(--font-body);
+}
+:root .book-panel .book-summary{
+  margin:0 0 20px;padding:0;
+  border:0;border-top:1px solid var(--ink);border-radius:0;background:none;
+}
+:root .book-panel .book-summary div{
+  display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:baseline;
+  padding:11px 0;border-bottom:1px solid var(--line);
+}
+:root .book-panel .book-summary dt{
+  color:var(--muted);font:500 10px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+}
+:root .book-panel .book-summary dd{
+  margin:0;color:var(--ink);font:500 13.5px/1.55 var(--font-body);overflow-wrap:anywhere;
+}
+:root .book-panel .book-success-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:0 0 16px;
+}
+:root .book-panel .book-success-actions .text-btn{font-size:12.5px}
+:root .book-panel .book-success .book-demo-note{
+  padding-top:12px;border-top:1px solid var(--line);
+}
+
+/* ============================================================
+   4. TOAST REFINEMENT
+   ============================================================ */
+:root .toast,
+:root[data-theme="light"] .toast,
+:root[data-theme="dark"] .toast{
+  border:1px solid var(--on-dark-line);
+  border-left:3px solid var(--accent);
+  border-radius:2px;
+  background:var(--navy);color:var(--on-dark);
+  box-shadow:0 16px 34px -20px rgba(0,0,0,.5);
+  font:500 13px/1.4 var(--font-body);
+}
+:root .toast button,
+:root[data-theme="light"] .toast button,
+:root[data-theme="dark"] .toast button{
+  min-height:36px;padding:0 12px;
+  border:0;border-radius:2px;
+  background:var(--on-dark);color:#1b1c18;
+  font:700 11px/1 var(--font-body);letter-spacing:0;text-transform:none;
+}
+:root .toast button:hover,
+:root[data-theme="light"] .toast button:hover,
+:root[data-theme="dark"] .toast button:hover{
+  background:var(--accent);color:var(--on-accent);
+}
+
+/* ============================================================
+   5. OWNER SUCCESS HEADER + JS HOOK ALIASES
+   ============================================================ */
+/* portal.js renders: <div class="form-success-head"><span class="form-kicker">…</span><h2>…</h2></div> */
+:root .form-success .form-success-head,
+:root #formSuccess.form-success .form-success-head,
+:root .form-success-head{
+  margin:0 0 12px;padding:0;
+  border:0;border-radius:0;background:none;
+}
+:root .form-success .form-success-head .form-kicker,
+:root #formSuccess.form-success .form-success-head .form-kicker,
+:root .form-success-head .form-kicker{
+  display:block;margin:0 0 7px;padding:0;color:var(--accent);
+  font:600 10.5px/1.4 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;
+}
+:root .form-success .form-success-head h2,
+:root #formSuccess.form-success .form-success-head h2,
+:root .form-success-head h2{
+  margin:0;padding:0;color:var(--ink);
+  font:700 clamp(28px,3.4vw,38px)/1.02 var(--font-display),Georgia,serif;
+  letter-spacing:-.038em;text-wrap:balance;
+}
+:root .form-success .form-success-head + p,
+:root #formSuccess.form-success .form-success-head + p{margin-top:0}
+
+/* Listing cards own their type scale in ledger-browse.css. This fallback keeps
+   the new .listing-ref hook readable if that layer is ever served alone. */
+:root body .listing-ref{
+  display:block;margin:0 0 8px;color:var(--accent);
+  font:500 10px/1.35 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;
+}
+:root body .listing-ref i{margin:0 4px;font-style:normal;color:var(--line-strong)}
+
+/* ============================================================
+   6. RESPONSIVE
+   ============================================================ */
+@media (max-width:900px){
+  :root .shortlist-panel .compare-hint{display:block}
+  :root .shortlist-panel .compare-table{min-width:660px}
+  :root .shortlist-panel .compare-head{min-width:160px}
+}
+@media (max-width:760px){
+  :root .modal .drawer{
+    width:100%;max-width:none;margin:0;border-left:0;
+  }
+  :root .drawer .drawer-hero{aspect-ratio:16/9;min-height:200px}
+  :root .drawer .drawer-hero .img-placeholder{min-height:200px}
+  :root .drawer .drawer-hero-top{left:12px;right:12px;top:12px}
+  :root .drawer .drawer-tour-link{left:12px;bottom:12px;min-height:44px;padding:0 12px}
+  :root .drawer .drawer-content{padding:20px 18px 30px}
+  :root .drawer h2{font-size:clamp(28px,8vw,36px)}
+  :root .drawer .drawer-specs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}
+  :root .drawer .drawer-specs div{padding:11px 10px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+  :root .drawer .drawer-specs div:nth-child(odd){padding-left:0;border-left:0}
+  :root .drawer .drawer-specs div:nth-last-child(-n+2){border-bottom:0}
+  :root .drawer .facts-grid,
+  :root .drawer .owner-notes .facts-grid{grid-template-columns:1fr}
+  :root .drawer .coordinator-card{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:14px 0 14px 13px}
+  :root .drawer .coordinator-mark{width:38px;height:38px}
+  :root .drawer .similar-card{grid-template-columns:84px minmax(0,1fr)}
+  :root .drawer .similar-card img,
+  :root .drawer .similar-card .img-placeholder{width:84px;height:62px}
+  :root .drawer .cost-total{padding:16px 16px 12px}
+  :root .drawer .cost-table td{padding:10px 16px}
+  :root .drawer .cost-table tr.cost-sub td:first-child{padding-left:28px}
+  :root .drawer .cost-card .drawer-note{padding:0 16px 14px}
+  :root .drawer .cost-report-link{margin:12px 16px 16px}
+  :root .drawer .cost-pending{padding:16px}
+  :root .drawer .drawer-actions .btn{min-height:46px}
+
+  :root .modal .shortlist-panel{padding:24px 20px}
+  :root .modal .book-panel{padding:24px 20px}
+  :root .shortlist-panel .compare-table{min-width:640px}
+  :root .shortlist-panel .compare-table th,
+  :root .shortlist-panel .compare-table td{padding:10px 12px}
+  :root .shortlist-panel .compare-table thead th:first-child,
+  :root .shortlist-panel .compare-table tbody th{
+    width:118px;min-width:118px;max-width:118px;padding-left:12px;white-space:normal;
+  }
+  :root .shortlist-panel .compare-head{min-width:150px}
+  :root .shortlist-panel .compare-head img,
+  :root .shortlist-panel .compare-head .img-placeholder{width:48px;height:40px}
+  :root .shortlist-panel .compare-total b{font-size:21px}
+  :root .book-panel .book-grid{grid-template-columns:1fr;gap:0}
+  :root .book-panel .book-grid .field{margin-bottom:16px}
+  :root .book-panel .book-summary div{grid-template-columns:1fr;gap:3px;padding:10px 0}
+}
+@media (max-width:600px){
+  :root .modal .shortlist-panel > .modal-close,
+  :root .modal .book-panel > .modal-close{width:44px;height:44px}
+  :root .shortlist-panel h2,
+  :root .book-panel h2{font-size:clamp(28px,8vw,34px);padding-right:48px}
+  :root .modal .shortlist-panel{padding:20px 16px}
+  :root .modal .book-panel{padding:20px 16px}
+  :root .drawer .drawer-content{padding:18px 16px 28px}
+  :root .drawer .drawer-hero{min-height:180px}
+  :root .drawer .drawer-hero .img-placeholder{min-height:180px}
+  :root .drawer .drawer-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  :root .drawer .drawer-actions .btn{width:100%}
+  :root .drawer .owner-photo img{max-height:220px}
+  :root .drawer .similar-card{grid-template-columns:76px minmax(0,1fr);gap:11px}
+  :root .drawer .similar-card img,
+  :root .drawer .similar-card .img-placeholder{width:76px;height:58px}
+  :root .drawer .similar-info b{font-size:17px}
+
+  :root .shortlist-panel .compare-table{min-width:600px}
+  :root .shortlist-panel .compare-actions{flex-direction:column;align-items:flex-start;gap:6px}
+  :root .shortlist-panel .compare-actions .btn{min-height:40px}
+  :root .shortlist-panel .mini-listing{
+    display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px 12px;align-items:center;
+  }
+  :root .shortlist-panel .mini-listing img,
+  :root .shortlist-panel .mini-listing .img-placeholder{width:68px;height:54px}
+  :root .shortlist-panel .mini-listing-actions{grid-column:2;justify-content:flex-start}
+
+  :root .book-panel .book-home{grid-template-columns:70px minmax(0,1fr);gap:11px}
+  :root .book-panel .book-home img,
+  :root .book-panel .book-home .img-placeholder{width:70px;height:54px}
+  :root .book-panel .book-home b{font-size:17px}
+  :root .book-panel .book-submit-row{display:grid;grid-template-columns:1fr;gap:10px}
+  :root .book-panel .book-submit-row .btn{width:100%}
+  :root .book-panel .book-demo-note{min-width:0}
+  :root .book-panel .book-success-actions{display:grid;grid-template-columns:1fr;gap:10px;justify-items:start}
+}
+@media (max-width:380px){
+  :root .drawer h2{font-size:26px}
+  :root .drawer .drawer-specs b{font-size:24px}
+  :root .shortlist-panel .compare-table{min-width:560px}
+  :root .shortlist-panel .compare-table thead th:first-child,
+  :root .shortlist-panel .compare-table tbody th{width:104px;min-width:104px;max-width:104px}
+}
+
+/* ============================================================
+   7. REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  :root .modal .drawer,
+  :root .modal .shortlist-panel,
+  :root .modal .book-panel{animation:none}
+  :root .drawer *,
+  :root .shortlist-panel *,
+  :root .book-panel *,
+  :root .toast *{transition:none!important;animation:none!important}
+}

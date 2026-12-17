@@ -1136,39 +1136,39 @@ const PUSH = .16;
 const shots = [
   {
     key: "Garden", title: "Arriving from the garden",
-    text: "A 1958 farmhouse in Kamiyama, Tokushima. The walkthrough shows the home as it would look after the fixed-price renovation.",
+    text: "A 1958 farmhouse in Kamiyama, Tokushima. This walkthrough shows the house after its fixed-price renovation.",
     eye: V(-1.5, 2.1, 15.2), look: V(0.8, 2.55, 2.2), hold: 3.6
   },
   {
-    key: "Entry", title: "Doma entry and rebuilt kitchen",
-    text: "The earthen-floor entry keeps its character. The kitchen is new: counters, sink, tiled splashback and storage are covered by the ¥3,200,000 renovation quote.",
+    key: "Entry", title: "Earthen entry and new kitchen",
+    text: "The earthen floor stays. The new kitchen includes counters, a sink, a tiled backsplash and storage, all covered by the ¥3,200,000 renovation quote.",
     eye: V(-5.7, 1.62, 1.2), look: V(-6.8, 1.3, -3.3), hold: 3.4, travel: 7.2,
     via: [V(-2.6, 1.78, 9.6), V(-3.9, 1.70, 5.6)],
     lookVia: [V(-4.4, 1.35, 2.0)]
   },
   {
     key: "Irori", title: "The irori room",
-    text: "The sunken hearth and the original cedar beams stay. All three rooms get new tatami as part of the quote.",
+    text: "The sunken hearth and the original 1958 cedar beams stay. New tatami in all three rooms is included in the quote.",
     eye: V(-3.6, 2.02, 2.5), look: V(-1.3, 0.88, -1.1), hold: 3.3, travel: 4.2,
     via: [V(-4.5, 1.85, 1.6), V(-3.7, 2.0, .5)]
   },
   {
-    key: "Beams", title: "Cedar beams and a warm ceiling",
-    text: "New insulation sits above the ceiling boards, so the room holds its heat in winter. The posts and beams are the original 1958 cedar.",
+    key: "Beams", title: "Original cedar beams",
+    text: "New insulation sits above the ceiling boards to keep heat in over winter. The posts and beams are the original 1958 cedar.",
     eye: V(-1.6, 1.50, -2.5), look: V(0.2, 1.60, 1.0), hold: 3.3, travel: 4.9,
     via: [V(-3.8, 2.02, .9), V(-3.9, 2.02, -1.5), V(-2.3, 2.04, -2.5)],
     lookVia: [V(-1.0, 1.25, -1.2)]
   },
   {
-    key: "Zashiki", title: "Zashiki guest room",
-    text: "Through the sliding fusuma doors is the guest room, with a tokonoma alcove for a scroll and flowers.",
+    key: "Zashiki", title: "Guest room with tokonoma",
+    text: "Sliding fusuma doors open to the guest room and its tokonoma alcove, ready for a hanging scroll and flowers.",
     eye: V(2.5, 1.98, 1.5), look: V(6.25, 1.2, -1.95), hold: 3.3, travel: 5.1,
     via: [V(0.7, 2.04, -1.3), V(1.9, 2.03, -.1)],
     lookVia: [V(4.8, 1.3, -1.6)]
   },
   {
     key: "Engawa", title: "Engawa veranda",
-    text: "The veranda opens onto the garden through new double-glazed doors set outside the shoji. Total for this home in the demo: ¥6,000,000 all-in.",
+    text: "The veranda opens onto the garden through new double-glazed doors set outside the shoji. All-in total for this sample home: ¥6,000,000.",
     eye: V(5.0, 1.72, 3.58), look: V(-0.4, 1.42, 3.62), hold: 4.2, travel: 7.2,
     via: [V(4.35, 1.92, 2.55), V(4.85, 1.8, 3.25)],
     lookVia: [V(4.3, 1.45, 3.5)]
@@ -1241,8 +1241,8 @@ function beginGlide(fixedDur) {
 const capT = document.getElementById("capT"), capS = document.getElementById("capS"), stopNow = document.getElementById("stopNow");
 const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), stopsEl = document.getElementById("stops");
 stopsEl.innerHTML = shots.map((s, i) => `<button type="button" data-i="${i}"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${s.key}</span></button>`).join("");
-const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
-const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
+const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.25 19 12 7.5 18.75V5.25Z" fill="currentColor"/></svg>';
+const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.75v14H6.5zM13.75 5h3.75v14h-3.75z" fill="currentColor"/></svg>';
 let shownIdx = -1;
 function caption(st) {
   const idx = st.i;
@@ -1251,7 +1251,7 @@ function caption(st) {
     shownIdx = idx;
     capT.textContent = shots[idx].title;
     capS.textContent = shots[idx].text;
-    if (stopNow) stopNow.textContent = `Stop ${idx + 1} of ${shots.length}`;
+    if (stopNow) stopNow.textContent = `Stop ${String(idx + 1).padStart(2, "0")} / ${String(shots.length).padStart(2, "0")}`;
     const active = [...stopsEl.children].find(b => +b.dataset.i === idx);
     if (active && stopsEl.scrollWidth > stopsEl.clientWidth + 2) {
       const left = active.getBoundingClientRect().left - stopsEl.getBoundingClientRect().left + stopsEl.scrollLeft - 8;
@@ -1264,7 +1264,7 @@ function caption(st) {
 function setPlaying(v) {
   playing = v;
   playBtn.innerHTML = v ? pauseIcon : playIcon;
-  playBtn.setAttribute("aria-label", v ? "Pause" : "Play");
+  playBtn.setAttribute("aria-label", v ? "Pause tour" : "Play tour");
 }
 setPlaying(playing);
 playBtn.addEventListener("click", () => {
@@ -1428,7 +1428,7 @@ function frame(now) {
 
   if (photoStarted) applyReadyPhotoSets(photoBatch);
   renderer.render(scene, camera);
-  if (!live) { live = true; if (window.__hbLoad) window.__hbLoad(100, "Entering the walkthrough"); if (location.search.includes("debug")) { window.__tourReadyMs = Math.round(performance.now() - tBuildStart); window.__tourLiveAt = Math.round(performance.now()); } document.body.classList.add("live", "hb-tour-ready"); setTimeout(startRestPhotoTextures, 250); try { document.dispatchEvent(new CustomEvent("hb:tourlive")); } catch (e) { /* CustomEvent unavailable */ } }
+  if (!live) { live = true; if (window.__hbLoad) window.__hbLoad(100, "Ready"); if (location.search.includes("debug")) { window.__tourReadyMs = Math.round(performance.now() - tBuildStart); window.__tourLiveAt = Math.round(performance.now()); } document.body.classList.add("live", "hb-tour-ready"); setTimeout(startRestPhotoTextures, 250); try { document.dispatchEvent(new CustomEvent("hb:tourlive")); } catch (e) { /* CustomEvent unavailable */ } }
   if (!document.hidden) rafOn = requestAnimationFrame(frame);
 }
 document.addEventListener("visibilitychange", () => {

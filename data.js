@@ -5,46 +5,46 @@ window.HB = {
   prefectures: ["Tokushima","Wakayama","Kochi","Nagano","Yamanashi","Kagoshima","Ehime","Oita","Yamaguchi","Kagawa","Shimane","Akita"],
 
   listings: [
-    { id:"kamiyama", title:"Hillside kominka with irori hearth", town:"Kamiyama", pref:"Tokushima", price:1800000, reno:3200000, size:128, rooms:5, year:1958, move:3, tour:true,
+    { id:"kamiyama", title:"Cedar farmhouse above the Akui River", town:"Kamiyama", pref:"Tokushima", price:1800000, reno:3200000, size:128, rooms:5, year:1958, move:3, tour:true,
       look:{ roof:"thatch", roofA:"#c9a066", roofB:"#8a6236", wall:"#efe4cf", sky:"#7fa3c9", hill:"#4f7a4a" },
-      blurb:"A 1950s farmhouse above the Akui River valley. Original cedar beams and a sunken irori hearth in the main room. The renovation quote covers new tatami, a rebuilt kitchen and bath, insulation and roof work.",
-      works:["New tatami in 3 rooms","Kitchen and bath rebuilt","Insulation and double glazing","Thatch roof repaired"] },
-    { id:"kozagawa", title:"River-view house near the coast", town:"Kozagawa", pref:"Wakayama", price:1200000, reno:2600000, size:96, rooms:4, year:1974, move:3, tour:true,
+      blurb:"A 1950s farmhouse above the Akui River valley. The original cedar frame and sunken irori stay; the renovation adds new tatami, a rebuilt kitchen and bath, insulation and roof repairs.",
+      works:["New tatami in three rooms","Kitchen and bath rebuilt","Insulation and double glazing","Thatch roof repaired"] },
+    { id:"kozagawa", title:"Tiled-roof house on the Koza River", town:"Kozagawa", pref:"Wakayama", price:1200000, reno:2600000, size:96, rooms:4, year:1974, move:3, tour:true,
       look:{ roof:"tile", roofA:"#44525f", roofB:"#26313b", wall:"#f2ece0", sky:"#9cc3d8", hill:"#3f6b52" },
-      blurb:"A tiled-roof family home on the Koza River, 20 minutes from the Pacific coast. Solid structure with dated interiors.",
+      blurb:"A solid timber house on the Koza River, about 20 minutes from the Pacific. The interior is dated, so the renovation is mostly cosmetic: bathroom, floors and exterior paint.",
       works:["Bathroom replaced","Floors refinished","Exterior walls repainted"] },
-    { id:"shimanto", title:"Farmhouse with its own rice field", town:"Shimanto", pref:"Kochi", price:900000, reno:3800000, size:142, rooms:6, year:1962, move:4, tour:true,
+    { id:"shimanto", title:"Shimanto farmhouse with 600 m² of rice field", town:"Shimanto", pref:"Kochi", price:900000, reno:3800000, size:142, rooms:6, year:1962, move:4, tour:true,
       look:{ roof:"thatch", roofA:"#b88d55", roofB:"#7a5430", wall:"#e9dcc3", sky:"#8db6d6", hill:"#5b7a3a" },
-      blurb:"A large farmhouse on the Shimanto River with a 600 m² rice field included. The biggest renovation in our sample set, and the lowest asking price.",
+      blurb:"A large timber farmhouse on the Shimanto River with 600 m² of rice field. It needs the most work of the six homes and has the lowest asking price.",
       works:["Foundation reinforced","Kitchen and bath rebuilt","Septic system installed","Roof repaired"] },
-    { id:"iiyama", title:"Snow-country house near the slopes", town:"Iiyama", pref:"Nagano", price:2500000, reno:2900000, size:115, rooms:5, year:1980, move:3, tour:true,
+    { id:"iiyama", title:"Thatched snow-country house near the slopes", town:"Iiyama", pref:"Nagano", price:2500000, reno:2900000, size:115, rooms:5, year:1980, move:3, tour:true,
       look:{ roof:"steep", roofA:"#8c2f2a", roofB:"#5e1f1b", wall:"#f4efe6", sky:"#b8cde0", hill:"#6f8aa6" },
-      blurb:"A traditional snow-country house with a steep thatched roof built for heavy snow, 15 minutes from two ski areas. Popular with buyers who work remotely.",
+      blurb:"A steep thatched roof built for heavy snow, 15 minutes from two ski areas. The renovation replaces the heating, windows and interior paint.",
       works:["Heating system replaced","Windows replaced","Interior repainted"] },
-    { id:"hokuto", title:"Fuji-view townhouse near the station", town:"Hokuto", pref:"Yamanashi", price:3800000, reno:1900000, size:88, rooms:3, year:1991, move:2, tour:true,
+    { id:"hokuto", title:"Two-story townhouse, 8 minutes from the station", town:"Hokuto", pref:"Yamanashi", price:3800000, reno:1900000, size:88, rooms:3, year:1991, move:2, tour:true,
       look:{ roof:"tile", roofA:"#5b4636", roofB:"#3a2c22", wall:"#f6f1e7", sky:"#a7c4e2", hill:"#4a6f8f", fuji:true },
-      blurb:"A compact two-storey town house on a quiet back street, with Mount Fuji closing the view at the end of the road. Light renovation, so it has the fastest move-in in our sample set.",
+      blurb:"A compact two-story townhouse on a quiet back street, with Mount Fuji at the end of the road. The renovation is the lightest of the six: kitchen, flooring and front windows. It has the fastest move-in here.",
       works:["Kitchen updated","New flooring","Front windows replaced"] },
-    { id:"minamikyushu", title:"Tea-field house with a garden", town:"Minamikyushu", pref:"Kagoshima", price:600000, reno:3100000, size:104, rooms:4, year:1968, move:3, tour:true,
+    { id:"minamikyushu", title:"Single-story house among the tea fields", town:"Minamikyushu", pref:"Kagoshima", price:600000, reno:3100000, size:104, rooms:4, year:1968, move:3, tour:true,
       look:{ roof:"tile", roofA:"#3f4a3a", roofB:"#262e23", wall:"#ede3d0", sky:"#93c0cf", hill:"#5f8a3e" },
-      blurb:"A single-story house among green tea fields, with a walled garden and stone lantern. Warm winters.",
+      blurb:"A single-story house among tea fields, with a walled garden and a stone lantern. It has the lowest all-in total of the six, in a part of Kagoshima with mild winters.",
       works:["Roof tiles replaced","Bath rebuilt","Garden wall repaired"] }
   ],
 
   steps: {
     buyer: [
       { t:"Consultation", s:"Free, online", fee:"Free", what:["Video call about your budget, location and plans","We explain how buying in Japan works for foreigners"], who:"HomeBridge coordinator" },
-      { t:"Property match", s:"Translated listings", fee:"Included", what:["We shortlist vacant homes that fit your needs","Translated listings, photos and a live video walkthrough"], who:"HomeBridge coordinator" },
-      { t:"True-Cost Report", s:"Know the total first", fee:"¥50,000", what:["Architect inspection of the home you choose","Fixed renovation quote, ownership check, hazard and rebuilding limits"], who:"Licensed inspector and architect" },
-      { t:"Purchase", s:"One coordinator", fee:"¥350,000", what:["Contract papers translated and explained in English","We schedule the licensed agent, judicial scrivener and tax professional"], who:"Licensed agent and judicial scrivener" },
-      { t:"Move-in", s:"About 3 months", fee:"¥600,000", what:["We manage the renovation to the fixed quote","Final architect inspection, then utilities and local services set up"], who:"Licensed contractors and architect" }
+      { t:"Home shortlist", s:"Listings and video viewing", fee:"Included", what:["We shortlist vacant homes within your budget and region","You get English listings, photos and a live video walkthrough"], who:"HomeBridge coordinator" },
+      { t:"True-Cost Report", s:"Fixed quote before you commit", fee:"¥50,000", what:["An architect inspects your chosen home","You get a fixed renovation quote, plus checks on ownership, hazards and rebuilding limits"], who:"Licensed inspector and architect" },
+      { t:"Purchase", s:"Contract and payment", fee:"¥350,000", what:["Your coordinator translates and explains the contract papers","We bring in the licensed agent, judicial scrivener and tax professional"], who:"Licensed agent and judicial scrivener" },
+      { t:"Move-in", s:"About 3 months", fee:"¥600,000", what:["We manage the build to the fixed quote","The architect signs off, then we help set up utilities and local services"], who:"Licensed contractors and architect" }
     ],
     owner: [
-      { t:"List for free", s:"5 minutes online", fee:"Free", what:["Tell us where the home is and its condition","Upload a few photos from your phone"], who:"You" },
-      { t:"Verification", s:"Local check", fee:"Free", what:["A coordinator and licensed local agent confirm ownership","We note repairs the home will need"], who:"HomeBridge and a licensed agent" },
-      { t:"Go live", s:"Seen worldwide", fee:"Free", what:["Your home appears to foreign buyers in English","Photos and a video walkthrough are added"], who:"HomeBridge coordinator" },
-      { t:"Buyer found", s:"True-Cost Report", fee:"Free", what:["A buyer pays for an inspection and fixed quote","You get a clear offer, explained in Japanese"], who:"Buyer, inspector, licensed agent" },
-      { t:"Sale closes", s:"Home in use again", fee:"Free", what:["The licensed agent and scrivener handle the sale","Your home has a new family, and the town a new resident"], who:"Licensed agent and judicial scrivener" }
+      { t:"List for free", s:"About five minutes", fee:"Free", what:["Tell us where the home is and its condition","Upload a few photos from your phone"], who:"You" },
+      { t:"Verification", s:"Ownership and condition", fee:"Free", what:["A coordinator and licensed local agent confirm ownership","We list the repairs the home will need"], who:"HomeBridge and a licensed agent" },
+      { t:"Go live", s:"English listing", fee:"Free", what:["Your home goes live to foreign buyers in English","We add photos and a short video walkthrough"], who:"HomeBridge coordinator" },
+      { t:"Buyer found", s:"Inspection and quote", fee:"Free", what:["A buyer pays for an inspection and a fixed quote","Your coordinator explains the offer in Japanese"], who:"Buyer, inspector, licensed agent" },
+      { t:"Sale closes", s:"Home sold", fee:"Free", what:["The licensed agent and scrivener complete the sale","The keys pass to the new owner and the house is off your hands"], who:"Licensed agent and judicial scrivener" }
     ]
   }
 };

@@ -1,6 +1,8 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/portal.html", "statusCode": 307 }
+    { "source": "/", "destination": "/portal.html", "statusCode": 307 },
+    { "source": "/index.html", "destination": "/portal.html", "statusCode": 307 },
+    { "source": "/tour-opt.html", "destination": "/portal.html", "statusCode": 307 }
   ],
   "headers": [
     {

@@ -7,11 +7,11 @@
   const id = (params.get("home") || "").toLowerCase();
   const bootStart = performance.now();
   const SHORT = {
-    shimanto: "Rice-field farmhouse, Shimanto",
-    kozagawa: "River-view house, Kozagawa",
-    iiyama: "Snow-country house, Iiyama",
-    hokuto: "Fuji-view townhouse, Hokuto",
-    minamikyushu: "Tea-field house, Minamikyushu"
+    shimanto: "Shimanto farmhouse",
+    kozagawa: "Koza River house",
+    iiyama: "Iiyama thatched house",
+    hokuto: "Hokuto townhouse",
+    minamikyushu: "Minamikyushu tea-field house"
   };
 
   function fail(message) {
@@ -26,7 +26,7 @@
 
   function boot() {
     const data = ((window.HB && window.HB.listings) || []).find(h => h.id === id);
-    if (!id || !data) { fail("This sample tour was not found."); return; }
+    if (!id || !data) { fail("This sample home could not be found."); return; }
 
     document.title = `3D walkthrough: ${data.title} | HomeBridge demo`;
     const h1 = document.getElementById("tourTitle");
@@ -34,18 +34,18 @@
     const book = document.getElementById("tourBook");
     if (book) book.href = `portal.html?book=${encodeURIComponent(id)}#browse`;
     const canvasEl = document.getElementById("scene");
-    if (canvasEl) canvasEl.setAttribute("aria-label", `3D walkthrough of ${data.title} in ${data.town}, ${data.pref}. Sample tour.`);
+    if (canvasEl) canvasEl.setAttribute("aria-label", `Sample 3D walkthrough of ${data.title} in ${data.town}, ${data.pref}.`);
 
     if (!window.THREE) { fail(); return; }
-    if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
+    if (window.__hbLoad) window.__hbLoad(22, "Loading tour files");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217h`;
-    load.onerror = () => fail("The 3D tour scene could not load.");
+          load.src = `tour-scenes/${id}.js?v=20261217r2`;
+    load.onerror = () => fail("The tour files could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
-      if (typeof build !== "function") { fail("The 3D tour scene is missing."); return; }
-      if (window.__hbLoad) window.__hbLoad(52, "Building the room");
+      if (typeof build !== "function") { fail("This walkthrough is not ready yet."); return; }
+      if (window.__hbLoad) window.__hbLoad(52, "Building the home");
       start(build, data);
     };
     document.head.appendChild(load);
@@ -700,7 +700,7 @@
 
       let built = null;
       try { built = build(ctx) || {}; }
-      catch (e) { console.error("Tour scene build failed", e); fail("The 3D tour scene could not be built."); return; }
+      catch (e) { console.error("Tour scene build failed", e); fail("This walkthrough could not start."); return; }
       if (!scene.background) ctx.sky("#a9c7de", "#d7e5ec", "#e9e3d2", { fog: "#dce7ea", fogNear: 26, fogFar: 140 });
       if (built.exposure) renderer.toneMappingExposure = built.exposure;
       buildEnvironment();
@@ -720,7 +720,7 @@
         via: Array.isArray(s.via) ? s.via.map(vec) : [],
         lookVia: Array.isArray(s.lookVia) ? s.lookVia.map(vec) : []
       }));
-      if (shots.length < 2) { fail("This tour has no stops yet."); return; }
+      if (shots.length < 2) { fail("This walkthrough has no stops yet."); return; }
 
       /* ---------- camera path and timeline ---------- */
       const PUSH = .16;
@@ -786,9 +786,9 @@
       }
       const capT = document.getElementById("capT"), capS = document.getElementById("capS"), stopNow = document.getElementById("stopNow");
       const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), stopsEl = document.getElementById("stops");
-      stopsEl.innerHTML = shots.map((s, i) => `<button type="button" data-i="${i}"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${String(s.key).replace(/[<>&]/g, "")}</span></button>`).join("");
-      const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
-      const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
+      stopsEl.innerHTML = shots.map((s, i) => `<button type="button" data-i="${i}" aria-current="false"><i aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><span>${String(s.key).replace(/[<>&]/g, "")}</span></button>`).join("");
+      const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.25 19 12 7.5 18.75V5.25Z" fill="currentColor"/></svg>';
+      const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.75v14H6.5zM13.75 5h3.75v14h-3.75z" fill="currentColor"/></svg>';
       let shownIdx = -1;
       function caption(st) {
         const idx = st.i;
@@ -797,7 +797,7 @@
           shownIdx = idx;
           capT.textContent = shots[idx].title;
           capS.textContent = shots[idx].text;
-          if (stopNow) stopNow.textContent = `Stop ${idx + 1} of ${shots.length}`;
+          if (stopNow) stopNow.textContent = `Stop ${String(idx + 1).padStart(2, "0")} / ${String(shots.length).padStart(2, "0")}`;
           const active = [...stopsEl.children].find(b => +b.dataset.i === idx);
           if (active && stopsEl.scrollWidth > stopsEl.clientWidth + 2) {
             const left = active.getBoundingClientRect().left - stopsEl.getBoundingClientRect().left + stopsEl.scrollLeft - 8;
@@ -810,7 +810,7 @@
       function setPlaying(v) {
         playing = v;
         playBtn.innerHTML = v ? pauseIcon : playIcon;
-        playBtn.setAttribute("aria-label", v ? "Pause" : "Play");
+        playBtn.setAttribute("aria-label", v ? "Pause tour" : "Play tour");
       }
       setPlaying(playing);
       playBtn.addEventListener("click", () => {
@@ -927,7 +927,7 @@
         renderer.render(scene, camera);
         if (!live) {
           live = true;
-          if (window.__hbLoad) window.__hbLoad(100, "Entering the walkthrough");
+          if (window.__hbLoad) window.__hbLoad(100, "Ready");
           document.body.classList.add("live", "hb-tour-ready");
           try { document.dispatchEvent(new CustomEvent("hb:tourlive")); } catch (e) { /* CustomEvent unavailable */ }
           if (location.search.includes("debug")) {

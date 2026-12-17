@@ -1,7 +1,7 @@
 /*
-  HomeBridge — Blueprint Folio
-  A blue architectural-editorial system: ice paper, cobalt marks, navy grounds.
-  Type: Instrument Serif (display) + Instrument Sans (UI) + IBM Plex Mono (labels).
+  HomeBridge — Field Ledger
+  Warm paper, sumi ink, vermilion stamp accent and forest grounds.
+  Base styles live here; the final look is layered in ledger-*.css.
 */
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-serif-400-latin.woff2") format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-serif-italic-400-latin.woff2") format("woff2")}

@@ -12,7 +12,7 @@
   const thumbCbs = [];
   let items = [], byId = {}, groups = {};
 
-  /* ---------- colour helpers ---------- */
+  /* ---------- color helpers ---------- */
   function hexRgb(hex) {
     const n = parseInt(String(hex || "#888888").replace("#", ""), 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -615,7 +615,7 @@
   function hangingTex(key) { return cachedTex("hang:" + key, () => hangingCanvas(key)); }
   function hangingBump(key) { return cachedBump("hang:" + key, () => hangingCanvas(key)); }
 
-  /* ---------- colour sets ---------- */
+  /* ---------- color sets ---------- */
   const RUG_COLORS = ["oat", "rust", "indigo", "moss", "onyx"].map(k => ({ name: KILIM[k].name, hex: KILIM[k].hex, key: k, ui: KILIM[k].bg }));
   const HANGING_COLORS = ["oat", "rust", "indigo", "sage", "rose"].map(k => ({ name: HANGINGS[k].name, hex: HANGINGS[k].hex, key: k, ui: HANGINGS[k].bg }));
   const SCREEN_COLORS = [
@@ -1307,26 +1307,26 @@
 
   /* ---------- catalog definitions ---------- */
   const DEFS = [
-    { id: "sofa", name: "Low linen sofa", sub: "Deep seat · 6 linen colours", cat: "furniture", group: "Seating", r: 0.86, layer: "floor", colors: COLS.linen, build: buildSofa },
-    { id: "lounge", name: "Oak lounge chair", sub: "Curved frame · 5 colours", cat: "furniture", group: "Seating", r: 0.56, layer: "floor", colors: COLS.chair, build: buildLounge },
+    { id: "sofa", name: "Low linen sofa", sub: "Deep seat · 6 linen colors", cat: "furniture", group: "Seating", r: 0.86, layer: "floor", colors: COLS.linen, build: buildSofa },
+    { id: "lounge", name: "Oak lounge chair", sub: "Curved oak frame · 5 colors", cat: "furniture", group: "Seating", r: 0.56, layer: "floor", colors: COLS.chair, build: buildLounge },
     { id: "zabuton", name: "Zabuton cushion pair", sub: "Floor seating for two", cat: "furniture", group: "Seating", r: 0.52, layer: "floor", colors: COLS.zabu, build: buildZabuton },
-    { id: "pouf", name: "Rattan pouf", sub: "Woven stool · cushion top", cat: "furniture", group: "Seating", r: 0.36, layer: "floor", colors: COLS.pouf, build: buildPouf },
+    { id: "pouf", name: "Rattan pouf", sub: "Woven rattan · cushion top", cat: "furniture", group: "Seating", r: 0.36, layer: "floor", colors: COLS.pouf, build: buildPouf },
     { id: "lowtable", name: "Oak low table", sub: "Tea tray & cast-iron pot", cat: "furniture", group: "Tables", r: 0.55, layer: "floor", colors: COLS.lowtable, build: buildLowtable },
     { id: "teatable", name: "Round tea table", sub: "Pedestal base · fruit bowl", cat: "furniture", group: "Tables", r: 0.46, layer: "floor", colors: COLS.teatable, build: buildTeatable },
-    { id: "sidetable", name: "Ceramic side table", sub: "Glazed drum · books", cat: "furniture", group: "Tables", r: 0.34, layer: "floor", colors: COLS.side, build: buildSidetable },
+    { id: "sidetable", name: "Ceramic side table", sub: "Glazed ceramic drum · books", cat: "furniture", group: "Tables", r: 0.34, layer: "floor", colors: COLS.side, build: buildSidetable },
     { id: "tansu", name: "Tansu chest", sub: "Five drawers · iron pulls", cat: "furniture", group: "Storage", r: 0.64, layer: "floor", colors: COLS.tansu, build: buildTansu },
     { id: "shelf", name: "Open shelf", sub: "Books, basket & ceramics", cat: "furniture", group: "Storage", r: 0.6, layer: "floor", colors: COLS.shelf, build: buildShelf },
-    { id: "plant", name: "Potted olive tree", sub: "Soft foliage · 1.9 m tall", cat: "decor", group: "Greenery & ceramics", r: 0.48, layer: "floor", colors: COLS.plant, build: buildPlant },
-    { id: "bonsai", name: "Maple bonsai", sub: "Autumn leaves on a tray", cat: "decor", group: "Greenery & ceramics", r: 0.36, layer: "floor", colors: COLS.bonsai, build: buildBonsai },
-    { id: "ikebana", name: "Ikebana arrangement", sub: "Tall vase with blossoms", cat: "decor", group: "Greenery & ceramics", r: 0.28, layer: "floor", colors: COLS.ikebana, build: buildIkebana },
-    { id: "andon", name: "Andon floor lamp", sub: "Paper lantern · warm glow", cat: "decor", group: "Lighting", r: 0.3, layer: "floor", colors: COLS.andon, build: buildAndon },
-    { id: "pendant", name: "Paper pendant lamp", sub: "Hangs from the ceiling", cat: "decor", group: "Lighting", r: 0.3, layer: "ceiling", colors: COLS.pendant, build: buildPendant },
-    { id: "rug", name: "Woven kilim rug", sub: "Flat weave · five patterns", cat: "decor", group: "Rugs & screens", r: 1.1, layer: "rug", max: 1, colors: COLS.rug, build: buildRug },
-    { id: "screen", name: "Folding byobu screen", sub: "Four panels · painted silk", cat: "decor", group: "Rugs & screens", r: 0.9, layer: "floor", colors: COLS.screen, build: buildScreen },
-    { id: "art", name: "Framed sumi-e painting", sub: "Ink landscape · wall piece", cat: "walls", group: "Wall decor", w: 0.92, layer: "wall", colors: COLS.art, build: buildArt },
-    { id: "mirror", name: "Round wall mirror", sub: "Soft reflection · wall piece", cat: "walls", group: "Wall decor", w: 0.84, layer: "wall", colors: COLS.mirror, build: buildMirror },
+    { id: "plant", name: "Potted olive tree", sub: "Olive tree · 1.9 m tall", cat: "decor", group: "Greenery & ceramics", r: 0.48, layer: "floor", colors: COLS.plant, build: buildPlant },
+    { id: "bonsai", name: "Maple bonsai", sub: "Japanese maple · shallow tray", cat: "decor", group: "Greenery & ceramics", r: 0.36, layer: "floor", colors: COLS.bonsai, build: buildBonsai },
+    { id: "ikebana", name: "Ikebana arrangement", sub: "Blossom stems in a tall vase", cat: "decor", group: "Greenery & ceramics", r: 0.28, layer: "floor", colors: COLS.ikebana, build: buildIkebana },
+    { id: "andon", name: "Andon floor lamp", sub: "Washi shade · floor standing", cat: "decor", group: "Lighting", r: 0.3, layer: "floor", colors: COLS.andon, build: buildAndon },
+    { id: "pendant", name: "Paper pendant lamp", sub: "Washi shade · ceiling hung", cat: "decor", group: "Lighting", r: 0.3, layer: "ceiling", colors: COLS.pendant, build: buildPendant },
+    { id: "rug", name: "Woven kilim rug", sub: "Flat weave · 5 patterns", cat: "decor", group: "Rugs & screens", r: 1.1, layer: "rug", max: 1, colors: COLS.rug, build: buildRug },
+    { id: "screen", name: "Folding byobu screen", sub: "Four hinged panels · painted silk", cat: "decor", group: "Rugs & screens", r: 0.9, layer: "floor", colors: COLS.screen, build: buildScreen },
+    { id: "art", name: "Framed sumi-e painting", sub: "Ink landscape · framed wall piece", cat: "walls", group: "Wall decor", w: 0.92, layer: "wall", colors: COLS.art, build: buildArt },
+    { id: "mirror", name: "Round wall mirror", sub: "Round glass · wall piece", cat: "walls", group: "Wall decor", w: 0.84, layer: "wall", colors: COLS.mirror, build: buildMirror },
     { id: "hanging", name: "Woven wall hanging", sub: "Woven textile · wall piece", cat: "walls", group: "Wall decor", w: 0.8, layer: "wall", colors: COLS.hanging, build: buildHanging },
-    { id: "wallshelf", name: "Floating wall shelf", sub: "Ledge with ceramics · wall piece", cat: "walls", group: "Wall decor", w: 0.9, layer: "wall", colors: COLS.wallshelf, build: buildWallshelf }
+    { id: "wallshelf", name: "Floating wall shelf", sub: "Oak ledge with ceramics · wall piece", cat: "walls", group: "Wall decor", w: 0.9, layer: "wall", colors: COLS.wallshelf, build: buildWallshelf }
   ];
   const GROUP_ORDER = {
     furniture: ["Seating", "Tables", "Storage"],
@@ -1464,22 +1464,28 @@
     }
   }
 
-  function startThumbnails() {
+  function startThumbnails(onlyIds) {
     if (!inited || thumbState.started) return;
     thumbState.started = true;
-    thumbState.total = items.length;
+    let queue = items;
+    if (Array.isArray(onlyIds) && onlyIds.length) {
+      const wanted = new Set(onlyIds);
+      queue = items.filter(d => wanted.has(d.id));
+    }
+    thumbState.total = queue.length;
     let idx = 0;
     const step = () => {
-      if (idx >= items.length) {
+      if (idx >= queue.length) {
         thumbState.finished = true;
         if (thumb) {
           try { thumb.r.dispose(); } catch (e) { /* ignore */ }
+          try { thumb.r.forceContextLoss(); } catch (e) { /* ignore */ }
           try { thumb.ground.geometry.dispose(); thumb.ground.material.dispose(); } catch (e) { /* ignore */ }
           thumb = null;
         }
         return;
       }
-      const def = items[idx++];
+      const def = queue[idx++];
       try {
         renderThumb(def);
         thumbState.done++;

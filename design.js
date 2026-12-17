@@ -42,8 +42,8 @@
   const LIGHTS = [
     {
       id: "morning", name: "Morning sun", sub: "Warm light, clear shadows",
-      chipSky: "linear-gradient(180deg,#bcd9ef 0%,#f5e3c6 62%,#8ea3a8 100%)",
-      bg: ["#17314d", "#4f7a9c", "#091729"], sunGlow: "rgba(255,236,198,.34)",
+      chipSky: "linear-gradient(180deg,#c9c1ae 0%,#efe2c8 62%,#8c8372 100%)",
+      bg: ["#2b2922", "#6f6552", "#1a1814"], sunGlow: "rgba(255,232,196,.3)",
       sun: { color: "#fff0d8", intensity: 1.95, pos: [-6.2, 8.4, -8.4], target: [1.3, 0, 1.2] },
       hemi: { sky: "#f0ecff", ground: "#9c8368", intensity: 0.78 },
       ambient: { color: "#ffe9d2", intensity: 0.18 },
@@ -52,8 +52,8 @@
     },
     {
       id: "golden", name: "Golden hour", sub: "Low amber sun",
-      chipSky: "linear-gradient(180deg,#43507c 0%,#f0a86f 56%,#6b4a45 100%)",
-      bg: ["#232a4c", "#a86b52", "#111126"], sunGlow: "rgba(255,166,96,.52)",
+      chipSky: "linear-gradient(180deg,#4a4039 0%,#e3a274 56%,#6a4c3d 100%)",
+      bg: ["#2f2620", "#8a5c42", "#17120f"], sunGlow: "rgba(255,176,114,.46)",
       sun: { color: "#ffb36c", intensity: 2.6, pos: [-8.2, 4.4, -9.2], target: [1.6, 0, 1.2] },
       hemi: { sky: "#b7bce0", ground: "#6a4c3c", intensity: 0.46 },
       ambient: { color: "#ffd5b5", intensity: 0.08 },
@@ -62,8 +62,8 @@
     },
     {
       id: "overcast", name: "Soft overcast", sub: "Cool, even light",
-      chipSky: "linear-gradient(180deg,#8ea3b5 0%,#c8d2d8 58%,#7c8d99 100%)",
-      bg: ["#2f4658", "#6f8798", "#122435"], sunGlow: "rgba(230,240,250,.24)",
+      chipSky: "linear-gradient(180deg,#a39e91 0%,#d5cec0 58%,#8b8578 100%)",
+      bg: ["#34332d", "#777368", "#1b1a17"], sunGlow: "rgba(246,236,214,.22)",
       sun: { color: "#e8eef6", intensity: 1.45, pos: [-5.2, 9.2, -8], target: [1.0, 0, 1.2] },
       hemi: { sky: "#cfdae6", ground: "#7a7b76", intensity: 0.86 },
       ambient: { color: "#dbe5ee", intensity: 0.16 },
@@ -72,8 +72,8 @@
     },
     {
       id: "evening", name: "Lantern evening", sub: "Dusk light, warm lamps",
-      chipSky: "linear-gradient(180deg,#0b1831 0%,#2f4a74 62%,#0a1324 100%)",
-      bg: ["#050e1e", "#203a5f", "#040a15"], sunGlow: "rgba(120,160,255,.18)",
+      chipSky: "linear-gradient(180deg,#151513 0%,#37322a 62%,#0f0f0d 100%)",
+      bg: ["#141513", "#2e2b24", "#0f0f0d"], sunGlow: "rgba(236,176,112,.18)",
       sun: { color: "#9db9ff", intensity: 0.3, pos: [-4.5, 7.6, -8], target: [1.2, 0, 1.2] },
       hemi: { sky: "#3b5486", ground: "#26211e", intensity: 0.3 },
       ambient: { color: "#6d83b5", intensity: 0.08 },
@@ -83,7 +83,7 @@
   ];
 
   const TAB_META = {
-    sets: { title: "Start with a set" },
+    sets: { title: "Room sets" },
     furniture: { title: "Furniture" },
     decor: { title: "Decor" },
     walls: { title: "Wall decor" },
@@ -96,8 +96,8 @@
   /* ---------- preset room sets ---------- */
   const SETS = [
     {
-      id: "kamiyama", name: "Kamiyama calm", tag: "Living room · 11 pieces",
-      blurb: "Oat linen, warm oak and low morning sun. A calm, easy room to live in.",
+      id: "kamiyama", name: "Morning living room", tag: "Living room · 11 pieces",
+      blurb: "Oat linen, warm oak and low morning sun. A sofa, low table and reading chair for everyday use.",
       wall: "warm", floor: "oak", light: "morning",
       dots: ["#f0e4d0", "#d2a878", "#b7a68a", "#8b9a7f"],
       items: [
@@ -116,7 +116,7 @@
     },
     {
       id: "tea", name: "Tatami tea room", tag: "Tea room · 11 pieces",
-      blurb: "Tatami mats, floor cushions and a painted screen for a slow afternoon tea.",
+      blurb: "Tatami floor, two zabuton cushions and a painted folding screen. Set up for tea, or as a spare guest room.",
       wall: "sage", floor: "tatami", light: "golden",
       dots: ["#c2c9b2", "#cdc690", "#3a5073", "#c9a45c"],
       items: [
@@ -134,8 +134,8 @@
       ]
     },
     {
-      id: "indigo", name: "Evening indigo", tag: "Lounge · 13 pieces",
-      blurb: "Ink-blue walls, walnut and low lanterns for a warm evening with friends.",
+      id: "indigo", name: "Lantern lounge", tag: "Lounge · 13 pieces",
+      blurb: "Ink-blue walls, walnut floor and two andon lanterns. A darker room for evenings, built around a sofa and low table.",
       wall: "ink", floor: "walnut", light: "evening",
       dots: ["#5c6f84", "#7a5840", "#3a5073", "#ffb45f"],
       items: [
@@ -155,8 +155,8 @@
       ]
     },
     {
-      id: "scandi", name: "Scandi light", tag: "Bright studio · 12 pieces",
-      blurb: "Chalk walls, pale oak and soft overcast light. Airy, bright and simple.",
+      id: "scandi", name: "Overcast studio", tag: "Studio · 12 pieces",
+      blurb: "Chalk walls, pale oak and overcast daylight. The lightest of the four sets, with a low table and open shelving.",
       wall: "chalk", floor: "oak", light: "overcast",
       dots: ["#f4f0e8", "#d2a878", "#8b9a7f", "#e0d4be"],
       items: [
@@ -193,8 +193,8 @@
   let world = null;
   let itemsGroup = null, ring = null, place = null;
   let ray = null, floorPlane = null, hitPt = null;
-  let uidSeq = 1, savedItems = null, applying = false;
-  let presetThumbs = {}, presetGenTried = false, presetGenScheduled = false, interacting = false;
+  let uidSeq = 1, savedItems = null, applying = false, hadSavedDesign = false;
+  let presetThumbs = {}, presetGenTried = false, presetGenScheduled = false, presetGenFailures = 0, interacting = false;
   let rawTex = {};
   let texturesReady = false;
   let ready = false;
@@ -283,7 +283,7 @@
             rawTex[key].sizes[field] = [img.naturalWidth, img.naturalHeight];
           }
           done++;
-          setLoad(8 + (done / total) * 62, "Loading high-resolution surface textures");
+          setLoad(8 + (done / total) * 62, "Loading materials");
         }));
       });
     });
@@ -639,7 +639,7 @@
       rg.addColorStop(0, L.sunGlow); rg.addColorStop(0.5, L.sunGlow.replace(/[\d.]+\)$/, "0.1)")); rg.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = rg; g.fillRect(0, 0, w, h);
       const vg = g.createRadialGradient(w * 0.55, h * 0.46, w * 0.25, w * 0.55, h * 0.46, w * 0.82);
-      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,6,16,.58)");
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(12,10,8,.58)");
       g.fillStyle = vg; g.fillRect(0, 0, w, h);
     });
     const tex = K.texFromCanvas(cv, { wrap: false });
@@ -914,8 +914,10 @@
     const w = WALLS.find(x => x.id === state.wall) || WALLS[0];
     const f = FLOORS.find(x => x.id === state.floor) || FLOORS[0];
     const l = LIGHTS.find(x => x.id === state.light) || LIGHTS[0];
-    const text = `${w.name} · ${f.name} · ${l.name}`;
-    const chip = $("#roomChipText"); if (chip) chip.textContent = text;
+    const chip = $("#roomChipText");
+    if (chip) {
+      chip.innerHTML = `<span class="st-chip-part"><span class="st-chip-label">Walls:</span> <span class="st-chip-value">${esc(w.name)}</span></span> <span class="st-chip-sep" aria-hidden="true">·</span> <span class="st-chip-part"><span class="st-chip-label">Floor:</span> <span class="st-chip-value">${esc(f.name)}</span></span> <span class="st-chip-sep" aria-hidden="true">·</span> <span class="st-chip-part"><span class="st-chip-label">Light:</span> <span class="st-chip-value">${esc(l.name)}</span></span>`;
+    }
     stage.dataset.activeWall = state.wall; stage.dataset.activeFloor = state.floor; stage.dataset.activeLight = state.light;
   }
 
@@ -1028,8 +1030,13 @@
   function setTab(tab) {
     if (!TAB_META[tab]) tab = "sets";
     state.tab = tab;
-    $$("#tabs [role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    $$("#tabs [role=tab]").forEach(b => {
+      const on = b.dataset.tab === tab;
+      b.setAttribute("aria-selected", String(on));
+      b.setAttribute("tabindex", on ? "0" : "-1");
+    });
     const title = $("#panelTitle"); if (title) title.textContent = TAB_META[tab].title;
+    if (panelBody) panelBody.setAttribute("aria-labelledby", "tab-" + tab);
     renderPanel();
   }
 
@@ -1068,7 +1075,7 @@
   }
 
   function onThumbReady(id, url) {
-    if (CAT && CAT.thumbState.done + CAT.thumbState.failed >= CAT.items.length) maybeGeneratePresets();
+    if (!presetGenTried) maybeGeneratePresets();
     if (!panelBody || !url) return;
     const slot = panelBody.querySelector(`[data-thumb-slot="${id}"]`);
     if (!slot) return;
@@ -1078,15 +1085,20 @@
   }
 
   /* ---------- preset sets: cards, previews, apply, surprise and export ---------- */
+  function presetFallbackHTML(set, hidden) {
+    return `<span class="st-preset-fallback" aria-hidden="true"${hidden ? " hidden" : ""}><span class="st-preset-plan"></span><span class="st-preset-swatches">${set.dots.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></span>`;
+  }
+
   function presetCardHTML(set) {
-    const url = presetThumbs[set.id];
-    return `<button type="button" class="st-preset" data-preset="${esc(set.id)}" aria-pressed="${state.preset === set.id}" title="Apply ${esc(set.name)}">
-      <span class="st-preset-thumb ${url ? "" : "is-empty"}" data-set-thumb="${esc(set.id)}"><img alt="" ${url ? `src="${url}"` : "hidden"}></span>
+    const url = presetThumbs[set.id] || "";
+    const picked = state.preset === set.id;
+    return `<button type="button" class="st-preset" data-preset="${esc(set.id)}" aria-pressed="${picked}" title="Use ${esc(set.name)}">
+      <span class="st-preset-thumb ${url ? "" : "is-noimg"}" data-set-thumb="${esc(set.id)}">${presetFallbackHTML(set, !!url)}<img alt="" ${url ? `src="${url}"` : "hidden"}></span>
       <span class="st-preset-info">
         <span class="st-preset-tag">${esc(set.tag)}</span>
         <b>${esc(set.name)}</b>
         <p>${esc(set.blurb)}</p>
-        <span class="st-preset-dots-wrap"><span class="st-preset-dots">${set.dots.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span><span class="st-preset-apply">Apply</span></span>
+        <span class="st-preset-dots-wrap"><span class="st-preset-dots">${set.dots.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span><span class="st-preset-apply">${picked ? "Selected" : ""}</span></span>
       </span>
     </button>`;
   }
@@ -1094,24 +1106,33 @@
   function renderSetsPanel() {
     if (!panelBody) return;
     panelBody.innerHTML = `<div class="st-group">
-      <div class="st-group-head"><span>Room sets</span><b>${SETS.length} presets</b></div>
-      <p class="st-group-note">Pick a complete look, then move, recolour, remove or add pieces freely.</p>
+      <p class="st-group-note">Pick a starting room, then move, recolor, remove, or add pieces. Four sets, 11 to 13 pieces each.</p>
       <div class="st-cards-sets">${SETS.map(presetCardHTML).join("")}</div>
     </div>`;
+    syncSetThumbs();
   }
 
   function updateSetThumb(id, url) {
     if (!panelBody) return;
     const slot = panelBody.querySelector(`[data-set-thumb="${id}"]`);
     if (!slot) return;
-    if (!url) { slot.classList.remove("is-empty"); slot.classList.add("is-noimg"); return; }
     const img = slot.querySelector("img");
+    const fallback = slot.querySelector(".st-preset-fallback");
+    if (!url) {
+      slot.classList.remove("is-empty");
+      slot.classList.add("is-noimg");
+      if (img) img.hidden = true;
+      if (fallback) fallback.hidden = false;
+      return;
+    }
     slot.classList.remove("is-empty", "is-noimg");
-    if (img) { img.src = url; img.hidden = false; }
+    if (fallback) fallback.hidden = true;
+    if (img) { if (img.getAttribute("src") !== url) img.src = url; img.hidden = false; }
   }
 
   function syncSetThumbs() {
-    Object.keys(presetThumbs).forEach(id => updateSetThumb(id, presetThumbs[id]));
+    if (!panelBody) return;
+    SETS.forEach(set => updateSetThumb(set.id, presetThumbs[set.id] || null));
   }
 
   function buildSetItems(set) {
@@ -1151,7 +1172,7 @@
     updateCount(); syncCardPressed(); syncPresetCards(); syncUndo(); persist();
     setCamera("corner");
     requestRender();
-    if (!opts.silent) showToast(set.name + " applied · " + made + " pieces.");
+    if (!opts.silent) showToast(set.name + " applied (" + made + " pieces).");
     return true;
   }
 
@@ -1178,7 +1199,7 @@
       document.body.appendChild(a);
       a.click();
       window.setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 800);
-      showToast("Image saved · check your downloads.");
+      showToast("Image saved.");
     } catch (e) {
       console.warn("Image export failed", e);
       showToast("Could not save the image in this browser.");
@@ -1186,18 +1207,15 @@
   }
 
   function maybeGeneratePresets() {
-    if (presetGenTried || presetGenScheduled) return;
-    if (!ready || !CAT) return;
-    const ts = CAT.thumbState;
-    if (!ts.started || (ts.done + ts.failed) < CAT.items.length) return;
+    if (presetGenTried || presetGenScheduled || !ready || !CAT) return;
     presetGenScheduled = true;
-    window.setTimeout(runPresetThumbs, 220);
+    window.setTimeout(runPresetThumbs, LOW_POWER ? 160 : 80);
   }
 
   function runPresetThumbs() {
     presetGenScheduled = false;
-    if (presetGenTried || !ready) return;
-    if (place || interacting) { presetGenScheduled = true; window.setTimeout(runPresetThumbs, 500); return; }
+    if (presetGenTried || !ready || !renderer) return;
+    if (place || interacting) { presetGenScheduled = true; window.setTimeout(runPresetThumbs, 350); return; }
     presetGenTried = true;
     const prev = {
       wall: state.wall, floor: state.floor, light: state.light, preset: state.preset,
@@ -1206,43 +1224,62 @@
       goal: { theta: camGoal.theta, phi: camGoal.phi, zoom: camGoal.zoom },
       selected: state.selected
     };
+    let generated = 0;
     applying = true;
     try {
       renderer.setPixelRatio(1);
       const ps = LOW_POWER ? 360 : 480;
       renderer.setSize(ps, ps, false);
       camera.aspect = 1;
+      camera.updateProjectionMatrix();
       cam.theta = CAM_PRESETS.corner.theta; cam.phi = CAM_PRESETS.corner.phi; cam.zoom = CAM_PRESETS.corner.zoom;
       applyCamera();
       SETS.forEach(set => {
-        applyWall(set.wall, { save: false });
-        applyFloor(set.floor, { save: false });
-        applyLight(set.light, { save: false });
-        clearAllItems();
-        buildSetItems(set);
-        if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
-        renderer.render(scene, camera);
-        try { presetThumbs[set.id] = canvas.toDataURL("image/jpeg", 0.86); } catch (e) { presetThumbs[set.id] = null; }
+        try {
+          applyWall(set.wall, { save: false });
+          applyFloor(set.floor, { save: false });
+          applyLight(set.light, { save: false });
+          clearAllItems();
+          buildSetItems(set);
+          if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+          renderer.render(scene, camera);
+          let url = null;
+          try { url = canvas.toDataURL("image/jpeg", 0.86); } catch (e) { url = null; }
+          presetThumbs[set.id] = url || null;
+          if (url) generated++;
+          updateSetThumb(set.id, url);
+        } catch (e) {
+          presetThumbs[set.id] = null;
+          updateSetThumb(set.id, null);
+          console.warn("Preset preview skipped for " + set.id, e);
+        }
       });
     } catch (e) {
       console.warn("Preset previews skipped", e);
+    } finally {
+      try {
+        applyWall(prev.wall, { save: false });
+        applyFloor(prev.floor, { save: false });
+        applyLight(prev.light, { save: false });
+        restoreItems(prev.items);
+        state.preset = prev.preset;
+        cam.theta = prev.cam.theta; cam.phi = prev.cam.phi; cam.zoom = prev.cam.zoom;
+        camGoal.theta = prev.goal.theta; camGoal.phi = prev.goal.phi; camGoal.zoom = prev.goal.zoom;
+      } catch (e) {
+        console.warn("Preset preview restore failed", e);
+      }
+      applying = false;
+      try { resize(); } catch (e) { console.warn("Studio resize failed", e); }
+      if (generated < SETS.length && presetGenFailures < 2) {
+        presetGenFailures++;
+        presetGenTried = false;
+        presetGenScheduled = true;
+        window.setTimeout(() => { presetGenScheduled = false; runPresetThumbs(); }, 900 * presetGenFailures);
+      }
+      updateCount(); syncCardPressed(); syncPresetCards(); syncSetThumbs();
+      if (prev.selected && state.items.some(it => it.uid === prev.selected)) selectItem(prev.selected);
+      requestRender();
     }
-    try {
-      applyWall(prev.wall, { save: false });
-      applyFloor(prev.floor, { save: false });
-      applyLight(prev.light, { save: false });
-      restoreItems(prev.items);
-      state.preset = prev.preset;
-      cam.theta = prev.cam.theta; cam.phi = prev.cam.phi; cam.zoom = prev.cam.zoom;
-      camGoal.theta = prev.goal.theta; camGoal.phi = prev.goal.phi; camGoal.zoom = prev.goal.zoom;
-    } catch (e) {
-      console.warn("Preset preview restore failed", e);
-    }
-    applying = false;
-    resize();
-    updateCount(); syncCardPressed(); syncPresetCards(); syncSetThumbs();
-    if (prev.selected && state.items.some(it => it.uid === prev.selected)) selectItem(prev.selected);
-    requestRender();
   }
 
   /* ---------- items: ray helpers, history and placement rules ---------- */
@@ -1375,7 +1412,7 @@
   function updateCount() {
     const el = $("#pieceCount");
     if (!el) return;
-    el.textContent = state.items.length + " / " + MAX_ITEMS;
+    el.textContent = state.items.length + " of " + MAX_ITEMS + " pieces";
     el.classList.toggle("is-full", state.items.length >= MAX_ITEMS);
   }
 
@@ -1395,7 +1432,12 @@
 
   function syncPresetCards() {
     if (!panelBody) return;
-    $$("[data-preset]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === state.preset)));
+    $$("[data-preset]", panelBody).forEach(b => {
+      const on = b.dataset.preset === state.preset;
+      b.setAttribute("aria-pressed", String(on));
+      const label = b.querySelector(".st-preset-apply");
+      if (label) label.textContent = on ? "Selected" : "";
+    });
   }
 
   function clearPresetMark() {
@@ -1411,8 +1453,8 @@
       const rot = sel && (sel.def.layer === "floor" || sel.def.layer === "rug");
       stageHint.textContent = rot ? "Drag the piece to move · R rotates · Delete removes" : "Remove the piece to free the spot · Esc closes the editor";
     }
-    else if (!state.items.length) stageHint.textContent = "Pick a set or a piece from the catalog to start";
-    else stageHint.textContent = "Drag to look around · Scroll to zoom · Click a piece to edit";
+    else if (!state.items.length) stageHint.textContent = "Pick a room set or add a piece from the catalog.";
+    else stageHint.textContent = "Drag to look · Scroll to zoom · Click a piece to edit.";
   }
 
   function ensureRing() {
@@ -1553,7 +1595,7 @@
     if (canvas) canvas.classList.add("is-pointing");
     const def = place.def;
     if (txt) {
-      const hint = place.ok ? `<span class="st-place-full"> · click the floor to place</span>` : `<span class="st-place-full"> · blocked, pick a free spot</span>`;
+      const hint = place.ok ? `<span class="st-place-full"> · click the floor</span>` : `<span class="st-place-full"> · blocked, pick a free spot</span>`;
       txt.innerHTML = `${place.ok ? "Placing" : "Blocked"} <b>${esc(def.name)}</b>${hint}`;
     }
     const dot = bar && bar.querySelector(".st-place-dot");
@@ -1564,17 +1606,17 @@
     if (!ready || !CAT) return;
     const def = CAT.byId[defId];
     if (!def) return;
-    if (state.items.length >= MAX_ITEMS) { showToast("Room is full (20 pieces). Remove a piece first."); return; }
+    if (state.items.length >= MAX_ITEMS) { showToast("The room is full (20 pieces). Remove one first."); return; }
     if (def.max && state.items.filter(it => it.id === def.id).length >= def.max) {
       cancelPlacement(true);
       const existing = state.items.find(it => it.id === def.id);
       if (existing) selectItem(existing.uid);
-      showToast("One rug fits. Select it to change the pattern or remove it.");
+      showToast("Only one rug fits. Select it to change the pattern or remove it.");
       return;
     }
     if (def.layer === "wall") {
       const slot = freeSlot(def);
-      if (slot < 0) { showToast("The wall spots are full. Remove a wall piece first."); return; }
+      if (slot < 0) { showToast("Wall spots are full. Remove a wall piece first."); return; }
       cancelPlacement(true);
       pushHistory();
       const item = createItem(def.id, { slot, c: 0 });
@@ -1583,8 +1625,7 @@
       clearPresetMark();
       updateCount(); syncCardPressed(); persist();
       selectItem(item.uid);
-      const s = WALL_SLOTS[slot];
-      showToast(def.name + " hung on the " + (s.wall === "left" ? "left" : "back") + " wall.");
+      showToast(def.name + " added to the wall.");
       requestRender();
       return;
     }
@@ -1655,8 +1696,8 @@
   function confirmPlacement() {
     if (!place) return false;
     const p = place, def = p.def;
-    if (!isFree(def, p.x, p.z, null)) { showToast("Blocked here. Move the piece to a free spot first."); return false; }
-    if (state.items.length >= MAX_ITEMS) { showToast("Room is full (20 pieces). Remove a piece first."); return false; }
+    if (!isFree(def, p.x, p.z, null)) { showToast("Blocked here. Move the piece to a free spot."); return false; }
+    if (state.items.length >= MAX_ITEMS) { showToast("The room is full (20 pieces). Remove one first."); return false; }
     pushHistory();
     const item = createItem(def.id, { x: p.x, z: p.z, ry: p.ry, c: 0 });
     if (!item) { history.pop(); syncUndo(); return false; }
@@ -1670,7 +1711,7 @@
     return true;
   }
 
-  /* ---------- selection, inspector, rotation and colours ---------- */
+  /* ---------- selection, inspector, rotation and colors ---------- */
   function selectItem(uid) {
     const it = state.items.find(x => x.uid === uid);
     if (!it) return;
@@ -1684,7 +1725,9 @@
     if (nameEl) nameEl.textContent = def.name;
     const colors = $("#inspColors");
     if (colors) {
-      colors.innerHTML = def.colors.map((c, i) => `<button type="button" class="st-color" data-color="${i}" aria-pressed="${i === it.c}" title="${esc(c.name)}" aria-label="${esc(c.name)}" style="background:${esc(c.ui || c.hex)}"><span>${esc(c.name)}</span></button>`).join("");
+      const current = def.colors[it.c] || def.colors[0];
+      colors.innerHTML = def.colors.map((c, i) => `<button type="button" class="st-color" data-color="${i}" aria-pressed="${i === it.c}" title="${esc(c.name)}" aria-label="${esc(c.name)}" style="background:${esc(c.ui || c.hex)}"><span>${esc(c.name)}</span></button>`).join("") +
+        `<span class="st-insp-color-name" aria-live="polite">${esc(current.name)}</span>`;
     }
     const acts = insp.querySelector(".st-insp-actions");
     const L = def.layer || "floor";
@@ -1718,6 +1761,8 @@
     ud.colorIdx = idx;
     clearPresetMark();
     $$("#inspColors [data-color]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.color | 0) === idx)));
+    const colorName = $("#inspColors .st-insp-color-name");
+    if (colorName) colorName.textContent = def.colors[idx].name;
     persist();
     requestRender(false);
   }
@@ -1760,7 +1805,7 @@
     applying = false;
     deselect(true);
     updateCount(); syncCardPressed(); syncPresetCards(); syncUndo(); persist(); requestRender();
-    showToast("Undid the last change.");
+    showToast("Last change undone.");
   }
 
   function renderRoomPanel() {
@@ -1814,6 +1859,7 @@
     let data = null;
     try { data = JSON.parse(localStorage.getItem(saveKey) || "null"); } catch (e) { data = null; }
     if (!data || typeof data !== "object") return;
+    hadSavedDesign = true;
     if (WALLS.some(w => w.id === data.wall)) state.wall = data.wall;
     if (FLOORS.some(f => f.id === data.floor)) state.floor = data.floor;
     if (LIGHTS.some(l => l.id === data.light)) state.light = data.light;
@@ -1996,7 +2042,7 @@
         if (ring) ring.visible = false;
         if (d.moved) {
           if (d.before) { history.push(d.before); if (history.length > 40) history.shift(); syncUndo(); }
-          if (d.blocked) showToast("Something is in the way. The piece stopped at the closest free spot.");
+          if (d.blocked) showToast("Something is in the way. The piece moved to the nearest free spot.");
           persist();
           requestRender();
         } else if (wasKnown && e.type === "pointerup") {
@@ -2038,12 +2084,16 @@
         setTab(btn.dataset.tab);
       });
       tabs.addEventListener("keydown", e => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
         const list = $$("[role=tab]", tabs);
         const idx = list.indexOf(document.activeElement);
         if (idx < 0) return;
         e.preventDefault();
-        const next = list[(idx + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+        let nextIdx;
+        if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = list.length - 1;
+        else nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length;
+        const next = list[nextIdx];
         next.focus();
         setTab(next.dataset.tab);
       });
@@ -2147,7 +2197,7 @@
     applyLight(state.light, { save: false });
     updateCount(); syncCardPressed(); syncPresetCards(); syncUndo(); persist(); requestRender();
     if (state.tab === "room") syncRoomControls();
-    showToast("Room reset to the warm morning sample.");
+    showToast("Room reset to the original layout.");
   }
 
   /* ---------- ambient scene motion: dust, lamps, sway and spawn ---------- */
@@ -2429,20 +2479,25 @@
     if (!ready) {
       if (renderer.shadowMap) { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false; }
       ready = true;
-      setLoad(100, "Entering the studio");
+      if (!hadSavedDesign) { hadSavedDesign = true; persist(); }
+      setLoad(100, "Ready");
       docEl.classList.add("studio-ready");
       app.dataset.ready = "true";
       const dbg = window.__studio || (window.__studio = {});
       dbg.readyMs = Math.round(performance.now() - bootStart);
-      if (CAT) window.setTimeout(() => CAT.startThumbnails(), 60);
-      window.setTimeout(maybeGeneratePresets, LOW_POWER ? 22000 : 14000);
+      if (CAT) {
+        window.setTimeout(() => {
+          maybeGeneratePresets();
+          window.setTimeout(() => CAT.startThumbnails(), LOW_POWER ? 420 : 260);
+        }, LOW_POWER ? 140 : 60);
+      }
     }
   }
 
   /* ---------- boot ---------- */
   async function boot() {
     bootStart = performance.now();
-    setLoad(5, "Warming the studio");
+    setLoad(5, "Setting up the studio");
     if (!window.THREE) { showFail("The 3D library could not load. Check your connection and reload."); return; }
 
     T = window.THREE;
@@ -2467,9 +2522,9 @@
 
     await loadAllTextures();
     if (ready) return;
-    setLoad(74, "Preparing natural materials");
+    setLoad(74, "Building the room");
     buildKit();
-    setLoad(84, "Building the room");
+    setLoad(84, "Setting the light");
     buildLightsEnv();
     buildWorld();
     initAmbientFx();
@@ -2483,6 +2538,20 @@
     applyFloor(state.floor, { save: false });
     applyLight(state.light, { save: false });
     restoreSavedItems();
+    if (!hadSavedDesign && CAT) {
+      const startSet = SETS[0];
+      if (startSet) {
+        applying = true;
+        applyWall(startSet.wall, { save: false });
+        applyFloor(startSet.floor, { save: false });
+        applyLight(startSet.light, { save: false });
+        clearAllItems();
+        buildSetItems(startSet);
+        state.preset = startSet.id;
+        applying = false;
+        updateCount(); syncCardPressed(); syncPresetCards();
+      }
+    }
 
     initUI();
     initPointer();
@@ -2492,7 +2561,7 @@
     if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
     window.addEventListener("resize", resize);
 
-    setLoad(94, "Warming the light");
+    setLoad(94, "Finishing touches");
     /* first frame is drawn in frame(); mark UI ready before the reveal */
     ready = false;
     rafId = requestAnimationFrame(frame);
@@ -2502,7 +2571,7 @@
       get world() { return world; }, get catalog() { return CAT; }, state, history, SETS, WALLS, FLOORS, LIGHTS, applyWall, applyFloor, applyLight, setCamera, setTab, resetRoom,
       applyPreset: applyPresetById, surpriseMe, exportImage,
       get presetThumbs() { return presetThumbs; },
-      get presetGen() { return { tried: presetGenTried, scheduled: presetGenScheduled }; },
+      get presetGen() { return { tried: presetGenTried, scheduled: presetGenScheduled, failures: presetGenFailures }; },
       get cameraState() { return { cam, camGoal }; },
       get itemsGroup() { return itemsGroup; },
       get place() { return place; },
