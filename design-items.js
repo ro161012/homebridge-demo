@@ -364,6 +364,53 @@
     });
   }
 
+  /* ---------- hanging ink scroll painting ---------- */
+  function scrollCanvas() {
+    return K.makeTex(512, 1024, (g, w, h) => {
+      g.scale(2, 2); w = 256; h = 512;
+      const r = rng(131);
+      g.fillStyle = "#f2ead8"; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 620; i++) {
+        g.fillStyle = r() > 0.5 ? "rgba(255,252,240,.15)" : "rgba(140,118,86,.08)";
+        g.fillRect(r() * w, r() * h, 1 + r() * 1.8, 0.8 + r() * 1.3);
+      }
+      const wash = g.createRadialGradient(128, 170, 8, 128, 170, 150);
+      wash.addColorStop(0, "rgba(255,252,242,.22)"); wash.addColorStop(1, "rgba(255,252,242,0)");
+      g.fillStyle = wash; g.fillRect(0, 0, w, 340);
+      /* brushed enso circle */
+      g.strokeStyle = "rgba(30,31,34,.86)"; g.lineCap = "round";
+      g.lineWidth = 15;
+      g.beginPath(); g.arc(128, 170, 66, -0.32, Math.PI * 1.66); g.stroke();
+      g.globalAlpha = 0.66; g.lineWidth = 5;
+      g.beginPath(); g.arc(128, 170, 48, 0.42, Math.PI * 1.28); g.stroke();
+      g.globalAlpha = 1;
+      /* ink bamboo stems and leaves below the circle */
+      const stems = [[86, 448, 270, 8], [176, 448, 296, 6], [140, 448, 336, 5]];
+      stems.forEach(s => {
+        const [sx, y0, y1, lw] = s;
+        g.strokeStyle = "rgba(34,36,38,.78)"; g.lineWidth = lw;
+        for (let y = y0; y > y1; y -= 48) {
+          g.beginPath(); g.moveTo(sx + (r() - 0.5) * 5, y); g.lineTo(sx + (r() - 0.5) * 7, y - 42); g.stroke();
+        }
+      });
+      const leaf = (x, y, ang, len, wid) => {
+        g.save(); g.translate(x, y); g.rotate(ang);
+        g.fillStyle = "rgba(28,30,32,.82)";
+        g.beginPath(); g.moveTo(0, 0);
+        g.quadraticCurveTo(len * 0.5, -wid, len, 0);
+        g.quadraticCurveTo(len * 0.5, wid, 0, 0);
+        g.fill(); g.restore();
+      };
+      [[88, 300, -0.55, 54, 9], [92, 330, 2.5, 48, 8], [176, 322, -0.45, 56, 9], [180, 352, 2.6, 46, 8],
+       [142, 372, -0.62, 50, 8], [144, 396, 2.45, 44, 7], [88, 366, 0.5, 50, 8], [178, 388, 0.42, 48, 8]].forEach(l => leaf(l[0], l[1], l[2], l[3], l[4]));
+      /* red seal */
+      g.fillStyle = "#a53c2d"; g.fillRect(198, 412, 30, 30);
+      g.strokeStyle = "rgba(246,236,220,.88)"; g.lineWidth = 2.6;
+      g.strokeRect(203, 417, 8, 9); g.beginPath(); g.moveTo(203, 429); g.lineTo(211, 417); g.stroke();
+      g.strokeRect(215, 426, 8, 11);
+    }, { wrap: false });
+  }
+
   /* ---------- byobu screen painting ---------- */
   const SCREEN_PALETTES = {
     gold: { bg0: "#d9b56b", bg1: "#b88e49", leaf: "#3a493b", leaf2: "#65765a", trunk: "#4b3828", mist: "rgba(246,231,196,.5)", accent: "#b64c36" },
@@ -691,6 +738,35 @@
     wallshelf: [
       { name: "Oak", hex: "#f0d2a6", ui: "#d2a878" }, { name: "Walnut", hex: "#946e54", ui: "#7d5a41" },
       { name: "Black lacquer", hex: "#d0c6bc", ui: "#2f2c29", key: "lacquer" }, { name: "Chalk", hex: "#f6efe3", ui: "#efe7da" }
+    ],
+    dining: [
+      { name: "Oak", hex: "#efd0a4", ui: "#d2a878" }, { name: "Walnut", hex: "#946e54", ui: "#7d5a41" },
+      { name: "Black lacquer", hex: "#d0c6bc", ui: "#2f2c29", key: "lacquer" }, { name: "Cherry", hex: "#b46a4f", ui: "#8f4b33" }
+    ],
+    bench: [
+      { name: "Oak", hex: "#efd0a4", ui: "#d2a878" }, { name: "Walnut", hex: "#946e54", ui: "#7d5a41" },
+      { name: "Cedar", hex: "#d9ae7e", ui: "#b18354" }, { name: "Black lacquer", hex: "#d0c6bc", ui: "#2f2c29", key: "lacquer" }
+    ],
+    kotatsu: [
+      { name: "Indigo quilt", hex: "#3b4f6e", ui: "#33465f" }, { name: "Madder quilt", hex: "#9a4a3a", ui: "#843c2d" },
+      { name: "Moss quilt", hex: "#647553", ui: "#556446" }, { name: "Oat quilt", hex: "#c6b08a", ui: "#ad9873" },
+      { name: "Charcoal quilt", hex: "#44464b", ui: "#383a3e" }
+    ],
+    kitchen: [
+      { name: "Cream cabinet", hex: "#e8dfcf", ui: "#d9cfbe" }, { name: "Sage cabinet", hex: "#8d9c84", ui: "#7a8a71" },
+      { name: "Walnut cabinet", hex: "#8f6a50", ui: "#76543c" }, { name: "Charcoal cabinet", hex: "#4a4c50", ui: "#3a3c40" }
+    ],
+    stove: [
+      { name: "Black iron", hex: "#2c2d30", ui: "#26272a" }, { name: "Cream enamel", hex: "#ddd3c0", ui: "#c7baa4" },
+      { name: "Forest enamel", hex: "#3f5346", ui: "#34463b" }, { name: "Brick red", hex: "#8a4434", ui: "#73382b" }
+    ],
+    irori: [
+      { name: "Charred oak", hex: "#6f5846", ui: "#5b4738" }, { name: "Black lacquer", hex: "#3d3834", ui: "#2f2b28" },
+      { name: "Cedar", hex: "#b98c5c", ui: "#9a7248" }, { name: "Stone grey", hex: "#7d7c77", ui: "#66655f" }
+    ],
+    scroll: [
+      { name: "Gold brocade", hex: "#c7a05a", ui: "#b58f4d" }, { name: "Indigo brocade", hex: "#3e5674", ui: "#344962" },
+      { name: "Sage brocade", hex: "#819072", ui: "#6f7e62" }, { name: "Rose brocade", hex: "#b8847a", ui: "#a37369" }
     ],
     rug: RUG_COLORS,
     hanging: HANGING_COLORS,
@@ -1303,6 +1379,202 @@
     return { group: g, mainMats, onColor };
   }
 
+  /* ---------- builders: dining and hearth pieces ---------- */
+  function buildDiningTable(col) {
+    const g = new T.Group();
+    const REP = [1.3, 1];
+    const wood = woodFor(col, REP, 0.52);
+    rbox(g, 1.56, 0.065, 0.82, 0.022, wood, 0, 0.74, 0);
+    box(g, 1.34, 0.06, 0.64, wood, 0, 0.695, 0);
+    [[-0.68, -0.32], [0.68, -0.32], [-0.68, 0.32], [0.68, 0.32]].forEach(p => rbox(g, 0.085, 0.72, 0.085, 0.018, wood, p[0], 0.36, p[1]));
+    tube(g, wood, [-0.68, 0.2, -0.32], [0.68, 0.2, -0.32], 0.022, 0.022, 6);
+    tube(g, wood, [-0.68, 0.2, 0.32], [0.68, 0.2, 0.32], 0.022, 0.022, 6);
+    tube(g, wood, [-0.68, 0.52, -0.32], [0.68, 0.52, -0.32], 0.018, 0.018, 6);
+    const bowl = ceramicMat("#9fb7a6", 0.3, [1, 1]);
+    lathe(g, [[0.05, 0], [0.11, 0.025], [0.16, 0.08], [0.17, 0.095]], 22, bowl, -0.12, 0.775, 0.02);
+    sph(g, 0.04, std({ color: "#da8f3d", roughness: 0.55, envMapIntensity: 0.5 }), -0.16, 0.855, 0, { seg: 12 });
+    sph(g, 0.038, std({ color: "#cbb04a", roughness: 0.55, envMapIntensity: 0.5 }), -0.08, 0.855, 0.03, { seg: 12 });
+    sph(g, 0.036, std({ color: "#c47a35", roughness: 0.55, envMapIntensity: 0.5 }), -0.12, 0.86, 0.08, { seg: 12 });
+    rbox(g, 0.32, 0.035, 0.22, 0.008, K.mat({ color: "#3e4c61", roughness: 0.75 }), 0.4, 0.79, 0.02, { ry: -0.18 });
+    rbox(g, 0.28, 0.03, 0.2, 0.008, K.mat({ color: "#e6dcc6", roughness: 0.8 }), 0.41, 0.823, 0.02, { ry: 0.1 });
+    const mainMats = [wood];
+    const onColor = (mats, c) => applyWood(mats[0], c, REP, 0.52);
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor };
+  }
+
+  function buildBench(col) {
+    const g = new T.Group();
+    const REP = [1.2, 1];
+    const wood = woodFor(col, REP, 0.55);
+    const cushion = fabricMat("#d8c8ab", [1.2, 1.2]);
+    rbox(g, 1.32, 0.055, 0.42, 0.018, wood, 0, 0.42, 0);
+    rbox(g, 1.22, 0.035, 0.34, 0.012, wood, 0, 0.455, 0.01);
+    [-0.52, 0.52].forEach(x => {
+      rbox(g, 0.06, 0.4, 0.36, 0.014, wood, x, 0.2, 0);
+      rbox(g, 0.075, 0.04, 0.44, 0.012, wood, x, 0.02, 0);
+    });
+    tube(g, wood, [-0.52, 0.16, 0], [0.52, 0.16, 0], 0.018, 0.018, 6);
+    rbox(g, 0.46, 0.06, 0.32, 0.03, cushion, -0.28, 0.505, 0, { ry: 0.04 });
+    const mainMats = [wood];
+    const onColor = (mats, c) => applyWood(mats[0], c, REP, 0.55);
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor };
+  }
+
+  function buildKotatsu(col) {
+    const g = new T.Group();
+    const wood = woodFor({ hex: "#9a7155", key: "wood" }, [1.1, 1], 0.52);
+    const quilt = fabricMat(col.hex, [2, 2]);
+    const quilt2 = fabricMat(shade(col.hex, -0.08), [2, 2]);
+    rbox(g, 1.16, 0.045, 0.84, 0.03, quilt, 0, 0.37, 0);
+    rbox(g, 1.16, 0.2, 0.035, 0.02, quilt, 0, 0.27, 0.42, { rx: 0.06 });
+    rbox(g, 1.16, 0.2, 0.035, 0.02, quilt, 0, 0.27, -0.42, { rx: -0.06 });
+    rbox(g, 0.035, 0.2, 0.84, 0.02, quilt2, -0.58, 0.27, 0);
+    rbox(g, 0.035, 0.2, 0.84, 0.02, quilt2, 0.58, 0.27, 0);
+    rbox(g, 0.94, 0.045, 0.62, 0.018, wood, 0, 0.42, 0);
+    [[-0.42, -0.25], [0.42, -0.25], [-0.42, 0.25], [0.42, 0.25]].forEach(p => rbox(g, 0.05, 0.34, 0.05, 0.012, wood, p[0], 0.18, p[1]));
+    const clay = ceramicMat("#e7ddca", 0.3, [1, 1]);
+    sph(g, 0.082, clay, 0.15, 0.51, 0, { sy: 0.82, seg: 16 });
+    cyl(g, 0.055, 0.064, 0.02, 14, clay, 0.15, 0.575, 0);
+    sph(g, 0.016, clay, 0.15, 0.593, 0, { seg: 8 });
+    tube(g, clay, [0.215, 0.51, 0], [0.29, 0.56, 0], 0.022, 0.011, 8);
+    torus(g, 0.07, 0.009, clay, 0.15, 0.588, 0, { arc: Math.PI, ts: 18 });
+    [[-0.2, 0.06], [-0.28, -0.06]].forEach(c => {
+      cyl(g, 0.04, 0.03, 0.055, 14, clay, c[0], 0.472, c[1]);
+      cyl(g, 0.034, 0.034, 0.004, 14, K.mat({ color: "#8a5a2a", roughness: 0.2 }), c[0], 0.502, c[1]);
+    });
+    const mainMats = [quilt, quilt2];
+    const onColor = (mats, c) => { mats[0].color.set(c.hex); mats[1].color.set(shade(c.hex, -0.08)); };
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor };
+  }
+
+  function buildKitchen(col) {
+    const g = new T.Group();
+    const cab = K.pbr("plaster", { color: col.hex, repeat: [1.5, 1.1], roughness: 0.56, normalScale: 0.25, envMapIntensity: 0.55 });
+    const door = std({ color: shade(col.hex, 0.06), roughness: 0.58, envMapIntensity: 0.5 });
+    const top = woodFor({ hex: "#c39a6c", key: "wood" }, [1.4, 1], 0.5);
+    const plinth = K.mat({ color: "#2f2e2b", roughness: 0.82 });
+    const steel = metalMat("#b8bdc2", 0.3, 0.78);
+    const dark = K.mat({ color: "#25272a", roughness: 0.28, metalness: 0.3, envMapIntensity: 0.7 });
+    const seam = K.mat({ color: shade(col.hex, -0.22), roughness: 0.62 });
+    box(g, 1.8, 0.1, 0.56, plinth, 0, 0.05, 0);
+    rbox(g, 1.86, 0.76, 0.64, 0.02, cab, 0, 0.48, 0);
+    [-0.62, 0, 0.62].forEach(x => {
+      rbox(g, 0.595, 0.7, 0.024, 0.008, door, x, 0.48, 0.322, { cast: false });
+      rbox(g, 0.2, 0.022, 0.028, 0.008, steel, x, 0.72, 0.348, { cast: false });
+    });
+    [-0.31, 0.31].forEach(x => box(g, 0.012, 0.7, 0.014, seam, x, 0.48, 0.33, { cast: false }));
+    rbox(g, 1.96, 0.06, 0.7, 0.018, top, 0, 0.89, 0.01);
+    /* sink and tap */
+    box(g, 0.58, 0.014, 0.44, steel, -0.48, 0.924, 0.01, { cast: false });
+    box(g, 0.49, 0.016, 0.35, K.mat({ color: "#6d7378", roughness: 0.32, metalness: 0.65 }), -0.48, 0.928, 0.01, { cast: false });
+    tube(g, steel, [-0.48, 0.92, -0.18], [-0.48, 1.15, -0.18], 0.018, 0.018, 8);
+    tube(g, steel, [-0.48, 1.15, -0.18], [-0.48, 1.15, -0.05], 0.018, 0.014, 8);
+    tube(g, steel, [-0.48, 1.15, -0.05], [-0.48, 1.08, -0.02], 0.014, 0.012, 8);
+    /* cooktop, pot and jars */
+    box(g, 0.64, 0.014, 0.44, dark, 0.47, 0.926, 0.01, { cast: false });
+    [0.3, 0.65].forEach(x => {
+      torus(g, 0.105, 0.012, steel, x, 0.937, 0.06, { rx: Math.PI / 2, ts: 24, cast: false });
+      torus(g, 0.065, 0.008, steel, x, 0.939, 0.06, { rx: Math.PI / 2, ts: 20, cast: false });
+    });
+    const iron = metalMat("#2b2d30", 0.5, 0.6);
+    cyl(g, 0.105, 0.095, 0.13, 18, iron, 0.3, 0.99, 0.02);
+    cyl(g, 0.112, 0.112, 0.018, 18, steel, 0.3, 1.064, 0.02);
+    sph(g, 0.022, iron, 0.3, 1.086, 0.02, { seg: 8 });
+    tube(g, iron, [0.195, 1.0, 0.02], [0.075, 1.045, 0.02], 0.03, 0.016, 8);
+    const clay = ceramicMat("#e7ddca", 0.3, [1, 1]);
+    cyl(g, 0.045, 0.042, 0.14, 14, clay, -0.04, 0.99, -0.18);
+    cyl(g, 0.035, 0.035, 0.02, 14, top, -0.04, 1.07, -0.18, { cast: false });
+    cyl(g, 0.045, 0.042, 0.11, 14, ceramicMat("#9fb7a6", 0.3, [1, 1]), 0.09, 0.975, -0.19);
+    const mainMats = [cab, door];
+    const onColor = (mats, c) => { mats[0].color.set(c.hex); mats[1].color.set(shade(c.hex, 0.06)); };
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor };
+  }
+
+  function buildWoodstove(col) {
+    const g = new T.Group();
+    const body = K.mat({ color: col.hex, roughness: 0.38, metalness: 0.34, envMapIntensity: 0.8 });
+    const iron = metalMat("#25272a", 0.5, 0.6);
+    const pad = K.pbr("stone", { color: "#b6a996", repeat: [1.2, 1], roughness: 0.9, normalScale: 0.5, envMapIntensity: 0.3 });
+    const fire = K.mat({ color: "#ff9a3c", emissive: "#ff7a1f", emissiveIntensity: 1.4, roughness: 0.4 });
+    rbox(g, 1.1, 0.07, 0.86, 0.025, pad, 0, 0.035, 0.03);
+    [[-0.36, -0.26], [0.36, -0.26], [-0.36, 0.3], [0.36, 0.3]].forEach(p => cyl(g, 0.04, 0.046, 0.09, 10, iron, p[0], 0.105, p[1]));
+    rbox(g, 0.74, 0.7, 0.58, 0.05, body, 0, 0.51, 0);
+    rbox(g, 0.82, 0.045, 0.64, 0.018, iron, 0, 0.885, 0);
+    rbox(g, 0.52, 0.44, 0.03, 0.03, iron, 0, 0.47, 0.295, { cast: false });
+    rbox(g, 0.37, 0.29, 0.024, 0.02, fire, 0, 0.47, 0.312, { cast: false });
+    box(g, 0.28, 0.026, 0.012, K.mat({ color: "#2a1a12", roughness: 0.9 }), 0, 0.365, 0.326, { cast: false });
+    rbox(g, 0.05, 0.075, 0.05, 0.012, iron, 0.29, 0.47, 0.33, { cast: false });
+    cyl(g, 0.085, 0.085, 1.92, 16, iron, -0.1, 1.88, -0.06);
+    cyl(g, 0.115, 0.115, 0.07, 16, iron, -0.1, 0.95, -0.06);
+    const brass = metalMat("#c0a46a", 0.35, 0.7);
+    sph(g, 0.13, brass, 0.15, 1.03, 0, { sy: 0.74, seg: 16 });
+    cyl(g, 0.058, 0.075, 0.035, 14, brass, 0.15, 1.135, 0);
+    sph(g, 0.024, brass, 0.15, 1.166, 0, { seg: 8 });
+    tube(g, brass, [0.26, 1.04, 0], [0.39, 1.1, 0], 0.028, 0.014, 8);
+    torus(g, 0.11, 0.012, iron, 0.15, 1.15, 0, { arc: Math.PI, ts: 18 });
+    const mainMats = [body];
+    const onColor = (mats, c) => { mats[0].color.set(c.hex); };
+    const lamp = { base: 0.75, emissive: 1.25, distance: 4.2, y: 0.52, color: "#ff8a3a", mats: [fire] };
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor, lamp };
+  }
+
+  function buildIrori(col) {
+    const g = new T.Group();
+    const REP = [1.1, 1];
+    const wood = woodFor(col, REP, 0.58);
+    const stone = K.pbr("stone", { color: "#8f8b84", repeat: [1, 1], roughness: 0.88, normalScale: 0.6, envMapIntensity: 0.3 });
+    const ash = std({ color: "#b8b2a6", roughness: 1, envMapIntensity: 0.15 });
+    const charMat = K.mat({ color: "#2a211b", roughness: 0.9 });
+    const ember = K.mat({ color: "#ff9b3d", emissive: "#ff6a1a", emissiveIntensity: 1.5, roughness: 0.5 });
+    const iron = metalMat("#2b2d30", 0.45, 0.68);
+    rbox(g, 1.2, 0.075, 1.2, 0.02, wood, 0, 0.038, 0);
+    rbox(g, 0.94, 0.085, 0.94, 0.015, stone, 0, 0.036, 0);
+    rbox(g, 0.82, 0.03, 0.82, 0.01, ash, 0, 0.085, 0, { cast: false });
+    tube(g, charMat, [-0.3, 0.11, -0.12], [0.28, 0.13, 0.06], 0.055, 0.05, 8);
+    tube(g, charMat, [-0.24, 0.12, 0.22], [0.3, 0.13, -0.14], 0.05, 0.048, 8);
+    [[-0.1, 0.14, 0.02], [0.08, 0.145, -0.02], [0, 0.152, 0.06], [0.16, 0.14, 0.08], [-0.16, 0.14, -0.06]].forEach(p => sph(g, 0.045, ember, p[0], p[1], p[2], { seg: 10 }));
+    [[-0.34, 0.2], [0.34, 0.2], [0, -0.36]].forEach(p => tube(g, iron, [p[0], 0.1, p[1]], [0, 1.0, 0], 0.022, 0.018, 7));
+    torus(g, 0.07, 0.014, iron, 0, 0.985, 0, { ts: 18 });
+    tube(g, iron, [0, 0.965, 0], [0, 0.82, 0], 0.014, 0.014, 6);
+    sph(g, 0.16, iron, 0, 0.66, 0, { sy: 0.78, seg: 16 });
+    cyl(g, 0.09, 0.1, 0.03, 14, iron, 0, 0.79, 0);
+    sph(g, 0.028, iron, 0, 0.818, 0, { seg: 8 });
+    tube(g, iron, [0.1, 0.7, 0], [0.24, 0.78, 0], 0.035, 0.018, 8);
+    torus(g, 0.13, 0.014, iron, 0, 0.81, 0, { arc: Math.PI, ts: 18 });
+    const mainMats = [wood];
+    const onColor = (mats, c) => applyWood(mats[0], c, REP, 0.58);
+    const lamp = { base: 1.55, emissive: 1.45, distance: 5.6, y: 0.35, color: "#ff8a3a", mats: [ember] };
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor, lamp };
+  }
+
+  function buildScroll(col) {
+    const g = new T.Group();
+    const cloth = std({ color: col.hex, roughness: 0.76, envMapIntensity: 0.3 });
+    const paper = std({ map: cachedTex("scroll", scrollCanvas), roughness: 0.9, envMapIntensity: 0.2 });
+    const rod = woodMat("#3a2d23", [1, 1], 0.55);
+    const cord = K.mat({ color: "#4d3a2b", roughness: 0.8 });
+    const ag = grp(g, 0, 1.48, 0);
+    box(ag, 0.62, 1.16, 0.012, cloth, 0, 0.02, 0.014, { cast: false });
+    const p = plane(ag, 0.46, 0.86, paper, 0, 0.04, 0.024, { receive: false });
+    p.castShadow = false;
+    cyl(ag, 0.026, 0.026, 0.72, 12, rod, 0, 0.58, 0.03, { rz: Math.PI / 2 });
+    cyl(ag, 0.032, 0.032, 0.76, 12, rod, 0, -0.56, 0.03, { rz: Math.PI / 2 });
+    [[-0.39, 0.58], [0.39, 0.58], [-0.4, -0.56], [0.4, -0.56]].forEach(c => sph(ag, 0.04, rod, c[0], c[1], 0.03, { seg: 10 }));
+    tube(g, cord, [-0.2, 2.05, 0.012], [0, 2.14, 0.012], 0.007, 0.007, 5);
+    tube(g, cord, [0.2, 2.05, 0.012], [0, 2.14, 0.012], 0.007, 0.007, 5);
+    sph(g, 0.02, metalMat("#8a7658", 0.4, 0.6), 0, 2.146, 0.016, { seg: 8 });
+    const mainMats = [cloth];
+    const onColor = (mats, c) => { mats[0].color.set(c.hex); };
+    g.userData.mainMats = mainMats; g.userData.onColor = onColor;
+    return { group: g, mainMats, onColor };
+  }
+
   /* __DEFS__ */
 
   /* ---------- catalog definitions ---------- */
@@ -1311,11 +1583,17 @@
     { id: "lounge", name: "Oak lounge chair", sub: "Curved oak frame · 5 colors", cat: "furniture", group: "Seating", r: 0.56, layer: "floor", colors: COLS.chair, build: buildLounge },
     { id: "zabuton", name: "Zabuton cushion pair", sub: "Floor seating for two", cat: "furniture", group: "Seating", r: 0.52, layer: "floor", colors: COLS.zabu, build: buildZabuton },
     { id: "pouf", name: "Rattan pouf", sub: "Woven rattan · cushion top", cat: "furniture", group: "Seating", r: 0.36, layer: "floor", colors: COLS.pouf, build: buildPouf },
+    { id: "bench", name: "Oak dining bench", sub: "Solid seat · 4 finishes", cat: "furniture", group: "Seating", r: 0.6, layer: "floor", colors: COLS.bench, build: buildBench },
     { id: "lowtable", name: "Oak low table", sub: "Tea tray & cast-iron pot", cat: "furniture", group: "Tables", r: 0.55, layer: "floor", colors: COLS.lowtable, build: buildLowtable },
     { id: "teatable", name: "Round tea table", sub: "Pedestal base · fruit bowl", cat: "furniture", group: "Tables", r: 0.46, layer: "floor", colors: COLS.teatable, build: buildTeatable },
     { id: "sidetable", name: "Ceramic side table", sub: "Glazed ceramic drum · books", cat: "furniture", group: "Tables", r: 0.34, layer: "floor", colors: COLS.side, build: buildSidetable },
+    { id: "diningtable", name: "Oak dining table", sub: "Seats four · 4 finishes", cat: "furniture", group: "Tables", r: 0.88, layer: "floor", colors: COLS.dining, build: buildDiningTable },
+    { id: "kotatsu", name: "Kotatsu table", sub: "Quilt & top · 5 quilt colors", cat: "furniture", group: "Tables", r: 0.72, layer: "floor", colors: COLS.kotatsu, build: buildKotatsu },
     { id: "tansu", name: "Tansu chest", sub: "Five drawers · iron pulls", cat: "furniture", group: "Storage", r: 0.64, layer: "floor", colors: COLS.tansu, build: buildTansu },
     { id: "shelf", name: "Open shelf", sub: "Books, basket & ceramics", cat: "furniture", group: "Storage", r: 0.6, layer: "floor", colors: COLS.shelf, build: buildShelf },
+    { id: "kitchen", name: "Compact kitchen counter", sub: "Sink, cooktop & cupboards", cat: "furniture", group: "Kitchen & hearth", r: 0.92, layer: "floor", colors: COLS.kitchen, build: buildKitchen },
+    { id: "woodstove", name: "Cast-iron wood stove", sub: "Glass door, flue & kettle", cat: "furniture", group: "Kitchen & hearth", r: 0.68, layer: "floor", colors: COLS.stove, build: buildWoodstove },
+    { id: "irori", name: "Sunken irori hearth", sub: "Glowing embers · hanging kettle", cat: "furniture", group: "Kitchen & hearth", r: 0.8, layer: "floor", colors: COLS.irori, build: buildIrori },
     { id: "plant", name: "Potted olive tree", sub: "Olive tree · 1.9 m tall", cat: "decor", group: "Greenery & ceramics", r: 0.48, layer: "floor", colors: COLS.plant, build: buildPlant },
     { id: "bonsai", name: "Maple bonsai", sub: "Japanese maple · shallow tray", cat: "decor", group: "Greenery & ceramics", r: 0.36, layer: "floor", colors: COLS.bonsai, build: buildBonsai },
     { id: "ikebana", name: "Ikebana arrangement", sub: "Blossom stems in a tall vase", cat: "decor", group: "Greenery & ceramics", r: 0.28, layer: "floor", colors: COLS.ikebana, build: buildIkebana },
@@ -1326,10 +1604,11 @@
     { id: "art", name: "Framed sumi-e painting", sub: "Ink landscape · framed wall piece", cat: "walls", group: "Wall decor", w: 0.92, layer: "wall", colors: COLS.art, build: buildArt },
     { id: "mirror", name: "Round wall mirror", sub: "Round glass · wall piece", cat: "walls", group: "Wall decor", w: 0.84, layer: "wall", colors: COLS.mirror, build: buildMirror },
     { id: "hanging", name: "Woven wall hanging", sub: "Woven textile · wall piece", cat: "walls", group: "Wall decor", w: 0.8, layer: "wall", colors: COLS.hanging, build: buildHanging },
-    { id: "wallshelf", name: "Floating wall shelf", sub: "Oak ledge with ceramics · wall piece", cat: "walls", group: "Wall decor", w: 0.9, layer: "wall", colors: COLS.wallshelf, build: buildWallshelf }
+    { id: "wallshelf", name: "Floating wall shelf", sub: "Oak ledge with ceramics · wall piece", cat: "walls", group: "Wall decor", w: 0.9, layer: "wall", colors: COLS.wallshelf, build: buildWallshelf },
+    { id: "scroll", name: "Hanging ink scroll", sub: "Brocade mount · wall piece", cat: "walls", group: "Wall decor", w: 0.62, layer: "wall", colors: COLS.scroll, build: buildScroll }
   ];
   const GROUP_ORDER = {
-    furniture: ["Seating", "Tables", "Storage"],
+    furniture: ["Seating", "Tables", "Storage", "Kitchen & hearth"],
     decor: ["Greenery & ceramics", "Lighting", "Rugs & screens"],
     walls: ["Wall decor"]
   };
@@ -1341,7 +1620,9 @@
     bonsai: { type: "sway", amp: 0.018, speed: 1.1 },
     ikebana: { type: "sway", amp: 0.018, speed: 1.1 },
     andon: { type: "flicker", amp: 0.08, speed: 1.8 },
-    pendant: { type: "flicker", amp: 0.08, speed: 1.8 }
+    pendant: { type: "flicker", amp: 0.08, speed: 1.8 },
+    woodstove: { type: "flicker", amp: 0.12, speed: 2.3 },
+    irori: { type: "flicker", amp: 0.13, speed: 2.5 }
   };
 
   function build(id, ci) {

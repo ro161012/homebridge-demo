@@ -17,7 +17,7 @@
   const canvas = $("#scene");
   const panelBody = $("#panelBody");
   const stageHint = $("#stageHint");
-  const saveKey = "hb-studio-v1";
+  let saveKey = "hb-studio-v1";
 
   /* ---------- data: finishes and lighting ---------- */
   const ROOM = { W: 7.4, D: 5.6, H: 2.85, xMin: -3.7, xMax: 3.7, zMin: -2.8, zMax: 2.8, wallX: -3.7, wallZ: -2.8 };
@@ -28,7 +28,11 @@
     { id: "sage", name: "Sage limewash", hex: "#c2c9b2" },
     { id: "clay", name: "Clay blush", hex: "#dcb69d" },
     { id: "slate", name: "Slate blue", hex: "#91a7b6" },
-    { id: "ink", name: "Ink blue", hex: "#5c6f84" }
+    { id: "ink", name: "Ink blue", hex: "#5c6f84" },
+    { id: "tea", name: "Matcha plaster", hex: "#c9c7a2" },
+    { id: "ochre", name: "Ochre limewash", hex: "#d9bd8b" },
+    { id: "rose", name: "Dusty rose", hex: "#d6b3ab" },
+    { id: "charcoal", name: "Charcoal plaster", hex: "#6f6c65" }
   ];
 
   const FLOORS = [
@@ -36,7 +40,12 @@
     { id: "cedar", name: "Cedar honey", key: "plank", color: "#f8ead9", repeat: [2.6, 2.0], roughness: 0.55, normalScale: 0.55, rotation: Math.PI / 2, chip: "linear-gradient(135deg,#dfb076,#b07c46)" },
     { id: "smoked", name: "Smoked oak", key: "oakfloor", color: "#a99b8f", repeat: [3.2, 2.4], roughness: 0.46, normalScale: 0.5, chip: "linear-gradient(135deg,#88786c,#5d4e44)" },
     { id: "walnut", name: "Walnut", key: "table", color: "#e6d0b5", repeat: [2.8, 2.2], roughness: 0.5, normalScale: 0.62, chip: "linear-gradient(135deg,#9a6d47,#5f4029)" },
-    { id: "tatami", name: "Tatami mats", key: "tatami", color: "#f6edcc", repeat: [4, 3.1], roughness: 0.86, normalScale: 0.35, chip: "linear-gradient(135deg,#cdc690,#9e9862)" }
+    { id: "tatami", name: "Tatami mats", key: "tatami", color: "#f6edcc", repeat: [4, 3.1], roughness: 0.86, normalScale: 0.35, chip: "linear-gradient(135deg,#cdc690,#9e9862)" },
+    { id: "bamboo", name: "Bamboo", key: "bamboo", color: "#fff2da", repeat: [3.2, 2.4], roughness: 0.46, normalScale: 0.45, chip: "linear-gradient(135deg,#e8c88c,#b68d4d)" },
+    { id: "ash", name: "Pale ash", key: "ash", color: "#fff6e8", repeat: [3.0, 2.2], roughness: 0.52, normalScale: 0.5, chip: "linear-gradient(135deg,#e9d9bd,#bca887)" },
+    { id: "charred", name: "Charred cedar", key: "wood", color: "#8a796a", repeat: [3.2, 2.4], roughness: 0.5, normalScale: 0.55, chip: "linear-gradient(135deg,#6f5b4a,#3c3028)" },
+    { id: "slate", name: "Slate stone", key: "stone", color: "#a7adb2", repeat: [3.4, 2.6], roughness: 0.72, normalScale: 0.6, chip: "linear-gradient(135deg,#9aa1a7,#5e666d)" },
+    { id: "doma", name: "Earthen doma", key: "doma", color: "#d8c4a8", repeat: [3.2, 2.4], roughness: 0.92, normalScale: 0.5, chip: "linear-gradient(135deg,#bfa582,#7e664b)" }
   ];
 
   const LIGHTS = [
@@ -79,15 +88,95 @@
       ambient: { color: "#6d83b5", intensity: 0.08 },
       fill: { color: "#ffcf99", intensity: 0.22 }, bounce: 0.14,
       exposure: 0.74, lamp: 3.0, shoji: 1.3
+    },
+    {
+      id: "snow", name: "Snow daylight", sub: "Crisp, bright winter sun",
+      chipSky: "linear-gradient(180deg,#b9cfe6 0%,#eef4fa 58%,#9aa9b8 100%)",
+      bg: ["#c7d8ea", "#eaf1f7", "#8292a3"], sunGlow: "rgba(255,246,222,.36)",
+      sun: { color: "#fff7e8", intensity: 2.15, pos: [-5.4, 7.8, -9.2], target: [1.2, 0, 1.0] },
+      hemi: { sky: "#e4f0ff", ground: "#c2c7cf", intensity: 0.95 },
+      ambient: { color: "#e8f1ff", intensity: 0.22 },
+      fill: { color: "#fff2de", intensity: 0.6 }, bounce: 0.36,
+      exposure: 1.04, lamp: 0.42, shoji: 0.62
+    },
+    {
+      id: "bluehour", name: "Blue hour", sub: "Cool dusk, early lamps",
+      chipSky: "linear-gradient(180deg,#0e1c33 0%,#34507a 55%,#b9a08c 100%)",
+      bg: ["#15233b", "#3a5377", "#0c1424"], sunGlow: "rgba(255,196,140,.18)",
+      sun: { color: "#a9c1ff", intensity: 0.42, pos: [-5.5, 6.8, -8.4], target: [1.2, 0, 1.2] },
+      hemi: { sky: "#5473a8", ground: "#2c2a2a", intensity: 0.38 },
+      ambient: { color: "#8096c6", intensity: 0.1 },
+      fill: { color: "#ffc890", intensity: 0.34 }, bounce: 0.18,
+      exposure: 0.84, lamp: 2.1, shoji: 1.05
+    },
+    {
+      id: "mist", name: "Misty morning", sub: "Soft grey light, low contrast",
+      chipSky: "linear-gradient(180deg,#aeb7b8 0%,#dcded8 58%,#8e9794 100%)",
+      bg: ["#4a5152", "#9ba3a1", "#2b3131"], sunGlow: "rgba(255,244,224,.16)",
+      sun: { color: "#eef1ea", intensity: 1.15, pos: [-4.6, 8.6, -8.2], target: [1.0, 0, 1.1] },
+      hemi: { sky: "#d8e2e2", ground: "#7b807a", intensity: 0.92 },
+      ambient: { color: "#e2ebea", intensity: 0.2 },
+      fill: { color: "#e9eee8", intensity: 0.55 }, bounce: 0.3,
+      exposure: 0.98, lamp: 0.7, shoji: 0.6
     }
   ];
+
+  const TRIMS = [
+    { id: "cedar", name: "Warm cedar", timber: "#94745a", dark: "#5c4636", plinth: "#4d3d31", chip: "linear-gradient(135deg,#c69a74,#7b5c45)" },
+    { id: "oak", name: "Pale oak", timber: "#c7a881", dark: "#8a6c4d", plinth: "#6d5741", chip: "linear-gradient(135deg,#e1c7a1,#a58461)" },
+    { id: "dark", name: "Dark cedar", timber: "#6b4d3a", dark: "#3b2b21", plinth: "#32251d", chip: "linear-gradient(135deg,#8a6550,#3b2b21)" },
+    { id: "ebony", name: "Black lacquer", timber: "#3a3430", dark: "#1d1a18", plinth: "#171514", chip: "linear-gradient(135deg,#5b534d,#1d1a18)" }
+  ];
+
+  const ACCENTS = [
+    { id: "indigo", name: "Indigo", hex: "#51647a" },
+    { id: "moss", name: "Moss green", hex: "#7c8a6e" },
+    { id: "clay", name: "Clay", hex: "#b47e63" },
+    { id: "ochre", name: "Ochre", hex: "#c39a5e" },
+    { id: "ink", name: "Deep ink", hex: "#4b5560" },
+    { id: "madder", name: "Madder red", hex: "#8f554b" }
+  ];
+
+  const ACCENT_WALLS = [
+    { id: "none", name: "None" },
+    { id: "back", name: "Window wall" },
+    { id: "left", name: "Shoji wall" },
+    { id: "both", name: "Both walls" }
+  ];
+
+  const GARDENS = [
+    { id: "autumn", name: "Maple autumn", sub: "Red maple, green bamboo", chip: "linear-gradient(135deg,#b4462e 0%,#d3924a 45%,#4f7450 100%)" },
+    { id: "spring", name: "Spring blossom", sub: "Pink maple, fresh green", chip: "linear-gradient(135deg,#e7a2aa 0%,#f3d3cf 48%,#6f9565 100%)" },
+    { id: "snow", name: "Winter snow", sub: "Snow on tree and bamboo", chip: "linear-gradient(135deg,#e8eff5 0%,#b9c8d6 52%,#6a7a88 100%)" }
+  ];
+
+  const GARDEN_THEMES = {
+    autumn: {
+      grass: "#dce6cf", moss: "#d3ddc0",
+      maple: ["#b43a2b", "#c9582d", "#da8c3f", "#933d2c", "#c46a35", "#6c7d48"],
+      bamboo: ["#557a4a", "#6e9359", "#86a76c", "#47693f", "#7b9b62"],
+      hedge: ["#2e4c36", "#3c6044", "#27412f", "#4a6d50", "#34543a"]
+    },
+    spring: {
+      grass: "#d5e6c1", moss: "#cfe0b6",
+      maple: ["#e9a3ad", "#f3c5c7", "#f7e1dd", "#d98694", "#c4d29e", "#7e9a68"],
+      bamboo: ["#5d8a54", "#78a368", "#93b67f", "#4f7a49", "#86ad70"],
+      hedge: ["#3a5d3f", "#4a7350", "#2f5038", "#58815d", "#416a48"]
+    },
+    snow: {
+      grass: "#eef3f8", moss: "#e4edf4",
+      maple: ["#b9c6d3", "#dbe6ee", "#8d9bab", "#f4f8fb", "#a3b1bd", "#7a8896"],
+      bamboo: ["#52705a", "#67886a", "#e3edf3", "#4a6652", "#d7e3ea"],
+      hedge: ["#2e4c36", "#3c6044", "#e3edf3", "#4a6d50", "#cbd9e2"]
+    }
+  };
 
   const TAB_META = {
     sets: { title: "Room sets" },
     furniture: { title: "Furniture" },
     decor: { title: "Decor" },
     walls: { title: "Wall decor" },
-    room: { title: "Room finishes" }
+    room: { title: "House brief" }
   };
 
   const TEX_KEYS = ["ash", "bamboo", "doma", "grass", "gravel", "lacquer", "linen", "moss", "oakfloor", "paper", "plank", "plaster", "raked", "stone", "table", "tatami", "wood"];
@@ -173,11 +262,128 @@
         { id: "wallshelf", slot: 1, c: 0 },
         { id: "art", slot: 3, c: 0 }
       ]
+    },
+    {
+      id: "snowkitchen", name: "Snow-country kitchen", tag: "Kitchen & hearth · 12 pieces",
+      blurb: "Cream cabinets, warm cedar and a cast-iron stove. A dining table, bench and kettle for long winters.",
+      wall: "warm", floor: "cedar", light: "snow",
+      dots: ["#f0e4d0", "#f8ead9", "#e8dfcf", "#2c2d30"],
+      items: [
+        { id: "rug", x: 0.65, z: 0.2, ry: 0.02, c: 0 },
+        { id: "kitchen", x: -3.2, z: 1.55, ry: Math.PI / 2, c: 0 },
+        { id: "diningtable", x: 0.65, z: 0.15, ry: 0, c: 0 },
+        { id: "bench", x: 0.65, z: -0.74, ry: 0, c: 0 },
+        { id: "bench", x: 0.65, z: 1.04, ry: Math.PI, c: 0 },
+        { id: "woodstove", x: 2.75, z: -1.85, ry: -0.35, c: 0 },
+        { id: "shelf", x: 2.9, z: 1.75, ry: 0, c: 1 },
+        { id: "plant", x: 2.55, z: 0.35, ry: 0.3, c: 0 },
+        { id: "pouf", x: -0.85, z: 1.2, ry: 0, c: 1 },
+        { id: "pendant", x: 0.65, z: 0.15, ry: 0, c: 0 },
+        { id: "hanging", slot: 0, c: 1 },
+        { id: "art", slot: 2, c: 1 }
+      ]
+    },
+    {
+      id: "hearth", name: "Hearth room", tag: "Tatami & irori · 12 pieces",
+      blurb: "Tatami mats, a sunken irori with a hanging kettle and floor cushions. Warm light for winter evenings.",
+      wall: "clay", floor: "tatami", light: "golden",
+      dots: ["#dcb69d", "#cdc690", "#6f5846", "#ff9a3c"],
+      items: [
+        { id: "irori", x: 0.2, z: 0.1, ry: 0, c: 0 },
+        { id: "zabuton", x: 0.2, z: 1.55, ry: Math.PI, c: 0 },
+        { id: "zabuton", x: 0.2, z: -1.35, ry: 0, c: 1 },
+        { id: "zabuton", x: 1.75, z: 0.15, ry: -Math.PI / 2, c: 2 },
+        { id: "tansu", x: -2.8, z: -1.8, ry: 0, c: 2 },
+        { id: "screen", x: 2.55, z: 1.45, ry: -0.25, c: 0 },
+        { id: "bonsai", x: 2.7, z: -1.55, ry: -0.3, c: 0 },
+        { id: "andon", x: -2.8, z: 0.55, ry: 0.2, c: 0 },
+        { id: "ikebana", x: -2.85, z: 1.75, ry: 0.1, c: 0 },
+        { id: "art", slot: 2, c: 1 },
+        { id: "hanging", slot: 0, c: 0 },
+        { id: "mirror", slot: 3, c: 0 }
+      ]
     }
   ];
 
+  /* ---------- house starter styles ---------- */
+  function hashStr(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function getHouses() {
+    const src = window.HB && Array.isArray(window.HB.listings) ? window.HB.listings : [];
+    return src.filter(h => h && typeof h.id === "string" && !h.pending);
+  }
+  function getHouse(id) {
+    if (!id) return null;
+    const key = String(id).toLowerCase();
+    return getHouses().find(h => h.id.toLowerCase() === key) || null;
+  }
+  function houseStarter(h) {
+    const text = [h.title, h.blurb, h.structure, h.heating, h.water, h.access, Array.isArray(h.works) ? h.works.join(" ") : ""].join(" ").toLowerCase();
+    const pref = String(h.pref || "").toLowerCase();
+    const seed = hashStr([h.id, h.pref, h.town, h.year, h.size, h.rooms].join("|"));
+    const bit = n => (seed >>> n) & 1;
+    const pick = (arr, shift) => arr[((seed >>> shift) >>> 0) % arr.length];
+    const cold = /hokkaido|aomori|iwate|akita|yamagata|niigata|toyama|ishikawa|fukui|nagano|gifu/.test(pref);
+    const snowy = (cold && /snow|stove|insulat|winter|irori|thatched|heat/.test(text)) || /deep-snow|snow country|snow-belt/.test(text);
+    const tatami = /tatami|irori|hearth|shoji|engawa|tokonoma/.test(text);
+    const machiya = /machiya|townhouse|lattice|port|samurai|street|merchant|plaster/.test(text);
+    const kitchenCue = /kitchen|wood stove|stove/.test(text);
+    let pool;
+    if (snowy && kitchenCue) pool = ["snowkitchen", "snowkitchen", "kamiyama", "indigo"];
+    else if (tatami) pool = ["hearth", "hearth", "tea", "kamiyama"];
+    else if (machiya) pool = ["indigo", "indigo", "tea", "scandi"];
+    else pool = ["kamiyama", "scandi", "indigo", "tea", "snowkitchen"];
+    const setId = pick(pool, 0);
+    const wallPools = {
+      snowkitchen: ["warm", "chalk", "ochre", "tea", "sage"],
+      hearth: ["clay", "warm", "sage", "ochre", "tea"],
+      tea: ["sage", "warm", "tea", "ochre", "chalk"],
+      indigo: ["ink", "slate", "charcoal", "clay", "warm"],
+      scandi: ["chalk", "warm", "rose", "sage", "tea"],
+      kamiyama: ["warm", "chalk", "sage", "clay", "ochre", "rose", "tea"]
+    };
+    const wall = pick(wallPools[setId] || wallPools.kamiyama, 3);
+    let floor;
+    if (setId === "hearth" || setId === "tea") floor = "tatami";
+    else if (/bamboo/.test(text)) floor = "bamboo";
+    else if (/earthen|doma|earth floor/.test(text)) floor = "doma";
+    else if (/oak|flooring|floors renewed|floor renewed/.test(text)) floor = pick(["oak", "ash", "oak"], 6);
+    else if (/cedar/.test(text) && bit(6)) floor = "cedar";
+    else {
+      const floorPools = {
+        snowkitchen: ["cedar", "oak", "bamboo", "ash", "smoked"],
+        indigo: ["smoked", "walnut", "charred", "oak"],
+        scandi: ["oak", "ash", "bamboo", "cedar"],
+        kamiyama: ["oak", "cedar", "bamboo", "ash", "smoked"]
+      };
+      floor = pick(floorPools[setId] || floorPools.kamiyama, 6);
+    }
+    let lightPool;
+    const nature = /forest|mountain|moss|mist|rain|valley|satoyama|woodland/.test(pref + " " + text);
+    if (snowy) lightPool = ["snow", "snow", "morning", "overcast", "bluehour"];
+    else if (nature) lightPool = ["mist", "overcast", "morning", "golden"];
+    else if (/coast|island|sea|beach|harbor|port/.test(pref + " " + text)) lightPool = ["morning", "snow", "golden", "overcast"];
+    else if (/lantern|evening|dusk|hearth|irori/.test(text)) lightPool = ["golden", "evening", "bluehour", "morning"];
+    else lightPool = ["morning", "golden", "overcast", "mist", "bluehour"];
+    const light = pick(lightPool, 9);
+    const trimPool = /thatched|timber frame|post-and-beam|dark beams|old beams|machiya|townhouse|samurai|cedar frame|timber walls|dark posts/.test(text) ? ["cedar", "dark", "dark", "cedar", "ebony"] : /plaster|white|island|coast|bamboo/.test(text) ? ["oak", "cedar", "oak", "dark"] : ["cedar", "oak", "dark"];
+    const trim = pick(trimPool, 12);
+    const awRoll = (seed >>> 14) % 5;
+    const accentWall = awRoll <= 1 ? "none" : awRoll === 2 ? "both" : (bit(17) ? "back" : "left");
+    const prefTint = { hokkaido: 0, aomori: 0, iwate: 0, akita: 0, yamagata: 0, niigata: 0, toyama: 0, nagano: 2, gifu: 2, ishikawa: 4, fukui: 4, kyoto: 5, nara: 5, wakayama: 5, okayama: 2, hiroshima: 2, yamaguchi: 3, tokushima: 1, kagawa: 1, ehime: 1, kochi: 1, fukuoka: 3, saga: 3, nagasaki: 4, kumamoto: 2, oita: 2, miyazaki: 1, kagoshima: 1, okinawa: 3 }[pref];
+    const accent = ACCENTS[(prefTint != null ? prefTint + ((seed >>> 21) % 2) : ((seed >>> 21) % ACCENTS.length)) % ACCENTS.length].hex;
+    let garden;
+    if (/snow/.test(text) || snowy) garden = (seed % 4 === 0 && !/deep-snow|snow country|snow-belt/.test(text)) ? "spring" : "snow";
+    else if (/plum|cherry|blossom|flower|azalea|garden|satoyama/.test(text)) garden = bit(22) ? "spring" : "autumn";
+    else garden = pick(["autumn", "spring", "autumn"], 22);
+    return { setId, wall, floor, light, trim, accentWall, accent, garden };
+  }
+
   /* ---------- state ---------- */
-  const state = { wall: "warm", floor: "oak", light: "morning", items: [], preset: null, tab: "sets", selected: null };
+  const state = { house: null, wall: "warm", floor: "oak", light: "morning", trim: "cedar", accentWall: "none", accent: ACCENTS[0].hex, garden: "autumn", items: [], preset: null, tab: "sets", selected: null };
   const history = [];
   const MAX_ITEMS = 20;
   const WALL_SLOTS = [
@@ -691,7 +897,7 @@
     const timberDark = K.pbr("wood", { color: "#5c4636", repeat: [2, 1.4], roughness: 0.64, normalScale: 0.55, envMapIntensity: 0.5 });
     const plinthMat = K.pbr("wood", { color: "#4d3d31", repeat: [4, 1], roughness: 0.72, normalScale: 0.5, envMapIntensity: 0.35 });
     const floorPlaceholder = K.pbr("wood", { color: "#f2ddc0", repeat: [3.2, 2.4], roughness: 0.5, normalScale: 0.5, envMapIntensity: 0.7 });
-    world.timber = timber; world.timberDark = timberDark;
+    world.timber = timber; world.timberDark = timberDark; world.plinthMat = plinthMat;
 
     /* diorama plinth and floor */
     addBox(shell, 7.72, 0.22, 5.92, plinthMat, 0, -0.25, 0, { cast: false });
@@ -780,7 +986,8 @@
   }
 
   /* ---------- garden, deck and backdrop outside the window ---------- */
-  function buildGarden() {
+  function buildGarden(themeId) {
+    const G = GARDEN_THEMES[themeId] || GARDEN_THEMES.autumn;
     const garden = new T.Group();
     garden.name = "garden";
     scene.add(garden);
@@ -788,7 +995,7 @@
 
     /* garden slab, lawn and engawa deck */
     const baseMat = K.pbr("stone", { color: "#8d8375", repeat: [4, 2.2], roughness: 0.92, normalScale: 0.55, envMapIntensity: 0.3 });
-    const grassMat = K.pbr("grass", { color: "#dce6cf", repeat: [5.5, 2.6], roughness: 0.98, normalScale: 0.5, envMapIntensity: 0.25 });
+    const grassMat = K.pbr("grass", { color: G.grass, repeat: [5.5, 2.6], roughness: 0.98, normalScale: 0.5, envMapIntensity: 0.25 });
     addBox(garden, 14.2, 0.26, 6.1, baseMat, 0, -0.31, -6.92, { receive: true });
     meshPlane(garden, 14.2, 6.1, grassMat, 0, -0.176, -6.92, { rx: -Math.PI / 2 });
     addBox(garden, 7.6, 0.1, 1.0, world.deckMat, 0, -0.07, -3.43, { receive: true });
@@ -816,14 +1023,14 @@
     ].forEach(s => addRbox(garden, s[3], s[4], s[5], 0.05, stepMat, s[0], s[1], s[2], { ry: s[6] }));
 
     /* moss cushions */
-    const mossMat = K.pbr("moss", { color: "#d3ddc0", repeat: [1.5, 1.5], roughness: 1, normalScale: 0.6, envMapIntensity: 0.2 });
+    const mossMat = K.pbr("moss", { color: G.moss, repeat: [1.5, 1.5], roughness: 1, normalScale: 0.6, envMapIntensity: 0.2 });
     [[-3.15, -0.14, -7.2, 0.85], [2.9, -0.14, -4.85, 0.72], [-3.05, -0.14, -4.75, 0.62], [3.05, -0.14, -7.35, 0.8]].forEach(m => {
       addSphere(garden, m[3], mossMat, m[0], m[1], m[2], { sx: 1.35, sy: 0.2, sz: 1.0, seg: 14, cast: false });
     });
 
     /* Japanese maple leaning into the window view */
     const barkMat = K.pbr("plank", { color: "#9c8b7b", repeat: [1, 1], roughness: 0.92, normalScale: 0.6, envMapIntensity: 0.25 });
-    const mapleLeaf = makeLeafMaterial(["#b43a2b", "#c9582d", "#da8c3f", "#933d2c", "#c46a35", "#6c7d48"], 41, 165, 104);
+    const mapleLeaf = makeLeafMaterial(G.maple, 41, 165, 104);
     addTube(garden, barkMat, [-4.35, -0.17, -5.92], [-3.95, 0.72, -5.86], 0.17, 0.125, 8);
     addTube(garden, barkMat, [-3.95, 0.72, -5.86], [-3.42, 1.34, -5.72], 0.125, 0.085, 8);
     addTube(garden, barkMat, [-3.42, 1.34, -5.72], [-2.96, 1.74, -5.62], 0.085, 0.055, 7);
@@ -843,7 +1050,7 @@
     /* bamboo grove on the right edge of the window */
     const bambooMat = K.pbr("bamboo", { color: "#c7c08e", repeat: [1, 3], roughness: 0.6, normalScale: 0.35, envMapIntensity: 0.5 });
     const bambooNode = K.mat({ color: "#6f744a", roughness: 0.75 });
-    const bambooLeaf = makeLeafMaterial(["#557a4a", "#6e9359", "#86a76c", "#47693f", "#7b9b62"], 67, 120, 100);
+    const bambooLeaf = makeLeafMaterial(G.bamboo, 67, 120, 100);
     [[3.18, -6.25, 3.4, 0.02], [3.55, -6.55, 3.9, -0.03], [3.86, -6.18, 3.2, 0.04], [3.35, -6.85, 4.15, -0.02], [4.15, -6.75, 3.6, 0.03]].forEach(b => {
       const bx = b[0], bz = b[1], bh = b[2], lean = b[3];
       addCyl(garden, 0.05, 0.062, bh, 8, bambooMat, bx, -0.17 + bh / 2, bz, { rz: lean });
@@ -886,7 +1093,7 @@
     }
     addCyl(garden, 0.045, 0.045, 13.9, 7, K.mat({ color: "#7d684e", roughness: 0.8 }), 0, 1.2, -9.33, { rz: Math.PI / 2, cast: false });
     addCyl(garden, 0.04, 0.04, 13.9, 7, K.mat({ color: "#7d684e", roughness: 0.8 }), 0, 0.42, -9.33, { rz: Math.PI / 2, cast: false });
-    const hedgeLeaf = makeLeafMaterial(["#2e4c36", "#3c6044", "#27412f", "#4a6d50", "#34543a"], 97, 190, 108);
+    const hedgeLeaf = makeLeafMaterial(G.hedge, 97, 190, 108);
     addBox(garden, 14.2, 0.9, 0.35, K.mat({ color: "#233d2e", roughness: 1 }), 0, 0.22, -10.45, { cast: false });
     const hedgePoints = [];
     for (let i = 0; i < 15; i++) {
@@ -894,13 +1101,15 @@
       if (i % 2 === 0) hedgePoints.push({ x: -5.9 + i * 0.92, y: 1.28, z: -10.38, size: 1.55, spread: 0.7, count: 1 });
     }
     addFoliageCards(garden, hedgeLeaf, hedgePoints, 101, { face: true, cast: false });
+    world.gardenTheme = GARDEN_THEMES[themeId] ? themeId : "autumn";
   }
 
   function buildWorld() {
     buildLights();
     world = { walls: [], lampEntries: [], gardenGlow: [] };
     buildShell();
-    buildGarden();
+    applyTrim(state.trim, { save: false });
+    buildGarden(state.garden);
     itemsGroup = new T.Group();
     itemsGroup.name = "items";
     scene.add(itemsGroup);
@@ -922,25 +1131,115 @@
   }
 
   function syncRoomControls() {
-    $$("[data-wall]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wall === state.wall)));
-    $$("[data-floor]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.floor === state.floor)));
-    $$("[data-light]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.light === state.light)));
-    const wall = WALLS.find(x => x.id === state.wall), floor = FLOORS.find(x => x.id === state.floor), light = LIGHTS.find(x => x.id === state.light);
-    const wv = $("#wallValue"), fv = $("#floorValue"), lv = $("#lightValue");
-    if (wv && wall) wv.textContent = wall.name;
-    if (fv && floor) fv.textContent = floor.name;
-    if (lv && light) lv.textContent = light.name;
+    if (panelBody) {
+      $$("[data-wall]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wall === state.wall)));
+      $$("[data-floor]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.floor === state.floor)));
+      $$("[data-light]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.light === state.light)));
+      $$("[data-trim]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.trim === state.trim)));
+      $$("[data-accent-wall]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.accentWall === state.accentWall)));
+      $$("[data-accent]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.accent === state.accent)));
+      $$("[data-garden]", panelBody).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.garden === state.garden)));
+    }
+    const wall = WALLS.find(x => x.id === state.wall) || WALLS[0];
+    const floor = FLOORS.find(x => x.id === state.floor) || FLOORS[0];
+    const light = LIGHTS.find(x => x.id === state.light) || LIGHTS[0];
+    const trim = TRIMS.find(x => x.id === state.trim) || TRIMS[0];
+    const aw = ACCENT_WALLS.find(x => x.id === state.accentWall) || ACCENT_WALLS[0];
+    const ac = ACCENTS.find(x => x.hex === state.accent) || ACCENTS[0];
+    const garden = GARDENS.find(x => x.id === state.garden) || GARDENS[0];
+    const wv = $("#wallValue"), fv = $("#floorValue"), lv = $("#lightValue"), tv = $("#trimValue"), av = $("#accentValue"), gv = $("#gardenValue");
+    if (wv) wv.textContent = wall.name;
+    if (fv) fv.textContent = floor.name;
+    if (lv) lv.textContent = light.name;
+    if (tv) tv.textContent = trim.name;
+    if (av) av.textContent = state.accentWall === "none" ? "No accent wall" : aw.name + " · " + ac.name;
+    if (gv) gv.textContent = garden.name;
     updateChipText();
+  }
+
+  function makeWallMat(hex) {
+    return K.pbr("plaster", { color: hex, repeat: [2.1, 1.35], neutral: true, roughness: 0.94, normalScale: 0.26, envMapIntensity: 0.32 });
+  }
+  function refreshWallMaterials() {
+    if (!world || !world.walls) return;
+    const back = state.accentWall === "back" || state.accentWall === "both";
+    const left = state.accentWall === "left" || state.accentWall === "both";
+    world.walls.forEach((m, i) => {
+      const acc = (i <= 3 && back) || (i === 4 && left);
+      m.material = acc && world.accentMat ? world.accentMat : world.wallMat;
+    });
   }
 
   function applyWall(id, opts = {}) {
     const W = WALLS.find(w => w.id === id) || WALLS[0];
     if (!world) { state.wall = W.id; return; }
-    const mat = K.pbr("plaster", { color: W.hex, repeat: [2.1, 1.35], neutral: true, roughness: 0.94, normalScale: 0.26, envMapIntensity: 0.32 });
-    world.walls.forEach(m => { m.material = mat; });
-    if (world.wallMat && world.wallMat !== mat) world.wallMat.dispose();
+    const mat = makeWallMat(W.hex);
+    const oldWall = world.wallMat;
     world.wallMat = mat;
+    if (!world.accentMat) world.accentMat = makeWallMat(state.accent);
+    refreshWallMaterials();
+    if (oldWall && oldWall !== mat) oldWall.dispose();
     state.wall = W.id;
+    if (opts.save !== false) persist();
+    if (ready) syncRoomControls();
+    updateChipText();
+    requestRender();
+  }
+
+  function applyTrim(id, opts = {}) {
+    const TR = TRIMS.find(t => t.id === id) || TRIMS[0];
+    state.trim = TR.id;
+    if (world) {
+      if (world.timber) world.timber.color.set(TR.timber);
+      if (world.timberDark) world.timberDark.color.set(TR.dark);
+      if (world.plinthMat) world.plinthMat.color.set(TR.plinth);
+    }
+    if (opts.save !== false) persist();
+    if (ready) syncRoomControls();
+    updateChipText();
+    requestRender();
+  }
+
+  function applyAccentWall(id, opts = {}) {
+    const AW = ACCENT_WALLS.find(a => a.id === id) || ACCENT_WALLS[0];
+    state.accentWall = AW.id;
+    if (world) {
+      if (!world.accentMat) world.accentMat = makeWallMat(state.accent);
+      refreshWallMaterials();
+    }
+    if (opts.save !== false) persist();
+    if (ready) syncRoomControls();
+    requestRender();
+  }
+
+  function applyAccentColor(hex, opts = {}) {
+    const A = ACCENTS.find(a => a.hex.toLowerCase() === String(hex || "").toLowerCase()) || ACCENTS[0];
+    state.accent = A.hex;
+    if (world) {
+      const mat = makeWallMat(A.hex);
+      const old = world.accentMat;
+      world.accentMat = mat;
+      refreshWallMaterials();
+      if (old && old !== mat) old.dispose();
+    }
+    if (opts.save !== false) persist();
+    if (ready) syncRoomControls();
+    requestRender();
+  }
+
+  function applyGarden(id, opts = {}) {
+    const G = GARDENS.find(g => g.id === id) || GARDENS[0];
+    const changed = state.garden !== G.id;
+    state.garden = G.id;
+    if (world && world.garden && (changed || world.gardenTheme !== G.id)) {
+      const old = world.garden;
+      scene.remove(old);
+      old.traverse(o => { if (o.geometry) { try { o.geometry.dispose(); } catch (e) { /* ignore */ } } });
+      world.garden = null;
+      buildGarden(G.id);
+      const L = LIGHTS.find(l => l.id === state.light) || LIGHTS[0];
+      if (world.lanternGlowMat) world.lanternGlowMat.emissiveIntensity = 0.25 + L.lamp * 0.55;
+    }
     if (opts.save !== false) persist();
     if (ready) syncRoomControls();
     updateChipText();
@@ -1105,8 +1404,11 @@
 
   function renderSetsPanel() {
     if (!panelBody) return;
+    const h = getHouse(state.house);
+    const starterSet = h ? (SETS.find(s => s.id === houseStarter(h).setId) || SETS[0]) : null;
     panelBody.innerHTML = `<div class="st-group">
-      <p class="st-group-note">Pick a starting room, then move, recolor, remove, or add pieces. Four sets, 11 to 13 pieces each.</p>
+      <p class="st-group-note">${h ? `Starting points for <b>${esc(h.short || h.title)}</b>. Pick a set, then move, recolor, remove or add pieces.` : "Pick a starting room, then move, recolor, remove or add pieces."} Six sets, 11 to 13 pieces each.</p>
+      ${h ? `<div class="st-house-mini"><span>House starting style: <b>${esc(starterSet.name)}</b></span><button type="button" class="st-text-btn st-text-btn-sm" data-apply-house>Apply</button></div>` : ""}
       <div class="st-cards-sets">${SETS.map(presetCardHTML).join("")}</div>
     </div>`;
     syncSetThumbs();
@@ -1173,6 +1475,120 @@
     setCamera("corner");
     requestRender();
     if (!opts.silent) showToast(set.name + " applied (" + made + " pieces).");
+    return true;
+  }
+
+  function applyHouseStarter(opts = {}) {
+    const h = getHouse(state.house);
+    if (!h || !CAT || (!ready && !opts.boot)) return false;
+    const st = houseStarter(h);
+    const set = SETS.find(s => s.id === st.setId) || SETS[0];
+    if (!opts.noHistory) pushHistory();
+    cancelPlacement(true);
+    deselect(true);
+    applying = true;
+    applyWall(st.wall, { save: false });
+    applyFloor(st.floor, { save: false });
+    applyLight(st.light, { save: false });
+    applyTrim(st.trim, { save: false });
+    applyAccentColor(st.accent, { save: false });
+    applyAccentWall(st.accentWall, { save: false });
+    applyGarden(st.garden, { save: false });
+    clearAllItems();
+    const made = buildSetItems(set);
+    state.preset = set.id;
+    applying = false;
+    state.selected = null;
+    updateCount(); syncCardPressed(); syncPresetCards(); syncUndo(); persist(); requestRender();
+    if (!opts.silent) showToast((h.short || h.title) + " starting style applied (" + made + " pieces).");
+    return true;
+  }
+
+  function buildHouseOptions(sel) {
+    const list = getHouses().slice().sort((a, b) => String(a.pref || "").localeCompare(String(b.pref || "")) || String(a.town || "").localeCompare(String(b.town || "")));
+    const byPref = new Map();
+    list.forEach(h => { const p = h.pref || "Other"; if (!byPref.has(p)) byPref.set(p, []); byPref.get(p).push(h); });
+    sel.innerHTML = `<option value="">Choose a house…</option>` + [...byPref.keys()].sort().map(p => `<optgroup label="${esc(p)}">` + byPref.get(p).map(h => { const town = String(h.town || ""); const name = String(h.title || h.short || ""); const label = town && !name.toLowerCase().includes(town.toLowerCase()) ? name + " · " + town : name; return `<option value="${esc(h.id)}">${esc(label)}</option>`; }).join("") + `</optgroup>`).join("");
+    sel.dataset.ready = "1";
+  }
+
+  function updateHouseUI() {
+    const h = getHouse(state.house);
+    const sel = $("#houseSelect");
+    if (sel) {
+      if (sel.dataset.ready !== "1") buildHouseOptions(sel);
+      sel.value = h ? h.id : "";
+    }
+    const thumb = $("#houseThumb");
+    if (thumb) {
+      let img = thumb.querySelector("img");
+      if (h) {
+        if (!img) { img = document.createElement("img"); img.alt = ""; thumb.appendChild(img); }
+        if (img.getAttribute("src") !== h.photo) img.src = h.photo || "";
+        img.hidden = !h.photo;
+        thumb.classList.add("has-photo");
+        thumb.title = h.title || "";
+      } else {
+        if (img) img.hidden = true;
+        thumb.classList.remove("has-photo");
+        thumb.removeAttribute("title");
+      }
+    }
+    const link = $("#houseLink");
+    if (link) {
+      link.hidden = !h;
+      if (h) link.href = "portal.html#browse";
+    }
+    const small = $("#titleSmall"), main = $("#titleMain");
+    if (small) small.textContent = h ? `Designing for · ${h.town}, ${h.pref}` : "Interior studio · 56 houses to style";
+    if (main) main.textContent = h ? (h.short || h.title) : "Customize a house";
+    document.title = h ? `${h.short || h.title} — Interior studio | HomeBridge demo` : "Interior studio — customize a house in 3D | HomeBridge demo";
+  }
+
+  function writeHouseUrl(id) {
+    try {
+      const clean = location.pathname + (id ? "?home=" + encodeURIComponent(id) : "") + location.hash;
+      window.history.replaceState(null, "", clean);
+    } catch (e) { /* history may be blocked on some file URLs */ }
+  }
+
+  function selectHouse(id, opts = {}) {
+    if (!ready) return false;
+    const h = getHouse(id);
+    const nextId = h ? h.id : null;
+    if (nextId === state.house && !opts.force) return true;
+    persistNow();
+    cancelPlacement(true);
+    deselect(true);
+    history.length = 0;
+    syncUndo();
+    state.house = nextId;
+    saveKey = nextId ? "hb-studio-v1:house:" + nextId : "hb-studio-v1";
+    const data = readSave(saveKey);
+    applying = true;
+    const loaded = data ? applySavedData(data) : false;
+    if (loaded) {
+      applyStateAll();
+      restoreSavedItems();
+      applying = false;
+      hadSavedDesign = true;
+      updateCount(); syncCardPressed(); syncPresetCards(); syncUndo();
+      if (!opts.silent) showToast((h ? (h.short || h.title) : "Studio") + ": your saved design loaded.");
+    } else {
+      applying = false;
+      if (h) applyHouseStarter({ silent: true, noHistory: true });
+      else applyPresetById(SETS[0].id, { silent: true });
+      if (!opts.silent) showToast(h ? ("Starting style loaded for " + (h.short || h.title) + ".") : "Studio design loaded.");
+    }
+    history.length = 0;
+    syncUndo();
+    updateHouseUI();
+    if (state.tab === "sets" || state.tab === "room") renderPanel();
+    syncRoomControls();
+    setCamera("corner");
+    persistNow();
+    if (opts.updateUrl !== false) writeHouseUrl(nextId);
+    requestRender();
     return true;
   }
 
@@ -1326,7 +1742,7 @@
   }
 
   function snapshot() {
-    return { wall: state.wall, floor: state.floor, light: state.light, preset: state.preset, items: state.items.map(serializeItem) };
+    return { wall: state.wall, floor: state.floor, light: state.light, trim: state.trim, accentWall: state.accentWall, accent: state.accent, garden: state.garden, preset: state.preset, items: state.items.map(serializeItem) };
   }
 
   function pushHistory() {
@@ -1800,6 +2216,10 @@
     applyWall(snap.wall, { save: false });
     applyFloor(snap.floor, { save: false });
     applyLight(snap.light, { save: false });
+    if (snap.trim) applyTrim(snap.trim, { save: false });
+    if (snap.accent) applyAccentColor(snap.accent, { save: false });
+    if (snap.accentWall) applyAccentWall(snap.accentWall, { save: false });
+    if (snap.garden) applyGarden(snap.garden, { save: false });
     restoreItems(snap.items);
     state.preset = snap.preset || null;
     applying = false;
@@ -1810,10 +2230,38 @@
 
   function renderRoomPanel() {
     if (!panelBody) return;
+    const h = getHouse(state.house);
     const wall = WALLS.find(x => x.id === state.wall) || WALLS[0];
     const floor = FLOORS.find(x => x.id === state.floor) || FLOORS[0];
     const light = LIGHTS.find(x => x.id === state.light) || LIGHTS[0];
+    const trim = TRIMS.find(x => x.id === state.trim) || TRIMS[0];
+    const aw = ACCENT_WALLS.find(x => x.id === state.accentWall) || ACCENT_WALLS[0];
+    const ac = ACCENTS.find(x => x.hex === state.accent) || ACCENTS[0];
+    const garden = GARDENS.find(x => x.id === state.garden) || GARDENS[0];
+    const starterSet = h ? (SETS.find(s => s.id === houseStarter(h).setId) || SETS[0]) : null;
+    const houseCard = h ? `<div class="st-group st-house-card">
+        <figure class="st-house-photo"><img src="${esc(h.photo || "")}" alt="${esc(h.title)}" loading="lazy" decoding="async"><figcaption>${esc(h.ref || "Sample home")} · ${esc(h.town)}, ${esc(h.pref)}</figcaption></figure>
+        <div class="st-house-info">
+          <div class="st-group-head"><span>Selected house</span><b>${esc(h.size)} m² · ${esc(h.rooms)} rooms</b></div>
+          <h3>${esc(h.short || h.title)}</h3>
+          <p class="st-house-sub">${esc(h.title)} · Built ${esc(h.year)}</p>
+          ${h.structure ? `<p class="st-house-line"><span>Structure</span>${esc(h.structure)}</p>` : ""}
+          ${h.heating ? `<p class="st-house-line"><span>Heating</span>${esc(h.heating)}</p>` : ""}
+          ${Array.isArray(h.works) && h.works.length ? `<div class="st-house-works"><span>Renovation includes</span><ul>${h.works.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+          <p class="st-house-note">Starting style: <b>${esc(starterSet.name)}</b>. This house keeps its own saved design in this browser.</p>
+          <div class="st-room-actions">
+            <button type="button" class="st-text-btn" data-apply-house>Apply starting style</button>
+            ${h.tour ? `<a class="st-text-btn" href="${esc(tourHrefFor(h))}">Open 3D tour</a>` : ""}
+            <a class="st-text-btn" href="portal.html#browse">Back to catalog</a>
+          </div>
+        </div>
+      </div>` : `<div class="st-group st-house-empty">
+        <div class="st-group-head"><span>Selected house</span><b>None yet</b></div>
+        <p class="st-group-note">Pick any of the 56 catalog houses in the menu above. The studio loads that house's starting style, shows its facts and renovation list, and keeps a separate saved design for it.</p>
+        <div class="st-room-actions"><a class="st-text-btn" href="portal.html#browse">Browse houses</a></div>
+      </div>`;
     panelBody.innerHTML = `
+      ${houseCard}
       <div class="st-group">
         <div class="st-group-head"><span>Wall finish</span><b id="wallValue">${wall.name}</b></div>
         <div class="st-finish-grid">
@@ -1821,10 +2269,23 @@
         </div>
       </div>
       <div class="st-group">
+        <div class="st-group-head"><span>Accent wall</span><b id="accentValue">${state.accentWall === "none" ? "No accent wall" : esc(aw.name + " · " + ac.name)}</b></div>
+        <div class="st-chip-row">${ACCENT_WALLS.map(a => `<button type="button" class="st-chip-btn" data-accent-wall="${a.id}" aria-pressed="${a.id === state.accentWall}">${a.name}</button>`).join("")}</div>
+        <div class="st-accent-row">${ACCENTS.map(a => `<button type="button" class="st-accent-btn" data-accent="${a.hex}" aria-pressed="${a.hex === state.accent}" title="${a.name}" aria-label="Accent color: ${a.name}" style="background:${a.hex}"></button>`).join("")}</div>
+        <p class="st-room-note">Paint one wall or both walls in a second color. Pick a color to turn an accent wall on.</p>
+      </div>
+      <div class="st-group">
         <div class="st-group-head"><span>Floor finish</span><b id="floorValue">${floor.name}</b></div>
         <div class="st-finish-grid">
           ${FLOORS.map(f => `<button type="button" class="st-finish" data-floor="${f.id}" aria-pressed="${f.id === state.floor}"><span class="st-finish-chip" data-kind="${f.id === "tatami" ? "tatami" : "floor"}" style="background:${f.chip}"></span><span class="st-finish-name">${f.name}</span></button>`).join("")}
         </div>
+      </div>
+      <div class="st-group">
+        <div class="st-group-head"><span>Timber trim</span><b id="trimValue">${trim.name}</b></div>
+        <div class="st-finish-grid">
+          ${TRIMS.map(t => `<button type="button" class="st-finish" data-trim="${t.id}" aria-pressed="${t.id === state.trim}"><span class="st-finish-chip" data-kind="wall" style="background:${t.chip}"></span><span class="st-finish-name">${t.name}</span></button>`).join("")}
+        </div>
+        <p class="st-room-note">Posts, beams, window frame and skirting in this room.</p>
       </div>
       <div class="st-group">
         <div class="st-group-head"><span>Lighting</span><b id="lightValue">${light.name}</b></div>
@@ -1834,38 +2295,70 @@
         <p class="st-room-note">Lighting changes the sun, shadows, sky and warm lamps together. Lamps you add later glow brighter at dusk.</p>
       </div>
       <div class="st-group">
+        <div class="st-group-head"><span>Garden view</span><b id="gardenValue">${garden.name}</b></div>
+        <div class="st-light-grid">
+          ${GARDENS.map(g => `<button type="button" class="st-light" data-garden="${g.id}" aria-pressed="${g.id === state.garden}"><span class="st-light-sky st-garden-sky" style="background:${g.chip}"></span><span class="st-light-body"><b>${g.name}</b><small>${g.sub}</small></span></button>`).join("")}
+        </div>
+        <p class="st-room-note">Changes the trees, lawn and moss outside the window.</p>
+      </div>
+      <div class="st-group">
         <div class="st-group-head"><span>Studio</span></div>
         <div class="st-room-actions">
           <button type="button" class="st-text-btn" data-reset-camera>Reset camera</button>
-          <button type="button" class="st-text-btn" data-reset-room>Reset room</button>
+          <button type="button" class="st-text-btn" data-reset-room>${h ? "Reset to house style" : "Reset room"}</button>
         </div>
-        <p class="st-room-note">Sample room for the HomeBridge demo. Your changes stay in this browser.</p>
+        <p class="st-room-note">Sample interior for the HomeBridge demo. Changes stay in this browser and nothing is sent to a server.</p>
       </div>`;
   }
 
   /* ---------- persistence ---------- */
+  function persistPayload() {
+    return { v: 3, house: state.house || null, wall: state.wall, floor: state.floor, light: state.light, trim: state.trim, accentWall: state.accentWall, accent: state.accent, garden: state.garden, items: state.items.map(serializeItem), preset: state.preset };
+  }
+  function persistNow() {
+    window.clearTimeout(saveTimer); saveTimer = 0;
+    if (!ready) return;
+    try { localStorage.setItem(saveKey, JSON.stringify(persistPayload())); } catch (e) { /* storage can be blocked in private mode */ }
+  }
   function persist() {
     if (!ready) return;
     window.clearTimeout(saveTimer);
-    saveTimer = window.setTimeout(() => {
-      try {
-        const items = state.items.map(serializeItem);
-        localStorage.setItem(saveKey, JSON.stringify({ v: 2, wall: state.wall, floor: state.floor, light: state.light, items, preset: state.preset }));
-      } catch (e) { /* storage can be blocked in private mode */ }
-    }, 120);
+    saveTimer = window.setTimeout(persistNow, 120);
   }
-
-  function restore() {
-    let data = null;
-    try { data = JSON.parse(localStorage.getItem(saveKey) || "null"); } catch (e) { data = null; }
-    if (!data || typeof data !== "object") return;
-    hadSavedDesign = true;
+  function readSave(key) {
+    try { const data = JSON.parse(localStorage.getItem(key) || "null"); return data && typeof data === "object" ? data : null; } catch (e) { return null; }
+  }
+  function applySavedData(data) {
+    if (!data || typeof data !== "object") return false;
     if (WALLS.some(w => w.id === data.wall)) state.wall = data.wall;
     if (FLOORS.some(f => f.id === data.floor)) state.floor = data.floor;
     if (LIGHTS.some(l => l.id === data.light)) state.light = data.light;
+    if (TRIMS.some(t => t.id === data.trim)) state.trim = data.trim;
+    if (ACCENT_WALLS.some(a => a.id === data.accentWall)) state.accentWall = data.accentWall;
+    const acc = ACCENTS.find(a => a.hex.toLowerCase() === String(data.accent || "").toLowerCase());
+    if (acc) state.accent = acc.hex;
+    if (GARDENS.some(g => g.id === data.garden)) state.garden = data.garden;
     if (typeof data.preset === "string") state.preset = data.preset;
-    if (Array.isArray(data.items)) savedItems = data.items;
+    savedItems = Array.isArray(data.items) ? data.items : [];
+    return true;
   }
+  function restore() {
+    const data = readSave(saveKey);
+    if (!data) return;
+    hadSavedDesign = true;
+    applySavedData(data);
+  }
+  function applyStateAll() {
+    applyWall(state.wall, { save: false });
+    applyFloor(state.floor, { save: false });
+    applyLight(state.light, { save: false });
+    applyTrim(state.trim, { save: false });
+    applyAccentColor(state.accent, { save: false });
+    applyAccentWall(state.accentWall, { save: false });
+    applyGarden(state.garden, { save: false });
+  }
+
+  function tourHrefFor(h) { return h.id === "kamiyama" ? "tour.html" : "tour-house.html?home=" + encodeURIComponent(h.id); }
 
   /* ---------- camera, orbit and zoom ---------- */
   function baseRadius() {
@@ -2075,6 +2568,10 @@
   }
 
   function initUI() {
+    /* house picker */
+    const houseSel = $("#houseSelect");
+    if (houseSel) houseSel.addEventListener("change", () => selectHouse(houseSel.value));
+
     /* tabs */
     const tabs = $("#tabs");
     if (tabs) {
@@ -2120,6 +2617,34 @@
         if (lightBtn.dataset.light !== state.light) { pushHistory(); applyLight(lightBtn.dataset.light); clearPresetMark(); }
         return;
       }
+      const trimBtn = e.target.closest("[data-trim]");
+      if (trimBtn) {
+        if (trimBtn.dataset.trim !== state.trim) { pushHistory(); applyTrim(trimBtn.dataset.trim); clearPresetMark(); }
+        return;
+      }
+      const awBtn = e.target.closest("[data-accent-wall]");
+      if (awBtn) {
+        if (awBtn.dataset.accentWall !== state.accentWall) { pushHistory(); applyAccentWall(awBtn.dataset.accentWall); clearPresetMark(); }
+        return;
+      }
+      const accBtn = e.target.closest("[data-accent]");
+      if (accBtn) {
+        const hex = accBtn.dataset.accent;
+        if (hex !== state.accent || state.accentWall === "none") {
+          pushHistory();
+          if (state.accentWall === "none") applyAccentWall("back", { save: false });
+          applyAccentColor(hex);
+          clearPresetMark();
+        }
+        return;
+      }
+      const gardenBtn = e.target.closest("[data-garden]");
+      if (gardenBtn) {
+        if (gardenBtn.dataset.garden !== state.garden) { pushHistory(); applyGarden(gardenBtn.dataset.garden); clearPresetMark(); }
+        return;
+      }
+      const houseApplyBtn = e.target.closest("[data-apply-house]");
+      if (houseApplyBtn) { applyHouseStarter(); return; }
       const camBtn = e.target.closest("[data-reset-camera]");
       if (camBtn) { setCamera("corner"); showToast("Camera reset to the corner view."); return; }
       const resetBtn = e.target.closest("[data-reset-room]");
@@ -2188,13 +2713,25 @@
   }
 
   function resetRoom() {
+    const h = getHouse(state.house);
+    if (h) {
+      applyHouseStarter({ noHistory: false, silent: true });
+      showToast("Room reset to the starting style for " + (h.short || h.title) + ".");
+      return;
+    }
     pushHistory();
     cancelPlacement(true);
     clearAllItems();
-    state.wall = "warm"; state.floor = "oak"; state.light = "morning"; state.preset = null; state.selected = null;
+    state.wall = "warm"; state.floor = "oak"; state.light = "morning"; state.trim = "cedar"; state.accentWall = "none"; state.accent = ACCENTS[0].hex; state.garden = "autumn"; state.preset = null; state.selected = null;
+    applying = true;
     applyWall(state.wall, { save: false });
     applyFloor(state.floor, { save: false });
     applyLight(state.light, { save: false });
+    applyTrim(state.trim, { save: false });
+    applyAccentWall(state.accentWall, { save: false });
+    applyAccentColor(state.accent, { save: false });
+    applyGarden(state.garden, { save: false });
+    applying = false;
     updateCount(); syncCardPressed(); syncPresetCards(); syncUndo(); persist(); requestRender();
     if (state.tab === "room") syncRoomControls();
     showToast("Room reset to the original layout.");
@@ -2502,6 +3039,18 @@
     if (!window.THREE) { showFail("The 3D library could not load. Check your connection and reload."); return; }
 
     T = window.THREE;
+    try {
+      const hp = new URLSearchParams(location.search);
+      const wanted = getHouse(hp.get("home") || hp.get("house") || "");
+      if (wanted) {
+        state.house = wanted.id;
+        saveKey = "hb-studio-v1:house:" + wanted.id;
+        const st = houseStarter(wanted);
+        state.wall = st.wall; state.floor = st.floor; state.light = st.light;
+        state.trim = st.trim; state.accentWall = st.accentWall; state.accent = st.accent;
+        state.garden = st.garden; state.preset = st.setId;
+      }
+    } catch (e) { /* no house parameter */ }
     const glOK = window.HBSoftRenderer ? window.HBSoftRenderer.canUseWebGL() : true;
     const softwareProbe = softwareGL();
     LOW_POWER = matchMedia("(max-width: 900px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || softwareProbe || !glOK;
@@ -2553,27 +3102,33 @@
     }
     restore();
     initRay();
-    applyWall(state.wall, { save: false });
-    applyFloor(state.floor, { save: false });
-    applyLight(state.light, { save: false });
+    applying = true;
+    applyStateAll();
     restoreSavedItems();
+    applying = false;
+    const bootHouse = getHouse(state.house);
     if (!hadSavedDesign && CAT) {
-      const startSet = SETS[0];
-      if (startSet) {
-        applying = true;
-        applyWall(startSet.wall, { save: false });
-        applyFloor(startSet.floor, { save: false });
-        applyLight(startSet.light, { save: false });
-        clearAllItems();
-        buildSetItems(startSet);
-        state.preset = startSet.id;
-        applying = false;
-        updateCount(); syncCardPressed(); syncPresetCards();
+      if (bootHouse) {
+        applyHouseStarter({ noHistory: true, silent: true, boot: true });
+      } else {
+        const startSet = SETS[0];
+        if (startSet) {
+          applying = true;
+          applyWall(startSet.wall, { save: false });
+          applyFloor(startSet.floor, { save: false });
+          applyLight(startSet.light, { save: false });
+          clearAllItems();
+          buildSetItems(startSet);
+          state.preset = startSet.id;
+          applying = false;
+          updateCount(); syncCardPressed(); syncPresetCards();
+        }
       }
     }
 
     initUI();
     initPointer();
+    updateHouseUI();
     setTab("sets");
     setCamera("corner", true);
     resize();
@@ -2587,8 +3142,12 @@
 
     const dbg = window.__studio = {
       get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get soft() { return !!(renderer && renderer.isSoftRenderer); }, get textures() { return rawTex; },
-      get world() { return world; }, get catalog() { return CAT; }, state, history, SETS, WALLS, FLOORS, LIGHTS, applyWall, applyFloor, applyLight, setCamera, setTab, resetRoom,
-      applyPreset: applyPresetById, surpriseMe, exportImage,
+      get world() { return world; }, get catalog() { return CAT; }, state, history, SETS, WALLS, FLOORS, LIGHTS, TRIMS, ACCENTS, ACCENT_WALLS, GARDENS,
+      applyWall, applyFloor, applyLight, applyTrim, applyAccentWall, applyAccentColor, applyGarden, setCamera, setTab, resetRoom,
+      applyPreset: applyPresetById, applyHouseStarter, selectHouse, surpriseMe, exportImage,
+      getHouseList: getHouses, get house() { return getHouse(state.house); },
+      houseStarter: (id) => { const hh = getHouse(id) || getHouse(state.house); return hh ? houseStarter(hh) : null; },
+      get saveKey() { return saveKey; },
       get presetThumbs() { return presetThumbs; },
       get presetGen() { return { tried: presetGenTried, scheduled: presetGenScheduled, failures: presetGenFailures }; },
       get cameraState() { return { cam, camGoal }; },

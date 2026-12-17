@@ -2,6 +2,7 @@
 "use strict";
 
 const tourHref = h => !h.tour ? "#" : h.id === "kamiyama" ? "tour.html" : "tour-house.html?home=" + encodeURIComponent(h.id);
+const designHref = h => h && h.id ? "design.html?home=" + encodeURIComponent(h.id) : "design.html";
 
 /* Lightweight animation event hook. Never let a motion listener break app logic. */
 function hbEmit(name, detail) {
@@ -19,7 +20,7 @@ function connectionSlow() {
 }
 function warmTourAssets(target, priority) {
   if (connectionSlow()) return;
-  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217r8"];
+  const urls = ["assets/vendor/three.min.js", "tour-engine.js?v=20261217r9"];
   if (target === "kamiyama") urls.push("tour-scenes/kamiyama.js?v=20261217r4");
   else if (target && /^[a-z0-9-]+$/.test(target) && DATA.listings.some(h => h.id === target && h.tour)) urls.push(`tour-scenes/${target}.js?v=20261217r8`);
   urls.forEach(url => {
@@ -2994,7 +2995,7 @@ function listingCard(h, index = 0) {
       <p class="listing-specs">${specs}</p>
       <div class="price-row"><div><span class="price-label">${h.pending ? "Owner listing" : "All-in total"}</span><strong class="price-value ${h.pending ? "muted" : ""}">${allIn}</strong></div><span class="move-chip">${h.pending ? "Move-in after verification" : `About ${esc(h.move)} months`}</span></div>
       <p class="price-break">${priceNote}</p>
-      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">See full ${h.pending ? "listing" : "costs"} ${arrowIcon}</button>${h.tour ? `<a class="tour-link" href="${tourHref(h)}"><i aria-hidden="true"></i> Open 3D tour</a>` : ""}</div>
+      <div class="listing-actions"><button class="card-more" type="button" data-open="${esc(h.id)}">See full ${h.pending ? "listing" : "costs"} ${arrowIcon}</button><div class="listing-links">${h.pending ? "" : `<a class="design-link" href="${designHref(h)}" title="Customize ${esc(h.title)} in 3D">Customize house</a>`}${h.tour ? `<a class="tour-link" href="${tourHref(h)}"><i aria-hidden="true"></i> Open 3D tour</a>` : ""}</div></div>
     </div>
   </article>`;
 }
@@ -3280,7 +3281,7 @@ function renderDrawer(h, fromShortlist = false) {
     ? `<div class="detail-section cost-pending"><h3>Awaiting verification</h3><p class="muted small">This owner listing is waiting for ownership and condition checks. It will get a True-Cost Report before a buyer can proceed.</p></div>`
     : `<div class="detail-section cost-card"><div class="cost-total"><span>All-in total</span><b>${yen(total)}</b></div><table class="cost-table"><tbody><tr><td>Purchase price</td><td>${yen(h.price)}</td></tr><tr><td>Fixed renovation quote</td><td>${yen(h.reno)}</td></tr><tr class="cost-group"><td>HomeBridge fees</td><td>${yen(fees)}</td></tr><tr class="cost-sub"><td>True-Cost Assessment</td><td>${yen(F.assessment)}</td></tr><tr class="cost-sub"><td>Purchase coordination</td><td>${yen(F.coordination)}</td></tr><tr class="cost-sub"><td>Renovation management</td><td>${yen(F.renovation)}</td></tr><tr class="total"><td>All-in total</td><td>${yen(total)}</td></tr></tbody></table><button class="cost-report-link" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="assessment">Request the True-Cost Report · ¥50,000</button></div>`;
   const actions = `<div class="drawer-actions">
-      ${pending ? "" : `<button class="btn btn-primary" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="viewing">Book a video viewing</button><button class="btn btn-ghost" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="question">Ask about this home</button>`}
+      ${pending ? "" : `<button class="btn btn-primary" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="viewing">Book a video viewing</button><button class="btn btn-ghost" type="button" data-book data-book-home="${esc(h.id)}" data-book-intent="question">Ask about this home</button><a class="btn btn-ghost drawer-design-link" href="${designHref(h)}">Customize this house</a>`}
       <button class="${pending ? "btn btn-primary" : "btn btn-ghost"} drawer-save" type="button" data-drawer-save="${esc(h.id)}" aria-pressed="${saved.has(h.id)}">${heartIcon}<span>${saved.has(h.id) ? "Saved" : "Save"}</span></button>
     </div>${pending ? "" : '<p class="drawer-response">No obligation. In the live service, a bilingual coordinator replies within one business day (Mon–Fri, JST).</p>'}`;
   const target = pending ? 5000000 : total;

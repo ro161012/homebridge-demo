@@ -903,3 +903,82 @@ html.studio-ready #scene{opacity:1}
 /* catalog subtitles: show the useful material note on two lines, never clip mid-word */
 .st-card-sub{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;min-height:2.7em;text-overflow:clip}
 .st-btn:disabled{opacity:.52}
+
+/* ---------- house picker and per-house customization ---------- */
+.st-title>div{min-width:0}
+.st-title small,.st-title h1{max-width:min(48vw,560px);overflow:hidden;text-overflow:ellipsis}
+.st-text-btn{text-decoration:none}
+.st-text-btn-sm{min-height:32px;padding:0 10px;font-size:11px}
+.st-house-bar{display:flex;align-items:center;gap:9px;flex:none;margin:0 14px 10px;padding:7px 8px;border:1px solid var(--line);border-radius:3px;background:#22231e}
+.st-house-thumb{position:relative;display:grid;place-items:center;width:52px;height:40px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:2px;background:#171813}
+.st-house-thumb::before{content:"";width:18px;height:14px;border:1px solid var(--line-strong);background:linear-gradient(135deg,transparent 46%,var(--line-strong) 46% 54%,transparent 54%)}
+.st-house-thumb.has-photo::before{display:none}
+.st-house-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.st-house-pick{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.st-house-pick>span{color:var(--muted);font:600 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.st-house-pick select{width:100%;min-height:34px;padding:0 26px 0 8px;border:1px solid var(--line);border-radius:2px;background-color:#1c1d18;color:var(--paper);font:600 12px/1.2 var(--font-body);text-overflow:ellipsis;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.st-house-pick select:hover{border-color:var(--line-strong)}
+.st-house-pick select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.st-house-pick option,.st-house-pick optgroup{background:#1c1d18;color:var(--paper)}
+.st-house-link{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:2px;color:var(--muted);font:600 10.5px/1 var(--font-body);text-decoration:none;white-space:nowrap;transition:border-color .16s ease,color .16s ease}
+.st-house-link:hover{color:var(--paper);border-color:var(--accent)}
+.st-house-link[hidden]{display:none !important}
+
+.st-house-mini{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px;padding:8px 9px 8px 11px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:2px;background:#22231e;color:var(--muted);font:400 11.5px/1.35 var(--font-body)}
+.st-house-mini b{color:var(--paper);font-weight:600}
+.st-house-card{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:#22231e}
+.st-house-photo{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#11120f}
+.st-house-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.st-house-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 11px 8px;background:linear-gradient(to top,rgba(15,15,12,.92),transparent);color:var(--paper);font:500 10px/1.3 var(--font-mono);letter-spacing:.03em}
+.st-house-info{padding:12px 13px 13px}
+.st-house-info h3{margin:0 0 4px;color:var(--paper);font:700 21px/1.05 var(--font-display);letter-spacing:-.03em}
+.st-house-info .st-group-head{margin:0 0 7px;padding:0}
+.st-house-sub{margin:0 0 9px;color:var(--muted);font:400 11.5px/1.42 var(--font-body)}
+.st-house-line{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;margin:0 0 5px;color:var(--paper);font:400 11.5px/1.4 var(--font-body)}
+.st-house-line span,.st-house-works>span{color:var(--muted);font:600 9.5px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.st-house-works{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line)}
+.st-house-works ul{margin:5px 0 0;padding:0 0 0 15px;color:var(--paper);font:400 11.5px/1.48 var(--font-body)}
+.st-house-works li+li{margin-top:2px}
+.st-house-note{margin:10px 0 11px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font:400 11.5px/1.48 var(--font-body)}
+.st-house-note b{color:var(--paper)}
+.st-house-empty{padding:11px 12px;border:1px dashed var(--line-strong);border-radius:3px}
+.st-house-empty .st-group-head{margin:0 0 6px}
+.st-house-empty .st-room-actions{margin-top:10px}
+
+.st-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.st-chip-btn{min-height:33px;padding:0 10px;border:1px solid var(--line);border-radius:2px;background:#22231e;color:var(--muted);font:600 11px/1 var(--font-body);cursor:pointer;box-shadow:none;transition:border-color .16s ease,background-color .16s ease,color .16s ease}
+.st-chip-btn:hover{border-color:var(--line-strong);color:var(--paper)}
+.st-chip-btn[aria-pressed=true]{border-color:var(--accent);background:rgba(224,128,100,.12);color:var(--paper)}
+.st-accent-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 2px}
+.st-accent-btn{width:34px;height:34px;padding:0;border:2px solid #22231e;border-radius:2px;cursor:pointer;box-shadow:0 0 0 1px var(--line-strong);transition:box-shadow .15s ease}
+.st-accent-btn:hover{box-shadow:0 0 0 1px var(--paper)}
+.st-accent-btn[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
+.st-garden-sky::after{left:auto;right:15%;top:26%}
+
+@media (max-width:900px){
+  .st-house-bar{margin:0 10px 6px;padding:5px 6px;gap:7px}
+  .st-house-thumb{width:42px;height:34px}
+  .st-house-pick{gap:0}
+  .st-house-pick>span{display:none}
+  .st-house-pick select{min-height:36px;font-size:11.5px}
+  .st-house-link{min-height:36px;padding:0 8px;font-size:10px}
+  .st-house-info{padding:11px 12px 12px}
+  .st-house-info h3{font-size:19px}
+  .st-chip-btn{min-height:38px}
+  .st-accent-btn{width:38px;height:38px}
+  .st-text-btn-sm{min-height:40px}
+}
+@media (max-width:700px){
+  .st-title h1{max-width:100%}
+  .st-house-link{display:none}
+}
+@media (max-width:420px){
+  .st-house-thumb{display:none}
+}
+@media (max-height:560px) and (orientation:landscape) and (max-width:1000px){
+  .st-house-bar{margin:0 8px 4px;padding:3px 5px}
+  .st-house-thumb,.st-house-link,.st-house-pick>span{display:none}
+  .st-house-pick select{min-height:30px;font-size:10.5px}
+  .st-chip-btn{min-height:32px;font-size:10px}
+  .st-accent-btn{width:30px;height:30px}
+}

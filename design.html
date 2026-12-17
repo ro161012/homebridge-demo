@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Interior studio — plan a room | HomeBridge demo</title>
-<meta name="description" content="Plan a sample Japanese rural interior in 3D. Choose wall and floor finishes, lighting, furniture and decor from preset room sets.">
+<title>Interior studio — customize a house in 3D | HomeBridge demo</title>
+<meta name="description" content="Customize any HomeBridge catalog house in 3D. Pick a house, then choose wall and floor finishes, accent walls, timber trim, lighting, garden view, furniture and decor.">
 <meta name="theme-color" content="#191a16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='2' fill='%23b33a26'/%3E%3Cpath d='M3 10.5 12 3.25l9 7.25M2.75 14h18.5M6.5 20.75v-2.5a5.5 5.5 0 0 1 11 0v2.5M10.25 20.75v-2.5a1.75 1.75 0 0 1 3.5 0v2.5' fill='none' stroke='%23fbf6ee' stroke-width='1.7' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="design.css?v=20261217r3">
+<link rel="stylesheet" href="design.css?v=20261217r4">
 </head>
 <body data-motion-ambient="off" data-motion-3d="studio">
 <div class="st-app" id="studioApp" data-ready="false">
@@ -17,19 +17,19 @@
   <div class="st-loader" id="loader" role="status" aria-live="polite">
     <div class="st-ld-top">
       <div class="st-ld-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3.25l9 7.25M2.75 14h18.5M6.5 20.75v-2.5a5.5 5.5 0 0 1 11 0v2.5M10.25 20.75v-2.5a1.75 1.75 0 0 1 3.5 0v2.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/></svg>HomeBridge</div>
-      <span class="st-ld-tag">Sample 3D interior studio</span>
+      <span class="st-ld-tag">Customize a catalog house in 3D</span>
     </div>
     <div class="st-ld-main">
       <p class="st-ld-kicker">Interior studio</p>
       <h2>Setting up the room</h2>
-      <p class="st-ld-sub">Loading the sample room and its materials.</p>
+      <p class="st-ld-sub">Loading the room, materials and the 56 catalog houses.</p>
       <div class="st-ld-progress">
         <div class="st-ld-track" id="ldTrack" role="progressbar" aria-label="Studio loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="st-ld-fill" id="ldFill"></i></div>
         <span class="st-ld-pct" id="ldPct">0%</span>
       </div>
       <p class="st-ld-note" id="ldNote">Setting up the studio</p>
     </div>
-    <div class="st-ld-foot"><span>Demo studio · invented sample room</span><span>Not a real property</span></div>
+    <div class="st-ld-foot"><span>Demo studio · sample interior for a catalog house</span><span>Not a real property</span></div>
   </div>
 
   <header class="st-top">
@@ -39,7 +39,7 @@
     </a>
     <div class="st-title">
       <span class="st-title-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 10.5 12 3.25l9 7.25M2.75 14h18.5M6.5 20.75v-2.5a5.5 5.5 0 0 1 11 0v2.5M10.25 20.75v-2.5a1.75 1.75 0 0 1 3.5 0v2.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
-      <div><small>Interior studio · sample room</small><h1>Plan a room</h1></div>
+      <div><small id="titleSmall">Interior studio · 56 houses to style</small><h1 id="titleMain">Customize a house</h1></div>
     </div>
     <div class="st-top-actions">
       <button class="st-btn" id="undoBtn" type="button" title="Undo last change" aria-label="Undo last change" disabled>
@@ -117,18 +117,26 @@
   <aside class="st-panel" id="panel" aria-label="Design catalog">
     <div class="st-panel-grip" aria-hidden="true"></div>
     <div class="st-panel-head">
-      <div><p class="st-kicker">Design catalog</p><h2 id="panelTitle">Room sets</h2></div>
+      <div><p class="st-kicker">Customize a catalog house</p><h2 id="panelTitle">Room sets</h2></div>
       <span class="st-count" id="pieceCount" title="Pieces in your room">0 of 20 pieces</span>
+    </div>
+    <div class="st-house-bar" id="houseBar">
+      <span class="st-house-thumb" id="houseThumb" aria-hidden="true"><img alt="" hidden></span>
+      <label class="st-house-pick" for="houseSelect">
+        <span>House</span>
+        <select id="houseSelect" aria-label="House to customize"><option value="">Choose a house…</option></select>
+      </label>
+      <a class="st-house-link" id="houseLink" href="portal.html#browse" hidden>Catalog</a>
     </div>
     <nav class="st-tabs" id="tabs" role="tablist" aria-label="Catalog sections">
       <button type="button" role="tab" id="tab-sets" data-tab="sets" aria-controls="panelBody" aria-selected="true" tabindex="0">Sets</button>
       <button type="button" role="tab" id="tab-furniture" data-tab="furniture" aria-controls="panelBody" aria-selected="false" tabindex="-1">Furniture</button>
       <button type="button" role="tab" id="tab-decor" data-tab="decor" aria-controls="panelBody" aria-selected="false" tabindex="-1">Decor</button>
       <button type="button" role="tab" id="tab-walls" data-tab="walls" aria-controls="panelBody" aria-selected="false" tabindex="-1">Walls</button>
-      <button type="button" role="tab" id="tab-room" data-tab="room" aria-controls="panelBody" aria-selected="false" tabindex="-1">Room</button>
+      <button type="button" role="tab" id="tab-room" data-tab="room" aria-controls="panelBody" aria-selected="false" tabindex="-1">House</button>
     </nav>
     <div class="st-panel-body" id="panelBody" role="tabpanel" aria-labelledby="tab-sets"></div>
-    <p class="st-panel-note">Sample room. Your design saves in this browser. Nothing is sent to a server.</p>
+    <p class="st-panel-note">Sample interiors based on the catalog houses. Each house saves its own design in this browser. Nothing is sent to a server.</p>
   </aside>
 </div>
 
@@ -136,7 +144,8 @@
 <script defer src="assets/vendor/RoundedBoxGeometry.js"></script>
 <script defer src="assets/vendor/BufferGeometryUtils.js"></script>
 <script defer src="soft-renderer.js?v=20261217r4"></script>
-<script defer src="design-items.js?v=20261217r4"></script>
-<script defer src="design.js?v=20261217r4"></script>
+<script defer src="data.js?v=20261217r8"></script>
+<script defer src="design-items.js?v=20261217r5"></script>
+<script defer src="design.js?v=20261217r5"></script>
 </body>
 </html>

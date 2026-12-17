@@ -33,6 +33,11 @@
     if (h1) h1.textContent = SHORT[id] || data.short || data.title;
     const book = document.getElementById("tourBook");
     if (book) book.href = `portal.html?book=${encodeURIComponent(id)}#browse`;
+    const studio = document.getElementById("tourStudio") || document.querySelector(".tour-studio");
+    if (studio) {
+      studio.href = `design.html?home=${encodeURIComponent(id)}`;
+      studio.textContent = "Customize this house";
+    }
     const canvasEl = document.getElementById("scene");
     if (canvasEl) canvasEl.setAttribute("aria-label", `Sample 3D walkthrough of ${data.title} in ${data.town}, ${data.pref}.`);
 
