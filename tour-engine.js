@@ -40,7 +40,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading the tour scene");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217f`;
+          load.src = `tour-scenes/${id}.js?v=20261217h`;
     load.onerror = () => fail("The 3D tour scene could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -66,17 +66,18 @@
           return /swiftshader|llvmpipe|software|swangle|basic render/i.test(String(name));
         } catch { return false; }
       }
-      const LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || softwareGL();
+      const SOFTWARE = softwareGL();
+      const LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || SOFTWARE;
       let renderer;
       try {
-        renderer = new T.WebGLRenderer({ canvas, antialias: !LOW_POWER, powerPreference: LOW_POWER ? "default" : "high-performance" });
+        renderer = new T.WebGLRenderer({ canvas, antialias: !SOFTWARE, powerPreference: LOW_POWER ? "default" : "high-performance" });
       } catch (e) { fail(); throw e; }
-      renderer.shadowMap.enabled = !LOW_POWER;
-      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      renderer.shadowMap.enabled = !SOFTWARE;
+      renderer.shadowMap.type = LOW_POWER ? T.PCFShadowMap : T.PCFSoftShadowMap;
       renderer.outputEncoding = T.sRGBEncoding;
       renderer.toneMapping = T.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.0;
-      const MAX_ANISO = Math.min(LOW_POWER ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
+      const MAX_ANISO = Math.min(LOW_POWER ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
 
       const scene = new T.Scene();
       const camera = new T.PerspectiveCamera(60, 1, 0.07, 220);
@@ -643,16 +644,16 @@
             scene.add(l); return l;
           },
           dir(color, intensity, x = 8, y = 12, z = 6, o = {}) {
-            const unshadowed = o.shadow !== false && LOW_POWER;
+            const unshadowed = o.shadow !== false && SOFTWARE;
             const l = new T.DirectionalLight(color || "#fff1d8", unshadowed ? intensity * .8 : intensity);
             l.position.set(x, y, z);
             l.target.position.set(o.tx ?? 0, o.ty ?? 0, o.tz ?? 0);
             scene.add(l.target);
-            const on = o.shadow !== false && !LOW_POWER;
+            const on = o.shadow !== false && !SOFTWARE;
             l.castShadow = on;
             if (on) {
               const s = o.size || 14;
-              const ms = LOW_POWER ? 512 : 2048;
+              const ms = LOW_POWER ? 1024 : 2048;
               l.shadow.mapSize.set(ms, ms);
               l.shadow.camera.left = -s; l.shadow.camera.right = s;
               l.shadow.camera.top = s; l.shadow.camera.bottom = -s;
@@ -852,8 +853,9 @@
       const baseFov = built.fov || 60;
       function resize() {
         const w = innerWidth, h = innerHeight;
-        const maxPixels = LOW_POWER ? 1280 * 720 : 1920 * 1080;
-        const capped = Math.min(Math.min(devicePixelRatio || 1, 1), Math.sqrt(maxPixels / Math.max(1, w * h)));
+        const maxPixels = LOW_POWER ? 1400 * 850 : 1920 * 1080;
+        const dprCap = SOFTWARE ? 1 : (LOW_POWER ? 1.75 : 1.5);
+        const capped = Math.min(Math.min(devicePixelRatio || 1, dprCap), Math.sqrt(maxPixels / Math.max(1, w * h)));
         renderer.setPixelRatio(Math.max(.55, capped));
         renderer.setSize(w, h, false);
         camera.aspect = w / h;

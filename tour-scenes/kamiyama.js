@@ -15,18 +15,19 @@ function softwareGL() {
     return /swiftshader|llvmpipe|software|swangle|basic render/i.test(String(name));
   } catch { return false; }
 }
-const LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || softwareGL();
+const SOFTWARE = softwareGL();
+const LOW_POWER = matchMedia("(max-width: 760px)").matches || (navigator.hardwareConcurrency || 8) <= 4 || SOFTWARE;
 const tBuildStart = performance.now();
 if (window.__hbLoad) window.__hbLoad(30, "Building the room");
 let renderer;
-try { renderer = new T.WebGLRenderer({ canvas, antialias: !LOW_POWER, powerPreference: LOW_POWER ? "default" : "high-performance" }); }
+try { renderer = new T.WebGLRenderer({ canvas, antialias: !SOFTWARE, powerPreference: LOW_POWER ? "default" : "high-performance" }); }
 catch (e) { document.getElementById("fail").style.display = "grid"; throw e; }
-renderer.shadowMap.enabled = !LOW_POWER;
-renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.shadowMap.enabled = !SOFTWARE;
+renderer.shadowMap.type = LOW_POWER ? T.PCFShadowMap : T.PCFSoftShadowMap;
 renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .95;
-const MAX_ANISO = Math.min(LOW_POWER ? 2 : 4, renderer.capabilities.getMaxAnisotropy());
+const MAX_ANISO = Math.min(LOW_POWER ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(60, 1, 0.08, 120);
@@ -1050,9 +1051,9 @@ for (let i = 0; i < 9; i++) {
 
 /* lights: cool sky fill, warm low sun, window bounce and image-based ambient */
 scene.add(new T.HemisphereLight("#dfeaf6", "#5e4c36", .42));
-const sun = new T.DirectionalLight("#ffdca8", LOW_POWER ? 1.38 : 1.72);
+const sun = new T.DirectionalLight("#ffdca8", SOFTWARE ? 1.38 : 1.72);
 sun.position.set(-10, 7.4, 14); sun.target.position.set(1, 0, 0); scene.add(sun.target);
-sun.castShadow = !LOW_POWER; const sunMs = LOW_POWER ? 512 : 2048; sun.shadow.mapSize.set(sunMs, sunMs);
+sun.castShadow = !SOFTWARE; const sunMs = LOW_POWER ? 1024 : 2048; sun.shadow.mapSize.set(sunMs, sunMs);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 15, bottom: -12, near: 1, far: 55 });
 sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.024; scene.add(sun);
@@ -1127,7 +1128,7 @@ batchStaticMeshes();
 
 /* all shadow casters and lights are static, so render the shadow maps once */
 renderer.shadowMap.autoUpdate = false;
-renderer.shadowMap.needsUpdate = !LOW_POWER;
+renderer.shadowMap.needsUpdate = !SOFTWARE;
 
 /* ---------- tour ---------- */
 const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -1307,8 +1308,9 @@ canvas.addEventListener("pointercancel", () => drag = null);
 
 function resize() {
   const w = innerWidth, h = innerHeight;
-  const maxPixels = LOW_POWER ? 1280 * 720 : 1920 * 1080;
-  const capped = Math.min(Math.min(devicePixelRatio || 1, 1), Math.sqrt(maxPixels / Math.max(1, w * h)));
+  const maxPixels = LOW_POWER ? 1400 * 850 : 1920 * 1080;
+  const dprCap = SOFTWARE ? 1 : (LOW_POWER ? 1.75 : 1.5);
+  const capped = Math.min(Math.min(devicePixelRatio || 1, dprCap), Math.sqrt(maxPixels / Math.max(1, w * h)));
   renderer.setPixelRatio(Math.max(.55, capped));
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w < 640 ? 70 : 60; camera.updateProjectionMatrix();
