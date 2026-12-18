@@ -10,77 +10,73 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   sky("#8eb9df", "#cfdfe5", "#eef0de", { fog: "#d8e3e2", fogNear: 26, fogFar: 120 });
   light.hemi("#d8e9f5", "#6d735a", 0.54);
   const sun = light.dir("#ffefcf", 2.06, -9.5, 11.0, 10.5, { tx: 0, ty: 0.7, tz: 0.8, size: 15, map: 1024 });
-  const mountainMat = mat("#7c9494", { roughness: .97 });
-  const ridgeFar = mat("#96aaad", { roughness: .97 });
+  const mountainMat = mat("#7c9494", { map: textures.plaster({ base: "#7c9494", rx: 6, ry: 3, seed: 3 }), roughness: .97 });
+  const ridgeFar = mat("#96aaad", { map: textures.plaster({ base: "#96aaad", rx: 6, ry: 3, seed: 5 }), roughness: .97 });
   cyl(0.9, 19, 20, 12, ridgeFar, 36, 8.8, -74, { cast: false, receive: false });
   cyl(0.8, 21, 25, 12, mountainMat, -24, 10.6, -68, { cast: false, receive: false });
-  cyl(1.0, 17, 21, 12, mat("#718a8a", { roughness: .97 }), 6, 8.9, -64, { cast: false, receive: false });
-  cyl(0.7, 14, 16, 10, mat("#86a0a0", { roughness: .97 }), -52, 6.7, -82, { cast: false, receive: false });
+  cyl(1.0, 17, 21, 12, mat("#718a8a", { map: textures.plaster({ base: "#718a8a", rx: 6, ry: 3, seed: 6 }), roughness: .97 }), 6, 8.9, -64, { cast: false, receive: false });
+  cyl(0.7, 14, 16, 10, mat("#86a0a0", { map: textures.plaster({ base: "#86a0a0", rx: 6, ry: 3, seed: 7 }), roughness: .97 }), -52, 6.7, -82, { cast: false, receive: false });
 
   /* ---------- materials and procedural textures ---------- */
-  const thatchMat = mat("#ffffff", { map: textures.thatch({ photo: false, base: "#ad935c", dark: "#7d6337", light: "#d3ba80", rx: 5, ry: 3, seed: 4 }), roughness: .96 });
-  const ridgeMat = mat("#ffffff", { map: textures.thatch({ photo: false, base: "#6f5a3a", dark: "#4b3c25", light: "#927a52", rx: 4, ry: 1, seed: 9 }), roughness: .94 });
+  const thatchMat = mat("#c99a58", { map: textures.thatch({ base: "#ad935c", dark: "#7d6337", light: "#d3ba80", rx: 5, ry: 3, seed: 4 }), roughness: .96 });
+  const ridgeMat = mat("#8f6b40", { map: textures.thatch({ base: "#6f5a3a", dark: "#4b3c25", light: "#927a52", rx: 4, ry: 1, seed: 9 }), roughness: .94 });
   const plasterExt = mat("#e6ddc8", { map: textures.plaster({ base: "#e6ddc8", rx: 2, ry: 1, seed: 3 }), roughness: .94 });
   const plasterInt = mat("#ece4d2", { map: textures.plaster({ base: "#ece4d2", rx: 2, ry: 1, seed: 5 }), roughness: .93 });
-  const darkWood = mat("#4c3929", { map: textures.wood({ base: "#4c3929", dark: "#2f2318", light: "#6b533d", planks: 4, rx: 2, ry: 1, seed: 6 }), roughness: .84 });
-  const midWood = mat("#7c5a3d", { map: textures.wood({ base: "#7c5a3d", dark: "#5a402c", light: "#987455", planks: 5, rx: 2, ry: 1, seed: 8 }), roughness: .78 });
-  const floorWood = mat("#a97d52", { map: textures.wood({ base: "#a97d52", dark: "#7c5a3a", light: "#c0986c", planks: 7, rx: 3, ry: 3, seed: 2 }), roughness: .68 });
-  const engawaWood = mat("#8b6745", { map: textures.wood({ base: "#8b6745", dark: "#624830", light: "#ad8760", planks: 9, rx: 4, ry: 2, seed: 11 }), roughness: .74 });
+  const darkWood = mat("#423326", { map: textures.wood({ base: "#423326", dark: "#2a2017", light: "#5d4a37", planks: 4, rx: 2, ry: 1, seed: 6 }), roughness: .84 });
+  const midWood = mat("#6f543c", { map: textures.wood({ base: "#6f543c", dark: "#4f3b2a", light: "#8a6c50", planks: 5, rx: 2, ry: 1, seed: 8 }), roughness: .78 });
+  const floorWood = mat("#9a7550", { map: textures.wood({ base: "#9a7550", dark: "#735539", light: "#b59069", planks: 7, rx: 3, ry: 3, seed: 2 }), roughness: .68 });
+  const engawaWood = mat("#7f6044", { map: textures.wood({ base: "#7f6044", dark: "#5c4530", light: "#9e7f5e", planks: 9, rx: 4, ry: 2, seed: 11 }), roughness: .74 });
   const ceilingMat = mat("#ffffff", { map: textures.wood({ base: "#9c7a55", dark: "#72583c", light: "#b6956e", planks: 9, rx: 5, ry: 4, seed: 15 }), roughness: .86 });
   const tatamiMat = mat("#ffffff", { map: textures.tatami({ rx: 2, ry: 1, base: "#b5ad7a", dark: "#7c7a52", seed: 5 }), roughness: .95 });
-  const stoneMat = mat("#ffffff", { map: textures.stone({ photo: false, base: "#8d8a80", dark: "#65635b", light: "#aaa69a", rx: 2, ry: 2, seed: 7 }), roughness: .93 });
-  const grassMat = mat("#ffffff", { map: textures.grass({ photo: false, base: "#789152", dark: "#526d3c", light: "#96ae6d", rx: 20, ry: 20, seed: 6 }), roughness: .97 });
-  const gravelMat = mat("#ffffff", { map: textures.gravel({ photo: false, base: "#b8b09f", dark: "#938b7b", light: "#d6cfbf", rx: 4, ry: 3, seed: 3 }), roughness: .96 });
+  const stoneMat = mat("#ffffff", { map: textures.stone({ base: "#8d8a80", dark: "#65635b", light: "#aaa69a", rx: 2, ry: 2, seed: 7 }), roughness: .93 });
+  const rockMat = mat("#ffffff", { map: textures.gravel({ photo: "mossyrock", base: "#8a8a80", dark: "#66665e", light: "#a8a89c", rx: 1, ry: 1, seed: 38 }), roughness: .95 });
+  const grassMat = mat("#ffffff", { map: textures.grass({ base: "#789152", dark: "#526d3c", light: "#96ae6d", rx: 20, ry: 20, seed: 6 }), roughness: .97 });
+  const gravelMat = mat("#ffffff", { map: textures.gravel({ base: "#b8b09f", dark: "#938b7b", light: "#d6cfbf", rx: 4, ry: 3, seed: 3 }), roughness: .96 });
+  const barkMat = mat("#5a4634", { map: textures.wood({ photo: "bark", base: "#5a4634", dark: "#3d2f23", light: "#786049", rx: 1, ry: 2, seed: 37 }), roughness: .92 });
   const shojiMat = mat("#ffffff", { map: textures.shoji({ cols: 4, rows: 5, paper: "#f5efdf", frame: "#5a4030" }), roughness: .9, emissive: "#fff2d6", emissiveIntensity: .18, side: "double" });
   const glassMat = basic("#cfe4ea", { transparent: true, opacity: .16, depthWrite: false, side: "double", fog: false });
-  const ironMat = mat("#2e3032", { roughness: .5, metalness: .45 });
-  const steelMat = mat("#b6bec2", { roughness: .34, metalness: .65 });
-  const whiteMat = mat("#f2efe7", { roughness: .55 });
-  const creamMat = mat("#e9e1d0", { roughness: .72 });
-  const inkMat = mat("#2d3032", { roughness: .6 });
-  const ceramicMat = mat("#3f4f49", { roughness: .38 });
-  const indigoMat = mat("#35465f", { map: textures.fabric({ photo: false, base: "#35465f", dark: "#243144", light: "#4c5f7c", rx: 3, ry: 3, seed: 4 }), roughness: .93 });
-  const rustMat = mat("#a65e43", { map: textures.fabric({ photo: false, base: "#a65e43", dark: "#7d412d", light: "#c17d61", rx: 3, ry: 3, seed: 6 }), roughness: .93 });
-  const bambooMat = mat("#9c8450", { map: textures.wood({ base: "#9c8450", dark: "#76623a", light: "#bda36c", planks: 2, rx: 1, ry: 1, seed: 18 }), roughness: .82 });
-  const hinokiMat = mat("#c9a777", { map: textures.wood({ base: "#c9a777", dark: "#a38257", light: "#debf90", planks: 6, rx: 2, ry: 2, seed: 13 }), roughness: .72 });
-  const ashMat = mat("#b9b4a8", { roughness: .96 });
+  const ironMat = mat("#3a3d40", { map: textures.stone({ photo: "metal", base: "#3a3d40", dark: "#232628", light: "#55595c", rx: 1, ry: 1, seed: 21 }), roughness: .48, metalness: .6 });
+  const steelMat = mat("#b6bec2", { map: textures.stone({ photo: "metal", base: "#b6bec2", dark: "#8e969a", light: "#d5dcdf", rx: 2, ry: 1, seed: 22 }), roughness: .34, metalness: .68 });
+  const whiteMat = mat("#f2efe7", { map: textures.plaster({ base: "#f2efe7", rx: 1, ry: 1, seed: 24 }), roughness: .55 });
+  const creamMat = mat("#e9e1d0", { map: textures.plaster({ base: "#e9e1d0", rx: 1, ry: 1, seed: 25 }), roughness: .72 });
+  const inkMat = mat("#2d3032", { map: textures.stone({ photo: "metal", base: "#2d3032", dark: "#1a1c1e", light: "#474b4e", rx: 1, ry: 1, seed: 26 }), roughness: .56, metalness: .35 });
+  const ceramicMat = mat("#3f4f49", { map: textures.stone({ photo: "stonefloor", base: "#3f4f49", dark: "#2b3834", light: "#566a62", rx: 1, ry: 1, seed: 27 }), roughness: .38 });
+  const indigoMat = mat("#35465f", { map: textures.fabric({ base: "#35465f", dark: "#243144", light: "#4c5f7c", rx: 3, ry: 3, seed: 4 }), roughness: .93 });
+  const rustMat = mat("#a65e43", { map: textures.fabric({ base: "#a65e43", dark: "#7d412d", light: "#c17d61", rx: 3, ry: 3, seed: 6 }), roughness: .93 });
+  const bambooMat = mat("#9c8450", { map: textures.wood({ photo: "bamboo", base: "#9c8450", dark: "#76623a", light: "#bda36c", planks: 2, rx: 1, ry: 1, seed: 18 }), roughness: .82 });
+  const hinokiMat = mat("#d9c7a5", { map: textures.wood({ photo: "bamboo", base: "#d9c7a5", dark: "#bda986", light: "#ead9b9", planks: 6, rx: 2, ry: 2, seed: 13 }), roughness: .72 });
+  const ashMat = mat("#b9b4a8", { map: textures.gravel({ photo: "ash", base: "#b9b4a8", dark: "#8e8a80", light: "#d3cec2", rx: 1, ry: 1, seed: 28 }), roughness: .96 });
   const emberMat = basic("#ff8a32", { fog: false });
   const emberHot = basic("#ffd06a", { fog: false });
-  const leafDark = mat("#3d5e39", { roughness: .95 });
-  const leafMid = mat("#53794a", { roughness: .95 });
-  const leafLight = mat("#6d9256", { roughness: .95 });
-  const mapleMat = mat("#b45836", { roughness: .93 });
-  const mapleGold = mat("#c38a3c", { roughness: .93 });
+  const leafDark = mat("#4a6f43", { map: textures.grass({ base: "#4a6f43", dark: "#365533", light: "#61895a", rx: 2, ry: 2, seed: 31 }), roughness: .95 });
+  const leafMid = mat("#5f8a52", { map: textures.grass({ base: "#5f8a52", dark: "#476b3e", light: "#7aa66c", rx: 2, ry: 2, seed: 32 }), roughness: .95 });
+  const leafLight = mat("#79a35e", { map: textures.grass({ base: "#79a35e", dark: "#5c8248", light: "#95bd79", rx: 2, ry: 2, seed: 33 }), roughness: .95 });
+  const mapleMat = mat("#b45836", { map: textures.grass({ photo: "leaves", base: "#b45836", dark: "#8a3f26", light: "#cf7a55", rx: 2, ry: 2, seed: 35 }), roughness: .93 });
+  const mapleGold = mat("#c38a3c", { map: textures.grass({ photo: "leaves", base: "#c38a3c", dark: "#96672a", light: "#dba85c", rx: 2, ry: 2, seed: 36 }), roughness: .93 });
   const flowerMats = [basic("#f3eadb"), basic("#e8c45d"), basic("#b58ab5"), basic("#e39a86")];
 
-  const tileTex = tex(64, 64, (g, w, h) => {
-    g.fillStyle = "#e6e1d5"; g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#b9b1a1"; g.lineWidth = 1.4;
-    for (let i = 0; i <= 4; i++) { const p = i * 16; g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.moveTo(0, p); g.lineTo(w, p); g.stroke(); }
-    g.fillStyle = "rgba(255,255,255,.18)"; for (let i = 0; i < 10; i++) g.fillRect(2 + (i * 17) % 48, 2 + (i * 23) % 48, 8, 2);
-  }, { rx: 4, ry: 4 });
-  const wallTileMat = mat("#ffffff", { map: tileTex, roughness: .55 });
-  const floorTileMat = mat("#ffffff", { map: tex(64, 64, (g, w, h) => {
-    g.fillStyle = "#cfc7b7"; g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#aaa190"; g.lineWidth = 1.5;
-    for (let i = 0; i <= 4; i++) { const p = i * 16; g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.moveTo(0, p); g.lineTo(w, p); g.stroke(); }
-    for (let i = 0; i < 22; i++) { g.fillStyle = i % 2 ? "rgba(255,252,240,.10)" : "rgba(76,68,54,.08)"; g.fillRect((i * 13) % w, (i * 29) % h, 2, 2); }
-  }, { rx: 4, ry: 4 }), roughness: .72 });
+  const wallTileMat = mat("#ffffff", { map: textures.tile({ photo: "walltile", base: "#e6e1d5", dark: "#b9b1a1", light: "#f5f1e8", rx: 4, ry: 4, seed: 41 }), roughness: .55 });
+  const floorTileMat = mat("#ffffff", { map: textures.stone({ photo: "stonefloor", base: "#cfc7b7", dark: "#aaa190", light: "#e3ddd0", rx: 4, ry: 4, seed: 42 }), roughness: .72 });
   const waterTex = textures.water({ base: "#4d7678", light: "#8fb4b2", dark: "#31555b", rx: 2, ry: 2, seed: 7 });
   const waterMat = mat("#a9bfbe", { map: waterTex, roughness: .18, metalness: .18 });
-  const scrollTex = tex(64, 128, (g, w, h) => {
-    g.fillStyle = "#e9dfc8"; g.fillRect(0, 0, w, h);
-    g.fillStyle = "rgba(70,78,66,.55)";
-    g.beginPath(); g.moveTo(4, 92); g.lineTo(24, 56); g.lineTo(42, 74); g.lineTo(58, 44); g.lineTo(62, 128); g.lineTo(4, 128); g.closePath(); g.fill();
-    g.fillStyle = "rgba(35,44,42,.7)"; g.beginPath(); g.moveTo(14, 98); g.lineTo(28, 72); g.lineTo(38, 88); g.lineTo(48, 68); g.lineTo(58, 100); g.closePath(); g.fill();
-    g.fillStyle = "#b0472f"; g.fillRect(41, 27, 7, 7);
-    g.strokeStyle = "#4b463a"; g.lineWidth = 2; g.strokeRect(2, 2, w - 4, h - 4);
+  const scrollTex = tex(128, 192, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#efe6d2"); gr.addColorStop(.55, "#e6dcc4"); gr.addColorStop(1, "#d9cdb2");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) { g.fillStyle = i % 2 ? "rgba(255,252,240,.22)" : "rgba(120,104,78,.08)"; g.fillRect((i * 37) % w, (i * 53) % h, 1 + (i % 3), 10 + (i % 5) * 4); }
+    g.fillStyle = "rgba(66,76,64,.5)";
+    g.beginPath(); g.moveTo(10, 132); g.quadraticCurveTo(36, 78, 62, 108); g.quadraticCurveTo(88, 70, 118, 118); g.lineTo(118, 160); g.closePath(); g.fill();
+    g.fillStyle = "rgba(38,48,44,.72)"; g.beginPath(); g.moveTo(22, 150); g.quadraticCurveTo(44, 112, 60, 134); g.quadraticCurveTo(82, 100, 108, 146); g.closePath(); g.fill();
+    g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(92, 52, 15, 5, -.3, 0, 7); g.fill();
+    g.fillStyle = "#b0472f"; g.fillRect(92, 42, 9, 9);
+    g.strokeStyle = "#4b463a"; g.lineWidth = 3; g.strokeRect(4, 4, w - 8, h - 8);
   }, { wrap: false });
   const scrollMat = mat("#ffffff", { map: scrollTex, roughness: .9, side: "double" });
-  const photoView = tex(64, 64, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#9fc3df"); gr.addColorStop(.55, "#d4dfd8"); gr.addColorStop(1, "#7f9a68");
+  const photoView = tex(128, 96, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#8fb8d8"); gr.addColorStop(.5, "#cfe0dd"); gr.addColorStop(.62, "#a9bd93"); gr.addColorStop(1, "#6f8c55");
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = "rgba(66,96,62,.65)"; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(4 + i * 9, 46 + (i % 2) * 3, 8, 0, 7); g.fill(); }
+    g.fillStyle = "rgba(96,124,106,.55)"; g.beginPath(); g.moveTo(0, h * .56); g.quadraticCurveTo(w * .28, h * .42, w * .55, h * .55); g.quadraticCurveTo(w * .8, h * .45, w, h * .54); g.lineTo(w, h * .66); g.lineTo(0, h * .66); g.fill();
+    for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? "rgba(48,84,44,.75)" : "rgba(78,116,64,.65)"; g.beginPath(); g.arc(8 + i * 14, 60 + (i % 3) * 3, 10 + (i % 2) * 3, 0, 7); g.fill(); }
+    g.fillStyle = "rgba(46,70,40,.8)"; for (let i = 0; i < 5; i++) { g.fillRect(18 + i * 25, 64, 2.5, 20 + (i % 2) * 6); }
   }, { wrap: false });
   const windowViewMat = mat("#ffffff", { map: photoView, roughness: .5, emissive: "#fff3da", emissiveIntensity: .2, side: "double" });
 
@@ -90,16 +86,16 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   const pathStones = [[-1.5, 10.2, .62, .46], [-1.15, 9.0, .58, .42], [-1.35, 7.85, .64, .46], [-0.55, 6.8, .54, .42], [0.15, 5.95, .66, .46], [0.95, 5.35, .58, .42], [1.45, 4.92, .72, .46]];
   pathStones.forEach(([x, z, w, d], i) => box(w, .07, d, stoneMat, x, -.01, z, { ry: (i % 3 - 1) * .18, cast: false }));
   const pathRocks = [[-2.4, 8.4, .34], [0.45, 8.9, .28], [1.9, 6.5, .4], [-0.2, 5.25, .3], [-2.75, 5.6, .36], [2.45, 5.35, .3]];
-  pathRocks.forEach(([x, z, r], i) => sphere(r, stoneMat, x, r * .5, z, { sx: 1.2, sy: .62, sz: 1, seg: 8, ry: i * .8, cast: false }));
+  pathRocks.forEach(([x, z, r], i) => sphere(r, rockMat, x, r * .5, z, { sx: 1.2, sy: .62, sz: 1, seg: 8, ry: i * .8, cast: false }));
   /* stone lantern beside the path */
-  box(.72, .16, .72, stoneMat, 3.55, .06, 6.25, { cast: false });
-  cyl(.19, .24, 1.0, 10, stoneMat, 3.55, .62, 6.25);
-  box(.52, .1, .52, stoneMat, 3.55, 1.17, 6.25);
-  box(.38, .36, .38, stoneMat, 3.55, 1.4, 6.25);
+  rbox(.72, .16, .72, .03, rockMat, 3.55, .06, 6.25, { cast: false });
+  cyl(.19, .24, 1.0, 10, rockMat, 3.55, .62, 6.25);
+  rbox(.52, .1, .52, .025, rockMat, 3.55, 1.17, 6.25);
+  box(.38, .36, .38, rockMat, 3.55, 1.4, 6.25);
   box(.2, .18, .2, basic("#fff2cf", { fog: false }), 3.55, 1.4, 6.44, { cast: false });
-  cyl(.06, .52, .28, 4, mat("#7d7b72", { roughness: .95 }), 3.55, 1.72, 6.25, { ry: M / 4 });
-  sphere(.08, stoneMat, 3.55, 1.91, 6.25, { seg: 8 });
-  sphere(.26, mat("#597a45", { roughness: .97 }), 3.2, .12, 6.42, { sx: 1.3, sy: .55, sz: 1, seg: 8, cast: false });
+  cyl(.06, .52, .28, 4, rockMat, 3.55, 1.72, 6.25, { ry: M / 4 });
+  sphere(.08, rockMat, 3.55, 1.91, 6.25, { seg: 8 });
+  sphere(.26, mat("#597a45", { map: textures.grass({ base: "#597a45", dark: "#405c32", light: "#749560", rx: 1, ry: 1, seed: 39 }), roughness: .97 }), 3.2, .12, 6.42, { sx: 1.3, sy: .55, sz: 1, seg: 8, cast: false });
   /* low post-and-rail fence along the west edge */
   for (let i = 0; i < 6; i++) {
     const fx = -7.4 + i * 1.15, fz = 8.5 - i * .14;
@@ -110,7 +106,9 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
 
   /* trees and shrubs around the house */
   function tree(x, z, h, type, tone) {
-    cyl(.14, .23, h * .52, 8, darkWood, x, h * .26, z, { cast: true });
+    cyl(.14, .23, h * .52, 8, barkMat, x, h * .26 - .04, z, { cast: true });
+    cyl(.05, .08, h * .26, 6, barkMat, x + h * .08, h * .56, z + .02, { rz: -.55, cast: true });
+    cyl(.045, .075, h * .24, 6, barkMat, x - h * .09, h * .55, z - .03, { rz: .6, cast: true });
     const fol = type === "maple" ? [mapleMat, mapleGold, mapleMat] : [leafDark, leafMid, leafLight];
     const base = type === "maple" ? tone % 2 : tone % 3;
     [[0, h * .78, 0, h * .25], [-h * .14, h * .67, .05, h * .18], [h * .16, h * .69, -.04, h * .19], [.03, h * .9, .04, h * .16]].forEach(([dx, y, dz, r], i) => {
@@ -146,19 +144,18 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(1.4, 1.35, .08, darkWood, 6.4, .7, -.76);
   for (let i = 0; i < 10; i++) {
     const row = i < 5 ? 0 : 1, col = i % 5;
-    cyl(.095, .095, .62, 7, i % 2 ? midWood : bambooMat, 5.15 + col * .22, .15 + row * .2, 2.9 + (row ? .05 : 0), { rx: M / 2, cast: true });
+    cyl(.095, .095, .62, 7, i % 2 ? midWood : barkMat, 5.15 + col * .22, .06 + row * .2, 2.9 + (row ? .05 : 0), { rx: M / 2, cast: true });
   }
-  for (let i = 0; i < 7; i++) cyl(.085, .085, .58, 7, i % 2 ? bambooMat : midWood, 5.2 + (i % 4) * .18, .17 + (i > 3 ? .19 : 0), 3.45, { rx: M / 2, cast: true });
+  for (let i = 0; i < 7; i++) cyl(.085, .085, .58, 7, i % 2 ? barkMat : midWood, 5.2 + (i % 4) * .18, .06 + (i > 3 ? .19 : 0), 3.45, { rx: M / 2, cast: true });
 
   /* ---------- house shell and deep thatched roof ---------- */
   /* foundation and floors (floor top y = 0.12) */
-  box(8.7, .34, 6.9, stoneMat, 0, .06, 0);
+  box(8.7, .26, 6.9, stoneMat, 0, -.03, 0);
   box(6.86, .12, 6.4, floorWood, 0, .06, 0, { receive: true });
   box(8.05, .14, 1.6, engawaWood, 0, .09, 4.0, { receive: true });
   box(8.1, .1, .12, darkWood, 0, .04, 4.82);
   for (let i = 0; i < 8; i++) box(.075, .16, .08, darkWood, -3.5 + i * 1.0, 0, 4.82);
-  box(.55, .14, .5, stoneMat, 1.4, .05, 4.98, { cast: false });
-  box(.55, .14, .5, stoneMat, 1.4, .05, 5.04, { cast: false });
+  rbox(.6, .14, .52, .025, rockMat, 1.4, .05, 4.98, { cast: false });
   /* perimeter posts and eave posts */
   [[-3.52, -3.2], [3.52, -3.2], [-3.52, 3.2], [3.52, 3.2], [-1.6, 3.2], [0.65, 3.2], [2.55, 3.2], [-3.95, 4.74], [-1.3, 4.74], [1.3, 4.74], [3.95, 4.74]].forEach(([x, z]) => {
     box(.17, 2.45, .17, darkWood, x, 1.345, z);
@@ -167,10 +164,13 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.16, 2.45, 6.56, plasterExt, -3.52, 1.345, 0);
   box(.07, .78, 6.5, midWood, -3.62, .5, 0, { cast: false });
   box(.2, .16, 6.72, darkWood, -3.52, 2.56, 0);
-  /* exterior back wall */
-  box(7.2, 2.45, .16, plasterExt, 0, 1.345, -3.2);
-  box(7.1, .74, .07, midWood, 0, .48, -3.3, { cast: false });
-  box(7.26, .16, .2, darkWood, 0, 2.56, -3.2);
+  /* exterior back wall (window opening for the bath at x 1.62..2.58, y 1.59..2.21) */
+  box(5.06, 2.45, .16, plasterExt, -0.91, 1.345, -3.2);
+  box(.86, 2.45, .16, plasterExt, 3.01, 1.345, -3.2);
+  box(.96, 1.47, .16, plasterExt, 2.1, .855, -3.2);
+  box(.96, .36, .16, plasterExt, 2.1, 2.39, -3.2);
+  box(6.86, .74, .07, midWood, 0, .48, -3.3, { cast: false });
+  box(6.84, .16, .2, darkWood, 0, 2.56, -3.2);
   /* exterior east wall with a kitchen window opening */
   box(.16, 2.45, 4.0, plasterExt, 3.52, 1.345, -1.2);
   box(.16, 2.45, .95, plasterExt, 3.52, 1.345, 2.725);
@@ -185,17 +185,17 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.22, .92, .08, darkWood, 3.48, 1.55, 2.26);
   box(.12, .9, .05, darkWood, 3.48, 1.55, 1.525);
   /* front wall z = 3.2: sliding doors open to the engawa */
-  box(.73, 2.45, .16, plasterExt, -3.215, 1.345, 3.2);
+  box(.59, 2.45, .16, plasterExt, -3.145, 1.345, 3.2);
   box(.9, 2.45, .16, plasterExt, .2, 1.345, 3.2);
-  box(1.03, 2.45, .16, plasterExt, 3.065, 1.345, 3.2);
+  box(.89, 2.45, .16, plasterExt, 2.995, 1.345, 3.2);
   box(2.6, .47, .16, plasterExt, -1.55, 2.335, 3.2);
   box(1.9, .47, .16, plasterExt, 1.6, 2.335, 3.2);
   box(7.28, .17, .22, darkWood, 0, 2.13, 3.2);
   box(1.3, .12, .2, darkWood, -2.25, 2.085, 3.24);
-  /* open sliding shoji panel at the irori room doorway */
-  plane(.62, 1.88, shojiMat, -2.86, 1.16, 3.16, { cast: false });
-  box(.66, .05, .05, darkWood, -2.86, 2.11, 3.16);
-  box(.66, .05, .05, darkWood, -2.86, .21, 3.16);
+  /* open sliding shoji panel parked on the room side of the wall */
+  plane(.62, 1.88, shojiMat, -2.86, 1.16, 3.095, { cast: false });
+  box(.66, .05, .05, darkWood, -2.86, 2.11, 3.09);
+  box(.66, .05, .05, darkWood, -2.86, .21, 3.09);
   /* fixed shoji pair beside it */
   plane(.68, 1.88, shojiMat, -1.3, 1.16, 3.16, { cast: false });
   plane(.68, 1.88, shojiMat, -.6, 1.16, 3.16, { cast: false });
@@ -227,6 +227,15 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(9.96, .14, .2, ridgeMat, 0, 2.63, -4.22);
   [0.0, .15, .31].forEach((dz, i) => cyl(.05, .05, 10.1, 6, darkWood, 0, 4.84 + (i === 1 ? .06 : 0), dz, { rz: M / 2 }));
   box(2.2, .22, .12, darkWood, 0, 4.54, .15);
+  /* eave rafters, fascia and gutter */
+  for (let i = 0; i < 9; i++) {
+    const rx = -4.4 + i * 1.1;
+    box(.09, .1, 1.5, darkWood, rx, 2.42, 4.32, { rx: .41, cast: false });
+    box(.09, .1, 1.1, darkWood, rx, 2.35, -3.62, { rx: -.41, cast: false });
+  }
+  box(9.9, .12, .14, darkWood, 0, 2.34, 5.07, { cast: false });
+  cyl(.06, .06, 9.8, 8, steelMat, 0, 2.27, 5.12, { rz: M / 2, cast: false });
+  cyl(.045, .045, 2.3, 8, steelMat, 4.86, 1.1, 5.12, { cast: false });
   /* eave beams over the engawa */
   box(8.5, .14, .18, darkWood, 0, 2.38, 4.6);
   box(.14, .16, 1.7, darkWood, -3.95, 2.42, 4.0);
@@ -246,7 +255,7 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.16, 2.1, .16, darkWood, .2, 1.17, 2.2);
   box(.16, .12, 1.26, darkWood, .2, 2.14, 1.65);
   box(2.08, 2.45, .12, plasterInt, -2.36, 1.345, -.8);
-  box(.35, 2.45, .12, plasterInt, .025, 1.345, -.8);
+  box(.29, 2.45, .12, plasterInt, -.005, 1.345, -.8);
   box(1.15, .4, .12, plasterInt, -.725, 2.37, -.8);
   box(.14, 2.1, .16, darkWood, -1.3, 1.17, -.8);
   box(.14, 2.1, .16, darkWood, -.15, 1.17, -.8);
@@ -259,10 +268,12 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(1.02, .12, .18, darkWood, 1.2, 2.14, .15);
 
   /* ---------- irori living room (west front) ---------- */
-  /* sliding shoji panel slid open at the tatami doorway */
-  plane(.95, 1.9, shojiMat, -1.98, 1.16, -.74, { cast: false });
-  box(1.0, .055, .06, darkWood, -1.98, 2.12, -.74);
-  box(1.0, .055, .06, darkWood, -1.98, .21, -.74);
+  /* sliding shoji panel slid open at the tatami doorway, parked on the room side of the wall */
+  plane(.95, 1.9, shojiMat, -1.98, 1.16, -.70, { cast: false });
+  box(1.0, .055, .06, darkWood, -1.98, 2.12, -.70);
+  box(1.0, .055, .06, darkWood, -1.98, .21, -.70);
+  box(2.1, .045, .05, darkWood, -1.98, 2.155, -.70, { cast: false });
+  box(2.1, .03, .04, darkWood, -1.98, .16, -.70, { cast: false });
   /* irori hearth */
   box(1.2, .12, 1.2, darkWood, -1.45, .17, .9);
   box(.95, .06, .95, ashMat, -1.45, .225, .9);
@@ -303,9 +314,10 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.08, 1.5, .07, darkWood, -3.38, 1.5, .08, { cast: false });
   box(.08, 1.5, .07, darkWood, -3.38, 1.5, 1.62, { cast: false });
   /* small writing desk near the engawa door */
-  box(.95, .05, .48, midWood, -2.95, .79, 2.75);
+  rbox(.95, .05, .48, .02, midWood, -2.95, .79, 2.75);
   box(.07, .68, .42, darkWood, -3.36, .46, 2.75);
   box(.07, .68, .42, darkWood, -2.54, .46, 2.75);
+  rbox(.86, .1, .38, .015, darkWood, -2.95, .7, 2.75, { cast: false });
   box(.34, .025, .24, creamMat, -2.95, .83, 2.72);
   cyl(.02, .02, .16, 6, darkWood, -2.85, .9, 2.7, { rz: -.4 });
   cyl(.03, .03, .07, 8, ceramicMat, -3.18, .85, 2.65);
@@ -314,11 +326,11 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.05, .05, .72, inkMat, .26, 2.25, 2.66, { cast: false });
 
   /* ---------- tatami guest room (west back) ---------- */
-  box(1.1, .055, 2.14, tatamiMat, -2.82, .17, -1.96, { receive: true });
-  box(1.1, .055, 2.14, tatamiMat, -1.65, .17, -1.96, { receive: true });
-  box(.95, .055, 2.14, tatamiMat, -.57, .17, -1.96, { receive: true });
-  box(.025, .06, 2.16, darkWood, -2.25, .17, -1.96, { cast: false });
-  box(.025, .06, 2.16, darkWood, -1.08, .17, -1.96, { cast: false });
+  box(1.1, .055, 2.14, tatamiMat, -2.82, .15, -1.96, { receive: true });
+  box(1.1, .055, 2.14, tatamiMat, -1.65, .15, -1.96, { receive: true });
+  box(.95, .055, 2.14, tatamiMat, -.57, .15, -1.96, { receive: true });
+  box(.025, .06, 2.16, darkWood, -2.25, .15, -1.96, { cast: false });
+  box(.025, .06, 2.16, darkWood, -1.08, .15, -1.96, { cast: false });
   /* tokonoma alcove with scroll and vase */
   box(1.28, .16, .5, darkWood, -2.68, .17, -2.86);
   plane(.54, 1.2, scrollMat, -2.68, 1.56, -3.105, { cast: false });
@@ -331,25 +343,27 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
     sphere(r, i % 2 ? flowerMats[3] : flowerMats[2], x, y, -2.84, { seg: 7, cast: false });
   });
   /* low table, tea set and zabuton cushions */
-  box(1.08, .06, .72, darkWood, -1.3, .46, -1.72);
+  rbox(1.08, .06, .72, .02, darkWood, -1.3, .46, -1.72);
   [[-1.76, -1.4], [-.84, -1.4], [-1.76, -2.04], [-.84, -2.04]].forEach(([x, z]) => box(.06, .28, .06, darkWood, x, .29, z));
+  box(.94, .05, .06, darkWood, -1.3, .39, -1.4, { cast: false });
+  box(.94, .05, .06, darkWood, -1.3, .39, -2.04, { cast: false });
   box(.46, .025, .32, darkWood, -1.32, .5, -1.72);
   cyl(.085, .1, .12, 12, ironMat, -1.24, .57, -1.72);
   cyl(.11, .08, .03, 12, ironMat, -1.24, .64, -1.72);
   cyl(.045, .035, .055, 10, ceramicMat, -1.48, .54, -1.66);
   cyl(.045, .035, .055, 10, ceramicMat, -1.46, .54, -1.79);
-  rbox(.58, .085, .58, .05, indigoMat, -1.35, .585, -1.1, { cast: false });
+  rbox(.58, .085, .58, .05, indigoMat, -1.35, .21, -1.1, { cast: false });
   rbox(.58, .085, .58, .05, rustMat, -2.12, .21, -1.72, { cast: false });
   rbox(.58, .085, .58, .05, creamMat, -.5, .21, -1.72, { cast: false });
   /* andon paper lamp in the corner */
   box(.34, .05, .34, darkWood, -3.0, .2, -2.98);
-  box(.3, .62, .3, mat("#fff1d0", { emissive: "#ffe4aa", emissiveIntensity: .65, roughness: .9 }), -3.0, .57, -2.98, { cast: false });
+  box(.3, .62, .3, mat("#fff1d0", { map: textures.plaster({ base: "#fff1d0", rx: 1, ry: 1, seed: 54 }), emissive: "#ffe4aa", emissiveIntensity: .65, roughness: .9 }), -3.0, .57, -2.98, { cast: false });
   box(.36, .06, .36, darkWood, -3.0, .92, -2.98);
   [[-.14, -.14], [.14, -.14], [-.14, .14], [.14, .14]].forEach(([dx, dz]) => box(.025, .72, .025, darkWood, -3.0 + dx, .56, -2.98 + dz, { cast: false }));
   /* folded futon in the east corner */
-  rbox(.9, .16, .62, .04, creamMat, -.18, .3, -2.78);
-  rbox(.88, .14, .6, .04, indigoMat, -.18, .45, -2.78);
-  rbox(.86, .12, .58, .04, creamMat, -.18, .58, -2.78);
+  rbox(.9, .16, .62, .04, creamMat, -.23, .26, -2.78);
+  rbox(.88, .14, .6, .04, indigoMat, -.23, .405, -2.78);
+  rbox(.86, .12, .58, .04, creamMat, -.23, .545, -2.78);
   /* shoji window on the west wall */
   plane(1.25, 1.1, shojiMat, -3.405, 1.52, -2.05, { ry: M / 2, cast: false });
   box(.07, .08, 1.36, darkWood, -3.39, 2.1, -2.05, { cast: false });
@@ -359,14 +373,16 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
 
   /* ---------- rebuilt kitchen (east front) ---------- */
   box(3.1, .035, 2.86, floorTileMat, 1.83, .14, 1.68, { receive: true });
-  const cabMat = mat("#e7dfce", { roughness: .52 });
-  const cabLight = mat("#f0e9da", { roughness: .48 });
-  const worktopMat = mat("#ffffff", { map: textures.stone({ photo: false, base: "#cdc6b8", dark: "#aea79a", light: "#e1dccf", rx: 2, ry: 1, seed: 14 }), roughness: .6 });
+  const cabMat = mat("#e7dfce", { map: textures.plaster({ base: "#e7dfce", rx: 1, ry: 1, seed: 44 }), roughness: .52 });
+  const cabLight = mat("#f0e9da", { map: textures.plaster({ base: "#f0e9da", rx: 1, ry: 1, seed: 45 }), roughness: .48 });
+  const worktopMat = mat("#ffffff", { map: textures.stone({ photo: "stonefloor", base: "#cdc6b8", dark: "#aea79a", light: "#e1dccf", rx: 2, ry: 1, seed: 14 }), roughness: .6 });
   /* base cabinets along the east wall */
   box(.58, .84, 2.5, cabMat, 3.07, .54, 1.58);
-  box(.64, .06, 2.58, worktopMat, 3.04, .99, 1.58);
+  rbox(.64, .06, 2.58, .02, worktopMat, 3.04, .99, 1.58);
+  box(.05, .1, 2.5, inkMat, 2.8, .18, 1.58, { cast: false });
   [.62, 1.18, 2.02, 2.55].forEach(z => box(.04, .72, .025, darkWood, 2.77, .54, z, { cast: false }));
   [0.7, 1.02, 1.34, 1.66, 1.98, 2.3, 2.62].forEach(z => box(.035, .17, .025, ironMat, 2.755, .84, z, { cast: false }));
+  [.85, 1.5, 2.15].forEach(z => rbox(.03, .68, .5, .015, cabLight, 2.785, .55, z, { cast: false }));
   /* sink and faucet */
   box(.46, .035, .62, steelMat, 3.03, 1.03, .82);
   box(.4, .012, .54, inkMat, 3.03, 1.05, .82, { cast: false });
@@ -374,27 +390,31 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.04, .035, .24, steelMat, 3.17, 1.28, .82);
   /* hob and pot */
   box(.5, .03, .62, inkMat, 3.03, 1.04, 1.88);
-  cyl(.1, .1, .015, 14, mat("#505356", { metalness: .4, roughness: .5 }), 3.03, 1.06, 1.76);
-  cyl(.1, .1, .015, 14, mat("#505356", { metalness: .4, roughness: .5 }), 3.03, 1.06, 2.0);
+  const ringMat = mat("#505356", { map: textures.stone({ photo: "metal", base: "#505356", dark: "#3a3c3f", light: "#6b6e72", rx: 1, ry: 1, seed: 51 }), metalness: .45, roughness: .5 });
+  cyl(.1, .1, .015, 14, ringMat, 3.03, 1.06, 1.76);
+  cyl(.1, .1, .015, 14, ringMat, 3.03, 1.06, 2.0);
   cyl(.12, .13, .17, 14, steelMat, 3.03, 1.15, 1.78);
   cyl(.13, .13, .025, 14, steelMat, 3.03, 1.25, 1.78);
   sphere(.025, inkMat, 3.03, 1.28, 1.78, { seg: 7 });
+  /* range hood and duct over the hob */
+  rbox(.5, .14, .86, .03, steelMat, 3.14, 2.06, 1.88);
+  box(.2, .56, .24, steelMat, 3.26, 2.33, 1.88, { cast: false });
   /* backsplash tiles and upper cabinet, open shelves with ceramics */
   box(.035, .38, 2.56, wallTileMat, 3.43, 1.2, 1.58, { cast: false });
-  box(.36, .64, 1.15, cabLight, 3.24, 1.89, .82);
+  rbox(.36, .64, 1.15, .02, cabLight, 3.24, 1.89, .82);
   box(.045, .58, 1.03, cabMat, 3.05, 1.89, .82, { cast: false });
   box(.045, .58, .025, ironMat, 3.04, 1.7, .82, { cast: false });
-  [1.72, 2.08].forEach(y => box(.28, .04, 1.0, midWood, 3.27, y, 2.22));
-  [1.78, 1.56].forEach((x, i) => cyl(.065, .075, .16, 10, i % 2 ? ceramicMat : mat("#d8cdb8", { roughness: .5 }), x + 1.3, 1.97 + (i % 2) * .36, 2.05 + i * .12));
-  cyl(.075, .06, .12, 10, ceramicMat, 3.28, 1.87, 2.38);
-  cyl(.07, .06, .11, 10, creamMat, 3.28, 1.87, 2.62);
-  [1.78, 1.56].forEach((x, i) => cyl(.06, .07, .14, 10, i ? mat("#d8cdb8", { roughness: .5 }) : ceramicMat, 3.04, 1.82 + (i ? 0 : .36), 2.58));
+  [1.72, 2.08].forEach(y => rbox(.28, .04, 1.0, .015, midWood, 3.27, y, 2.22));
+  const shelfCeramics = [[3.27, 1.74, 1.95, .16, ceramicMat], [3.27, 1.74, 2.42, .12, creamMat], [3.27, 2.10, 2.02, .14, mat("#d8cdb8", { map: textures.plaster({ base: "#d8cdb8", rx: 1, ry: 1, seed: 46 }), roughness: .5 })], [3.27, 2.10, 2.45, .15, ceramicMat]];
+  shelfCeramics.forEach(([x, y, z, h, m]) => cyl(.06, .07, h, 10, m, x, y + h / 2, z));
   /* fridge by the doorway */
   rbox(.58, 1.62, .62, .035, whiteMat, .6, .96, 2.76);
-  box(.045, .56, .03, steelMat, .34, 1.35, 3.05, { cast: false });
-  box(.045, .3, .03, steelMat, .34, .92, 3.05, { cast: false });
+  box(.012, 1.5, .04, inkMat, .895, .97, 2.76, { cast: false });
+  box(.03, .56, .045, steelMat, .905, 1.35, 2.56, { cast: false });
+  box(.03, .3, .045, steelMat, .905, .92, 2.56, { cast: false });
   /* breakfast bar and two stools on the garden side */
-  box(1.45, .06, .5, midWood, 1.95, .96, 2.86);
+  rbox(1.45, .06, .5, .02, midWood, 1.95, .96, 2.86);
+  cyl(.02, .02, 1.26, 6, ironMat, 1.95, .68, 2.6, { rz: M / 2, cast: false });
   box(.09, .86, .4, darkWood, 1.32, .55, 2.86);
   box(.09, .86, .4, darkWood, 2.58, .55, 2.86);
   [[1.55, 2.45], [2.35, 2.45]].forEach(([x, z]) => {
@@ -403,14 +423,14 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   });
   cyl(.06, .075, .1, 10, ceramicMat, 1.82, 1.04, 2.86);
   cyl(.05, .06, .08, 10, creamMat, 2.08, 1.03, 2.86);
-  sphere(.075, mat("#c88439", { roughness: .7 }), 2.3, 1.06, 2.86, { seg: 9 });
+  sphere(.075, mat("#c88439", { map: textures.plaster({ base: "#c88439", rx: 1, ry: 1, seed: 53 }), roughness: .7 }), 2.3, 1.06, 2.86, { seg: 9 });
   /* cutting board, bowl and kettle on the counter */
   rbox(.28, .025, .4, .015, hinokiMat, 3.02, 1.04, 1.35);
   cyl(.11, .07, .085, 12, creamMat, 3.02, 1.07, 1.45);
   cyl(.035, .03, .11, 8, ceramicMat, 2.86, 1.07, 1.15);
   /* pendant light over the breakfast bar */
   cyl(.012, .012, .9, 6, inkMat, 1.95, 2.12, 2.75);
-  cyl(.11, .26, .22, 14, mat("#e4d6ba", { roughness: .6, side: "double" }), 1.95, 1.66, 2.75);
+  cyl(.11, .26, .22, 14, mat("#e4d6ba", { map: textures.plaster({ base: "#e4d6ba", rx: 1, ry: 1, seed: 52 }), roughness: .6, side: "double" }), 1.95, 1.66, 2.75);
   sphere(.07, basic("#fff2d0", { fog: false }), 1.95, 1.54, 2.75, { seg: 8, cast: false });
 
   /* ---------- rebuilt bath and washing area (east back) ---------- */
@@ -419,18 +439,25 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   box(.035, 1.25, 3.0, wallTileMat, 3.4, .78, -1.52, { cast: false });
   box(3.08, 1.25, .035, wallTileMat, 1.83, .78, -3.105, { cast: false });
   box(.035, 1.25, 3.0, wallTileMat, .27, .78, -1.52, { cast: false });
-  /* square hinoki soaking tub along the back wall */
-  box(1.48, .68, 1.12, hinokiMat, 1.26, .5, -2.52);
-  box(.06, .74, 1.16, darkWood, .5, .49, -2.52);
-  box(.06, .74, 1.16, darkWood, 2.02, .49, -2.52);
-  plane(1.34, .98, waterMat, 1.26, .83, -2.52, { rx: -M / 2, cast: false });
-  box(1.46, .07, .12, hinokiMat, 1.26, .86, -1.98);
-  box(1.46, .07, .12, hinokiMat, 1.26, .86, -3.06);
-  box(.12, .07, 1.04, hinokiMat, .54, .86, -2.52);
-  box(.12, .07, 1.04, hinokiMat, 1.98, .86, -2.52);
+  /* square hinoki soaking tub along the back wall (hollow staved tub with visible water) */
+  box(1.48, .1, 1.12, hinokiMat, 1.26, .21, -2.52);
+  box(1.48, .58, .1, hinokiMat, 1.26, .55, -1.99);
+  box(1.48, .58, .1, hinokiMat, 1.26, .55, -3.05);
+  box(.1, .58, 1.12, hinokiMat, .55, .55, -2.52);
+  box(.1, .58, 1.12, hinokiMat, 1.97, .55, -2.52);
+  box(.06, .74, 1.16, darkWood, .49, .49, -2.52);
+  box(.06, .74, 1.16, darkWood, 2.03, .49, -2.52);
+  plane(1.28, .92, waterMat, 1.26, .80, -2.52, { rx: -M / 2, cast: false });
+  box(1.46, .07, .14, hinokiMat, 1.26, .86, -1.975);
+  box(1.46, .07, .14, hinokiMat, 1.26, .86, -3.045);
+  box(.14, .07, .93, hinokiMat, .55, .86, -2.51);
+  box(.14, .07, .93, hinokiMat, 1.97, .86, -2.51);
   /* wash area: mirror, basin, stool, bucket, shower */
-  plane(.62, .82, mat("#d8e4e6", { roughness: .2, metalness: .35, emissive: "#e6f0f0", emissiveIntensity: .18 }), 3.39, 1.52, -1.35, { ry: -M / 2, cast: false });
-  box(.07, .9, .72, darkWood, 3.37, 1.52, -1.35, { cast: false });
+  plane(.62, .82, mat("#d8e4e6", { map: textures.stone({ photo: "metal", base: "#d8e4e6", dark: "#aeb9bb", light: "#eef5f6", rx: 1, ry: 1, seed: 47 }), roughness: .2, metalness: .4, emissive: "#e6f0f0", emissiveIntensity: .16 }), 3.345, 1.52, -1.35, { ry: -M / 2, cast: false });
+  box(.04, .05, .74, darkWood, 3.36, 1.955, -1.35, { cast: false });
+  box(.04, .05, .74, darkWood, 3.36, 1.085, -1.35, { cast: false });
+  box(.04, .82, .05, darkWood, 3.36, 1.52, -1.71, { cast: false });
+  box(.04, .82, .05, darkWood, 3.36, 1.52, -.99, { cast: false });
   box(.34, .06, .56, midWood, 3.18, 1.02, -1.35);
   rbox(.26, .1, .36, .03, whiteMat, 3.18, 1.12, -1.35);
   cyl(.018, .018, .2, 7, steelMat, 3.27, 1.28, -1.35);
@@ -448,33 +475,39 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
   cyl(.2, .2, .045, 18, inkMat, 3.02, .62, -2.4, { rx: M / 2 });
   cyl(.14, .14, .05, 16, glassMat, 3.02, .62, -2.37, { rx: M / 2 });
   box(.05, .05, .03, steelMat, 2.84, .96, -2.4, { cast: false });
-  /* small frosted window on the back wall */
-  box(.96, .62, .05, darkWood, 2.1, 1.9, -3.12);
-  plane(.84, .5, basic("#dfeaec", { transparent: true, opacity: .82, fog: false }), 2.1, 1.9, -3.085, { cast: false });
-  box(.06, .58, .07, darkWood, 2.1, 1.9, -3.075, { cast: false });
-  /* towel, soap bottles, bath mat */
-  box(.26, .3, .04, creamMat, 3.2, 1.32, -.86, { ry: -.2 });
-  cyl(.035, .035, .17, 8, ceramicMat, 2.98, 1.07, -1.02);
-  cyl(.03, .03, .14, 8, creamMat, 3.08, 1.06, -1.04);
+  /* small frosted window in the back wall opening */
+  plane(.84, .5, basic("#dfeaec", { transparent: true, opacity: .82, depthWrite: false, fog: false }), 2.1, 1.9, -3.14, { cast: false });
+  box(1.0, .06, .06, darkWood, 2.1, 2.18, -3.14, { cast: false });
+  box(1.0, .06, .06, darkWood, 2.1, 1.62, -3.14, { cast: false });
+  box(.06, .62, .06, darkWood, 1.62, 1.9, -3.14, { cast: false });
+  box(.06, .62, .06, darkWood, 2.58, 1.9, -3.14, { cast: false });
+  box(.045, .56, .05, darkWood, 2.1, 1.9, -3.14, { cast: false });
+  /* towel rail, soap bottles on the basin shelf, bath mat and plant on a wall shelf */
+  cyl(.015, .015, .42, 6, steelMat, 3.4, 1.49, -.86, { rx: M / 2, cast: false });
+  box(.05, .34, .26, creamMat, 3.41, 1.31, -.86, { cast: false });
+  cyl(.035, .035, .17, 8, ceramicMat, 3.12, 1.135, -1.24);
+  cyl(.03, .03, .14, 8, creamMat, 3.27, 1.12, -1.3);
   box(.55, .025, .85, bambooMat, 2.75, .18, -1.95, { ry: .08, cast: false });
-  sphere(.09, leafMid, 3.22, 1.08, -.5, { sx: .9, sy: 1.2, sz: .9, seg: 8, cast: false });
-  cyl(.055, .045, .12, 8, ceramicMat, 3.22, .97, -.5);
+  box(.3, .04, .34, midWood, 3.27, .9, -.5, { cast: false });
+  sphere(.09, leafMid, 3.27, 1.09, -.5, { sx: .9, sy: 1.2, sz: .9, seg: 8, cast: false });
+  cyl(.055, .045, .12, 8, ceramicMat, 3.27, .98, -.5);
 
   /* ---------- engawa details ---------- */
-  rbox(.56, .085, .56, .05, rustMat, -2.25, .22, 4.16, { cast: false });
-  rbox(.4, .06, .32, .03, darkWood, 1.75, .23, 4.5);
-  cyl(.07, .085, .1, 10, ceramicMat, 1.6, .29, 4.5);
-  cyl(.04, .035, .05, 8, creamMat, 1.78, .27, 4.46);
-  cyl(.04, .035, .05, 8, creamMat, 1.87, .27, 4.53);
+  rbox(.56, .085, .56, .05, rustMat, -2.25, .205, 4.16, { cast: false });
+  rbox(.4, .06, .32, .03, darkWood, 1.75, .195, 4.5);
+  cyl(.07, .085, .1, 10, ceramicMat, 1.6, .275, 4.5);
+  cyl(.04, .035, .05, 8, creamMat, 1.78, .25, 4.46);
+  cyl(.04, .035, .05, 8, creamMat, 1.87, .25, 4.53);
   /* rubber boots and a folded sun hat by the kitchen door */
-  cyl(.09, .095, .3, 10, mat("#3d4c44", { roughness: .7 }), 2.72, .33, 4.58);
-  cyl(.09, .095, .3, 10, mat("#3d4c44", { roughness: .7 }), 2.95, .33, 4.62);
-  box(.18, .15, .18, mat("#3d4c44", { roughness: .7 }), 2.72, .2, 4.58);
-  box(.18, .15, .18, mat("#3d4c44", { roughness: .7 }), 2.95, .2, 4.62);
+  const bootMat = mat("#3d4c44", { map: textures.plaster({ base: "#3d4c44", rx: 1, ry: 1, seed: 48 }), roughness: .7 });
+  cyl(.09, .095, .3, 10, bootMat, 2.72, .31, 4.58);
+  cyl(.09, .095, .3, 10, bootMat, 2.95, .31, 4.62);
+  box(.18, .15, .18, bootMat, 2.72, .235, 4.58);
+  box(.18, .15, .18, bootMat, 2.95, .235, 4.62);
   /* firewood stack at the west end of the deck */
   for (let i = 0; i < 9; i++) {
     const row = i > 4 ? 1 : 0, col = i % 5;
-    cyl(.08, .08, .55, 7, i % 2 ? midWood : bambooMat, -3.62 + col * .17, .25 + row * .16, 4.18, { rx: M / 2, cast: false });
+    cyl(.08, .08, .55, 7, i % 2 ? midWood : barkMat, -3.62 + col * .17, .25 + row * .16, 4.18, { rx: M / 2, cast: false });
   }
   /* potted fern on the deck */
   cyl(.14, .18, .26, 12, ceramicMat, -3.05, .3, 4.62);
@@ -509,8 +542,8 @@ window.HB_TOUR_SCENES["nasu"] = function (ctx) {
       return;
     }
     const t = now * .001;
-    fireLight.intensity = 0.68 + Math.sin(now * .0041) * .05 + Math.sin(now * .011 + 1.2) * .025;
-    kitchenLight.intensity = 0.5 + Math.sin(now * .0023) * .015;
+    fireLight.intensity = 0.72;
+    kitchenLight.intensity = 0.5;
     chime.rotation.z = Math.sin(t * .72) * .07;
     chime.rotation.x = Math.cos(t * .57) * .04;
     steam.forEach((s, i) => {

@@ -45,7 +45,7 @@
     if (window.__hbLoad) window.__hbLoad(22, "Loading");
 
     const load = document.createElement("script");
-          load.src = `tour-scenes/${id}.js?v=20261217r9`;
+          load.src = `tour-scenes/${id}.js?v=20261218a`;
     load.onerror = () => fail("The tour files could not load.");
     load.onload = () => {
       const build = window.HB_TOUR_SCENES && window.HB_TOUR_SCENES[id];
@@ -101,7 +101,7 @@
       const MAX_ANISO = Math.min(LOW_POWER ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
 
       const scene = new T.Scene();
-      const camera = new T.PerspectiveCamera(60, 1, 0.07, 220);
+      const camera = new T.PerspectiveCamera(60, 1, 0.12, 180);
       camera.rotation.order = "YXZ";
 
       function cvs(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); return c; }
@@ -143,12 +143,12 @@
         tex.userData.hbPhoto = { key, mean: canvasMean(tex.image) };
         return tex;
       }
-      const NORMAL_SCALE = { wood: .7, plank: .85, tatami: .45, plaster: .32, thatch: 1.0, tile: .55, stone: .85, grass: .65, gravel: .8, doma: .65, table: .7, lacquer: .4, fabric: .5, bamboo: .5, moss: .6, raked: .7, ash: .8, paper: .25, walltile: .4 };
+      const NORMAL_SCALE = { wood: .7, plank: .85, tatami: .45, plaster: .32, thatch: 1.0, tile: .55, stone: .85, grass: .65, gravel: .8, doma: .65, table: .7, lacquer: .4, fabric: .5, bamboo: .5, moss: .6, raked: .7, ash: .8, paper: .25, walltile: .4, kawara: .72, bark: .9, leaves: .55, metal: .35, stonefloor: .6, mossyrock: .85 };
       function requestPhoto(key) {
         if (photoLoads.has(key)) return photoLoads.get(key);
         const rec = { ready: false, diffuse: null, normal: null, rough: null, mean: null, dims: null };
         photoLoads.set(key, rec);
-        const base = `assets/textures-hi/${key}/`, fallbackBase = `assets/textures-opt/${key}/`, texVersion = "?v=20261217b";
+        const base = `assets/textures-hi/${key}/`, fallbackBase = `assets/textures-opt/${key}/`, texVersion = "?v=20261218a";
         const preImgs = window.__hbTexImg || (window.__hbTexImg = {});
         const loadOne = (file, srgb) => new Promise(resolve => {
           const url = base + file + texVersion, fallback = fallbackBase + file;
@@ -222,7 +222,8 @@
       function applyPhotoKey(key) {
         const rec = photoLoads.get(key), list = photoMats.get(key);
         if (!rec || !rec.ready || rec.failed || !list) return;
-        for (const item of list) {
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
           if (item.done) continue; item.done = true;
           const m = item.mat, ref = item.tex, orig = item.orig;
           if (key === "plaster") {
@@ -235,9 +236,10 @@
               }), { rx: 1, ry: 1 });
               cleanPlaster.wrapS = cleanPlaster.wrapT = T.RepeatWrapping;
             }
+            const pOff = (i * 37 + key.length * 11) % 97 / 97;
             m.map = clonePhoto(cleanPlaster, ref);
-            if (rec.normal) { const nt = clonePhoto(rec.normal, ref); nt.wrapS = nt.wrapT = T.MirroredRepeatWrapping; nt.offset.set(Math.random(), Math.random()); m.normalMap = nt; m.normalScale = new T.Vector2(.32, .32); }
-            if (rec.rough) { const rt = clonePhoto(rec.rough, ref); rt.wrapS = rt.wrapT = T.MirroredRepeatWrapping; rt.offset.set(Math.random(), Math.random()); m.roughnessMap = rt; m.roughness = Math.min(1, (m.roughness ?? .86) * 1.04); }
+            if (rec.normal) { const nt = clonePhoto(rec.normal, ref); nt.wrapS = nt.wrapT = T.MirroredRepeatWrapping; nt.offset.set(pOff, (pOff * .618) % 1); m.normalMap = nt; m.normalScale = new T.Vector2(.32, .32); }
+            if (rec.rough) { const rt = clonePhoto(rec.rough, ref); rt.wrapS = rt.wrapT = T.MirroredRepeatWrapping; rt.offset.set(pOff, (pOff * .618) % 1); m.roughnessMap = rt; m.roughness = Math.min(1, (m.roughness ?? .86) * 1.04); }
             m.needsUpdate = true; photoApplied++;
             if (window.__tourPhotos) window.__tourPhotos.applied = photoApplied;
             continue;
@@ -248,7 +250,7 @@
           const refLum = Math.max(.05, lum(ref.userData.hbPhoto.mean)), pHue = Math.max(.05, lum(rec.mean));
           const target = Math.max(.035, lum(orig) * refLum);
           const gain = Math.max(.22, Math.min(2.1, target / pHue));
-          const mx = Math.max(orig[0], orig[1], orig[2], .001), keep = key === "thatch" ? .45 : key === "fabric" ? .3 : key === "grass" ? .4 : key === "plaster" ? .12 : .22;
+          const mx = Math.max(orig[0], orig[1], orig[2], .001), keep = key === "thatch" ? .45 : key === "fabric" ? .3 : key === "grass" ? .4 : key === "plaster" ? .12 : key === "kawara" ? .1 : key === "metal" ? .08 : key === "stonefloor" ? .14 : key === "bark" ? .35 : key === "leaves" ? .45 : key === "mossyrock" ? .3 : .22;
           m.color.setRGB(
             Math.min(2.2, gain * (1 - keep + keep * orig[0] / mx)),
             Math.min(2.2, gain * (1 - keep + keep * orig[1] / mx)),
@@ -259,7 +261,8 @@
             [m.map, m.normalMap, m.roughnessMap].forEach(t => { if (t) { t.wrapS = t.wrapT = T.MirroredRepeatWrapping; t.needsUpdate = true; } });
           }
           if (key !== "tatami" && key !== "shoji") {
-            const ox = Math.random(), oy = Math.random();
+            const h = (i * 53 + key.length * 29 + 17) % 101;
+            const ox = h / 101, oy = ((h * 37) % 101) / 101;
             m.map.offset.set(ox, oy);
             if (m.normalMap) m.normalMap.offset.set(ox, oy);
             if (m.roughnessMap) m.roughnessMap.offset.set(ox, oy);
@@ -888,9 +891,14 @@
       /* All shadow casters and lights are static, so render shadow maps once. */
       renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
-      let live = false, updateErr = false, rafOn = 0, scrubPct = -1;
+      let live = false, updateErr = false, rafOn = 0, scrubPct = -1, photoWaitStart = 0;
+      const photosPending = () => { for (const r of photoLoads.values()) if (!r.ready) return true; return false; };
       function frame(now) {
         rafOn = 0;
+        if (!live) {
+          if (!photoWaitStart) photoWaitStart = now;
+          if (now - photoWaitStart < 4000 && photosPending()) { rafOn = requestAnimationFrame(frame); return; }
+        }
         if (!live) last = now;
         const rawDt = Math.min(.12, Math.max(0, (now - last) / 1000));
         const dt = Math.min(.25, rawDt); last = now; animClock += rawDt;
@@ -969,6 +977,18 @@
         window.__tourHome = id;
         window.__tourShots = shots.length;
         window.__tourBuildMs = Math.round(performance.now() - bootStart);
+        window.__tourTotal = TOTAL;
+        window.__tourShotsData = shots;
+        window.__tourSetCamera = (t, yawOff, pitchOff) => {
+          const st = sample(Math.max(0, Math.min(TOTAL, t)));
+          camera.position.copy(st.pos);
+          camera.lookAt(st.look);
+          if (yawOff) camera.rotation.y += yawOff;
+          if (pitchOff) camera.rotation.x += pitchOff;
+          camera.updateMatrixWorld();
+          return { i: st.i, travelling: st.travelling };
+        };
+        window.__tourRender = (t) => { window.__tourSetCamera(t || 0); renderer.render(scene, camera); };
       }
       frame(performance.now());
     } catch (e) {
