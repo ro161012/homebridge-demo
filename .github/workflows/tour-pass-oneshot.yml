@@ -1,0 +1,53 @@
+name: Tour pass
+on:
+  push:
+    paths:
+      - .github/workflows/tour-pass-oneshot.yml
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download payload
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 --max-time 240 \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "https://tmpfiles.org/dl/1797570874.04a549897c2a98fc/wSAjGL4dVXum/tour-pass.tar.gz" -o /tmp/tour-pass.tar.gz
+          echo "0f2218e777081f80c08a83b15c3d7d96786a76f259852d56b97a43916d1898ec  /tmp/tour-pass.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          tar -xzf /tmp/tour-pass.tar.gz -C /tmp/payload
+          test "$(find /tmp/payload -type f | wc -l)" -eq 96
+      - name: Apply payload and verify
+        run: |
+          set -euo pipefail
+          cp -a /tmp/payload/. .
+          node --check tour-engine.js
+          for f in tour-scenes/*.js; do node --check "$f"; done
+          test "$(ls tour-scenes/*.js | grep -v _template.js | wc -l)" -eq 56
+          grep -q 'tour-engine.js?v=20261218a' tour-house.html
+          grep -q 'tour-scenes/kamiyama.js?v=20261218a' tour.html
+          grep -qF 'tour-scenes/${id}.js?v=20261218a' tour-engine.js
+          grep -qF 'texVersion = "?v=20261218a"' tour-engine.js
+          for k in kawara bark leaves metal stonefloor mossyrock; do
+            for d in textures-hi textures-opt; do
+              for t in diffuse normal rough; do test -s "assets/$d/$k/$t.webp"; done
+            done
+          done
+          grep -q 'kawara' assets/textures/CREDITS.md
+          grep -q 'mossyrock' assets/textures/CREDITS.md
+          grep -q '__tourTotal' tour-engine.js
+          grep -q '__tourSetCamera' tour-engine.js
+          grep -q '__tourTotal' tour-scenes/kamiyama.js
+      - name: Commit and remove workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tour-engine.js tour.html tour-house.html tour-scenes assets/textures-hi assets/textures-opt assets/textures/CREDITS.md
+          git rm -q .github/workflows/tour-pass-oneshot.yml
+          test "$(git diff --cached --name-only | wc -l)" -ge 90
+          git commit -m "Realistic textures and models across all 56 tours, fix flicker" -m "Every tour scene now uses photo-scanned materials for wood, tile, metal, stone, fabric, foliage and roofs, adds beveled furniture and real-life details (rafters, gutters, open tubs, lantern fireboxes, window frames, range hoods), and removes flicker from animated room lights, coplanar faces and buried geometry. Adds six new CC0 texture sets and shared engine fixes for photo loading, depth and deterministic texture offsets." -m "Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push origin HEAD:main
